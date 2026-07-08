@@ -1172,11 +1172,12 @@ basic-scopal-adv-lex := basic-adv-lex & scopal-mod-lex & raise-index-mod-lex-ite
 
 ;;add in norm-hook-lex-item, so that it's keyrel.arg0 is its hook.index
 basic-int-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
-"""Its ARG1 refers to what it modifies, through XARG. CONT.HOOK.XARG #ind 
+"""Its ARG1 refers to what it modifies, through XARG. CONT.HOOK.XARG #ind
 """
   [ SYNSEM [ PAREN -,
+             ASPECT-MARKING -,
 	     LOCAL [ CAT [ HEAD.MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] >,
-			   VAL.SUBJ < > ], 
+			   VAL.SUBJ < > ],
 		     CONT.HOOK.XARG #ind ],
 	     NON-LOCAL.SLASH 0-dlist,
              LKEYS.KEYREL.ARG1 #ind ] ].
@@ -1193,17 +1194,21 @@ int-adv-vp-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
-;; SSH 2014-09-02: To block generation (e.g., 狗 在 在 在 ... 叫), I
-;; added [MODIFIED notmod].
+;; SSH 2014-09-02: Originally used [MODIFIED notmod] to block self-stacking
+;; (e.g., 狗 在 在 在 ... 叫). Replaced with MODIFIED not-aspect-lmod and
+;; ASPECT-MARKING + so that aspect-marking is blocked after prior aspect
+;; marking (lmod-aspect) but allowed after non-aspect modification
+;; (lmod-nonaspect) or no modification (notmod), enabling 正在 重新 审查.
 ;; WWJ 2015-03-26: Added [ MODIFIABLE + ] so it won't modify A-NOT-A phrases
 int-adv-vp-pre-no-rel := intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
+             ASPECT-MARKING +,
              LOCAL [ CAT [ HEAD adv &
-				[ MOD < [ MODIFIED notmod,
+				[ MOD < [ MODIFIED not-aspect-lmod,
 					  LOCAL [ CAT [ HEAD verb & [ MODIFIABLE + ],
 							VAL [ SUBJ < [] >,
 							      COMPS < > ] ],
-						  CONT.HOOK #hook & 
+						  CONT.HOOK #hook &
 						      [ INDEX.E.ASPECT durative ] ] ] > ],
 			   VAL [ COMPS < >,
 				 SUBJ < >,
@@ -1241,6 +1246,7 @@ We could say SPR < [] >  so there is only 1 thing there.... for now all SPR are 
 
 int-adv-v-pre :=  intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
+             ASPECT-MARKING -,
              LOCAL [ CAT [ HEAD adv & 
 				[ MOD < lex-synsem & 
 					[ LOCAL.CONT.HOOK #hook ] > ],
@@ -1262,6 +1268,7 @@ int-adv-v-pre :=  intersective-mod-lex & basic-icons-lex-item &
 int-adv-s-pre := intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ L-PERIPH +,
              PUNCTUATED -,
+             ASPECT-MARKING -,
 	     LOCAL [ CAT [ HEAD adv &
 				[ MOD < [ LOCAL [ CAT [ HEAD +vjp,
 							POSTHEAD +,
@@ -2053,7 +2060,8 @@ and adpositions can be modifiers.
 
 basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
   [ SYNSEM [ PAREN -,
-             PUNCTUATED - ] ].
+             PUNCTUATED -,
+             ASPECT-MARKING - ] ].
 
 basic-attr-adj-lex := basic-int-mod-adj-lex & 
   [ SYNSEM [ PUNCTUATED -,

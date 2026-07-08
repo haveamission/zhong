@@ -161,6 +161,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     INTERJECTED luk,
     PAREN luk,
     ASPECTED luk,
+    ASPECT-MARKING luk,
     POSTCOMP luk,
     CH luk,
     BARE luk,
@@ -511,6 +512,7 @@ head :+
    MODIFIABLE bool,
    LOC luk,
    MEASURE luk ].
+
 
 lex-item :+ 
  [ STEM.FIRST #str,
@@ -1376,10 +1378,23 @@ This is being split into classifiers/non-classifier below, so we can pass the fe
 adj-head-int-noncls := adj-head-int-mc &
 """
 For non classifier phrases, [CLASSIF #classif] is passed from the head daughter.
+Non-aspect-marking modifiers produce MODIFIED lmod-nonaspect so that aspect
+adverbs like 正在 can still attach (they require not-aspect-lmod).
 """
-  [ SYNSEM [ CLASSIF #classif ],
-    HEAD-DTR.SYNSEM [ CLASSIF #classif ] ].
+  [ SYNSEM [ CLASSIF #classif,
+             MODIFIED lmod-nonaspect ],
+    HEAD-DTR.SYNSEM [ CLASSIF #classif ],
+    NON-HEAD-DTR.SYNSEM.ASPECT-MARKING - ].
 
+adj-head-int-aspect := adj-head-int-mc &
+"""
+For aspect-marking modifiers (正在). Produces MODIFIED lmod-aspect, which
+blocks further aspect-marking modification (正在 requires not-aspect-lmod).
+"""
+  [ SYNSEM [ CLASSIF #classif,
+             MODIFIED lmod-aspect ],
+    HEAD-DTR.SYNSEM [ CLASSIF #classif ],
+    NON-HEAD-DTR.SYNSEM.ASPECT-MARKING + ].
 
 adj-head-int-cls := adj-head-int-mc &
 """
@@ -2605,7 +2620,10 @@ This is a specific case of 'np-adp-phrase'. It transforms certain nouns compatib
 
 Ensuring tha the  [SUBJ < [] >] on the MOD restricts the placement of this adjunct between the subject and the VP/AP (which is desired). 
 
-we need to block coordinations to be pumped into location adjuncts. This might be a sweeping statement, but reduces a lot of ambiguity. It seems COORD is not the right feature for this. [FIXME]
+Coordinated NPs can now be pumped into location adjuncts if their
+daughters are LOC +, via HEAD feature sharing in coord-phrase.
+Previously LOC was hardcoded to - on all coord results, which
+blocked location noun coordination (e.g. 北京 和 上海). [FIXED]
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD [ MOD < [ LOCAL [ CAT [ VAL [ SUBJ < [] > ] ] ] ] > ] ] ] ],
     ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [LOC +] ] ] ] ] >,

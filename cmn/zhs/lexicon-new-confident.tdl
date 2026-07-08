@@ -49313,7 +49313,6 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_热爱_v_2_rel" ],
     TRAITS native_token_list ].
 
-
 ;===============================================================================
 ; NEW NOUN ENTRIES (added from coverage analysis 2026-05-19)
 ; These words are frequently used as nouns but only had verb entries.
@@ -49455,71 +49454,105 @@
 
 健康_j_2 := a_-_att_le &
   [ STEM < "健康" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_健康_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "健", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_健康_a_1_rel",
+    TRAITS native_token_list ].
 
 全球性_j_2 := a_-_att_le &
   [ STEM < "全球性" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_全球性_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_全球性_a_1_rel",
+    TRAITS native_token_list ].
 
 劣质_j_2 := a_-_att_le &
   [ STEM < "劣质" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_劣质_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "劣", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_劣质_a_1_rel",
+    TRAITS native_token_list ].
 
 平均_j_2 := a_-_att_le &
   [ STEM < "平均" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_平均_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "平", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_平均_a_1_rel",
+    TRAITS native_token_list ].
 
 恶劣_j_2 := a_-_att_le &
   [ STEM < "恶劣" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_恶劣_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恶", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恶劣_a_1_rel",
+    TRAITS native_token_list ].
 
 最新_j_2 := a_-_att_le &
   [ STEM < "最新" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_最新_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最新_a_1_rel",
+    TRAITS native_token_list ].
 
 有力_j_2 := a_-_att_le &
   [ STEM < "有力" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_有力_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有力_a_1_rel",
+    TRAITS native_token_list ].
 
 有毒_j_2 := a_-_att_le &
   [ STEM < "有毒" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_有毒_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有毒_a_1_rel",
+    TRAITS native_token_list ].
 
 激进_j_2 := a_-_att_le &
   [ STEM < "激进" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_激进_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "激", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_激进_a_1_rel",
+    TRAITS native_token_list ].
 
 灰白色_j_2 := a_-_att_le &
   [ STEM < "灰白色" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_灰白色_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灰", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灰白色_a_1_rel",
+    TRAITS native_token_list ].
 
 热烈_j_2 := a_-_att_le &
   [ STEM < "热烈" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_热烈_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "热", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_热烈_a_1_rel",
+    TRAITS native_token_list ].
 
 独立_j_2 := a_-_att_le &
   [ STEM < "独立" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_独立_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "独", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_独立_a_1_rel",
+    TRAITS native_token_list ].
 
 相关_j_2 := a_-_att_le &
   [ STEM < "相关" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_相关_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "相", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_相关_a_1_rel",
+    TRAITS native_token_list ].
 
 真诚_j_2 := a_-_att_le &
   [ STEM < "真诚" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_真诚_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "真", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_真诚_a_1_rel",
+    TRAITS native_token_list ].
 
 紧张_j_2 := a_-_att_le &
   [ STEM < "紧张" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_紧张_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "紧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_紧张_a_1_rel",
+    TRAITS native_token_list ].
 
 紧急_j_2 := a_-_att_le &
   [ STEM < "紧急" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_紧急_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "紧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_紧急_a_1_rel",
+    TRAITS native_token_list ].
 
 重大_j_2 := a_-_att_le &
   [ STEM < "重大" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_重大_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_重大_a_1_rel",
+    TRAITS native_token_list ].
 
 ;;; ====================================================================
 ;;; NN entries for verb-noun ambiguous words (3)
@@ -49538,15 +49571,21 @@
 
 调查_n_1 := n_-_le &
   [ STEM < "调查" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_调查_n_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_调查_n_1_rel",
+    TRAITS native_token_list ].
 
 欢迎_n_1 := n_-_le &
   [ STEM < "欢迎" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_欢迎_n_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "欢", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_欢迎_n_1_rel",
+    TRAITS native_token_list ].
 
 感谢_n_1 := n_-_le &
   [ STEM < "感谢" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_感谢_n_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_感谢_n_1_rel",
+    TRAITS native_token_list ].
 
 ;;; ====================================================================
 ;;; AD+VV: Adverb entries for manner adverbs (9)
@@ -49560,39 +49599,57 @@
 
 普遍_r_1 := adv_-_vp-pre_le &
   [ STEM < "普遍" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_普遍_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "普", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_普遍_a_1_rel",
+    TRAITS native_token_list ].
 
 勤奋_r_1 := adv_-_vp-pre_le &
   [ STEM < "勤奋" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_勤奋_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "勤", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_勤奋_a_1_rel",
+    TRAITS native_token_list ].
 
 主动_r_1 := adv_-_vp-pre_le &
   [ STEM < "主动" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_主动_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "主", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_主动_a_1_rel",
+    TRAITS native_token_list ].
 
 正常_r_1 := adv_-_vp-pre_le &
   [ STEM < "正常" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_正常_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_正常_a_1_rel",
+    TRAITS native_token_list ].
 
 和平_r_1 := adv_-_vp-pre_le &
   [ STEM < "和平" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_和平_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_和平_a_1_rel",
+    TRAITS native_token_list ].
 
 异常_r_1 := adv_-_vp-pre_le &
   [ STEM < "异常" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_异常_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "异", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_异常_a_1_rel",
+    TRAITS native_token_list ].
 
 自主_r_1 := adv_-_vp-pre_le &
   [ STEM < "自主" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_自主_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_自主_a_1_rel",
+    TRAITS native_token_list ].
 
 公开_r_1 := adv_-_vp-pre_le &
   [ STEM < "公开" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_公开_a_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_公开_a_1_rel",
+    TRAITS native_token_list ].
 
 那样_r_2 := adv_-_vp-pre_le &
   [ STEM < "那样" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_那样_a_2_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_那样_a_2_rel",
+    TRAITS native_token_list ].
 
 ;;; ====================================================================
 ;;; DT+NN: Determiner entries (4)
@@ -49609,19 +49666,27 @@
 
 该_d_1 := d_-_nocls_le &
   [ STEM < "该" >,
-    SYNSEM.LKEYS.KEYREL.PRED _该_q_rel ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _该_q_rel,
+    TRAITS native_token_list ].
 
 各_d_1 := d_-_nocls_le &
   [ STEM < "各" >,
-    SYNSEM.LKEYS.KEYREL.PRED _各_q_rel ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _各_q_rel,
+    TRAITS native_token_list ].
 
 此_d_nocls := d_-_nocls_le &
   [ STEM < "此" >,
-    SYNSEM.LKEYS.KEYREL.PRED _此_q_rel ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _此_q_rel,
+    TRAITS native_token_list ].
 
 这次_d_1 := d_-_nocls_le &
   [ STEM < "这次" >,
-    SYNSEM.LKEYS.KEYREL.PRED _这次_q_rel ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED _这次_q_rel,
+    TRAITS native_token_list ].
 
 ;;; ====================================================================
 ;;; Missing noun: 国 (1)
@@ -49633,4 +49698,733 @@
 
 国_n_1 := n_-_le &
   [ STEM < "国" >,
-    SYNSEM.LKEYS.KEYREL.PRED "_国_n_1_rel" ].
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_国_n_1_rel",
+    TRAITS native_token_list ].
+
+;;; ====================================================================
+;;; Lexical gap fixes — valence/subcategorization gaps
+;;; Added by iterative failure analysis of 500-sentence spaCy sample
+;;; ====================================================================
+
+; 持续 "continue/persist" — existing entry is v_vp_sequi_le (serial verb, needs VP complement).
+; Missing intransitive use: "战争持续了", "持续的战争" (ongoing war).
+持续_v_2 := v_-_le &
+  [ STEM < "持续" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "持", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_持续_v_2_rel",
+    TRAITS native_token_list ].
+
+; 后悔 "regret" — existing entry is v_vp_sequi_le (serial verb).
+; Missing intransitive use: "他后悔了", "会后悔" (will regret).
+后悔_v_2 := v_-_le &
+  [ STEM < "后悔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_后悔_v_2_rel",
+    TRAITS native_token_list ].
+
+; 想起 "recall/think of" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "想起往事", "想起一件事".
+想起_v_2 := v_np_le &
+  [ STEM < "想起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "想", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_想起_v_2_rel",
+    TRAITS native_token_list ].
+
+; 询问 "inquire/ask" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "询问某人", "去询问Nancy".
+询问_v_2 := v_np_le &
+  [ STEM < "询问" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "询", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_询问_v_2_rel",
+    TRAITS native_token_list ].
+
+; 感到 "feel" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "感到疼痛", "感到紧张".
+感到_v_2 := v_np_le &
+  [ STEM < "感到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_感到_v_2_rel",
+    TRAITS native_token_list ].
+
+; 标志 "mark/signify" — existing entry is n_-_le (noun only).
+; Missing verb use: "标志着新时代", "这标志着..."
+标志_v_1 := v_np_le &
+  [ STEM < "标志" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "标", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_标志_v_1_rel",
+    TRAITS native_token_list ].
+
+; 呀 — sentence-final particle (variant of 啊), missing entirely from lexicon.
+; Used for exclamation/emphasis: "好呀", "是呀", "哪里呀".
+呀_r_1 := adv_-_ij-posthd_le &
+  [ STEM < "呀" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呀", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_呀_a_1_rel",
+    TRAITS native_token_list ].
+
+; 吧 — sentence-final particle for suggestion/uncertainty, missing from lexicon.
+; Used for: "走吧" (let's go), "好吧" (fine then), "是吧" (right?).
+吧_r_1 := adv_-_ij-posthd_le &
+  [ STEM < "吧" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吧", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_吧_a_1_rel",
+    TRAITS native_token_list ].
+
+; 显示 "show/display/indicate" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "显示数据", "显示结果". Also intransitive: "数据显示".
+显示_v_2 := v_np_le &
+  [ STEM < "显示" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "显", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_显示_v_2_rel",
+    TRAITS native_token_list ].
+
+; 反映 "reflect/report" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "反映情况", "反映问题".
+反映_v_2 := v_np_le &
+  [ STEM < "反映" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "反", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_反映_v_2_rel",
+    TRAITS native_token_list ].
+
+; 出现 "appear/emerge" — existing entry is a_-_pred_le (predicative adjective).
+; Missing intransitive verb use: "出现了问题", "症状出现了".
+出现_v_1 := v_-_le &
+  [ STEM < "出现" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_出现_v_1_rel",
+    TRAITS native_token_list ].
+
+; 出现 "appear" — also used in unaccusative pattern "出现了问题" where NP follows.
+出现_v_2 := v_np_le &
+  [ STEM < "出现" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_出现_v_2_rel",
+    TRAITS native_token_list ].
+
+; 证实 "confirm/verify" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "证实他", "证实消息".
+证实_v_2 := v_np_le &
+  [ STEM < "证实" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "证", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_证实_v_2_rel",
+    TRAITS native_token_list ].
+
+; 宣布 "announce/declare" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "宣布他", "宣布结果".
+宣布_v_2 := v_np_le &
+  [ STEM < "宣布" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宣", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_宣布_v_2_rel",
+    TRAITS native_token_list ].
+
+; 批准 "approve/ratify" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "批准他", "批准计划".
+批准_v_2 := v_np_le &
+  [ STEM < "批准" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "批", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_批准_v_2_rel",
+    TRAITS native_token_list ].
+
+; 假设 "assume/hypothesize" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "假设他", "假设条件".
+假设_v_2 := v_np_le &
+  [ STEM < "假设" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "假", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_假设_v_2_rel",
+    TRAITS native_token_list ].
+
+; 安排 "arrange" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "安排他", "安排工作".
+安排_v_2 := v_np_le &
+  [ STEM < "安排" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安排_v_2_rel",
+    TRAITS native_token_list ].
+
+; 质疑 "question/doubt" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "质疑他", "质疑决定".
+质疑_v_2 := v_np_le &
+  [ STEM < "质疑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "质", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_质疑_v_2_rel",
+    TRAITS native_token_list ].
+
+; 提起 "bring up/mention" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "提起他", "提起诉讼".
+提起_v_2 := v_np_le &
+  [ STEM < "提起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_提起_v_2_rel",
+    TRAITS native_token_list ].
+
+; 下令 "order/command" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "下令他", "下令撤退".
+下令_v_2 := v_np_le &
+  [ STEM < "下令" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下令_v_2_rel",
+    TRAITS native_token_list ].
+
+; 抗议 "protest" — existing entry is v_s_le (sentential complement).
+; Missing transitive use: "抗议他", "抗议决定".
+抗议_v_2 := v_np_le &
+  [ STEM < "抗议" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_抗议_v_2_rel",
+    TRAITS native_token_list ].
+
+; 负责 "be responsible for" — existing entry is v_vp_sequi_le (VP complement).
+; Missing transitive use: "负责他", "负责项目".
+负责_v_2 := v_np_le &
+  [ STEM < "负责" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "负", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_负责_v_2_rel",
+    TRAITS native_token_list ].
+
+; 故意 "deliberately/on purpose" — existing entry is v_vp_sequi_le.
+; Missing adverb use: "故意做", "故意伤害".
+故意_r_1 := adv_-_vp-pre_le &
+  [ STEM < "故意" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "故", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_故意_a_1_rel",
+    TRAITS native_token_list ].
+
+; 共同 "jointly/together" — existing entry is a_-_att_le (attributive adjective).
+; Missing adverb use: "共同做", "共同参与".
+共同_r_1 := adv_-_vp-pre_le &
+  [ STEM < "共同" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "共", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_共同_a_1_rel",
+    TRAITS native_token_list ].
+
+; 最终 "ultimately/eventually" — existing entry is a_-_att_le (attributive adjective).
+; Missing adverb use: "最终做", "最终决定".
+最终_r_1 := adv_-_vp-pre_le &
+  [ STEM < "最终" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最终_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; Round 3 lexical entries
+
+; 第一 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
+; Ordinal number: "第一 天", "第一 个".
+第一_j_2 := a_-_att_le &
+  [ STEM < "第一" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_第一_a_1_rel",
+    TRAITS native_token_list ].
+
+; 第二 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
+; Ordinal number: "第二 天", "第二 次".
+第二_j_2 := a_-_att_le &
+  [ STEM < "第二" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_第二_a_1_rel",
+    TRAITS native_token_list ].
+
+; 指出 — existing entry is v_s_le (sentential complement).
+; Transitive: "他 指出 问题".
+指出_v_2 := v_np_le &
+  [ STEM < "指出" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_指出_v_2_rel",
+    TRAITS native_token_list ].
+
+; 北部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "北部 地区".
+北部_n_1 := n_-_le &
+  [ STEM < "北部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 南部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "南部 地区".
+南部_n_1 := n_-_le &
+  [ STEM < "南部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_南部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 东部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "东部 地区".
+东部_n_1 := n_-_le &
+  [ STEM < "东部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_东部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 西部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "西部 地区".
+西部_n_1 := n_-_le &
+  [ STEM < "西部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_西部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 内部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "内部 地区".
+内部_n_1 := n_-_le &
+  [ STEM < "内部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "内", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_内部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 外部 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "外部 地区".
+外部_n_1 := n_-_le &
+  [ STEM < "外部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 中间 — existing entry is p_loc_post_le (locative postposition).
+; Noun: "中间 地区".
+中间_n_1 := n_-_le &
+  [ STEM < "中间" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_中间_n_1_rel",
+    TRAITS native_token_list ].
+
+; 容易 — existing entry is a_-_pred_le (predicative adjective).
+; VP complement: "容易 做", "容易 忘记".
+容易_v_1 := v_vp_sequi_le &
+  [ STEM < "容易" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_容易_v_1_rel",
+    TRAITS native_token_list ].
+
+; 难 — existing entry is a_-_pred_le (predicative adjective).
+; VP complement: "难 做", "难 忘记".
+难_v_1 := v_vp_sequi_le &
+  [ STEM < "难" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_难_v_1_rel",
+    TRAITS native_token_list ].
+
+; 同步 — existing entry is adv_-_vp-pre_le (pre-VP adverb).
+; Predicative: "市场 同步", "他们 同步".
+同步_j_1 := a_-_pred_le &
+  [ STEM < "同步" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_同步_a_1_rel",
+    TRAITS native_token_list ].
+
+; 国际 — existing entry is a_-_pred_le (predicative adjective only).
+; Attributive: "国际 市场", "国际 象棋".
+国际_j_2 := a_-_att_le &
+  [ STEM < "国际" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_国际_a_2_rel",
+    TRAITS native_token_list ].
+
+; 服务 — no existing entry.
+; Noun: "服务 中断", "各类 服务".
+服务_n_1 := n_-_le &
+  [ STEM < "服务" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "服", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_服务_n_1_rel",
+    TRAITS native_token_list ].
+
+; 中断 — existing entry is v_np_le (transitive verb).
+; Intransitive: "服务 中断 了", "网络 中断".
+中断_v_2 := v_-_le &
+  [ STEM < "中断" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_中断_v_2_rel",
+    TRAITS native_token_list ].
+
+; 救援 — existing entry is v_np_le (transitive verb).
+; Noun: "展开 救援", "救援 行动".
+救援_n_1 := n_-_le &
+  [ STEM < "救援" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "救", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_救援_n_1_rel",
+    TRAITS native_token_list ].
+
+; 复杂 — existing entry is a_-_pred_le (predicative adjective only).
+; Attributive: "复杂 问题", "复杂 法律".
+复杂_j_2 := a_-_att_le &
+  [ STEM < "复杂" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "复", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_复杂_a_2_rel",
+    TRAITS native_token_list ].
+
+;;; Round 4 lexical entries
+
+; 确定 — existing entry is v_s_le (sentential complement).
+; Transitive: "确定 目标", "确定 方案".
+确定_v_2 := v_np_le &
+  [ STEM < "确定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_确定_v_2_rel",
+    TRAITS native_token_list ].
+
+; 磋商 — existing entry is v_s_le (sentential complement).
+; Noun: "紧急 磋商", "启动 磋商".
+磋商_n_1 := n_-_le &
+  [ STEM < "磋商" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "磋", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_磋商_n_1_rel",
+    TRAITS native_token_list ].
+
+; 发布 — existing entry is v_s_le (sentential complement).
+; Noun: "报告 发布 时".
+发布_n_1 := n_-_le &
+  [ STEM < "发布" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发布_n_1_rel",
+    TRAITS native_token_list ].
+
+; 预计 — existing entry is v_s_le (sentential complement).
+; Transitive: "预计 增长".
+预计_v_2 := v_np_le &
+  [ STEM < "预计" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "预", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_预计_v_2_rel",
+    TRAITS native_token_list ].
+
+; 预测 — existing entry is v_s_le (sentential complement).
+; Transitive: "预测 增长".
+预测_v_2 := v_np_le &
+  [ STEM < "预测" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "预", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_预测_v_2_rel",
+    TRAITS native_token_list ].
+
+; 涉及 — existing entry is v_s_le (sentential complement).
+; Transitive: "涉及 问题", "涉及 多起事件".
+涉及_v_2 := v_np_le &
+  [ STEM < "涉及" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涉及_v_2_rel",
+    TRAITS native_token_list ].
+
+; 声称 — existing entry is v_s_le (sentential complement).
+; Transitive: "声称 责任".
+声称_v_2 := v_np_le &
+  [ STEM < "声称" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "声", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_声称_v_2_rel",
+    TRAITS native_token_list ].
+
+; 说明 — existing entry is v_s_le (sentential complement).
+; Transitive: "说明 情况".
+说明_v_2 := v_np_le &
+  [ STEM < "说明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "说", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_说明_v_2_rel",
+    TRAITS native_token_list ].
+
+; 怀疑 — existing entry is v_s_le (sentential complement).
+; Noun: "初步 怀疑".
+怀疑_n_1 := n_-_le &
+  [ STEM < "怀疑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怀", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_怀疑_n_1_rel",
+    TRAITS native_token_list ].
+
+; 决定 — existing entry is v_s_le (sentential complement).
+; Transitive: "决定 命运". Also noun: "做出 决定".
+决定_v_2 := v_np_le &
+  [ STEM < "决定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "决", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_决定_v_2_rel",
+    TRAITS native_token_list ].
+
+决定_n_1 := n_-_le &
+  [ STEM < "决定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "决", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_决定_n_1_rel",
+    TRAITS native_token_list ].
+
+; 学习 — existing entry is v_s_le (sentential complement).
+; Transitive: "学习 象棋", "学习 专业".
+学习_v_2 := v_np_le &
+  [ STEM < "学习" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_学习_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; Round 5 — new entries + 34 CHAR/TRAITS fixes above
+
+; 前 — existing entries: p_loc_post_le, n-rel-loc_le.
+; Attributive adjective: "前 总统", "前 宇航员".
+前_j_1 := a_-_att_le &
+  [ STEM < "前" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前_a_1_rel",
+    TRAITS native_token_list ].
+
+; 绝望 — existing entry: n_-_le.
+; Predicative adjective: "很 绝望", "越来越 绝望".
+绝望_j_1 := a_-_pred_le &
+  [ STEM < "绝望" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绝", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_绝望_a_1_rel",
+    TRAITS native_token_list ].
+
+; 外界 — existing entry: p_loc_post_le.
+; Noun: "外界 普遍 认为", "外界 认为" (the outside world).
+外界_n_1 := n_-_le &
+  [ STEM < "外界" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外界_n_1_rel",
+    TRAITS native_token_list ].
+
+; 诉讼 — existing entry: v_-_le.
+; Noun: "该 诉讼 称", "民事 诉讼" (lawsuit).
+诉讼_n_1 := n_-_le &
+  [ STEM < "诉讼" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "诉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_诉讼_n_1_rel",
+    TRAITS native_token_list ].
+
+; 死亡 — existing entry: a_-_pred_le.
+; Noun: "除了 死亡", "死亡 人数" (death).
+死亡_n_1 := n_-_le &
+  [ STEM < "死亡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_死亡_n_1_rel",
+    TRAITS native_token_list ].
+
+; 过河 — no existing entry. REPP keeps as single token.
+; Intransitive verb: "鹅 要 过河" (cross the river).
+过河_v_1 := v_-_le &
+  [ STEM < "过河" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "过", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_过河_v_1_rel" ],
+    TRAITS native_token_list ].
+
+; 跃过 — no existing entry. REPP splits to 跃+过.
+; Transitive verb: "跃过 裂缝 沟壑" (leap over).
+跃过_v_1 := v_np_le &
+  [ STEM < "跃", "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跃", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跃过_v_1_rel",
+    TRAITS native_token_list ].
+
+; 前作 — no existing entry.
+; Noun: "低于 前作" (previous work/installment).
+前作_n_1 := n_-_le &
+  [ STEM < "前作" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前作_n_1_rel",
+    TRAITS native_token_list ].
+
+; 不明 — existing entry: a_-_pred_le.
+; Attributive adjective: "不明 原因" (unknown).
+不明_j_2 := a_-_att_le &
+  [ STEM < "不明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不明_a_2_rel",
+    TRAITS native_token_list ].
+
+; 不利 — existing entry: a_-_pred_le.
+; Attributive adjective: "不利 影响" (unfavorable).
+不利_j_2 := a_-_att_le &
+  [ STEM < "不利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不利_a_2_rel",
+    TRAITS native_token_list ].
+
+; 罕见 — existing entry: a_-_pred_le.
+; Attributive adjective: "罕见 疾病" (rare).
+罕见_j_2 := a_-_att_le &
+  [ STEM < "罕见" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罕", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_罕见_a_2_rel",
+    TRAITS native_token_list ].
+
+;;; Round 6
+
+; 安详 — existing entry: a_-_pred_le.
+; Adverb: "安详 去世" (peacefully).
+安详_r_1 := adv_-_vp-pre_le &
+  [ STEM < "安详" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安详_a_1_rel",
+    TRAITS native_token_list ].
+
+; 合法 — existing entry: a_-_pred_le.
+; Attributive adjective: "合法 贸易" (legal/legitimate).
+合法_j_2 := a_-_att_le &
+  [ STEM < "合法" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_合法_a_2_rel",
+    TRAITS native_token_list ].
+
+; 户外 — existing entry: a_-_att_le.
+; Noun: "在 户外" (outdoors, as locative noun).
+户外_n_1 := n_-_le &
+  [ STEM < "户外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "户", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_户外_n_1_rel",
+    TRAITS native_token_list ].
+
+; 承认 — existing entry: v_s_le.
+; Transitive: "他 承认 错误", "首次 承认" (acknowledge).
+承认_v_2 := v_np_le &
+  [ STEM < "承认" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "承", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_承认_v_2_rel",
+    TRAITS native_token_list ].
+
+; 散射 — existing entry: v_-_le.
+; Transitive: "容易 被 散射", "光 散射 粒子" (scatter/diffuse).
+散射_v_2 := v_np_le &
+  [ STEM < "散射" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "散", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_散射_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; Round 7
+
+; 报道 — existing entry: v_s_le.
+; Noun: "据 报道" (according to reports).
+报道_n_1 := n_-_le &
+  [ STEM < "报道" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "报", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_报道_n_1_rel",
+    TRAITS native_token_list ].
+
+; 大规模 — existing entry: adv_-_vp-pre_le.
+; Attributive adjective: "大规模 搜救" (large-scale).
+大规模_j_1 := a_-_att_le &
+  [ STEM < "大规模" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大规模_a_1_rel",
+    TRAITS native_token_list ].
+
+; 发到 — no existing entry. Resultative compound.
+; Transitive: "发到 网上" (post/send to).
+发到_v_1 := v_np_le &
+  [ STEM < "发到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发到_v_1_rel",
+    TRAITS native_token_list ].
+
+; 安全 — existing entry: a_-_pred_le.
+; Attributive adjective: "安全 措施" (safe/secure).
+安全_j_2 := a_-_att_le &
+  [ STEM < "安全" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安全_a_2_rel",
+    TRAITS native_token_list ].
+
+; 巨大 — existing entry: a_-_pred_le.
+; Attributive adjective: "巨大 影响" (enormous).
+巨大_j_2 := a_-_att_le &
+  [ STEM < "巨大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "巨", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_巨大_a_2_rel",
+    TRAITS native_token_list ].
+
+; 报道 — existing entries: v_s_le, n_-_le.
+; Transitive: "报道 事件" (report on).
+报道_v_2 := v_np_le &
+  [ STEM < "报道" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "报", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_报道_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; Round 8 — v_s_le verbs that also take NP objects or are used intransitively
+
+; 害怕 — existing: v_s_le. Transitive: "害怕 蛇"; intransitive: "她 不 害怕"
+害怕_v_2 := v_np_le &
+  [ STEM < "害怕" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "害", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_害怕_v_2_rel",
+    TRAITS native_token_list ].
+
+; 期待 — existing: v_s_le. Transitive: "期待 结果"; intransitive: "期待 着"
+期待_v_2 := v_np_le &
+  [ STEM < "期待" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "期", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_期待_v_2_rel",
+    TRAITS native_token_list ].
+
+; 提到 — existing: v_s_le. Transitive: "提到 问题"; intransitive: "报告 提到"
+提到_v_2 := v_np_le &
+  [ STEM < "提到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_提到_v_2_rel",
+    TRAITS native_token_list ].
+
+; 担心 — existing: v_s_le. Transitive: "担心 经济 问题"
+担心_v_2 := v_np_le &
+  [ STEM < "担心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "担", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_担心_v_2_rel",
+    TRAITS native_token_list ].
+
+; 关心 — existing: v_s_le. Transitive: "关心 她"; nominal: "你 的 关心"
+关心_v_2 := v_np_le &
+  [ STEM < "关心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_关心_v_2_rel",
+    TRAITS native_token_list ].
+
+关心_n_1 := n_-_le &
+  [ STEM < "关心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_关心_n_1_rel",
+    TRAITS native_token_list ].
+
+; 反对 — existing: v_s_le. Transitive: "反对 中国"
+反对_v_2 := v_np_le &
+  [ STEM < "反对" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "反", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_反对_v_2_rel",
+    TRAITS native_token_list ].
+
+; 发布 — existing: v_s_le. Transitive: "发布 消息"
+发布_v_2 := v_np_le &
+  [ STEM < "发布" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发布_v_2_rel",
+    TRAITS native_token_list ].
+
+; 刺激 — existing: n_-_le, v_np_le. Predicative adj: "很 刺激"
+刺激_j_1 := a_-_pred_le &
+  [ STEM < "刺激" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刺", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_刺激_a_1_rel",
+    TRAITS native_token_list ].
+
+; 准确 — existing: a_-_pred_le. Adverb: "准确 预测"
+准确_r_1 := adv_-_vp-pre_le &
+  [ STEM < "准确" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "准", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_准确_a_1_rel",
+    TRAITS native_token_list ].
+
+; 重要 — existing: a_-_pred_le. Attributive: "重要 意义"
+重要_j_2 := a_-_att_le &
+  [ STEM < "重要" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_重要_a_2_rel",
+    TRAITS native_token_list ].
+
+; 高级 — existing: a_-_pred_le. Attributive: "高级 时装"
+高级_j_2 := a_-_att_le &
+  [ STEM < "高级" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_高级_a_2_rel",
+    TRAITS native_token_list ].
+
+; 严重 — existing: a_-_pred_le. Attributive: "严重 损坏"
+严重_j_2 := a_-_att_le &
+  [ STEM < "严重" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "严", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_严重_a_2_rel",
+    TRAITS native_token_list ].
+
+; 关键 — existing: a_-_pred_le, n_-_le. Attributive: "关键 计划"
+关键_j_2 := a_-_att_le &
+  [ STEM < "关键" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_关键_a_2_rel",
+    TRAITS native_token_list ].

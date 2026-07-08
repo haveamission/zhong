@@ -855,10 +855,13 @@ xmod := sort &
   [ PERIPH luk ].
 notmod-or-rmod := xmod.
 notmod-or-lmod := xmod.
-notmod := notmod-or-rmod & notmod-or-lmod.
+not-aspect-lmod := xmod.
+notmod := notmod-or-rmod & notmod-or-lmod & not-aspect-lmod.
 
 hasmod := xmod.
 lmod := hasmod & notmod-or-lmod.
+lmod-nonaspect := lmod & not-aspect-lmod.
+lmod-aspect := lmod.
 rmod := hasmod & notmod-or-rmod.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -3324,13 +3327,18 @@ nosem-conj-lex := basic-conj-lex &
 ; Coordination phrases and rules
 coord-phrase := binary-phrase &
 """
-[HEAD.LOC -], LMC making sure coordinated clauses can't be pumped into place adjuncts.  
+LOC #loc is shared between mother and LCOORD-DTR (like MOD and VAL),
+so coordinated location NPs (e.g. 北京 和 上海) inherit LOC + and
+can be pumped into place adjuncts, while non-location NP coordination
+retains LOC na-or-- and cannot. Previously LOC was hardcoded to -,
+which blocked all location noun coordination.
 """
   [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                    CAT [ HEAD [MOD #mod,
-			       LOC -],
+			       LOC #loc],
                          VAL #val ]],
-    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD.MOD #mod,
+    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD [ MOD #mod,
+                                                             LOC #loc ],
                                                      VAL #val ]]],
     RCOORD-DTR #rdtr & sign & [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                                                CAT [ HEAD.MOD #mod,
@@ -3358,12 +3366,12 @@ top-coord-rule := topormid-coord-phrase &
 
 bottom-coord-phrase := phrase &
 """
-
-[SYNSEM.LOCAL.CAT.HEAD.LOC -] to ensure none of these coordinated clauses gets pumped into locative adjuncts
+LOC #loc shared with NONCONJ-DTR, matching the coord-phrase
+HEAD feature sharing principle. Previously hardcoded to LOC -.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD.LOC -] ],
+  [ SYNSEM.LOCAL [ CAT [ HEAD.LOC #loc ] ],
     CONJ-DTR sign,
-    NONCONJ-DTR sign ].
+    NONCONJ-DTR sign & [ SYNSEM.LOCAL.CAT.HEAD.LOC #loc ] ].
 
 unary-bottom-coord-rule := bottom-coord-phrase & unary-phrase &
   [ SYNSEM.LOCAL [ CAT [ HEAD.MOD #mod,

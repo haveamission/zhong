@@ -127,6 +127,13 @@ mod-head only for non classifiers.
   [ STYLE #style,
     NON-HEAD-DTR.STYLE #style ].
 
+mod-head-int-aspect := adj-head-int-aspect &
+"""
+mod-head for aspect-marking adverbs (正在).
+"""
+  [ STYLE #style,
+    NON-HEAD-DTR.STYLE #style ].
+
 mod-head-int-cls := adj-head-int-cls &
 """
 
