@@ -19,12 +19,126 @@
     SYNSEM.LKEYS.KEYREL.PRED "_此次_n_1_rel",
     TRAITS native_token_list ].
 
-; 以来 means "since", functions as a noun-modifying preposition (自...以来, 有记录以来, 播出以来)
-以来_p := p_-_n-mod_le &
+; 以来 means "since", temporal postposition (2019年 以来, 自…以来).
+; Takes NP complement to the left (POSTCOMP +), modifies verb.
+以来_p := p_loc_post_le &
   [ STEM < "以来" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_以来_p_rel",
     TRAITS native_token_list ].
+
+; 开始 as transitive verb taking NP complement: 开始了全新的生活, 开始新的旅程
+; Existing v_vp_sequi_le entry handles VP complements (开始唱歌).
+开始_v_2 := v_np_le &
+  [ STEM < "开始" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开始_v_1_rel",
+    TRAITS native_token_list ].
+
+; 继续 as transitive verb taking NP complement: 继续了旅程, 继续工作
+; Existing v_vp_sequi_le entry handles VP complements (继续唱歌).
+继续_v_2 := v_np_le &
+  [ STEM < "继续" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "继", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_继续_v_1_rel",
+    TRAITS native_token_list ].
+
+; 提议 as noun: "一 项 提议", "反对 了 提议"
+提议_n_1 := n_-_le &
+  [ STEM < "提议" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_提议_n_1_rel",
+    TRAITS native_token_list ].
+
+; Multi-word number compositions: digit × place value
+; Tokenizers split "一百" into "一 百" — multi-word STEMs match consecutive tokens.
+
+; digit × 十
+一十_j := a_-_num_le & [ STEM < "一", "十" >, SYNSEM.LKEYS.KEYREL.CARG "10", TRAITS native_token_list ].
+二十_j2 := a_-_num_le & [ STEM < "二", "十" >, SYNSEM.LKEYS.KEYREL.CARG "20", TRAITS native_token_list ].
+两十_j := a_-_num_le & [ STEM < "两", "十" >, SYNSEM.LKEYS.KEYREL.CARG "20", TRAITS native_token_list ].
+三十_j2 := a_-_num_le & [ STEM < "三", "十" >, SYNSEM.LKEYS.KEYREL.CARG "30", TRAITS native_token_list ].
+四十_j2 := a_-_num_le & [ STEM < "四", "十" >, SYNSEM.LKEYS.KEYREL.CARG "40", TRAITS native_token_list ].
+五十_j2 := a_-_num_le & [ STEM < "五", "十" >, SYNSEM.LKEYS.KEYREL.CARG "50", TRAITS native_token_list ].
+六十_j2 := a_-_num_le & [ STEM < "六", "十" >, SYNSEM.LKEYS.KEYREL.CARG "60", TRAITS native_token_list ].
+七十_j2 := a_-_num_le & [ STEM < "七", "十" >, SYNSEM.LKEYS.KEYREL.CARG "70", TRAITS native_token_list ].
+八十_j2 := a_-_num_le & [ STEM < "八", "十" >, SYNSEM.LKEYS.KEYREL.CARG "80", TRAITS native_token_list ].
+九十_j2 := a_-_num_le & [ STEM < "九", "十" >, SYNSEM.LKEYS.KEYREL.CARG "90", TRAITS native_token_list ].
+几十_j2 := a_-_num_le & [ STEM < "几", "十" >, SYNSEM.LKEYS.KEYREL.CARG "tens", TRAITS native_token_list ].
+
+; digit × 百
+一百_j := a_-_num_le & [ STEM < "一", "百" >, SYNSEM.LKEYS.KEYREL.CARG "100", TRAITS native_token_list ].
+两百_j2 := a_-_num_le & [ STEM < "两", "百" >, SYNSEM.LKEYS.KEYREL.CARG "200", TRAITS native_token_list ].
+三百_j := a_-_num_le & [ STEM < "三", "百" >, SYNSEM.LKEYS.KEYREL.CARG "300", TRAITS native_token_list ].
+四百_j := a_-_num_le & [ STEM < "四", "百" >, SYNSEM.LKEYS.KEYREL.CARG "400", TRAITS native_token_list ].
+五百_j := a_-_num_le & [ STEM < "五", "百" >, SYNSEM.LKEYS.KEYREL.CARG "500", TRAITS native_token_list ].
+六百_j := a_-_num_le & [ STEM < "六", "百" >, SYNSEM.LKEYS.KEYREL.CARG "600", TRAITS native_token_list ].
+七百_j := a_-_num_le & [ STEM < "七", "百" >, SYNSEM.LKEYS.KEYREL.CARG "700", TRAITS native_token_list ].
+八百_j := a_-_num_le & [ STEM < "八", "百" >, SYNSEM.LKEYS.KEYREL.CARG "800", TRAITS native_token_list ].
+九百_j := a_-_num_le & [ STEM < "九", "百" >, SYNSEM.LKEYS.KEYREL.CARG "900", TRAITS native_token_list ].
+几百_j := a_-_num_le & [ STEM < "几", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+
+; digit × 千
+一千_j := a_-_num_le & [ STEM < "一", "千" >, SYNSEM.LKEYS.KEYREL.CARG "1000", TRAITS native_token_list ].
+两千_j := a_-_num_le & [ STEM < "两", "千" >, SYNSEM.LKEYS.KEYREL.CARG "2000", TRAITS native_token_list ].
+三千_j := a_-_num_le & [ STEM < "三", "千" >, SYNSEM.LKEYS.KEYREL.CARG "3000", TRAITS native_token_list ].
+四千_j := a_-_num_le & [ STEM < "四", "千" >, SYNSEM.LKEYS.KEYREL.CARG "4000", TRAITS native_token_list ].
+五千_j := a_-_num_le & [ STEM < "五", "千" >, SYNSEM.LKEYS.KEYREL.CARG "5000", TRAITS native_token_list ].
+六千_j := a_-_num_le & [ STEM < "六", "千" >, SYNSEM.LKEYS.KEYREL.CARG "6000", TRAITS native_token_list ].
+七千_j := a_-_num_le & [ STEM < "七", "千" >, SYNSEM.LKEYS.KEYREL.CARG "7000", TRAITS native_token_list ].
+八千_j := a_-_num_le & [ STEM < "八", "千" >, SYNSEM.LKEYS.KEYREL.CARG "8000", TRAITS native_token_list ].
+九千_j := a_-_num_le & [ STEM < "九", "千" >, SYNSEM.LKEYS.KEYREL.CARG "9000", TRAITS native_token_list ].
+几千_j := a_-_num_le & [ STEM < "几", "千" >, SYNSEM.LKEYS.KEYREL.CARG "thousands", TRAITS native_token_list ].
+
+; digit × 万
+一万_j := a_-_num_le & [ STEM < "一", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000", TRAITS native_token_list ].
+两万_j := a_-_num_le & [ STEM < "两", "万" >, SYNSEM.LKEYS.KEYREL.CARG "20000", TRAITS native_token_list ].
+三万_j := a_-_num_le & [ STEM < "三", "万" >, SYNSEM.LKEYS.KEYREL.CARG "30000", TRAITS native_token_list ].
+四万_j := a_-_num_le & [ STEM < "四", "万" >, SYNSEM.LKEYS.KEYREL.CARG "40000", TRAITS native_token_list ].
+五万_j := a_-_num_le & [ STEM < "五", "万" >, SYNSEM.LKEYS.KEYREL.CARG "50000", TRAITS native_token_list ].
+六万_j := a_-_num_le & [ STEM < "六", "万" >, SYNSEM.LKEYS.KEYREL.CARG "60000", TRAITS native_token_list ].
+七万_j := a_-_num_le & [ STEM < "七", "万" >, SYNSEM.LKEYS.KEYREL.CARG "70000", TRAITS native_token_list ].
+八万_j := a_-_num_le & [ STEM < "八", "万" >, SYNSEM.LKEYS.KEYREL.CARG "80000", TRAITS native_token_list ].
+九万_j := a_-_num_le & [ STEM < "九", "万" >, SYNSEM.LKEYS.KEYREL.CARG "90000", TRAITS native_token_list ].
+十万_j := a_-_num_le & [ STEM < "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+几万_j := a_-_num_le & [ STEM < "几", "万" >, SYNSEM.LKEYS.KEYREL.CARG "tens_of_thousands", TRAITS native_token_list ].
+几十万_j := a_-_num_le & [ STEM < "几", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_thousands", TRAITS native_token_list ].
+几百万_j := a_-_num_le & [ STEM < "几", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
+
+; digit × 亿
+一亿_j := a_-_num_le & [ STEM < "一", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "100000000", TRAITS native_token_list ].
+两亿_j := a_-_num_le & [ STEM < "两", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "200000000", TRAITS native_token_list ].
+三亿_j := a_-_num_le & [ STEM < "三", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "300000000", TRAITS native_token_list ].
+几亿_j := a_-_num_le & [ STEM < "几", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_millions", TRAITS native_token_list ].
+十亿_j := a_-_num_le & [ STEM < "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+
+; Higher compositions: X百万, X千万, X十万, X十亿
+百万_j := a_-_num_le & [ STEM < "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+千万_j := a_-_num_le & [ STEM < "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+百亿_j := a_-_num_le & [ STEM < "百", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "10000000000", TRAITS native_token_list ].
+
+; digit × 十 × 万
+一十万_j := a_-_num_le & [ STEM < "一", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+两十万_j := a_-_num_le & [ STEM < "两", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "200000", TRAITS native_token_list ].
+三十万_j := a_-_num_le & [ STEM < "三", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "300000", TRAITS native_token_list ].
+四十万_j := a_-_num_le & [ STEM < "四", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "400000", TRAITS native_token_list ].
+五十万_j := a_-_num_le & [ STEM < "五", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "500000", TRAITS native_token_list ].
+
+; digit × 百 × 万
+一百万_j := a_-_num_le & [ STEM < "一", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+两百万_j := a_-_num_le & [ STEM < "两", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "2000000", TRAITS native_token_list ].
+三百万_j := a_-_num_le & [ STEM < "三", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "3000000", TRAITS native_token_list ].
+五百万_j := a_-_num_le & [ STEM < "五", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "5000000", TRAITS native_token_list ].
+
+; digit × 千 × 万
+一千万_j := a_-_num_le & [ STEM < "一", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+两千万_j := a_-_num_le & [ STEM < "两", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "20000000", TRAITS native_token_list ].
+三千万_j := a_-_num_le & [ STEM < "三", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "30000000", TRAITS native_token_list ].
+五千万_j := a_-_num_le & [ STEM < "五", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "50000000", TRAITS native_token_list ].
+
+; digit × 十 × 亿
+一十亿_j := a_-_num_le & [ STEM < "一", "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+两十亿_j := a_-_num_le & [ STEM < "两", "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "2000000000", TRAITS native_token_list ].
 
 ; 首次 means "for the first time", pre-VP adverb modifying verbs (首次夺得, 首次公开发行, 首次在医院过夜)
 首次_r_1 := adv_-_vp-pre_le &
@@ -50427,4 +50541,344 @@
   [ STEM < "关键" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_关键_a_2_rel",
+    TRAITS native_token_list ].
+
+; 裁员 as noun: "裁员 不 会 影响 员工", "大规模 裁员"
+裁员_n_1 := n_-_le &
+  [ STEM < "裁员" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "裁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_裁员_n_1_rel",
+    TRAITS native_token_list ].
+
+; 野餐 as intransitive verb: "在 河边 野餐", "我们 去 野餐"
+野餐_v_1 := v_-_le &
+  [ STEM < "野餐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "野", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_野餐_v_1_rel",
+    TRAITS native_token_list ].
+
+; 在线 as predicative adjective: "保持 在线", "网站 仍 在线"
+在线_j_2 := a_-_pred_le &
+  [ STEM < "在线" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_在线_a_2_rel",
+    TRAITS native_token_list ].
+
+; 订阅 as transitive verb: "订阅 了 服务", "订阅 报纸"
+订阅_v_1 := v_np_le &
+  [ STEM < "订阅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "订", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_订阅_v_1_rel",
+    TRAITS native_token_list ].
+
+; 收购 as noun: "完成 了 收购", "一项 收购"
+收购_n_1 := n_-_le &
+  [ STEM < "收购" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_收购_n_1_rel",
+    TRAITS native_token_list ].
+
+; 应用 as noun: "下载 应用", "移动 应用", "应用 程序"
+应用_n_1 := n_-_le &
+  [ STEM < "应用" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_应用_n_1_rel",
+    TRAITS native_token_list ].
+
+; 冲毁 — resultative verb "destroy by flooding": "海浪 冲毁 了 房屋"
+冲毁_v_1 := v_np_le &
+  [ STEM < "冲毁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "冲", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_冲毁_v_1_rel",
+    TRAITS native_token_list ].
+
+; 最低 — superlative "lowest" (spaCy merges 最+低): "降至 最低"
+最低_j := a_-_pred_le &
+  [ STEM < "最低" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最低_a_1_rel",
+    TRAITS native_token_list ].
+
+; 最低 attributive: "最低 价格", "最低 工资"
+最低_j_att := a_-_att_le &
+  [ STEM < "最低" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最低_a_1_rel",
+    TRAITS native_token_list ].
+
+; 某个 — indefinite determiner "a certain" (spaCy merges 某+个): "某个 地方"
+某个_n_1 := n_-_indef-pr_le &
+  [ STEM < "某个" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "某", LENGTH two ],
+    SYNSEM.LKEYS.ALTKEYREL.PRED "_某个_n_rel",
+    TRAITS native_token_list ].
+
+; 一整天 — time noun "the whole day": "忙 了 一整天"
+一整天_n := n_-_tm_le &
+  [ STEM < "一整天" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一整天_n_1_rel",
+    TRAITS native_token_list ].
+
+; 紧接着 — adverb "immediately after": "紧接着 发生 了"
+紧接着_r := adv_-_vp-pre_le &
+  [ STEM < "紧接着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "紧", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_紧接着_a_1_rel",
+    TRAITS native_token_list ].
+
+; 听起来 — verb "sounds like" (spaCy merges): "听起来 不错"
+听起来_v := v_np_le &
+  [ STEM < "听起来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_听起来_v_1_rel",
+    TRAITS native_token_list ].
+
+; 及其 — conjunction "and its/their" (spaCy merges 及+其): "中国 及其 文化"
+及其_c := conj_-_le &
+  [ STEM < "及其" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "及", LENGTH two ],
+    TRAITS native_token_list ].
+
+; 为止 — postposition "until" (spaCy merges 为+止): "到 目前 为止"
+为止_p := p_loc_post_le &
+  [ STEM < "为止" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为止_p_rel",
+    TRAITS native_token_list ].
+
+; 向后 — directional adverb "backwards" (spaCy merges): "向后 看"
+向后_r := adv_-_vp-pre_le &
+  [ STEM < "向后" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "向", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_向后_a_1_rel",
+    TRAITS native_token_list ].
+
+; 历史性 — attributive adj "historic": "历史性 的 突破"
+历史性_j := a_-_pred_le &
+  [ STEM < "历史性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "历", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_历史性_a_1_rel",
+    TRAITS native_token_list ].
+
+; 恰逢 — verb "coincide with": "恰逢 春节"
+恰逢_v := v_np_le &
+  [ STEM < "恰逢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恰", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恰逢_v_1_rel",
+    TRAITS native_token_list ].
+
+; 本该 — modal adverb "should have" (spaCy merges 本+该): "本该 如此"
+本该_r := adv_-_vp-pre_le &
+  [ STEM < "本该" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_本该_a_1_rel",
+    TRAITS native_token_list ].
+
+; 升级 — "upgrade" as intransitive verb: "系统 升级 了"
+升级_v_1 := v_-_le &
+  [ STEM < "升级" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "升", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_升级_v_1_rel",
+    TRAITS native_token_list ].
+
+; 升级 — "upgrade" as transitive verb: "升级 了 系统"
+升级_v_2 := v_np_le &
+  [ STEM < "升级" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "升", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_升级_v_2_rel",
+    TRAITS native_token_list ].
+
+; 升级 — "upgrade" as noun: "系统 升级"
+升级_n_1 := n_-_le &
+  [ STEM < "升级" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "升", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_升级_n_1_rel",
+    TRAITS native_token_list ].
+
+; 执行官 — "executive officer" (首席 执行官): noun
+执行官_n_1 := n_-_le &
+  [ STEM < "执行官" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "执", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_执行官_n_1_rel",
+    TRAITS native_token_list ].
+
+; 有一天 — "one day" time adverb (spaCy merges): "有一天 他 回来 了"
+有一天_r := adv_-_s-pre-rel_le &
+  [ STEM < "有一天" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有一天_a_rel",
+    TRAITS native_token_list ].
+
+; 载有 — "carries/contains" (spaCy merges 载+有): "载有 乘客"
+载有_v := v_np_le &
+  [ STEM < "载有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "载", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_载有_v_1_rel",
+    TRAITS native_token_list ].
+
+; 早些时候 — "earlier" time adverb (spaCy merges): "在 本月 早些时候"
+; 早些时候 — time noun "earlier": "在 本月 早些时候", "早些时候 他 来 了"
+早些时候_n := n_-_tm_le &
+  [ STEM < "早些时候" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_早些时候_n_1_rel",
+    TRAITS native_token_list ].
+
+; 晚些时候 — "later" time adverb: "在 晚些时候"
+; 晚些时候 — time noun "later": "在 晚些时候"
+晚些时候_n := n_-_tm_le &
+  [ STEM < "晚些时候" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_晚些时候_n_1_rel",
+    TRAITS native_token_list ].
+
+; 数千 — "several thousand" numeral (spaCy merges 数+千): "数千 人"
+数千_j := a_-_num_le &
+  [ STEM < "数千" >,
+    SYNSEM.LKEYS.KEYREL.CARG "several_thousand",
+    TRAITS native_token_list ].
+
+; 总体而言 — sentence adverb "generally speaking" (spaCy merges)
+总体而言_r := adv_-_s-pre-rel_le &
+  [ STEM < "总体而言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_总体而言_a_rel",
+    TRAITS native_token_list ].
+
+; 除夕夜 — "New Year's Eve night": time noun
+除夕夜_n := n_-_tm_le &
+  [ STEM < "除夕夜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "除", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_除夕夜_n_1_rel",
+    TRAITS native_token_list ].
+
+; 本周 — "this week" time noun (spaCy merges 本+周)
+本周_n := n_-_tm_le &
+  [ STEM < "本周" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_本周_n_1_rel",
+    TRAITS native_token_list ].
+
+; 本次 — "this time" (spaCy merges 本+次): "本次 会议"
+本次_n := n_-_tm_le &
+  [ STEM < "本次" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_本次_n_1_rel",
+    TRAITS native_token_list ].
+
+; 这家 — demonstrative+classifier "this (company/family)" (spaCy merges)
+这家_r := d_-_d-prox-nocls_le &
+  [ STEM < "这家" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
+    TRAITS native_token_list ].
+
+; 这笔 — demonstrative+classifier "this (sum/transaction)" (spaCy merges)
+这笔_r := d_-_d-prox-nocls_le &
+  [ STEM < "这笔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
+    TRAITS native_token_list ].
+
+; 一家 — numeral+classifier "one (company)" (spaCy merges)
+一家_j := a_-_num_le &
+  [ STEM < "一家" >,
+    SYNSEM.LKEYS.KEYREL.CARG "1",
+    TRAITS native_token_list ].
+
+; 年前 — "years ago" time noun (spaCy merges): "三 年前"
+年前_n := n_-_tm_le &
+  [ STEM < "年前" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_年前_n_1_rel",
+    TRAITS native_token_list ].
+
+; 警长 — "sheriff/chief of police" (spaCy merges 警+长)
+警长_n := n_-_le &
+  [ STEM < "警长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_警长_n_1_rel",
+    TRAITS native_token_list ].
+
+; 黑猫 — "black cat" (spaCy merges 黑+猫)
+黑猫_n := n_-_le &
+  [ STEM < "黑猫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_黑猫_n_1_rel",
+    TRAITS native_token_list ].
+
+; 小队 — "squad/team" (spaCy merges 小+队)
+小队_n := n_-_le &
+  [ STEM < "小队" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_小队_n_1_rel",
+    TRAITS native_token_list ].
+
+; 劳工部 — "Labor Department" (spaCy merges 劳工+部)
+劳工部_n := n_-_le &
+  [ STEM < "劳工部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "劳", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_劳工部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 调查局 — "Bureau of Investigation" (spaCy merges 调查+局)
+调查局_n := n_-_le &
+  [ STEM < "调查局" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_调查局_n_1_rel",
+    TRAITS native_token_list ].
+
+; 私人 — "private/personal": "私人 飞机", "私人 事务"
+私人_j := a_-_att_le &
+  [ STEM < "私人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "私", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_私人_a_1_rel",
+    TRAITS native_token_list ].
+
+; 新冠 — "COVID" (spaCy merges 新+冠): "新冠 病毒"
+新冠_n := n_-_le &
+  [ STEM < "新冠" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_新冠_n_1_rel",
+    TRAITS native_token_list ].
+
+; 扇门 — classifier+noun merged by spaCy: "一 扇门"
+扇门_n := n_-_le &
+  [ STEM < "扇门" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扇", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_扇门_n_1_rel",
+    TRAITS native_token_list ].
+
+; 死于 — "die from" (spaCy merges 死+于): "死于 车祸"
+死于_v := v_np_le &
+  [ STEM < "死于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_死于_v_1_rel",
+    TRAITS native_token_list ].
+
+; 得益于 — "benefit from": "得益于 政策"
+得益于_v := v_np_le &
+  [ STEM < "得益于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_得益于_v_1_rel",
+    TRAITS native_token_list ].
+
+; 美人 — "beauty/beautiful person" (spaCy merges 美+人)
+美人_n := n_-_le &
+  [ STEM < "美人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_美人_n_1_rel",
+    TRAITS native_token_list ].
+
+; 外星 — "extraterrestrial" (spaCy merges 外+星): "外星 人"
+外星_j := a_-_att_le &
+  [ STEM < "外星" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外星_a_1_rel",
+    TRAITS native_token_list ].
+
+; 强降雨 — "heavy rainfall"
+强降雨_n := n_-_le &
+  [ STEM < "强降雨" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_强降雨_n_1_rel",
     TRAITS native_token_list ].
