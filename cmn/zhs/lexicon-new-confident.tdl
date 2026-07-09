@@ -50882,3 +50882,111 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_强降雨_n_1_rel",
     TRAITS native_token_list ].
+
+; 集成 — "integrate/integrated" (spaCy merges 集+成): "集成 电路"
+集成_v := v_np_le &
+  [ STEM < "集成" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "集", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_集成_v_1_rel",
+    TRAITS native_token_list ].
+
+; 影城 — "cinema/movie theater" (spaCy merges 影+城)
+影城_n := n_-_le &
+  [ STEM < "影城" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "影", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_影城_n_1_rel",
+    TRAITS native_token_list ].
+
+; 正值 — "just at/coinciding with" (spaCy merges 正+值): "正值 春节"
+正值_r := adv_-_vp-pre_le &
+  [ STEM < "正值" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_正值_a_1_rel",
+    TRAITS native_token_list ].
+
+; 赛后 — "after the match" (spaCy merges 赛+后): "赛后 采访"
+赛后_n := n_-_tm_le &
+  [ STEM < "赛后" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赛", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_赛后_n_1_rel",
+    TRAITS native_token_list ].
+
+; 该岛 — "the island" (spaCy merges 该+岛): "该岛 面积 很 大"
+该岛_n := n_-_le &
+  [ STEM < "该岛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_该岛_n_1_rel",
+    TRAITS native_token_list ].
+
+; 幅画 — classifier+noun merged by spaCy: "一 幅画"
+幅画_n := n_-_le &
+  [ STEM < "幅画" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_幅画_n_1_rel",
+    TRAITS native_token_list ].
+
+; 漫威 — "Marvel" (proper noun)
+漫威_n := n_-_pn_le &
+  [ STEM < "漫威" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "漫", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "漫威",
+    TRAITS native_token_list ].
+
+; 京东 — "JD.com" (proper noun)
+京东_n := n_-_pn_le &
+  [ STEM < "京东" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "京", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "京东",
+    TRAITS native_token_list ].
+
+; 怀着 — "harboring/carrying" (spaCy merges 怀+着): "怀着 希望"
+怀着_v := v_np_le &
+  [ STEM < "怀着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怀", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_怀着_v_1_rel",
+    TRAITS native_token_list ].
+
+; 经合 — abbreviation for OECD/经济合作 (spaCy merges): "经合 组织"
+经合_n := n_-_le &
+  [ STEM < "经合" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_经合_n_1_rel",
+    TRAITS native_token_list ].
+
+; 澳网 — "Australian Open" (proper noun, spaCy merges)
+澳网_n := n_-_pn_le &
+  [ STEM < "澳网" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "澳", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "澳网",
+    TRAITS native_token_list ].
+
+; Common story character names (小+character pattern, spaCy merges)
+小玉_n := n_-_pn_le &
+  [ STEM < "小玉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小玉",
+    TRAITS native_token_list ].
+
+小梅_n := n_-_pn_le &
+  [ STEM < "小梅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小梅",
+    TRAITS native_token_list ].
+
+小福_n := n_-_pn_le &
+  [ STEM < "小福" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小福",
+    TRAITS native_token_list ].
+
+小俊_n := n_-_pn_le &
+  [ STEM < "小俊" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小俊",
+    TRAITS native_token_list ].
+
+小圆_n := n_-_pn_le &
+  [ STEM < "小圆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小圆",
+    TRAITS native_token_list ].
