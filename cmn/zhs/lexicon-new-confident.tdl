@@ -50990,3 +50990,108 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "小圆",
     TRAITS native_token_list ].
+
+; 载人 — "manned" (spaCy merges 载+人): "载人 航天"
+载人_j := a_-_att_le &
+  [ STEM < "载人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "载", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_载人_a_1_rel",
+    TRAITS native_token_list ].
+
+; 暴跌 — "plummet/crash" intransitive verb: "股价 暴跌"
+暴跌_v := v_-_le &
+  [ STEM < "暴跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴跌_v_1_rel",
+    TRAITS native_token_list ].
+
+; 岛上 — "on the island" locative noun (spaCy merges 岛+上)
+岛上_n := n_-_le &
+  [ STEM < "岛上" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "岛", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_岛上_n_1_rel",
+    TRAITS native_token_list ].
+
+; 上周末 — "last weekend" time noun (spaCy merges 上+周末)
+上周末_n := n_-_tm_le &
+  [ STEM < "上周末" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上周末_n_1_rel",
+    TRAITS native_token_list ].
+
+; 乔拜登 — Joe Biden (proper noun, spaCy merges)
+乔拜登_n := n_-_pn_le &
+  [ STEM < "乔拜登" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乔", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "乔拜登",
+    TRAITS native_token_list ].
+
+; 螺蛳粉 — Luosifen rice noodles (spaCy merges 螺蛳+粉)
+螺蛳粉_n := n_-_le &
+  [ STEM < "螺蛳粉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "螺", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_螺蛳粉_n_1_rel",
+    TRAITS native_token_list ].
+
+; 福建舰 — Fujian (ship name)
+福建舰_n := n_-_pn_le &
+  [ STEM < "福建舰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "福", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "福建舰",
+    TRAITS native_token_list ].
+
+; 下降 — transitive: "下降 了 5 ％", "收入 下降 了 10 个 百分点"
+下降_v_2 := v_np_le &
+  [ STEM < "下降" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下降_v_1_rel",
+    TRAITS native_token_list ].
+
+; 上升 — transitive: "温度 上升 了 5 度"
+上升_v_2 := v_np_le &
+  [ STEM < "上升" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上升_v_1_rel",
+    TRAITS native_token_list ].
+
+; 增长 — transitive: "收入 增长 了 10 ％"
+增长_v_2 := v_np_le &
+  [ STEM < "增长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_增长_v_1_rel",
+    TRAITS native_token_list ].
+
+; 下跌 — intransitive verb: "股价 下跌 了"
+下跌_v_1 := v_-_le &
+  [ STEM < "下跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下跌_v_1_rel",
+    TRAITS native_token_list ].
+
+; 下跌 — transitive verb: "股价 下跌 了 10 ％"
+下跌_v_2 := v_np_le &
+  [ STEM < "下跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下跌_v_2_rel",
+    TRAITS native_token_list ].
+
+; 上涨 — intransitive verb: "价格 上涨 了"
+上涨_v_1 := v_-_le &
+  [ STEM < "上涨" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上涨_v_1_rel",
+    TRAITS native_token_list ].
+
+; 上涨 — transitive verb: "价格 上涨 了 5 ％"
+上涨_v_2 := v_np_le &
+  [ STEM < "上涨" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上涨_v_2_rel",
+    TRAITS native_token_list ].
+
+; 飙升 — transitive verb: "价格 飙升 了 50 ％"
+飙升_v_2 := v_np_le &
+  [ STEM < "飙升" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飙", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_飙升_v_2_rel",
+    TRAITS native_token_list ].
