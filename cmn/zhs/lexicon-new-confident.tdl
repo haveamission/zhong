@@ -51158,3 +51158,439 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_动员令_n_1_rel",
     TRAITS native_token_list ].
+
+;;; Round 5: YY-mode verified lexical gaps from V19 corpus
+
+;; 在内 - postposition in "包括 X 在内" (10 sentences)
+在内_p := p_loc_post_le &
+  [ STEM < "在内" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_在内_p_rel",
+    TRAITS native_token_list ].
+
+;; 因为 - "because" conjunction + preposition (4 sentences)
+因为_sc := conj_-_sub-pre_le &
+  [ STEM < "因为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_因为_coord_rel",
+    TRAITS native_token_list ].
+
+因为_p := p_-_n-mod_le &
+  [ STEM < "因为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_因为_p_rel",
+    TRAITS native_token_list ].
+
+;; 此举 - "this move" noun (3 sentences)
+此举_n := n_-_le &
+  [ STEM < "此举" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_此举_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 杀人罪 - "homicide charge" noun (4 sentences)
+杀人罪_n := n_-_le &
+  [ STEM < "杀人罪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "杀", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_杀人罪_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 哀悼 - "mourn" verb (2 sentences)
+哀悼_v := v_np_le &
+  [ STEM < "哀悼" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哀", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_哀悼_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 馅料 - "filling/stuffing" noun (2 sentences)
+馅料_n := n_-_le &
+  [ STEM < "馅料" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "馅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_馅料_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 超强 - "ultra-strong" attributive adj (2 sentences)
+超强_j := a_-_att_le &
+  [ STEM < "超强" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超强_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 敲门声 - "knocking sound" noun (2 sentences)
+敲门声_n := n_-_le &
+  [ STEM < "敲门声" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敲", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敲门声_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 登山季 - "climbing season" noun (2 sentences)
+登山季_n := n_-_le &
+  [ STEM < "登山季" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "登", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_登山季_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 中非 - "Central Africa" proper noun (2 sentences)
+中非_n := n_-_pn_le &
+  [ STEM < "中非" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "中非",
+    TRAITS native_token_list ].
+
+;; 刑事 - "criminal" attributive adj (2 sentences)
+刑事_j := a_-_att_le &
+  [ STEM < "刑事" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_刑事_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 并称 - "called together as" verb (1 sentence but common)
+并称_v := v_np_le &
+  [ STEM < "并称" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_并称_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 数十 - "tens of" numeral (1 sentence)
+数十_j := a_-_num_le &
+  [ STEM < "数十" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
+    TRAITS native_token_list ].
+
+;; 首批 - "first batch" attributive adj (1 sentence)
+首批_j := a_-_att_le &
+  [ STEM < "首批" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_首批_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 表明 - "indicate/show" also takes NP complement (表明 了 立场)
+表明_v_2 := v_np_le &
+  [ STEM < "表明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "表", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_表明_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 想象 - "imagine" verb (2 sentences)
+想象_v := v_s_le &
+  [ STEM < "想象" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "想", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_想象_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 意味 - "imply/mean" (used as "意味 而 引发")
+意味_n := n_-_le &
+  [ STEM < "意味" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_意味_n_1_rel",
+    TRAITS native_token_list ].
+
+;;; spaCy merge fixes - tokens merged by spaCy that grammar expects split
+
+;; 送往 - merge of 送+往 (2 sentences)
+送往_v := v_np_le &
+  [ STEM < "送往" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送往_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 家中 - merge of 家+中 "at home" (2 sentences)
+家中_n := n_-_le &
+  [ STEM < "家中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_家中_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 来自于 - merge of 来自+于 "originate from" (2 sentences)
+来自于_v := v_np_le &
+  [ STEM < "来自于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来自于_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 梦里 - merge of 梦+里 "in a dream" (2 sentences)
+梦里_n := n_-_le &
+  [ STEM < "梦里" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "梦", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_梦里_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 地下 - "underground" also needs noun entry (existing only has att adj)
+地下_n := n_-_le &
+  [ STEM < "地下" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_地下_n_1_rel",
+    TRAITS native_token_list ].
+
+;;; Character name proper nouns from corpus stories
+
+小凯_n := n_-_pn_le &
+  [ STEM < "小凯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小凯",
+    TRAITS native_token_list ].
+
+小迪_n := n_-_pn_le &
+  [ STEM < "小迪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小迪",
+    TRAITS native_token_list ].
+
+小月_n := n_-_pn_le &
+  [ STEM < "小月" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小月",
+    TRAITS native_token_list ].
+
+世杰_n := n_-_pn_le &
+  [ STEM < "世杰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "世杰",
+    TRAITS native_token_list ].
+
+艾玛_n := n_-_pn_le &
+  [ STEM < "艾玛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "艾", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "艾玛",
+    TRAITS native_token_list ].
+
+阿聪_n := n_-_pn_le &
+  [ STEM < "阿聪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阿", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "阿聪",
+    TRAITS native_token_list ].
+
+萧宏慈_n := n_-_pn_le &
+  [ STEM < "萧宏慈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "萧", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "萧宏慈",
+    TRAITS native_token_list ].
+
+摩根大通_n := n_-_pn_le &
+  [ STEM < "摩根大通" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "摩", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "摩根大通",
+    TRAITS native_token_list ].
+
+;; 满意 - "satisfied" needs predicative adjective entry (许多 选民 不 会 满意)
+满意_j := a_-_pred_le &
+  [ STEM < "满意" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "满", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_满意_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 重申 - "reaffirm" also takes NP complement (重申 了 各自 立场)
+重申_v_2 := v_np_le &
+  [ STEM < "重申" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_重申_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 探索 - "explore" verb (4 sentences)
+探索_v := v_np_le &
+  [ STEM < "探索" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "探", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_探索_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 讲述 - "narrate/tell" verb (4 sentences)
+讲述_v := v_np_le &
+  [ STEM < "讲述" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "讲", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_讲述_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 敦促 - "urge" verb (2 sentences)
+敦促_v := v_np_le &
+  [ STEM < "敦促" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敦", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敦促_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 观察 - "observe" verb (2 sentences)
+观察_v := v_np_le &
+  [ STEM < "观察" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_观察_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 防止 also needs v_np_le (防止 恶意 收购)
+防止_v_2 := v_np_le &
+  [ STEM < "防止" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "防", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_防止_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 惊奇 - "amazed" predicative adjective (3 sentences)
+惊奇_j := a_-_pred_le &
+  [ STEM < "惊奇" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "惊", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_惊奇_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 理解 - "understand" also v_np_le (理解 了 情况)
+理解_v_2 := v_np_le &
+  [ STEM < "理解" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "理", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_理解_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 申请 - "apply for" verb (3 sentences)
+申请_v := v_np_le &
+  [ STEM < "申请" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "申", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_申请_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 极端 - "extreme" attributive adjective (3 sentences)
+极端_j := a_-_att_le &
+  [ STEM < "极端" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_极端_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 为什么 - "why" question word (common, missing from lexicon)
+为什么_r := adv_-_vp-pre_le &
+  [ STEM < "为什么" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为什么_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 多达 - "as many as" (数量 多达 50 万)
+多达_v := v_np_le &
+  [ STEM < "多达" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多达_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 犯有 - "guilty of" (spaCy merge of 犯+有)
+犯有_v := v_np_le &
+  [ STEM < "犯有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "犯", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_犯有_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 停飞 - "grounded (aircraft)" verb (1 sentence)
+停飞_v := v_-_le &
+  [ STEM < "停飞" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停飞_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 收藏品 - "collectible" noun (1 sentence)
+收藏品_n := n_-_le &
+  [ STEM < "收藏品" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_收藏品_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 关门声 - "sound of door closing" noun
+关门声_n := n_-_le &
+  [ STEM < "关门声" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_关门声_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 看护人 - "caretaker" noun
+看护人_n := n_-_h_le &
+  [ STEM < "看护人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_看护人_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 看守人 - "guard/watchman" noun
+看守人_n := n_-_h_le &
+  [ STEM < "看守人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_看守人_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 其他人 - spaCy merge of 其他+人 "others"
+其他人_n := n_-_h_le &
+  [ STEM < "其他人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_其他人_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 跳上 - spaCy merge of 跳+上 "jump onto"
+跳上_v := v_np_le &
+  [ STEM < "跳上" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跳", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跳上_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 听到 - spaCy merge of 听+到 "hear"
+听到_v := v_np_le &
+  [ STEM < "听到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_听到_v_1_rel",
+    TRAITS native_token_list ].
+
+听到_v_2 := v_s_le &
+  [ STEM < "听到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_听到_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 新款 - "new model/style" attributive adj
+新款_j := a_-_att_le &
+  [ STEM < "新款" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_新款_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 来说 - spaCy merge "来说" as in "对...来说"
+来说_v := v_-_le &
+  [ STEM < "来说" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来说_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 以为 - "assume/think wrongly" verb
+以为_v := v_s_le &
+  [ STEM < "以为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以为_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 根本性 - "fundamental" attributive adj
+根本性_j := a_-_att_le &
+  [ STEM < "根本性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "根", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_根本性_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 表情包 - "emoticon/sticker pack" noun
+表情包_n := n_-_le &
+  [ STEM < "表情包" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "表", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_表情包_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 十几 - "a dozen or so" numeral
+十几_j := a_-_num_le &
+  [ STEM < "十几" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "十", LENGTH two ],
+    TRAITS native_token_list ].
+
+;; 俄乌 - "Russia-Ukraine" proper noun (abbreviation)
+俄乌_n := n_-_pn_le &
+  [ STEM < "俄乌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "俄", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "俄乌",
+    TRAITS native_token_list ].
+
+;; 美墨 - "US-Mexico" proper noun (abbreviation)
+美墨_n := n_-_pn_le &
+  [ STEM < "美墨" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "美墨",
+    TRAITS native_token_list ].
+
+;; 黄石河 - "Yellowstone River" proper noun
+黄石河_n := n_-_pn_le &
+  [ STEM < "黄石河" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黄", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "黄石河",
+    TRAITS native_token_list ].
+
