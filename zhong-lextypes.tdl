@@ -761,6 +761,16 @@ np-vp-comp-verb-oeq-lex := np-vp-comp-verb-lex &
 				 [ LOCAL [ CAT.MC na-or--,
 					   CONT.HOOK.XARG #xarg ] ] > ].
 
+np-ap-comp-verb-oeq-lex := np-ap-comp-verb-lex &
+"""
+Object-equi variant of np-ap-comp-verb-lex. The NP complement's INDEX is
+unified with the AP complement's XARG, making the NP the semantic subject
+of the adjective. Parallel to np-vp-comp-verb-oeq-lex but with HEAD adj.
+e.g. '使 他 高兴' (make him happy)
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CONT.HOOK.INDEX #xarg ],
+				 [ LOCAL.CONT.HOOK.XARG #xarg ] > ].
+
 
 ;; SSH 2014-12-08: na-or-- is added 
 ;; 张三 答应 李四 去 北京 。
@@ -1018,9 +1028,15 @@ v_sequi-spr-lex := vp-comp-verb-seq-lex & trans-first-arg-control-lex-item & ver
 
 v_np-vp_oequi-lex := np-vp-comp-verb-oeq-lex & ditrans-second-arg-control-lex-item
 """
- 
+
 """.
 
+v_np-ap_oequi-lex := np-ap-comp-verb-oeq-lex & ditrans-second-arg-control-lex-item
+"""
+Object-equi with AP complement. Parallel to v_np-vp_oequi-lex but for
+causative verbs taking adjective predicates.
+e.g. 使 他 高兴 (make him happy), 让 我 难过 (make me sad)
+""".
 
 v_np-vp_sequi-lex := np-vp-comp-verb-seq-lex & ditrans-first-arg-control-lex-item.
 
@@ -1553,6 +1569,47 @@ subord-conj-pre-preh-lex := subord-conj-pre-lex &
 ;;for comp_v+conj, e.g. "... 以后"
 subord-conj-post-lex := subord-conj-lex &
    [ SYNSEM.POSTCOMP + ].
+
+conn-vp-marker-lex := no-hcons-lex-item & no-icons-lex-item &
+"""
+Connective VP marker for 而 in "PP 而 VP" constructions (e.g. 以 X 而 V).
+Takes two complements: PP (CH +, precedes head via conn-comp-head) then
+VP (CH -, follows head via head-comp). COMPS is < PP, VP > so conn-comp-head
+(head-final) consumes PP first; then head-comp consumes VP on the phrasal
+head. HOOK is raised from VP (second COMP), not PP.
+PP's MOD target INDEX/LTOP linked to VP's HOOK, so the PP's ARG1 binds to
+the VP's event variable (same semantics as adjunct modification).
+Disjoint from subord-conj-lex: 而_sc takes fully saturated VP (SUBJ <>),
+this type takes unsaturated VP (SUBJ < [] >).
+"""
+  [ ARG-ST < #pp, #vp >,
+    SYNSEM [ PUNCTUATED -,
+             POSTCOMP +,
+             LOCAL [ CAT [ HEAD verb & [ MOD <> ],
+                           VAL [ SUBJ < #subj >,
+                                 COMPS < #pp &
+                                         [ LOCAL.CAT.HEAD prep &
+                                             [ MOD < [ LOCAL.CONT.HOOK [ INDEX #vpindex,
+                                                                         LTOP #vpltop ] ] > ],
+                                           CH +,
+                                           OPT - ],
+                                         #vp &
+                                         [ LOCAL [ CAT [ HEAD +vj,
+                                                         VAL [ SUBJ < #subj >,
+                                                               COMPS < > ] ],
+                                                   CONT.HOOK #hook &
+                                                         [ INDEX #vpindex,
+                                                           LTOP #vpltop ] ],
+                                           CH -,
+                                           OPT - ] >,
+                                 SPR < >,
+                                 SPEC < > ],
+                           POSTHEAD + ],
+                     CONT [ RELS <! !>,
+                            HOOK #hook ] ],
+             NON-LOCAL [ SLASH 0-dlist & <! !>,
+                         REL 0-dlist & <! !>,
+                         QUE 0-dlist & <! !> ] ] ].
 
 
 ;;; Auxiliaries

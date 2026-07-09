@@ -1364,6 +1364,14 @@ two sentences, but for now 请 is also available as an adverb-like 'expression'.
 v. permit, allow
 """.
 
+v_np-ap_oequi_le := v_np-ap_oequi-lex & nonque-item
+"""
+Object-equi with AP complement. For causative verbs where the NP complement
+is the semantic subject of an adjective predicate.
+<ex> 这 使 他 高兴 。 (this makes him happy)
+<ex> 噪音 让 我 烦躁 。 (noise makes me irritable)
+""".
+
 v_np-vp_sequi_le := v_np-vp_sequi-lex & nonque-item
 """
 sequi = subject equi
@@ -1518,6 +1526,13 @@ conj_-_sub-pre_le := subord-conj-pre-lex & nonque-item.
 conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
+
+conj_-_conn-vp_le := conn-vp-marker-lex & nonque-item
+"""
+Connective VP marker. Takes a PP complement (preceding) and a VP complement
+(following). Semantically transparent. For 而 in "以 X 而 V" constructions.
+<ex> 火锅 以 香料 而 闻名 。
+""".
 
 
 ;============================================================================

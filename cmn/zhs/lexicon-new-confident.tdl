@@ -51594,3 +51594,29 @@
     SYNSEM.LKEYS.KEYREL.CARG "黄石河",
     TRAITS native_token_list ].
 
+;;; Causative verbs with AP complement (v_np-ap_oequi_le)
+;;; These are the AP-complement variants of existing v_np-vp_oequi_le entries.
+;;; e.g. "这 使 德国 经济 衰退" — 衰退 is adj, not verb
+
+使_v_3 := v_np-ap_oequi_le &
+  [ STEM < "使" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_使_v_1_rel",
+    TRAITS native_token_list ].
+
+让_v_3 := v_np-ap_oequi_le &
+  [ STEM < "让" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "让", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_让_v_1_rel",
+    TRAITS native_token_list ].
+
+令_v_3 := v_np-ap_oequi_le &
+  [ STEM < "令" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "令", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_令_v_1_rel",
+    TRAITS native_token_list ].
+
+而_m := conj_-_conn-vp_le &
+  [ STEM < "而" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
+    TRAITS native_token_list ].
