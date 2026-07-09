@@ -51095,3 +51095,66 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_飙升_v_2_rel",
     TRAITS native_token_list ].
+
+; 暴发 — "break out/erupt" transitive: "暴发 了 疫情"
+暴发_v := v_np_le &
+  [ STEM < "暴发" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴发_v_1_rel",
+    TRAITS native_token_list ].
+
+; 暴发 — "break out" intransitive: "疫情 暴发"
+暴发_v_2 := v_-_le &
+  [ STEM < "暴发" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴发_v_2_rel",
+    TRAITS native_token_list ].
+
+; 审视 — "examine/scrutinize" transitive: "审视 问题"
+审视_v := v_np_le &
+  [ STEM < "审视" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "审", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_审视_v_1_rel",
+    TRAITS native_token_list ].
+
+; 本周一 — "this Monday" time noun (spaCy merges 本+周一)
+本周一_n := n_-_tm_le &
+  [ STEM < "本周一" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_本周一_n_1_rel",
+    TRAITS native_token_list ].
+
+; 能源部 — "Department of Energy" (spaCy merges)
+能源部_n := n_-_le &
+  [ STEM < "能源部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_能源部_n_1_rel",
+    TRAITS native_token_list ].
+
+; 圣母院 — "Notre-Dame" (proper noun)
+圣母院_n := n_-_pn_le &
+  [ STEM < "圣母院" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "圣", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "圣母院",
+    TRAITS native_token_list ].
+
+; 德尔塔 — "Delta" (transliteration, proper noun)
+德尔塔_n := n_-_pn_le &
+  [ STEM < "德尔塔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "德", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "德尔塔",
+    TRAITS native_token_list ].
+
+; 副学士 — "associate degree" noun
+副学士_n := n_-_le &
+  [ STEM < "副学士" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "副", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_副学士_n_1_rel",
+    TRAITS native_token_list ].
+
+; 动员令 — "mobilization order" noun
+动员令_n := n_-_le &
+  [ STEM < "动员令" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_动员令_n_1_rel",
+    TRAITS native_token_list ].
