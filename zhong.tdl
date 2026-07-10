@@ -2615,17 +2615,6 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 
 
 
-np-place-adp-phrase := np-adp-phrase &
-"""
-This is a specific case of 'np-adp-phrase'. It transforms certain nouns compatible with [LOC +] into adjuncts.  This is currently marked as robust (since it's not clear if this is actually acceptable in written/formal contexts).
-
-Ensuring tha the  [SUBJ < [] >] on the MOD restricts the placement of this adjunct between the subject and the VP/AP (which is desired). 
-
-we need to block coordinations to be pumped into location adjuncts. This might be a sweeping statement, but reduces a lot of ambiguity. It seems COORD is not the right feature for this. [FIXME]
-"""
-  [ SYNSEM [ LOCAL [ CAT [ HEAD [ MOD < [ LOCAL [ CAT [ VAL [ SUBJ < [] > ] ] ] ] > ] ] ] ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [LOC +] ] ] ] ] >,
-    C-CONT.RELS <! [ PRED place_p_rel ] !> ].
 
 
 
