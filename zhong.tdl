@@ -875,18 +875,6 @@ from picking up bound morphemes like 们.
 			  BOUND na-or--,
 			  LOCAL.CAT.HEAD +nvjrp & [ SPR-OBLIG na-or-- ] ] ].
 
-conn-comp-head-phrase := basic-head-1st-comp-phrase & head-final &
-"""
-Complement-head rule for connective markers (而) that take a PP complement
-preceding the head. Disjoint from comp-head-final-phrase by HEAD verb
-(verb is not in +njrpdmo). The PP complement has CH + (precedes head).
-"""
-  [ SYNSEM.LOCAL.CAT.HEAD verb,
-    HEAD-DTR.SYNSEM.POSTCOMP +,
-    NON-HEAD-DTR.SYNSEM [ R-PERIPH na-or--,
-                          CH +,
-                          LOCAL.CAT.HEAD prep ] ].
-
 non-local := non-local-min &
 """
 ;;; Matrix redifinition

@@ -1527,14 +1527,6 @@ conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
 
-conj_-_conn-vp_le := conn-vp-marker-lex & nonque-item
-"""
-Connective VP marker. Takes a PP complement (preceding) and a VP complement
-(following). Semantically transparent. For 而 in "以 X 而 V" constructions.
-<ex> 火锅 以 香料 而 闻名 。
-""".
-
-
 ;============================================================================
 ; DETERMINER TYPES
 ;============================================================================

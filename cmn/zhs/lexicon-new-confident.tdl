@@ -51615,8 +51615,3 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "令", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_令_v_1_rel",
     TRAITS native_token_list ].
-
-而_m := conj_-_conn-vp_le &
-  [ STEM < "而" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
-    TRAITS native_token_list ].

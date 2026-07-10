@@ -1570,46 +1570,6 @@ subord-conj-pre-preh-lex := subord-conj-pre-lex &
 subord-conj-post-lex := subord-conj-lex &
    [ SYNSEM.POSTCOMP + ].
 
-conn-vp-marker-lex := no-hcons-lex-item & no-icons-lex-item &
-"""
-Connective VP marker for 而 in "PP 而 VP" constructions (e.g. 以 X 而 V).
-Takes two complements: PP (CH +, precedes head via conn-comp-head) then
-VP (CH -, follows head via head-comp). COMPS is < PP, VP > so conn-comp-head
-(head-final) consumes PP first; then head-comp consumes VP on the phrasal
-head. HOOK is raised from VP (second COMP), not PP.
-PP's MOD target INDEX/LTOP linked to VP's HOOK, so the PP's ARG1 binds to
-the VP's event variable (same semantics as adjunct modification).
-Disjoint from subord-conj-lex: 而_sc takes fully saturated VP (SUBJ <>),
-this type takes unsaturated VP (SUBJ < [] >).
-"""
-  [ ARG-ST < #pp, #vp >,
-    SYNSEM [ PUNCTUATED -,
-             POSTCOMP +,
-             LOCAL [ CAT [ HEAD verb & [ MOD <> ],
-                           VAL [ SUBJ < #subj >,
-                                 COMPS < #pp &
-                                         [ LOCAL.CAT.HEAD prep &
-                                             [ MOD < [ LOCAL.CONT.HOOK [ INDEX #vpindex,
-                                                                         LTOP #vpltop ] ] > ],
-                                           CH +,
-                                           OPT - ],
-                                         #vp &
-                                         [ LOCAL [ CAT [ HEAD +vj,
-                                                         VAL [ SUBJ < #subj >,
-                                                               COMPS < > ] ],
-                                                   CONT.HOOK #hook &
-                                                         [ INDEX #vpindex,
-                                                           LTOP #vpltop ] ],
-                                           CH -,
-                                           OPT - ] >,
-                                 SPR < >,
-                                 SPEC < > ],
-                           POSTHEAD + ],
-                     CONT [ RELS <! !>,
-                            HOOK #hook ] ],
-             NON-LOCAL [ SLASH 0-dlist & <! !>,
-                         REL 0-dlist & <! !>,
-                         QUE 0-dlist & <! !> ] ] ].
 
 
 ;;; Auxiliaries
