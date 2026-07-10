@@ -2619,10 +2619,7 @@ This is a specific case of 'np-adp-phrase'. It transforms certain nouns compatib
 
 Ensuring tha the  [SUBJ < [] >] on the MOD restricts the placement of this adjunct between the subject and the VP/AP (which is desired). 
 
-Coordinated NPs can now be pumped into location adjuncts if their
-daughters are LOC +, via HEAD feature sharing in coord-phrase.
-Previously LOC was hardcoded to - on all coord results, which
-blocked location noun coordination (e.g. 北京 和 上海). [FIXED]
+we need to block coordinations to be pumped into location adjuncts. This might be a sweeping statement, but reduces a lot of ambiguity. It seems COORD is not the right feature for this. [FIXME]
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD [ MOD < [ LOCAL [ CAT [ VAL [ SUBJ < [] > ] ] ] ] > ] ] ] ],
     ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [LOC +] ] ] ] ] >,
