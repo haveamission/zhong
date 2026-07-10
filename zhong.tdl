@@ -138,13 +138,15 @@ lex-rule :+
  [ STYLE #style,
    DTR.STYLE #style ].
 
-basic-unary-phrase :+ 
+basic-unary-phrase :+
   [ STYLE #style,
     SYNSEM [ PAREN #paren,
              PUNCTUATED #punc ],
     ARGS < [ STYLE #style,
 	     SYNSEM [ PAREN #paren,
                       PUNCTUATED #punc ] ] > ].
+
+phrase :+ [ SYNSEM.ASPECT-MARKING - ].
 
 
 synsem :+ 

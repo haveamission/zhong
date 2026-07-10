@@ -2359,16 +2359,17 @@ use KEYS.ALTKEY instead for classifiers.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD classifier & 
+             ASPECT-MARKING -,
+	     LOCAL [ CAT [ HEAD classifier &
 				[ KEYS.KEY #sense,
 				  MOD < [ LOCAL [ CONT.HOOK [ INDEX #index,
 							      LTOP #ltop ],
 						  CAT [ HEAD noun & [ CLASSIFIED +,
 								      KEYS.KEY #sense ],
-							VAL.SPR < [] > ] ] ] > ], 
+							VAL.SPR < [] > ] ] ] > ],
 			   VAL [ SPR < [ LOCAL [ CAT [ VAL [ COMPS < >,
 							     SUBJ < > ],
-						       HEAD num & 
+						       HEAD num &
 							   [ MOD < > ] ],
 						 CONT.HOOK [ LTOP #ltop,
 							     INDEX #index ]]]>,
@@ -2376,7 +2377,7 @@ use KEYS.ALTKEY instead for classifiers.
 				 COMPS < > ],
 			   POSTHEAD - ],
 		     CONT.HOOK [ INDEX #index & ref-ind,
-				 LTOP #ltop ] ],          
+				 LTOP #ltop ] ],
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL [ PRED #sense,
 			    ARG1 #index ] ] ].
@@ -2624,6 +2625,7 @@ adposition-lex := basic-adposition-lex & no-hcons-lex-item &
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
+             ASPECT-MARKING -,
 	     LOCAL.CONT [ HOOK [ LTOP #ltop,
 				 INDEX #index ],
 			  RELS <! #rel !> ],
