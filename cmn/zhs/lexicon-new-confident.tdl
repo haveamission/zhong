@@ -51005,6 +51005,12 @@
     SYNSEM.LKEYS.KEYREL.PRED "_暴跌_v_1_rel",
     TRAITS native_token_list ].
 
+暴跌_n := n_-_le &
+  [ STEM < "暴跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴跌_n_1_rel",
+    TRAITS native_token_list ].
+
 ; 岛上 — "on the island" locative noun (spaCy merges 岛+上)
 岛上_n := n_-_le &
   [ STEM < "岛上" >,
