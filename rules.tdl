@@ -313,14 +313,6 @@ Rule to pump numbers nouns.
 
 np-time-adp := np-time-adp-phrase.
 
-rbst-np-place-adp := np-place-adp-phrase
-"""
-This is a rule that allows certain NP (i.e. mostly headed by locative relational nouns) to assume the role of an adjunct.
-
-This is currently marked as robust because it is understood that in the majority of cases these locative adjuncts need to be included in a  在 phrase. However, in casual speech (not writting) and certain syntactic contexts (e.g. imperatives/suggestions) this is not necessary. 
-""".
-
-
 
 comp-marker := comp-marker-phrase.
 
