@@ -1526,11 +1526,16 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_致敬_v_1_rel" ],
     TRAITS native_token_list ].
 
-; Intransitive verb: "降息" means to cut interest rates, no direct object
 降息_v_1 := v_-_le &
   [ STEM < "降息" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_降息_v_1_rel" ],
+    TRAITS native_token_list ].
+
+降息_v_2 := v_np_le &
+  [ STEM < "降息" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_降息_v_2_rel" ],
     TRAITS native_token_list ].
 
 ; Human noun: "高管" means executive/senior manager, person by role
@@ -1778,11 +1783,16 @@
     SYNSEM.LKEYS.KEYREL.PRED "_起源_n_1_rel",
     TRAITS native_token_list ].
 
-; Predicative adjective meaning "transparent"; can be graded
 透明_j_1 := a_-_pred_le &
   [ STEM < "透明" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "透", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_透明_a_1_rel",
+    TRAITS native_token_list ].
+
+透明_n_1 := n_-_le &
+  [ STEM < "透明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "透", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_透明_n_1_rel",
     TRAITS native_token_list ].
 
 ; Predicative adjective meaning "general-purpose/universal"; 通用人工智能
@@ -6951,11 +6961,16 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_高于_v_1_rel" ],
     TRAITS native_token_list ].
 
-; appeal - general common noun and intransitive verb; used as both noun (提出上诉) and verb (计划上诉); classifying as verb since primary verbal usage
 上诉_v_1 := v_-_le &
   [ STEM < "上诉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_上诉_v_1_rel" ],
+    TRAITS native_token_list ].
+
+上诉_v_2 := v_np_le &
+  [ STEM < "上诉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_上诉_v_2_rel" ],
     TRAITS native_token_list ].
 
 ; otherwise - post-head subordinating conjunction (不然会变成雾, 不然他回来以为)
@@ -20867,11 +20882,16 @@
     SYNSEM.LKEYS.KEYREL.PRED "_铜板_n_1_rel",
     TRAITS native_token_list ].
 
-; 问责 means "accountability/to hold accountable" - used as noun (呼吁问责, 警察问责)
 问责_n_1 := n_-_le &
   [ STEM < "问责" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "问", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_问责_n_1_rel",
+    TRAITS native_token_list ].
+
+问责_v_1 := v_np_le &
+  [ STEM < "问责" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "问", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_问责_v_1_rel" ],
     TRAITS native_token_list ].
 
 ; 防务 means "defense affairs" - general common noun (防务协议, 防务开支)
