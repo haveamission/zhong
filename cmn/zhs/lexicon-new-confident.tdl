@@ -51878,3 +51878,16 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敬", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_敬仰_n_1_rel",
     TRAITS native_token_list ].
+
+; 时/时候 as clause-final temporal subordinator in 当...时(候) construction
+时_sc := conj_-_sub-post_le &
+  [ STEM < "时" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_时_subord_rel",
+    TRAITS native_token_list ].
+
+时候_sc := conj_-_sub-post_le &
+  [ STEM < "时候" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_时候_subord_rel",
+    TRAITS native_token_list ].
