@@ -51641,3 +51641,240 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "令", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_令_v_1_rel",
     TRAITS native_token_list ].
+
+;;; Dual-category noun entries: words with verb entries that also function as nouns.
+;;; spaCy tags these NN in noun contexts; no generic_nn exists, so explicit n_-_le needed.
+
+进口_n_1 := n_-_le &
+  [ STEM < "进口" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "进", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_进口_n_1_rel",
+    TRAITS native_token_list ].
+
+批准_n_1 := n_-_le &
+  [ STEM < "批准" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "批", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_批准_n_1_rel",
+    TRAITS native_token_list ].
+
+投票_n_1 := n_-_le &
+  [ STEM < "投票" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "投", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_投票_n_1_rel",
+    TRAITS native_token_list ].
+
+封锁_n_1 := n_-_le &
+  [ STEM < "封锁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "封", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_封锁_n_1_rel",
+    TRAITS native_token_list ].
+
+祝福_n_1 := n_-_le &
+  [ STEM < "祝福" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祝", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_祝福_n_1_rel",
+    TRAITS native_token_list ].
+
+竞选_n_1 := n_-_le &
+  [ STEM < "竞选" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "竞", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_竞选_n_1_rel",
+    TRAITS native_token_list ].
+
+调整_n_1 := n_-_le &
+  [ STEM < "调整" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_调整_n_1_rel",
+    TRAITS native_token_list ].
+
+中毒_n_1 := n_-_le &
+  [ STEM < "中毒" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_中毒_n_1_rel",
+    TRAITS native_token_list ].
+
+维修_n_1 := n_-_le &
+  [ STEM < "维修" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "维", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_维修_n_1_rel",
+    TRAITS native_token_list ].
+
+信任_n_1 := n_-_le &
+  [ STEM < "信任" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "信", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_信任_n_1_rel",
+    TRAITS native_token_list ].
+
+申请_n_1 := n_-_le &
+  [ STEM < "申请" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "申", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_申请_n_1_rel",
+    TRAITS native_token_list ].
+
+签证_n_1 := n_-_le &
+  [ STEM < "签证" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "签", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_签证_n_1_rel",
+    TRAITS native_token_list ].
+
+抗议_n_1 := n_-_le &
+  [ STEM < "抗议" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_抗议_n_1_rel",
+    TRAITS native_token_list ].
+
+改造_n_1 := n_-_le &
+  [ STEM < "改造" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "改", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_改造_n_1_rel",
+    TRAITS native_token_list ].
+
+讲话_n_1 := n_-_le &
+  [ STEM < "讲话" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "讲", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_讲话_n_1_rel",
+    TRAITS native_token_list ].
+
+攻击_n_1 := n_-_le &
+  [ STEM < "攻击" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "攻", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_攻击_n_1_rel",
+    TRAITS native_token_list ].
+
+销售_n_1 := n_-_le &
+  [ STEM < "销售" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "销", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_销售_n_1_rel",
+    TRAITS native_token_list ].
+
+协调_n_1 := n_-_le &
+  [ STEM < "协调" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "协", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_协调_n_1_rel",
+    TRAITS native_token_list ].
+
+供应_n_1 := n_-_le &
+  [ STEM < "供应" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "供", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_供应_n_1_rel",
+    TRAITS native_token_list ].
+
+生产_n_1 := n_-_le &
+  [ STEM < "生产" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_生产_n_1_rel",
+    TRAITS native_token_list ].
+
+审查_n_1 := n_-_le &
+  [ STEM < "审查" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "审", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_审查_n_1_rel",
+    TRAITS native_token_list ].
+
+停电_n_1 := n_-_le &
+  [ STEM < "停电" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停电_n_1_rel",
+    TRAITS native_token_list ].
+
+腐烂_n_1 := n_-_le &
+  [ STEM < "腐烂" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "腐", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_腐烂_n_1_rel",
+    TRAITS native_token_list ].
+
+发烧_n_1 := n_-_le &
+  [ STEM < "发烧" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发烧_n_1_rel",
+    TRAITS native_token_list ].
+
+呼吸_n_1 := n_-_le &
+  [ STEM < "呼吸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_呼吸_n_1_rel",
+    TRAITS native_token_list ].
+
+燃烧_n_1 := n_-_le &
+  [ STEM < "燃烧" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "燃", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_燃烧_n_1_rel",
+    TRAITS native_token_list ].
+
+起飞_n_1 := n_-_le &
+  [ STEM < "起飞" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起飞_n_1_rel",
+    TRAITS native_token_list ].
+
+配置_n_1 := n_-_le &
+  [ STEM < "配置" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "配", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_配置_n_1_rel",
+    TRAITS native_token_list ].
+
+融合_n_1 := n_-_le &
+  [ STEM < "融合" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "融", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_融合_n_1_rel",
+    TRAITS native_token_list ].
+
+平衡_n_1 := n_-_le &
+  [ STEM < "平衡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "平", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_平衡_n_1_rel",
+    TRAITS native_token_list ].
+
+繁殖_n_1 := n_-_le &
+  [ STEM < "繁殖" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "繁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_繁殖_n_1_rel",
+    TRAITS native_token_list ].
+
+关注_n_1 := n_-_le &
+  [ STEM < "关注" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_关注_n_1_rel",
+    TRAITS native_token_list ].
+
+讨论_n_1 := n_-_le &
+  [ STEM < "讨论" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "讨", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_讨论_n_1_rel",
+    TRAITS native_token_list ].
+
+拦截_n_1 := n_-_le &
+  [ STEM < "拦截" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拦", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_拦截_n_1_rel",
+    TRAITS native_token_list ].
+
+悼念_n_1 := n_-_le &
+  [ STEM < "悼念" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "悼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_悼念_n_1_rel",
+    TRAITS native_token_list ].
+
+隐藏_n_1 := n_-_le &
+  [ STEM < "隐藏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "隐", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_隐藏_n_1_rel",
+    TRAITS native_token_list ].
+
+预期_n_1 := n_-_le &
+  [ STEM < "预期" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "预", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_预期_n_1_rel",
+    TRAITS native_token_list ].
+
+下调_n_1 := n_-_le &
+  [ STEM < "下调" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下调_n_1_rel",
+    TRAITS native_token_list ].
+
+敬仰_n_1 := n_-_le &
+  [ STEM < "敬仰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敬", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敬仰_n_1_rel",
+    TRAITS native_token_list ].
