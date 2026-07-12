@@ -51891,3 +51891,65 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_时候_subord_rel",
     TRAITS native_token_list ].
+
+; Dual-category entries for tokens blocking as wrong POS
+
+死_v_1 := v_-_le &
+  [ STEM < "死" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_死_v_1_rel" ],
+    TRAITS native_token_list ].
+
+广受_r_1 := adv_-_vp-pre_le &
+  [ STEM < "广受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广受_a_1_rel",
+    TRAITS native_token_list ].
+
+哀痛_n_1 := n_-_le &
+  [ STEM < "哀痛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哀", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_哀痛_n_1_rel",
+    TRAITS native_token_list ].
+
+像是_v_1 := v_np_le &
+  [ STEM < "像是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_像是_v_1_rel" ],
+    TRAITS native_token_list ].
+
+伪装_v_2 := v_np_le &
+  [ STEM < "伪装" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伪", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_伪装_v_2_rel" ],
+    TRAITS native_token_list ].
+
+持续_j_1 := a_-_att_le &
+  [ STEM < "持续" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "持", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_持续_j_1_rel",
+    TRAITS native_token_list ].
+
+领先_j_1 := a_-_pred_le &
+  [ STEM < "领先" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "领", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_领先_j_1_rel",
+    TRAITS native_token_list ].
+
+系统性_j_2 := a_-_att_le &
+  [ STEM < "系统性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "系", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_系统性_j_2_rel",
+    TRAITS native_token_list ].
+
+续签_n_1 := n_-_le &
+  [ STEM < "续签" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "续", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_续签_n_1_rel",
+    TRAITS native_token_list ].
+
+其中_n_1 := n_-_le &
+  [ STEM < "其中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_其中_n_1_rel",
+    TRAITS native_token_list ].
