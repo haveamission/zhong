@@ -2713,10 +2713,16 @@ There are currently more than 170 prepositions that inherit from this type.
                        VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
                              SUBJ < > ] ] ].
 
+prep-nv-mod-lex := prep-mod-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
+                       POSTHEAD -,
+                       VAL [ COMPS < [ LOCAL.CAT.HEAD +nv ] >,
+                             SUBJ < > ] ] ].
+
 prep-v-mod-lex := prep-mod-lex &
 """
 
-There are only 3 prepositions that inherit from this type: 
+There are only 3 prepositions that inherit from this type:
 lex-base.tdl:1124:和_p := p_-_v-mod_le &     <<<<<<< listed under conjunction!!!
 lexicon.tdl:13788:关于_p_2 := p_-_v-mod_le &
 lexicon.tdl:68785:犹如_p_1 := p_-_v-mod_le &

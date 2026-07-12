@@ -1564,6 +1564,7 @@ d_-_prt_le := partitive-lex & nonque-item.
 
 ;;pp modifies np
 p_-_n-mod_le := prep-n-mod-lex & nonque-item.
+p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 
 ;;pp modifies verb
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.

@@ -46740,7 +46740,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_捧_v_1_rel" ],
     TRAITS native_token_list ].
 
-据_p := p_-_n-mod_le &
+据_p := p_-_nv-mod_le &
   [ STEM < "据" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "据", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_据_p_rel",

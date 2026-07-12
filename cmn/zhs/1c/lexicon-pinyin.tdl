@@ -109700,14 +109700,14 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1_py2 := n_-_pn_le &
              LKEYS.KEYREL.PRED "_捧_v_1_rel" ],
     TRAITS native_token_list ].
 
-据_p_py := p_-_n-mod_le &
+据_p_py := p_-_nv-mod_le &
   [ STEM < "ju4" >,
     SYNSEM [ LOCAL.CAT.HEAD.CHAR [ FCHAR "据",
                                    LENGTH one ],
              LKEYS.KEYREL.PRED "_据_p_rel" ],
     TRAITS native_token_list ].
 
-据_p_py2 := p_-_n-mod_le &
+据_p_py2 := p_-_nv-mod_le &
   [ STEM < "ju" >,
     SYNSEM [ LOCAL.CAT.HEAD.CHAR [ FCHAR "据",
                                    LENGTH one ],
