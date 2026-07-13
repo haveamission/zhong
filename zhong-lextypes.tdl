@@ -575,6 +575,7 @@ VAL.SPR is not set to empty < > to allow some verbs to take degree specifiers
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
              RSLT-COMP -,
+             DIR-COMP -,
 	     LOCAL.CAT.HEAD verb & [ PRED-KEY #pred ],
 	     LKEYS.KEYREL.PRED #pred ] ].
 
@@ -2080,7 +2081,8 @@ basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
              ASPECT-MARKING -,
-             RSLT-COMP + ] ].
+             RSLT-COMP +,
+             DIR-COMP - ] ].
 
 basic-attr-adj-lex := basic-int-mod-adj-lex & 
   [ SYNSEM [ PUNCTUATED -,
@@ -2206,6 +2208,7 @@ adj-redup-lex := no-spr-no-spec-lex-item &
  [ SYNSEM [ PAREN -,
             PUNCTUATED -,
             RSLT-COMP +,
+            DIR-COMP -,
 	    LOCAL [ CAT [ HEAD adj & [ MOD <> ],
                           VAL [ SUBJ < [ LOCAL [ CAT [ HEAD +nv,
 			                               VAL.SPR < > ],

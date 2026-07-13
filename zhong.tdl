@@ -171,7 +171,8 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     UTTERED luk,
     CLASSIF bool,       ;;;; TESTING
     BOUND luk,
-    RSLT-COMP luk ].
+    RSLT-COMP luk,
+    DIR-COMP luk ].
 
 
 
