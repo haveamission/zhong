@@ -2891,6 +2891,15 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    SPART #spart,
                    BOUND #bound ] ] ].
 
+rslt-comp-sbj-marking-rule := rslt-comp-marking-rule &
+  [ SYNSEM.RSLT-TRANS-SBJ + ].
+
+rslt-comp-obj-marking-rule := rslt-comp-marking-rule &
+  [ SYNSEM.RSLT-TRANS-SBJ - ].
+
+rslt-comp-both-marking-rule := rslt-comp-marking-rule &
+  [ SYNSEM.RSLT-TRANS-SBJ - ].
+
 ;;; Lexical rule for directional complement V2 marking (closed set of 19)
 
 dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &

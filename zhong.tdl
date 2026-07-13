@@ -172,6 +172,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     CLASSIF bool,       ;;;; TESTING
     BOUND luk,
     RSLT-COMP luk,
+    RSLT-TRANS-SBJ luk,
     DIR-COMP luk ].
 
 
@@ -2515,7 +2516,8 @@ rslt-12_1-sbj-phrase := rslt-12_1-phrase & subject-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #comp > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ]. 
+    NON-HEAD-DTR.SYNSEM [ RSLT-TRANS-SBJ +,
+			  LOCAL.CAT.VAL.SUBJ < #subj > ] ]. 
 
 
 rslt-12_1-obj-phrase := rslt-12_1-phrase & object-oriented-phrase &
@@ -2580,7 +2582,8 @@ rslt-marked-12_1-sbj-phrase := rslt-marked-12_1-phrase & subject-oriented-phrase
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #comp > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    NON-HEAD-DTR.SYNSEM [ RSLT-TRANS-SBJ +,
+			  LOCAL.CAT.VAL.SUBJ < #subj > ] ].
 
 rslt-marked-12_1-obj-phrase := rslt-marked-12_1-phrase & object-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,

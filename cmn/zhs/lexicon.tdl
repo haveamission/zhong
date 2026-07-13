@@ -12116,8 +12116,9 @@ s_不是_sc := conj_-_sub-pre_le &
 
 光_j_1 := a_-_pred_le &
   [ STEM < "光" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "光", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_光_a_2_rel",
+    SYNSEM [ RSLT-TRANS-SBJ -,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "光", LENGTH one ],
+             LKEYS.KEYREL.PRED "_光_a_2_rel" ],
     TRAITS native_token_list ].
 
 光_n_1 := n_-_le &
@@ -32281,8 +32282,9 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
 
 完_j_1 := a_-_pred_le &
   [ STEM < "完" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "完", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_完_a_1_rel",
+    SYNSEM [ RSLT-TRANS-SBJ -,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "完", LENGTH one ],
+             LKEYS.KEYREL.PRED "_完_a_1_rel" ],
     TRAITS native_token_list ].
 
 完全_j_1 := a_-_pred_le &
@@ -38267,8 +38269,9 @@ nphr. small town
 
 开_j_1 := a_-_pred_le &
   [ STEM < "开" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_开_a_1_rel",
+    SYNSEM [ RSLT-TRANS-SBJ -,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH one ],
+             LKEYS.KEYREL.PRED "_开_a_1_rel" ],
     TRAITS native_token_list ].
 
 开_v_1 := v_np_le &
@@ -46833,8 +46836,9 @@ nphr. small town
 
 掉_j_1 := a_-_pred_le &
   [ STEM < "掉" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "掉", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_掉_a_1_rel",
+    SYNSEM [ RSLT-TRANS-SBJ -,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "掉", LENGTH one ],
+             LKEYS.KEYREL.PRED "_掉_a_1_rel" ],
     TRAITS native_token_list ].
 
 掉下_v_1 := v_np_le &
@@ -57441,8 +57445,9 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 死_j_1 := a_-_pred_le &
   [ STEM < "死" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_死_a_1_rel",
+    SYNSEM [ RSLT-TRANS-SBJ -,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH one ],
+             LKEYS.KEYREL.PRED "_死_a_1_rel" ],
     TRAITS native_token_list ].
 
 

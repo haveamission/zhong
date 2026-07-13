@@ -12,30 +12,32 @@ no-spr-classifier := no-spr-classifier-lex-rule.
 
 v-nominalization := v-nominalization-lex-rule.
 
-rslt-comp-死 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "死" ].
-rslt-comp-到 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "到" ].
-rslt-comp-懂 := rslt-comp-marking-rule &
+rslt-comp-懂 := rslt-comp-sbj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "懂" ].
-rslt-comp-见 := rslt-comp-marking-rule &
+rslt-comp-见 := rslt-comp-sbj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "见" ].
-rslt-comp-成 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
-rslt-comp-完 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
-rslt-comp-掉 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "掉" ].
-rslt-comp-光 := rslt-comp-marking-rule &
+
+rslt-comp-光 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "光" ].
-rslt-comp-住 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "住" ].
-rslt-comp-走 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "走" ].
-rslt-comp-开 := rslt-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "开" ].
-rslt-comp-致死 := rslt-comp-marking-rule &
+rslt-comp-致死 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "致死" ].
+
+rslt-comp-死 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "死" ].
+rslt-comp-到 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "到" ].
+rslt-comp-成 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
+rslt-comp-完 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
+rslt-comp-掉 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "掉" ].
+rslt-comp-住 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "住" ].
+rslt-comp-走 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "走" ].
+rslt-comp-开 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "开" ].
 
 dir-comp-来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "来" ].
