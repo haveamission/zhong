@@ -2371,14 +2371,15 @@ Siblings add semantics and V2 gates.
 rslt-compound-phrase := vv-compound-phrase &
 """
 Resultative V1+V2 with CHAR.LENGTH one on V1 (monosyllabic gate).
-Adjective V2 routes here (RSLT-COMP + from basic-adjective-lex).
-Mono-V1 marked verbal V2 also fires here.
+Adjective V2 only (RSLT-COMP + from basic-adjective-lex, HEAD adj gate).
+Marked verbal V2 routes through rslt-marked-compound-phrase instead.
 """
   [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH one,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
-			  LOCAL.CONT.HOOK.INDEX #arg2 ],
+			  LOCAL [ CAT.HEAD adj,
+				  CONT.HOOK.INDEX #arg2 ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #arg1 ],
 	     RELS <! !>,
