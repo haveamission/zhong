@@ -208,6 +208,7 @@ cpd := icons.
 ;noun-noun := cpd.
 pred-pred := cpd. 
 rslt := pred-pred.
+dir := pred-pred.
 parallel := pred-pred.
 
 card_rel := named_rel.
