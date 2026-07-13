@@ -2536,6 +2536,100 @@ Type 12 (lee:13)
 """.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; RSLT-MARKED SUBTYPES (no V1 LENGTH constraint)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+rslt-marked-x_12-phrase := rslt-marked-compound-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #comp > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+					COMPS < #comp > ] ].
+
+rslt-marked-1_1-phrase := rslt-marked-compound-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+rslt-marked-12_1-phrase := rslt-marked-compound-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [] >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+rslt-marked-1_12-phrase := rslt-marked-x_12-phrase & subject-oriented-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+rslt-marked-12_12-phrase := rslt-marked-x_12-phrase & subject-oriented-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps ].
+
+rslt-marked-1_1-sbj-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+                                    SPR < > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+rslt-marked-1_1-obj-phrase := rslt-marked-1_1-phrase & object-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+rslt-marked-1_1-noshare-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
+			   COMPS < > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
+
+rslt-marked-12_1-sbj-phrase := rslt-marked-12_1-phrase & subject-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+				    COMPS < #comp > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+rslt-marked-12_1-obj-phrase := rslt-marked-12_1-phrase & object-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #comp > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
+				    COMPS < #comp > ] ].
+
+rslt-marked-12_1-inv-phrase := rslt-marked-12_1-phrase & inverse-oriented-phrase.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; DIR SUBTYPES (4 subtypes, inv excluded)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+dir-x_12-phrase := dir-compound-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #comp > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+					COMPS < #comp > ] ].
+
+dir-1_1-phrase := dir-compound-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+dir-12_1-phrase := dir-compound-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [] >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+dir-12_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps ].
+
+dir-12_1-obj-phrase := dir-12_1-phrase & object-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #comp > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
+				    COMPS < #comp > ] ].
+
+dir-12_1-sbj-phrase := dir-12_1-phrase & subject-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+				    COMPS < #comp > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+dir-1_1-obj-phrase := dir-1_1-phrase & object-oriented-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
 
