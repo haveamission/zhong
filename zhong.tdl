@@ -2323,23 +2323,18 @@ set NOM-CMPD-HD - on nouns that should not participate).
 ; }
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-rslt-compound-phrase := head-initial &
+vv-compound-phrase := head-initial &
 """
-This rule is the mother of many specific types of resultative phrases, where two predicates are joined in a serial construction, with different semantic outputs depending on the subcategorization of each of the verbs. 
-
-This top rule lays out some restrictions:
-- both phrases need to be non aspected.
-- both phrases need to be [LIGHT +], essentially requesting things without filled comps (???)
-- both phrases [BARE na-or--], which is a feature not used by verbs or adjectives and that is being used to block resultative constructions. As such, any verb that is marked as [BARE +] will be blocked from participating in these constructions; This is an interesting choice (just to save on the number of features). This is most likely not the best way to do this in the future, but for now it's ok. 
-
-[FIXME] Overall most of these structures produce a lot of gibberish. The semantics are also broken in a lot of places. This is also how complements of results (吃 完) are being handled, but there is no restrictions as to what can serve as a complement.
+Structural base for V1+V2 compound constructions (resultative, directional).
+No C-CONT, no V2 gate (RSLT-COMP/DIR-COMP), no V1 LENGTH constraint.
+Siblings add semantics and V2 gates.
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD #head,
 			 VAL [ SPR #spr,
 			       SPEC #spec ],
-			 MC luk, 
+			 MC luk,
 			 MKG #mkg,
-			 HC-LIGHT #hclight, 
+			 HC-LIGHT #hclight,
 			 POSTHEAD #posthead,
 			 NONSUBJ #nonsubj ],
 	     NON-LOCAL #nonloc ],
@@ -2352,12 +2347,12 @@ This top rule lays out some restrictions:
                                                      EXISTV na-or--,
                                                      COP -,
 						     AUX -,
-						     EMPTY -],				
+						     EMPTY -],
 				VAL [ SPR #spr,
 				      SPEC #spec ],
 				MC na-or--,
 				MKG #mkg,
-				HC-LIGHT #hclight, 
+				HC-LIGHT #hclight,
 				POSTHEAD #posthead,
 				NONSUBJ #nonsubj ],
 			  CONT [ HOOK [ LTOP #ltop,
@@ -2367,17 +2362,61 @@ This top rule lays out some restrictions:
 	        [ LIGHT +,
 		  BOUND na-or--,
                   ASPECTED na-or--,
-		  RSLT-COMP +,
 		  LOCAL [ CAT [ HEAD +vj & [ AUX -,
 					     EMPTY -],
 				MC na-or-- ],
-			  CONT.HOOK.INDEX #arg2 ] ],
+			  CONT.HOOK.INDEX #arg2 ] ] ].
+
+rslt-compound-phrase := vv-compound-phrase &
+"""
+Resultative V1+V2 with CHAR.LENGTH one on V1 (monosyllabic gate).
+Adjective V2 routes here (RSLT-COMP + from basic-adjective-lex).
+Mono-V1 marked verbal V2 also fires here.
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH one,
+			    CONT.HOOK [ LTOP #ltop,
+					INDEX #arg1 ] ],
+    NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
+			  LOCAL.CONT.HOOK.INDEX #arg2 ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #arg1 ],
 	     RELS <! !>,
              HCONS <! !>,
-	     ICONS <! rslt & [ IARG1 #arg1, 
+	     ICONS <! rslt & [ IARG1 #arg1,
 			       IARG2 #arg2 ] !> ] ].
+
+rslt-marked-compound-phrase := vv-compound-phrase &
+"""
+Resultative V1+V2 for marked verbal V2 (no V1 LENGTH constraint).
+V2 must be verb (HEAD verb) to block adjective V2 leaking past the LENGTH gate.
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+				      INDEX #arg1 ],
+    NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
+			  LOCAL [ CAT.HEAD verb,
+				  CONT.HOOK.INDEX #arg2 ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #arg1 ],
+	     RELS <! !>,
+             HCONS <! !>,
+	     ICONS <! rslt & [ IARG1 #arg1,
+			       IARG2 #arg2 ] !> ] ].
+
+dir-compound-phrase := vv-compound-phrase &
+"""
+Directional V1+V2 (no V1 LENGTH constraint).
+V2 gated by DIR-COMP + (closed set of 19 directional verbs).
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+				      INDEX #arg1 ],
+    NON-HEAD-DTR.SYNSEM [ DIR-COMP +,
+			  LOCAL.CONT.HOOK.INDEX #arg2 ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #arg1 ],
+	     RELS <! !>,
+             HCONS <! !>,
+	     ICONS <! dir & [ IARG1 #arg1,
+			      IARG2 #arg2 ] !> ] ].
 
 rslt-x_12-phrase := rslt-compound-phrase & 
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
