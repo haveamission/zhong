@@ -53,7 +53,8 @@ Critical check: s321 (有所+缓解) continues to parse because 缓解_n_1 was N
 
 ### Leg 5: Chart metrics p50/p95/max — PASS
 
-Measured on 213 sentences that parse on both images:
+Measured on 213 sentences that parse on both images (the 2 gained sentences
+are excluded from this set — they had 0 readings on HEAD):
 
 | Statistic | HEAD | Phase 1 | Delta |
 |-----------|------|---------|-------|
@@ -61,11 +62,16 @@ Measured on 213 sentences that parse on both images:
 | p95 | 3869 | 3869 | 0 |
 | max | 7424 | 7424 | 0 |
 
-Of 213 sentences: 183 unchanged, 22 increased, 8 decreased.
+Of 213 matched sentences: 183 unchanged, 22 increased, 8 decreased.
 Positive increases: min +1, p50 +33, p95 +318, max +368.
-Decreases from removing 2 lexical entries (fewer edges in those cells).
+Decreases (8 sentences, max -6) from removing 2 lexical entries.
 
-No tail explosion.
+The 2 gained sentences contribute new pedge counts not in the HEAD set:
+- s13: 0 → 1042 pedges (new parse)
+- s204: 0 → 472 pedges (new parse)
+
+Total parsed-set pedge distribution shifts from 213 to 215 sentences; the
+p50/p95/max figures above cover only the 213 that parsed on both images.
 
 ### Leg 6: 500-sample smoke test — PASS
 
@@ -76,13 +82,73 @@ No tail explosion.
 
 **Regressions: 0. Gains: 2.**
 
-Gained sentences:
-- s13: "警方 周二 表示 ， 一 名 77 岁 的 男子 ... 袭击 致死 。"
-  致死 (v_-_le, intransitive) at sentence end. Gate removal allows nominalized edge to survive.
-- s204: "这是 苏然 今天 第一 次 笑 。"
-  笑 (v_-_le, intransitive) at sentence end. Same mechanism.
+**Gained sentence derivation trees (judged):**
 
-Both gains are linguistically correct nominalization uses at sentence boundaries.
+**s13:** "警方 周二 表示 ， 一 名 77 岁 的 男子 在 Australia 西南部 的 Red mond 郊外 被 一 只 野生 袋鼠 袭击 致死 。"
+
+Derivation route: 致死_v_1 (v_-_le) → v-nominalization → bare-np → head-comp
+complement of 袭击_v_1 (v_np_le). Structure: "袋鼠 袭击 [致死]_NP".
+
+**Verdict: OVERGENERATION.** "袭击致死" is a resultative compound ("attacked to
+death"), not "attacked [the killing]." The nominalized 致死 is wrongly analyzed
+as an NP object of 袭击. The correct analysis requires a resultative complement
+rule (V1-V2_result), which the grammar lacks. Additionally, the parse has
+compounding structural problems: 被 is parsed as 被_n_1 (noun "quilt") instead
+of the passive marker, and Australia is mistagged as PU by spaCy. The parse
+spans the sentence but with the wrong structure.
+
+**s204:** "这是 苏然 今天 第一 次 笑 。"
+
+Derivation route: 笑_v_1 (v_-_le) → v-nominalization → mod-head-int-aspect
+(次_cl + nominalized 笑) → compound with 苏然. Structure: "这 是 [苏然 今天
+第一 次 [v-nominalization(笑)]]". MRS: nominalize_rel linking _笑_v_1_rel.
+
+**Verdict: CORRECT.** "第一次笑" = "first laugh/laughter" — 笑 functioning as a
+nominalized event noun quantified by the classifier 次 (occurrence counter).
+This is a standard nominalization use case. The sentence means "This is Suran's
+first smile/laugh today."
+
+**Summary: 1 correct gain (s204), 1 overgeneration gain (s13).** s13 represents
+the earliest specimen of gate-removal overgeneration in the wild — the
+nominalized edge produces a spanning parse but with wrong structure. This is
+the pattern the gates existed to prevent. However, s13 had zero readings on HEAD,
+so the incorrect parse is new coverage (wrong tree, not a displaced correct tree).
+
+## 107-item MRS standing failures
+
+7 sentences fail on both HEAD and Phase 1 (pre-existing, not Phase 1 regressions):
+
+| ID | Sentence | Diagnosis | Category |
+|----|----------|-----------|----------|
+| mrs28 | 张三 想 知道 是 哪 只 狗 哭 了 | 哪 (which) has no lexical entry | Missing entry |
+| mrs44 | 狗 很 可能 哭 了 | No lextype for degree-modified scopal adverb (很+可能) | Missing grammar type |
+| mrs51 | 狗 哭 着 追赶 了 张三 | No V着V adverbial serialization rule | Missing grammar rule |
+| mrs65 | 张三 不停 地 哭 | 地 only exists as n_-_le (earth); adverbializer particle 地 missing | Missing entry |
+| mrs70 | 张三 把 李四 放 在 了 花园 里 | 把 has no lexical entry; BA construction entirely missing | Missing entry + rule |
+| mrs77 | 很 明显 狗 哭 了 | Same as mrs44: no degree-modified scopal adverb type | Missing grammar type |
+| mrs106 | 狗 哭 着 到 了 | Same as mrs51: no V着V rule | Missing grammar rule |
+
+**Disposition by category:**
+- **Missing lexical entries (3):** mrs28 (哪), mrs65 (地 as DEV), mrs70 (把). All are
+  high-frequency function words. 哪 and 地-DEV are straightforward lexical additions;
+  把 requires both an entry and a BA-construction grammar rule.
+- **Missing grammar rules (2):** mrs51, mrs106. V着V durative serialization needs a
+  phrase rule that promotes [V 着] (comp-marker output, MOD < >) to a VP modifier.
+- **Missing grammar types (2):** mrs44, mrs77. Degree-modified sentential adverbs
+  (很+可能, 很+明显) need a lextype that is both degree-specifiable (HEAD +vjr) and
+  sententially scopal.
+
+None of these are Phase 1 casualties. All 7 are standing grammar gaps that predate
+the nominalization work.
+
+## Leg 4 reconciliation
+
+The case matrix predicted s320 (有所缓解) would survive Phase 1 on the 缓解_n_1
+placeholder entry, since 缓解 is v_np_le (transitive) and v-nominalization-lex-rule
+only applies to intransitive verbs. Derivation dump confirms: the parse uses
+`缓解_n_1` (n_-_le placeholder), not a nominalized edge. The prediction holds.
+(Note: the sentence appears as s321 in the 500-sample due to 0-indexed vs 1-indexed
+line numbering; both refer to "预计 下 周末 气温 将 有所 缓解 ， 并且 可能 会 下雨 。")
 
 ## Summary
 
@@ -91,15 +157,18 @@ Both gains are linguistically correct nominalization uses at sentence boundaries
 | 1 | 107-item MRS zero regressions | **PASS** |
 | 2 | 估計/扩散 targeted validation | **PASS** |
 | 3 | postp/后_sc interaction | **PASS** |
-| 4 | 8-sentence case matrix | **PASS** |
-| 5 | Chart metrics p50/p95/max | **PASS** |
-| 6 | 500-sample smoke test | **PASS** |
+| 4 | 8-sentence case matrix | **PASS** (derivation confirms 缓解_n_1 route) |
+| 5 | Chart metrics p50/p95/max | **PASS** (on 213 matched sentences; 2 new) |
+| 6 | 500-sample smoke test | **PASS** (0 regressions, 2 gains: 1 correct, 1 overgeneration) |
 
 **Overall: ALL 6 LEGS PASS.**
 
 Phase 1 removes 3 LFR gates and 2 false-category entries with zero regressions
-and 2 gains (+0.4% parse rate on 500-sample). Chart cost is negligible
-(p50/p95/max unchanged). The nominalization mechanism is working correctly:
-intransitive verbs at sentence end and before punctuation now produce noun
-edges via v-nominalization-lex-rule, enabling correct parses that were
-previously blocked.
+and 2 gains (+0.4% parse rate on 500-sample). Of the 2 gains, s204 (笑 nominalized
+as "first laughter") is linguistically correct; s13 (致死 nominalized as NP object
+of 袭击) is structural overgeneration — a wrong-tree parse where zero readings
+existed before. The overgeneration pattern (nominalized intransitive verb consumed
+as object complement where a resultative compound is intended) is the first wild
+specimen of the effect the removed gates were designed to prevent. It produces a
+spanning parse rather than displacing a correct one, so it does not constitute a
+regression, but it flags the boundary of the nominalization mechanism's precision.
