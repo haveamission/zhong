@@ -31,23 +31,33 @@ def split_sentence(segmented_line):
     return [c for c in chunks if c.strip()]
 
 
-def extract_tsdb_field(raw, field, next_field):
-    """Extract a tsdb field value from ACE tsdb-stdout output.
+def extract_all_results(raw):
+    """Extract all (derivation, mrs) pairs from ACE tsdb-stdout output.
 
-    Returns the value portion (e.g. '."(314 subj-head ...)"') without
-    the key prefix or trailing s-expr close-paren.
-    Returns '' if the field is not present.
+    ACE packs results as nested s-exprs inside (:results . ...).
+    Each result block has (:result-id . N) (:derivation ."...") (:mrs ."...") (:flags ...).
+    Returns list of (derivation_str, mrs_str) tuples, empty list if no results.
     """
-    start = raw.find(f'(:{field} .')
-    if start < 0:
-        return ''
-    end = raw.find(f'(:{next_field} ', start)
-    if end < 0:
-        return ''
-    val = raw[start + len(f'(:{field} '):end].strip()
-    if val.endswith(')'):
-        val = val[:-1].rstrip()
-    return val
+    results = []
+    for m in re.finditer(r'\(:result-id \. \d+\)', raw):
+        start = m.start()
+        d_start = raw.find('(:derivation .', start)
+        if d_start < 0 or d_start > start + 50000:
+            continue
+        m_start = raw.find('(:mrs .', d_start)
+        if m_start < 0:
+            continue
+        f_start = raw.find('(:flags ', m_start)
+        if f_start < 0:
+            continue
+        deriv = raw[d_start + len('(:derivation '):m_start].strip()
+        if deriv.endswith(')'):
+            deriv = deriv[:-1].rstrip()
+        mrs = raw[m_start + len('(:mrs '):f_start].strip()
+        if mrs.endswith(')'):
+            mrs = mrs[:-1].rstrip()
+        results.append((deriv, mrs))
+    return results
 
 
 def main():
@@ -55,6 +65,7 @@ def main():
     parser.add_argument('--ace', required=True)
     parser.add_argument('--grammar', required=True)
     parser.add_argument('--no-split', action='store_true', help='Disable punctuation splitting')
+    parser.add_argument('-n', '--max-results', type=int, default=1, help='Max readings per sentence (default 1)')
     args = parser.parse_args()
 
     lines = [l.strip() for l in sys.stdin if l.strip()]
@@ -135,8 +146,9 @@ def main():
     sys.stderr.flush()
 
     yy_input = '\n'.join(yy_lines[i] for i in nonempty_indices) + '\n'
+    ace_cmd = [args.ace, '-g', args.grammar, '-yy', '-n', str(args.max_results), '--tsdb-stdout', '--timeout', '30']
     proc = subprocess.Popen(
-        [args.ace, '-g', args.grammar, '-yy', '-1', '--tsdb-stdout', '--timeout', '30'],
+        ace_cmd,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
     )
     stdout, stderr = proc.communicate(input=yy_input)
@@ -158,16 +170,14 @@ def main():
             chunk_indices = [j for j in range(n_chunks) if chunk_map[j] == sent_idx]
             chunk_readings = []
             chunk_pedges = []
-            chunk_derivations = []
-            chunk_mrs = []
+            chunk_results = []
             for j in chunk_indices:
                 raw = chunk_ace[j]
                 rm = re.search(r'\(:readings \. (\d+)\)', raw)
                 pm = re.search(r'\(:pedges \. (\d+)\)', raw)
                 chunk_readings.append(int(rm.group(1)) if rm else 0)
                 chunk_pedges.append(int(pm.group(1)) if pm else 0)
-                chunk_derivations.append(extract_tsdb_field(raw, 'derivation', 'mrs'))
-                chunk_mrs.append(extract_tsdb_field(raw, 'mrs', 'flags'))
+                chunk_results.append(extract_all_results(raw))
 
             total_readings = min(chunk_readings) if chunk_readings else 0
             total_pedges = sum(chunk_pedges)
@@ -179,8 +189,20 @@ def main():
                    f'(:chunks . {n_ch}) (:chunks-parsed . {n_parsed}) '
                    f'(:p-input . \\"{p_input}\\")')
 
-            derivs = [d for d in chunk_derivations if d]
-            mrss = [m for m in chunk_mrs if m]
+            chunk_deriv_strs = []
+            chunk_mrs_strs = []
+            for results in chunk_results:
+                if results:
+                    derivs_in_chunk = [d for d, m in results if d]
+                    mrs_in_chunk = [m for d, m in results if m]
+                    chunk_deriv_strs.append(' ;;; '.join(derivs_in_chunk) if derivs_in_chunk else '')
+                    chunk_mrs_strs.append(' ;;; '.join(mrs_in_chunk) if mrs_in_chunk else '')
+                else:
+                    chunk_deriv_strs.append('')
+                    chunk_mrs_strs.append('')
+
+            derivs = [d for d in chunk_deriv_strs if d]
+            mrss = [m for m in chunk_mrs_strs if m]
             if derivs:
                 out += ' (:derivation . ' + ' ||| '.join(derivs) + ')'
             if mrss:
