@@ -574,6 +574,7 @@ VAL.SPR is not set to empty < > to allow some verbs to take degree specifiers
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
+             RSLT-COMP -,
 	     LOCAL.CAT.HEAD verb & [ PRED-KEY #pred ],
 	     LKEYS.KEYREL.PRED #pred ] ].
 
@@ -2078,7 +2079,8 @@ and adpositions can be modifiers.
 basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-             ASPECT-MARKING - ] ].
+             ASPECT-MARKING -,
+             RSLT-COMP + ] ].
 
 basic-attr-adj-lex := basic-int-mod-adj-lex & 
   [ SYNSEM [ PUNCTUATED -,
@@ -2200,9 +2202,10 @@ s-comp-adj-lex := basic-pred-adj-lex &
 
 
 ;; ZZF/SSH 2015-03-10: testing reduplicated forms of adjectives
-adj-redup-lex := no-spr-no-spec-lex-item & 
+adj-redup-lex := no-spr-no-spec-lex-item &
  [ SYNSEM [ PAREN -,
             PUNCTUATED -,
+            RSLT-COMP +,
 	    LOCAL [ CAT [ HEAD adj & [ MOD <> ],
                           VAL [ SUBJ < [ LOCAL [ CAT [ HEAD +nv,
 			                               VAL.SPR < > ],
@@ -2858,7 +2861,31 @@ This lexical rule allows this by pumping auxiliaries to no longer need complemen
 
 
 
-        
+
+;;; Lexical rule for resultative complement V2 marking (closed verbal set)
+
+rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ RSLT-COMP +,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR verb-lex &
+        [ SYNSEM [ RSLT-COMP -,
+                   LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
+
 ;;; Lexical rule types for aspect
 
 

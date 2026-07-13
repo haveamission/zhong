@@ -170,7 +170,8 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     SPART spart,
     UTTERED luk,
     CLASSIF bool,       ;;;; TESTING
-    BOUND luk ].
+    BOUND luk,
+    RSLT-COMP luk ].
 
 
 
@@ -2345,8 +2346,7 @@ This top rule lays out some restrictions:
                   LIGHT +,
                   BARE na-or--,
                   ASPECTED na-or--,
-		  LOCAL [ CAT [ HEAD #head & +vj & [ CHAR.LENGTH one,
-						     STATIVE na-or--,
+		  LOCAL [ CAT [ HEAD #head & +vj & [ STATIVE na-or--,
                                                      EXISTV na-or--,
                                                      COP -,
 						     AUX -,
@@ -2365,6 +2365,7 @@ This top rule lays out some restrictions:
 	        [ LIGHT +,
 		  BOUND na-or--,
                   ASPECTED na-or--,
+		  RSLT-COMP +,
 		  LOCAL [ CAT [ HEAD +vj & [ AUX -,
 					     EMPTY -],
 				MC na-or-- ],
