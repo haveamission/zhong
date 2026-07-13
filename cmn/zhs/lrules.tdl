@@ -36,3 +36,42 @@ rslt-comp-开 := rslt-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "开" ].
 rslt-comp-致死 := rslt-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "致死" ].
+
+dir-comp-来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "来" ].
+dir-comp-去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "去" ].
+dir-comp-上 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上" ].
+dir-comp-下 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下" ].
+dir-comp-进 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进" ].
+dir-comp-出 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出" ].
+dir-comp-回 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回" ].
+dir-comp-过 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
+dir-comp-过来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过来" ].
+dir-comp-下来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下来" ].
+dir-comp-回来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回来" ].
+dir-comp-上来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上来" ].
+dir-comp-出来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出来" ].
+dir-comp-进来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进来" ].
+dir-comp-下去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下去" ].
+dir-comp-上去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上去" ].
+dir-comp-出去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出去" ].
+dir-comp-进去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进去" ].
+dir-comp-回去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回去" ].

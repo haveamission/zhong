@@ -2889,6 +2889,30 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    SPART #spart,
                    BOUND #bound ] ] ].
 
+;;; Lexical rule for directional complement V2 marking (closed set of 19)
+
+dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ DIR-COMP +,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR verb-lex &
+        [ SYNSEM [ DIR-COMP -,
+                   LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
+
 ;;; Lexical rule types for aspect
 
 
