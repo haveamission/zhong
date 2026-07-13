@@ -2871,6 +2871,7 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   [ SYNSEM lex-synsem &
            [ RSLT-COMP +,
+             DIR-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,
              INTERJECTED #interj,
@@ -2880,6 +2881,7 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
              BOUND #bound ],
     DTR verb-lex &
         [ SYNSEM [ RSLT-COMP -,
+                   DIR-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
@@ -2895,6 +2897,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   [ SYNSEM lex-synsem &
            [ DIR-COMP +,
+             RSLT-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,
              INTERJECTED #interj,
@@ -2904,6 +2907,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
              BOUND #bound ],
     DTR verb-lex &
         [ SYNSEM [ DIR-COMP -,
+                   RSLT-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
