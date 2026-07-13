@@ -142,13 +142,6 @@ nominalized_v+following_prep_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1>I1" ].
 
-nominalized_v+following_postp_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD postp ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
 nominalized_v+following_marker_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD marker ] >,
     +INPUT < [ NOMINALIZED +,
@@ -163,16 +156,3 @@ nominalized_v+following_conj_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1>I1" ].
 
-nominalized_v+sentence_end_lfr := lexical_filtering_rule &
-  [ +CONTEXT < >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "I1<$" ].
-
-nominalized_v+following_punct_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD punct ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
