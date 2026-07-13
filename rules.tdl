@@ -276,6 +276,33 @@ rslt-12_1-obj := rslt-12_1-obj-phrase.
 rslt-12_1-inv := rslt-12_1-inv-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
 
+;============================================================================
+; RSLT-MARKED CONSTRUCTIONS (no V1 LENGTH constraint)
+;============================================================================
+rslt-marked-1_12 := rslt-marked-1_12-phrase &
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+rslt-marked-12_12 := rslt-marked-12_12-phrase.
+
+rslt-marked-1_1-sbj := rslt-marked-1_1-sbj-phrase.
+rslt-marked-1_1-obj := rslt-marked-1_1-obj-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+rslt-marked-1_1-ns := rslt-marked-1_1-noshare-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
+
+rslt-marked-12_1-sbj := rslt-marked-12_1-sbj-phrase.
+rslt-marked-12_1-obj := rslt-marked-12_1-obj-phrase.
+rslt-marked-12_1-inv := rslt-marked-12_1-inv-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+
+;============================================================================
+; DIRECTIONAL CONSTRUCTIONS (4 subtypes, inv excluded)
+;============================================================================
+dir-12_12 := dir-12_12-phrase.
+dir-12_1-obj := dir-12_1-obj-phrase.
+dir-12_1-sbj := dir-12_1-sbj-phrase.
+dir-1_1-obj := dir-1_1-obj-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+
 ;; li:90 (p. 200)
 ;;张三 带 给 李四 苹果
 rslt-12_123 := rslt-compound-phrase & 
