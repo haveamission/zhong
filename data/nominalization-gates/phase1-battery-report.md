@@ -116,30 +116,55 @@ so the incorrect parse is new coverage (wrong tree, not a displaced correct tree
 
 ## 107-item MRS standing failures
 
-7 sentences fail on both HEAD and Phase 1 (pre-existing, not Phase 1 regressions):
+7 sentences fail on both HEAD and Phase 1 (pre-existing, not Phase 1 regressions).
+
+**CORRECTION:** Initial diagnosis (missing entries for 把, 哪, 地) was wrong.
+All entries exist in lex-base.tdl, which is loaded by the grammar:
+- 把_v_1 := x_ba_le (BA construction marker)
+- 哪_d_q := d_-_wh_le (wh-determiner)
+- 地_r := x_-_suf-adv_le (adverbializer suffix)
+- 着_dur := dur-marker_le (durative aspect marker, in lexicon-core.tdl)
+
+All 7 failures are rule/constraint issues, not lexical gaps.
+
+**Verification:** 把 is functional — "要 把 它 打 下来 呢" parses (1 reading).
+"我们 要 一起 把 它 吃 了 吗" parses (1 reading). s19 in the 500-sample
+contains 把 and parses. The mrs70 failure is specific to 放+在+了+PP-里
+within the BA frame.
 
 | ID | Sentence | Diagnosis | Category |
 |----|----------|-----------|----------|
-| mrs28 | 张三 想 知道 是 哪 只 狗 哭 了 | 哪 (which) has no lexical entry | Missing entry |
-| mrs44 | 狗 很 可能 哭 了 | No lextype for degree-modified scopal adverb (很+可能) | Missing grammar type |
-| mrs51 | 狗 哭 着 追赶 了 张三 | No V着V adverbial serialization rule | Missing grammar rule |
-| mrs65 | 张三 不停 地 哭 | 地 only exists as n_-_le (earth); adverbializer particle 地 missing | Missing entry |
-| mrs70 | 张三 把 李四 放 在 了 花园 里 | 把 has no lexical entry; BA construction entirely missing | Missing entry + rule |
-| mrs77 | 很 明显 狗 哭 了 | Same as mrs44: no degree-modified scopal adverb type | Missing grammar type |
-| mrs106 | 狗 哭 着 到 了 | Same as mrs51: no V着V rule | Missing grammar rule |
+| mrs28 | 张三 想 知道 是 哪 只 狗 哭 了 | Wh-clause embedding: "是 哪 只 狗 哭 了" parses standalone (1 reading) but fails under 想+知道. Embedded wh-question constraint. | Rule constraint |
+| mrs44 | 狗 很 可能 哭 了 | 很+可能: degree adverb can modify adj reading but result can't scope over clause; adverb reading not degree-specifiable | Type mismatch |
+| mrs51 | 狗 哭 着 追赶 了 张三 | V着V: [哭 着] comp-marker output has MOD < >, no rule promotes aspected VP to adverbial modifier | Missing rule |
+| mrs65 | 张三 不停 地 哭 | 地_r (x_-_suf-adv_le) exists but 不停+地 combination fails. 不停_r_1 is adv_-_vp-pre_le; likely can't take 地 suffix | Type mismatch |
+| mrs70 | 张三 把 李四 放 在 了 花园 里 | 把 works in simpler frames; this fails on 放+在+了+花园里 VP construction within BA complement | Rule constraint |
+| mrs77 | 很 明显 狗 哭 了 | Same as mrs44: degree-modified sentential adverb type gap | Type mismatch |
+| mrs106 | 狗 哭 着 到 了 | Same as mrs51: no V着V rule | Missing rule |
 
 **Disposition by category:**
-- **Missing lexical entries (3):** mrs28 (哪), mrs65 (地 as DEV), mrs70 (把). All are
-  high-frequency function words. 哪 and 地-DEV are straightforward lexical additions;
-  把 requires both an entry and a BA-construction grammar rule.
-- **Missing grammar rules (2):** mrs51, mrs106. V着V durative serialization needs a
-  phrase rule that promotes [V 着] (comp-marker output, MOD < >) to a VP modifier.
-- **Missing grammar types (2):** mrs44, mrs77. Degree-modified sentential adverbs
-  (很+可能, 很+明显) need a lextype that is both degree-specifiable (HEAD +vjr) and
-  sententially scopal.
+- **Type mismatches (3):** mrs44, mrs65, mrs77. Degree-modified scopal adverbs need
+  a type that is both degree-specifiable and sententially scopal. 不停+地 needs the
+  adverb to be suffixable.
+- **Missing grammar rule (2):** mrs51, mrs106. V着V durative serialization needs a
+  phrase rule promoting aspected VP to adverbial modifier.
+- **Rule constraints (2):** mrs28, mrs70. Embedded wh-questions and BA+locative-result
+  constructions. Complex interactions between existing rules.
+
+**Corpus frequency count (287 failing sentences in 500-sample):**
+
+| Token | Failing | Parsed | Total | Notes |
+|-------|---------|--------|-------|-------|
+| 着 | 15 (5.2%) | 6 | 21 | Not all V着V; includes 着 as aspect marker in simpler constructions |
+| 可能 | 8 (2.8%) | — | — | Degree-modification issue; 可能 alone may parse in other frames |
+| 地 | 4 (1.4%) | 5 | 9 | 地 works in some contexts; fails in 不停地/好奇地 patterns |
+| 把 | 3 (1.0%) | 1 | 4 | 把 IS functional; failures are VP-complement-specific |
+| 明显 | 1 (0.3%) | — | — | |
+| 哪 | 0 (0.0%) | — | — | No corpus sentences use 哪 |
 
 None of these are Phase 1 casualties. All 7 are standing grammar gaps that predate
-the nominalization work.
+the nominalization work. The constructions are functional in simpler frames;
+failures are in specific structural interactions.
 
 ## Leg 4 reconciliation
 
