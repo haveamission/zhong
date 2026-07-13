@@ -31,6 +31,19 @@ def split_sentence(segmented_line):
     return [c for c in chunks if c.strip()]
 
 
+def extract_tsdb_field(raw, field, next_field):
+    start = raw.find(f'(:{field} .')
+    if start < 0:
+        return ''
+    end = raw.find(f'(:{next_field} ', start)
+    if end < 0:
+        return ''
+    val = raw[start + len(f'(:{field} '):end].strip()
+    if val.endswith(')'):
+        val = val[:-1].rstrip()
+    return val
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--ace', required=True)
@@ -125,26 +138,30 @@ def main():
     if args.no_split:
         sys.stdout.write(stdout)
     else:
-        ace_readings = []
-        ace_pedges = []
+        ace_lines = []
         for line in stdout.strip().split('\n'):
-            rm = re.search(r'\(:readings \. (\d+)\)', line)
-            if rm:
-                pm = re.search(r'\(:pedges \. (\d+)\)', line)
-                ace_readings.append(int(rm.group(1)))
-                ace_pedges.append(int(pm.group(1)) if pm else 0)
+            if re.search(r'\(:readings \. \d+\)', line):
+                ace_lines.append(line.strip())
 
-        chunk_readings_list = [0] * n_chunks
-        chunk_pedges_list = [0] * n_chunks
+        chunk_ace = [''] * n_chunks
         for pos, idx in enumerate(nonempty_indices):
-            if pos < len(ace_readings):
-                chunk_readings_list[idx] = ace_readings[pos]
-                chunk_pedges_list[idx] = ace_pedges[pos]
+            if pos < len(ace_lines):
+                chunk_ace[idx] = ace_lines[pos]
 
         for sent_idx in range(total):
             chunk_indices = [j for j in range(n_chunks) if chunk_map[j] == sent_idx]
-            chunk_readings = [chunk_readings_list[j] for j in chunk_indices]
-            chunk_pedges = [chunk_pedges_list[j] for j in chunk_indices]
+            chunk_readings = []
+            chunk_pedges = []
+            chunk_derivations = []
+            chunk_mrs = []
+            for j in chunk_indices:
+                raw = chunk_ace[j]
+                rm = re.search(r'\(:readings \. (\d+)\)', raw)
+                pm = re.search(r'\(:pedges \. (\d+)\)', raw)
+                chunk_readings.append(int(rm.group(1)) if rm else 0)
+                chunk_pedges.append(int(pm.group(1)) if pm else 0)
+                chunk_derivations.append(extract_tsdb_field(raw, 'derivation', 'mrs'))
+                chunk_mrs.append(extract_tsdb_field(raw, 'mrs', 'flags'))
 
             total_readings = min(chunk_readings) if chunk_readings else 0
             total_pedges = sum(chunk_pedges)
@@ -152,9 +169,18 @@ def main():
             n_parsed = sum(1 for r in chunk_readings if r > 0)
 
             p_input = lines[sent_idx].replace('"', '\\"')
-            print(f'({sent_idx}) (:readings . {total_readings}) (:pedges . {total_pedges}) '
-                  f'(:chunks . {n_ch}) (:chunks-parsed . {n_parsed}) '
-                  f'(:p-input . \\"{p_input}\\")')
+            out = (f'({sent_idx}) (:readings . {total_readings}) (:pedges . {total_pedges}) '
+                   f'(:chunks . {n_ch}) (:chunks-parsed . {n_parsed}) '
+                   f'(:p-input . \\"{p_input}\\")')
+
+            derivs = [d for d in chunk_derivations if d]
+            mrss = [m for m in chunk_mrs if m]
+            if derivs:
+                out += ' (:derivation . ' + ' ||| '.join(derivs) + ')'
+            if mrss:
+                out += ' (:mrs . ' + ' ||| '.join(mrss) + ')'
+
+            print(out)
 
     print(f"Done.", file=sys.stderr)
 
