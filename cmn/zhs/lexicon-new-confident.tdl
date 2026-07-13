@@ -51957,18 +51957,6 @@
 ;;; Dual-category entries: (a) POS-mismatch fixes from causal validation
 ;;; Words that have explicit entries but need additional POS category
 
-估计_n_1 := n_-_le &
-  [ STEM < "估计" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "估", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_估计_n_1_rel",
-    TRAITS native_token_list ].
-
-扩散_n_1 := n_-_le &
-  [ STEM < "扩散" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扩", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_扩散_n_1_rel",
-    TRAITS native_token_list ].
-
 身后_n_1 := n_-_le &
   [ STEM < "身后" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
