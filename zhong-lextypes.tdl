@@ -1172,9 +1172,16 @@ v_weather_type_lex := verb-lex &
 ;;;Adverbs
 
 ;;redefining the types in matrix.tdl. Taken out raise-index-mod-lex-item from basic-adverb-lex and put it in basic-scopal-adverb-lex. 
+;;; Two kinds of adverb head (2026-12-04). A clause closed by 时, 后, 前, 以后 … is headed
+;;; by adv-cl-final; every other adverb and subordinate clause by adv-other. The framing
+;;; prepositions (在 … 后, 当 … 时) select adv-cl-final, so 在 虽然 他 来 and 在 因此 are out.
+;;; Rules that say [HEAD adv] accept both.
+adv-cl-final := adv.
+adv-other := adv.
+
 basic-adv-lex :=  single-rel-lex-item & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
-             LOCAL.CAT.HEAD adv,
+             LOCAL.CAT.HEAD adv-other,
 	     LKEYS.KEYREL event-relation ]].
 
 ;;zzf and fb 2016-11-7  
@@ -1221,7 +1228,7 @@ int-adv-vp-pre := basic-int-adv-lex &
 int-adv-vp-pre-no-rel := intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
              ASPECT-MARKING +,
-             LOCAL [ CAT [ HEAD adv &
+             LOCAL [ CAT [ HEAD adv-other &
 				[ MOD < [ MODIFIED not-aspect-lmod,
 					  LOCAL [ CAT [ HEAD verb & [ MODIFIABLE + ],
 							VAL [ SUBJ < [] >,
@@ -1265,7 +1272,7 @@ We could say SPR < [] >  so there is only 1 thing there.... for now all SPR are 
 int-adv-v-pre :=  intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
              ASPECT-MARKING -,
-             LOCAL [ CAT [ HEAD adv & 
+             LOCAL [ CAT [ HEAD adv-other & 
 				[ MOD < lex-synsem & 
 					[ LOCAL.CONT.HOOK #hook ] > ],
 			   VAL [ COMPS < >,
@@ -1287,7 +1294,7 @@ int-adv-s-pre := intersective-mod-lex & basic-icons-lex-item &
   [ SYNSEM [ L-PERIPH +,
              PUNCTUATED -,
              ASPECT-MARKING -,
-	     LOCAL [ CAT [ HEAD adv &
+	     LOCAL [ CAT [ HEAD adv-other &
 				[ MOD < [ LOCAL [ CAT [ HEAD +vjp,
 							POSTHEAD +,
 							VAL [ SPR olist,
@@ -1563,16 +1570,42 @@ LMC: Changed this to +vj (at least), let's see how bad it gets in ambiguity.
 
 ;;ZZF 6-4-2016 adding in "POSTCOMP -", assuming (conj+comp_v) modifying v
 subord-conj-pre-lex := subord-conj-lex &
-   [ SYNSEM.POSTCOMP - ].
+   [ SYNSEM [ POSTCOMP -,
+	      LOCAL.CAT.HEAD adv-other ] ].
 
 subord-conj-pre-preh-lex := subord-conj-pre-lex &
    [ SYNSEM.LOCAL.CAT.POSTHEAD - ].
 
 ;;for comp_v+conj, e.g. "... 以后"
 subord-conj-post-lex := subord-conj-lex &
-   [ SYNSEM.POSTCOMP + ].
+   [ SYNSEM [ POSTCOMP +,
+	      LOCAL.CAT.HEAD adv-cl-final ] ].
 
 
+
+;;; Framing prepositions of temporal clauses (2026-12-04).
+;;; 在 … 后, 当 … 时, 自从 … 以来: a clause closed by a clause-final temporal word (时, 后,
+;;; 前, 以后, 之前 …) is already a subordinate clause; the preposition in front of it adds
+;;; no meaning of its own. This type takes that subordinate clause as its complement and
+;;; passes its MOD and HOOK up unchanged.
+subord-frame-lex := raise-sem-lex-item & no-icons-lex-item & nonque-item &
+"""
+<ex>在 他 死 后 ，
+<ex>当 他 来 时 ，
+<nex>在 虽然 他 来 ，
+"""
+  [ ARG-ST < #comps >,
+    SYNSEM [ PUNCTUATED -,
+	     PAREN -,
+	     POSTCOMP -,
+	     LOCAL.CAT [ HEAD adv-other & [ MOD #mod ],
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       SPEC < >,
+			       COMPS < #comps & [ OPT -,
+						  LOCAL.CAT [ HEAD adv-cl-final & [ MOD #mod & < [ ] > ],
+							      VAL.COMPS < > ] ] > ] ],
+	     NON-LOCAL.SLASH 0-dlist ] ].
 
 ;;; Auxiliaries
 
@@ -1951,7 +1984,7 @@ Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before
 ;; ZZF 20161116: added SPEC < > as they are not specifiers, SUBJ <[]> for verb.
 a-not-a-adv-lex := raise-index-mod-lex-item & single-rel-lex-item & 
 		   scopal-mod-lex & one-icons-lex-item &
-  [ SYNSEM [ LOCAL [ CAT [ HEAD adv & [ MODIFIABLE -,
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adv-other & [ MODIFIABLE -,
 					MOD < lex-synsem &
 					      [ ASPECTED -,
                                                 OPT -,
@@ -2030,7 +2063,7 @@ ab-not-ab-adv-lex := raise-index-mod-lex-item & single-rel-lex-item &
 					 NON-LOCAL.SLASH 0-dlist,
                                          OPT - ] > ],
 			   POSTHEAD +,
-			   HEAD adv & [ MODIFIABLE -,
+			   HEAD adv-other & [ MODIFIABLE -,
 					MOD < phr-synsem &
 					      [ OPT -,
                                                 LOCAL [ CAT [ MC +,

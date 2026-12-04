@@ -1543,6 +1543,13 @@ conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
 
+conj_-_sub-frame_le := subord-frame-lex
+"""
+The preposition that opens a temporal clause closed by 时, 后, 前, 以后 and the like.
+<ex>在 他 死 后 ，
+<ex>当 他 来 时 ，
+""".
+
 ;============================================================================
 ; DETERMINER TYPES
 ;============================================================================
