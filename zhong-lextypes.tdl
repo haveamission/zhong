@@ -3242,13 +3242,14 @@ vp-aux-ellipsis-lex-rule := aux-lex & constant-lex-rule & c-cont-1 &
 ;; SSH 2015-04-20: [NON-LOCAL.SLASH 0-dlist] on COMPS is deleted for robust parsing. 
 ;; SSH 2015-04-27: +vjrpc => +nvjrpc (because of allowing frag + punctuation: e.g. 张三 。)
 ;; punctuations don't have QUE. "?" will introduce ques directly, so question-phrase is not necessary
+;; 2026-12-04: [PUNCTUATED na-or--] on COMPS removed. comp-marker-phrase states it for the
+;; ordinary case; punct-after-paren-phrase needs the mark to follow a closing quote.
 punctuation := nonque-item &
   [ SYNSEM [ PUNCTUATED +,
 	     LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>,
 				 SPR <>,
-				 COMPS < [ PUNCTUATED na-or--,
-					   LOCAL [ CAT [ MC +,			    
+				 COMPS < [ LOCAL [ CAT [ MC +,			    
 							 HEAD +nvjrpc,
 							 VAL [ SUBJ <>, COMPS <> ] ],
 						   CONT.HOOK.INDEX.SF #sf ] ] > ],
@@ -3257,7 +3258,8 @@ punctuation := nonque-item &
 			    RELS <! !>, HCONS <! !>, ICONS <! !> ] ] ] ].
 
 punctuation-end := punctuation &
-  [ SYNSEM [ L-PERIPH +,
+  [ SYNSEM [ PAREN -,
+	     L-PERIPH +,
 	     R-PERIPH + ] ].
 
 
@@ -3287,7 +3289,8 @@ symbol := single-rel-lex-item & basic-icons-lex-item & nonque-item &
 						     ARG1 #index ] ] ].
 	     
 comma-or-colon := symbol  &
-  [ SYNSEM [ LOCAL [ CAT [ POSTHEAD + ] ] ] ].
+  [ SYNSEM [ PAREN -,
+	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].
   
 paren := symbol & 
   [ SYNSEM.PAREN + ].

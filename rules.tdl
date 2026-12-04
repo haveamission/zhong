@@ -343,6 +343,10 @@ np-time-adp := np-time-adp-phrase.
 
 comp-marker := comp-marker-phrase.
 
+paren-after-punct := paren-after-punct-phrase.
+
+punct-after-paren := punct-after-paren-phrase.
+
 marker-comp := marker-comp-phrase &
   [ NON-HEAD-DTR.SYNSEM [ L-PERIPH na-or--,
 			  R-PERIPH na-or--,

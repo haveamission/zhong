@@ -17,15 +17,29 @@ import sys
 SPLIT_PUNCT = set('。！？；，.!?;')
 
 
+CLOSERS = set('”’」』）)》〉】')
+
+
 def split_sentence(segmented_line):
+    """Split at sentence and clause punctuation. A closing quote or bracket that follows the
+    punctuation stays with the chunk it closes (…… ！ ” 小梅 问道 。 -> […… ！ ”] [小梅 问道 。])."""
     tokens = segmented_line.split()
     chunks = []
     current = []
-    for tok in tokens:
+    quotes = 0
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
         current.append(tok)
+        quotes += tok.count('"')
         if tok in SPLIT_PUNCT:
+            while i + 1 < len(tokens) and (tokens[i + 1] in CLOSERS or (tokens[i + 1] == '"' and quotes % 2 == 1)):
+                i += 1
+                current.append(tokens[i])
+                quotes += tokens[i].count('"')
             chunks.append(' '.join(current))
             current = []
+        i += 1
     if current:
         chunks.append(' '.join(current))
     return [c for c in chunks if c.strip()]

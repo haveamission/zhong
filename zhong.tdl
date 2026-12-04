@@ -2896,21 +2896,20 @@ to discharge optional complements.
 ;     HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
 
 
-basic-comp-marker-phrase := head-valence-phrase &
+base-comp-marker-phrase := head-valence-phrase &
 			    head-compositional &
 			    basic-binary-headed-phrase &
 """
 The comp-marker is technically a HEAD-marker phrase. The head is the marker's COMP.
-
-
 ;;ZZF 2016-12-06 Markers are defined to take COMPS, but the head is still the non-marker node, non-head is the marker
 ; 着了过 aspect markers & sentence final 了 & sentence final question particle 
 
+2026-12-04: split from basic-comp-marker-phrase. This type says nothing about L-PERIPH and
+R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase uses this
+type directly, so that a closing quote resets the periphery of a quoted sentence.
 """
   [ STYLE #style,
-    SYNSEM phr-synsem & [ L-PERIPH #lperiph,
-			  R-PERIPH #rperiph,
-			  PUNCTUATED #punctuated,
+    SYNSEM phr-synsem & [ PUNCTUATED #punctuated,
 			  PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
@@ -2920,9 +2919,7 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
 					    SPEC #spec ],
                                       MC #mc,
 				      POSTHEAD #ph ] ],
-    HEAD-DTR.SYNSEM #synsem & [ L-PERIPH #lperiph,
-				R-PERIPH #rperiph,
-				POSTCOMP na-or--,
+    HEAD-DTR.SYNSEM #synsem & [ POSTCOMP na-or--,
 				INTERJECTED #interjected,
 				LOCAL [ CAT [ VAL [ SUBJ #subj,
 						    COMPS #comps,
@@ -2930,9 +2927,7 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
 						    SPEC #spec ],
 					      POSTHEAD #ph ] ] ],
     NON-HEAD-DTR [ STYLE #style,
-		   SYNSEM [ L-PERIPH #lperiph,
-			    R-PERIPH #rperiph,
-			    PUNCTUATED #punctuated,
+		   SYNSEM [ PUNCTUATED #punctuated,
 			    PAREN #paren,
 			    SPART #spart,
 			    LOCAL.CAT [ HEAD marker-or-punct,
@@ -2942,6 +2937,14 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
              HCONS <! !>,
 	     ICONS <! !> ] ].
 
+basic-comp-marker-phrase := base-comp-marker-phrase &
+  [ SYNSEM [ L-PERIPH #lperiph,
+	     R-PERIPH #rperiph ],
+    HEAD-DTR.SYNSEM [ L-PERIPH #lperiph,
+		      R-PERIPH #rperiph ],
+    NON-HEAD-DTR.SYNSEM [ L-PERIPH #lperiph,
+			  R-PERIPH #rperiph ] ].
+
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
 comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & head-initial & 
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.POSTHEAD na-or-+,
@@ -2949,6 +2952,41 @@ comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & head-init
 
 marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & head-final &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
+
+;;; Stacked marks at the right edge (2026-12-04). comp-marker-phrase takes one mark and
+;;; then stops, because its head daughter must be [PUNCTUATED na-or--]. Chinese writing
+;;; stacks a closing quote or bracket with a full stop, comma, question or exclamation
+;;; mark, in either order: 好 。 ”  and  “ 好 ” 。  The two types below add exactly those
+;;; two orders. PAREN tells the kinds of mark apart: + on quotes and brackets, - on the
+;;; rest (set on the lexical types).
+
+paren-after-punct-phrase := base-comp-marker-phrase & marker-final-phrase & head-initial &
+"""
+A closing quote or bracket after a phrase that already ends in a punctuation mark.
+L-PERIPH and R-PERIPH are not passed up: the full stop inside the quotes ends the quoted
+sentence, not the sentence that contains it, so the quotation can be a complement.
+<ex>他 说 ： “ 好 。 ”
+<ex>“ 好 。 ”
+<ex>我 来 了 ！ ”
+<nex>我 来 了 。 。
+"""
+  [ NON-HEAD-DTR.SYNSEM [ PAREN +,
+			  LOCAL.CAT.POSTHEAD + ],
+    HEAD-DTR.SYNSEM [ PUNCTUATED +,
+		      PAREN - ] ].
+
+punct-after-paren-phrase := basic-comp-marker-phrase & marker-final-phrase & head-initial &
+"""
+A full stop, comma, question or exclamation mark after a phrase that ends in (or opens
+with) a quote or bracket.
+<ex>“ 好 ” 。
+<ex>他 说 “ 我 来 了 ” ，
+<nex>我 来 了 。 。
+"""
+  [ NON-HEAD-DTR.SYNSEM [ PAREN -,
+			  LOCAL.CAT.POSTHEAD + ],
+    HEAD-DTR.SYNSEM [ PUNCTUATED +,
+		      PAREN + ] ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; Rules for questions
