@@ -49489,21 +49489,6 @@
 ; 有_v_1 (v_np_you_le) = existential, blocks degree specifiers
 ; 有_v_2 (v_np_le) = standard transitive, blocks degree specifiers
 
-; 虽然 post-subject: 他 虽然 累 (currently only 虽然 他 累 works)
-; conj_-_sub-post_le type already exists in zhong-letypes.tdl line 1508
-虽然_sc_2 := conj_-_sub-post_le &
-  [ STEM < "虽然" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "虽", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_虽然_coord_rel",
-    TRAITS native_token_list ].
-
-; 但 post-subject: same issue as 虽然
-但_sc_2 := conj_-_sub-post_le &
-  [ STEM < "但" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "但", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_但_coord_rel",
-    TRAITS native_token_list ].
-
 ; 很有N: obligatory degree specifier via SPR-OBLIG + (routes to root-sprobl)
 有_v_3 := v_np-spr-oblig_le &
   [ STEM < "有" >,
@@ -52119,3 +52104,47 @@ rdquot-marker-ascii := rparen &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "”",
     TRAITS native_token_list ].
+
+;;; Connectives after the subject and connectives standing alone (2026-12-04).
+;;; 虽然 and 如果 may follow the subject or topic of their clause (他 的 声音 虽然 微弱 ，;
+;;; 山顶 如果 已经 到达 云朵 之上 ，). The clause-initial use is 虽然_sc / 如果_sc. These
+;;; replace 虽然_sc_2 and 但_sc_2, which were typed as clause-final subordinators (the
+;;; type of 时 and 以后) and so never applied; 但 does not follow its subject.
+虽然_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "虽然" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "虽", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_虽然_a_1_rel",
+    TRAITS native_token_list ].
+
+如果_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "如果" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "如", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_如果_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 因此, 然而, 此外 and 在此之前 also stand before a comma with the clause following
+;;; (因此 ， …), which the comma-splitting pipeline sees as a chunk of their own.
+因此_r_1 := adv_-_scop_le &
+  [ STEM < "因此" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_因此_a_1_rel",
+    TRAITS native_token_list ].
+
+然而_r_1 := adv_-_scop_le &
+  [ STEM < "然而" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_然而_a_1_rel",
+    TRAITS native_token_list ].
+
+此外_r_1 := adv_-_scop_le &
+  [ STEM < "此外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_此外_a_1_rel",
+    TRAITS native_token_list ].
+
+在此之前_r_1 := adv_-_s-pre-rel_le &
+  [ STEM < "在此之前" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_在此之前_a_1_rel",
+    TRAITS native_token_list ].
+
