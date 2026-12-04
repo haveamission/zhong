@@ -52103,3 +52103,19 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拍", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_拍照_v_2_rel",
     TRAITS native_token_list ].
+
+;;; The straight double quote opens and closes quotations ("盐" for “盐”). REPP rewrites
+;;; it to the full-width ＂. 2026-12-04.
+ldquot-marker-ascii := lparen &
+  [ STEM < "＂" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "“",
+    TRAITS native_token_list ].
+
+rdquot-marker-ascii := rparen &
+  [ STEM < "＂" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "”",
+    TRAITS native_token_list ].
