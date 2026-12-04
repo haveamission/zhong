@@ -746,10 +746,26 @@ This includes a list of a few of the common surnames.
 ;============================================================================
 ; CLASSIFIER TYPES
 ;============================================================================
-c_-_le := classifier-lex & nonque-item
+c_-_le := classifier-lex & nonque-item &
 """
-The default CLs are currently able to be pumped into time adverbials if they are 0-nom-phrases.
-Some of them (e.g. 个 should most definitely be able to, but not all should). This would require a bit more in-depth study of classifiers in context. [FIXME] 
+The default classifiers. They may classify any noun, time nouns included (两 个 月), but a
+bare numeral or determiner plus one of these (这 些, 一 份, 两 个) is [SORT nontime-s] and
+cannot be pumped into a time adverbial by np-time-adp. Until 2026-12-04 nothing closed
+this, so every such phrase could be a time adverbial.
+Units of time are c_-_time-unit_le.
+<ex>他 两 个 月 没 来
+<nex>这 本 很 好 (with 这 本 as a time adverbial)
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
+
+c_-_time-unit_le := classifier-lex & nonque-item
+"""
+Classifiers that are units of time (年, 月, 周, 小时, 秒). BARE-SORT is left open: with a noun
+they classify it (三 年 时间, 两 年 中文); bare after a numeral or determiner they can be a time
+adverbial (他 三 年 没 回家, 他 每 年 都 来).
+<ex>他 三 年 没 回家
+<ex>他 每 年 都 来
+<nex>这 本 很 好 (with 这 本 as a time adverbial)
 """.
 
 tm_cl_le := time-classifier-lex & nonque-item

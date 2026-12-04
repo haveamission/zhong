@@ -1799,11 +1799,12 @@ determiner-cls-lex := determiner-lex &
 The SORT of determiner taking classifiers will be SORT of their classifiers.
 This is important for pumping rules making time adjuncts from bare determiner phrases (e.g. 每天 or 每次).
 """
-  [ SYNSEM.LOCAL [ CAT.VAL [ COMPS < [ LOCAL [ CAT.HEAD classifier,
+  [ SYNSEM.LOCAL [ CAT [ HEAD.BARE-SORT #bsort,
+                         VAL [ COMPS < [ LOCAL [ CAT.HEAD classifier & [ BARE-SORT #bsort ],
 					       CONT.HOOK [ INDEX #index & [SORT #sort],
 							   LTOP #ltop ] ],
 				       OPT - ] >,
-			     SPEC < [ LOCAL.CONT.HOOK.LTOP #ltop ] > ],
+			     SPEC < [ LOCAL.CONT.HOOK.LTOP #ltop ] > ] ],
 		   CONT.HOOK [INDEX #index & [SORT #sort] ] ] ].
 
 
@@ -2238,6 +2239,14 @@ e.g.     classifier := head
            CLASSIFIED luk ].
 and then try to find the other features currently breaking the grammar.
 """.
+
+;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
+;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
+;;; 个 classifies time nouns (两 个 月) but 两 个 alone is not a time expression.
+;;; The bare-nominal rules (0-nom-cls, 0-nom-d) identify the nominal's SORT with this value,
+;;; so only time units can be pumped into time adverbials by np-time-adp. Introduced on +jd
+;;; because determiners copy it from the classifier they take.
++jd :+ [ BARE-SORT semsort ].
 ; sortal-cl := classifier.
 ; mensural-cl := classifier.
 

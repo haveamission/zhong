@@ -337,7 +337,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _则_x_rel,
     TRAITS native_token_list ].
 
-刻_cl := c_-_le &
+刻_cl := c_-_time-unit_le &
   [ STEM < "刻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刻", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _刻_x_rel,
@@ -495,7 +495,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _叶_x_rel,
     TRAITS native_token_list ].
 
-号_cl := c_-_le &
+号_cl := c_-_time-unit_le &
   [ STEM < "号" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "号", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _号_x_rel,
@@ -525,7 +525,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _员_x_rel,
     TRAITS native_token_list ].
 
-周_cl := c_-_le &
+周_cl := c_-_time-unit_le &
   [ STEM < "周" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "周", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _周_x_rel,
@@ -711,7 +711,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _字_x_rel,
     TRAITS native_token_list ].
 
-季_cl := c_-_le &
+季_cl := c_-_time-unit_le &
   [ STEM < "季" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "季", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _季_x_rel,
@@ -783,7 +783,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _尊尊_x_rel,
     TRAITS native_token_list ].
 
-小时_cl := c_-_le &
+小时_cl := c_-_time-unit_le &
   [ STEM < "小时" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _小时_x_rel,
@@ -940,13 +940,13 @@
     SYNSEM.LKEYS.KEYREL.PRED _平米_x_rel,
     TRAITS native_token_list ].
 
-年_cl := c_-_le &
+年_cl := c_-_time-unit_le &
   [ STEM < "年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _年_x_rel,
     TRAITS native_token_list ].
 
-年度_cl := c_-_le &
+年度_cl := c_-_time-unit_le &
   [ STEM < "年度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _年度_x_rel,
@@ -1192,7 +1192,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _族_x_rel,
     TRAITS native_token_list ].
 
-日_cl := c_-_le &
+日_cl := c_-_time-unit_le &
   [ STEM < "日" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "日", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _日_x_rel,
@@ -1210,7 +1210,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _昂司_x_rel,
     TRAITS native_token_list ].
 
-星期_cl := c_-_le &
+星期_cl := c_-_time-unit_le &
   [ STEM < "星期" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "星", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _星期_x_rel,
@@ -1228,7 +1228,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _曲曲_x_rel,
     TRAITS native_token_list ].
 
-月_cl := c_-_le &
+月_cl := c_-_time-unit_le &
   [ STEM < "月" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _月_x_rel,
@@ -1820,13 +1820,13 @@
     SYNSEM.LKEYS.KEYREL.PRED _科_x_rel,
     TRAITS native_token_list ].
 
-秒_cl := c_-_le &
+秒_cl := c_-_time-unit_le &
   [ STEM < "秒" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "秒", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _秒_x_rel,
     TRAITS native_token_list ].
 
-秒钟_cl := c_-_le &
+秒钟_cl := c_-_time-unit_le &
   [ STEM < "秒钟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "秒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _秒钟_x_rel,
@@ -2258,7 +2258,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _轴_x_rel,
     TRAITS native_token_list ].
 
-载_cl := c_-_le &
+载_cl := c_-_time-unit_le &
   [ STEM < "载" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "载", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _载_x_rel,
@@ -2276,7 +2276,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _辈_x_rel,
     TRAITS native_token_list ].
 
-辈子_cl := c_-_le &
+辈子_cl := c_-_time-unit_le &
   [ STEM < "辈子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "辈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _辈子_x_rel,
@@ -2414,7 +2414,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _队_x_rel,
     TRAITS native_token_list ].
 
-阵_cl := c_-_le &
+阵_cl := c_-_time-unit_le &
   [ STEM < "阵" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阵", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _阵_x_rel,

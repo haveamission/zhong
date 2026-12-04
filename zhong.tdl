@@ -1997,7 +1997,8 @@ In this case, [COMPS < >] means that this determiner found a classifier being pu
 
 """
   [ SYNSEM.LOCAL [ CONT.HOOK.INDEX.SORT  #sort ],
-    ARGS < [ SYNSEM.LOCAL [ CAT [ VAL [ COMPS < > ] ],
+    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD.BARE-SORT #sort,
+				  VAL [ COMPS < > ] ],
 			    CONT.HOOK.INDEX.SORT #sort ] ] > ].
 
 
@@ -2034,7 +2035,8 @@ Some classifiers (i.e. time classifiers) expect to be able to pumped into time a
 		   CONT.HOOK.INDEX.SORT #sort ],
     ARGS < [ SYNSEM.LOCAL [ COORD na-or--,
                             CAT [ HEAD classifier &
-				       [ MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
+				       [ BARE-SORT #sort,
+					 MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
 								   INDEX #index & [SORT #sort] ] ] > ],
 				  VAL.SPR < > ] ] ] >,
     C-CONT.HOOK [ LTOP #ltop,
@@ -2060,7 +2062,8 @@ The classifier's SPR is unsatisfied (still has one element).
 		   CONT.HOOK.INDEX.SORT #sort ],
     ARGS < [ SYNSEM.LOCAL [ COORD na-or--,
                             CAT [ HEAD classifier &
-				       [ MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
+				       [ BARE-SORT #sort,
+					 MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
 								   INDEX #index & [SORT #sort] ] ] > ],
 				  VAL.SPR < [] > ] ] ] >,
     C-CONT.HOOK [ LTOP #ltop,

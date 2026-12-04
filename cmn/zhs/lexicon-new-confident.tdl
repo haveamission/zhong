@@ -18524,7 +18524,7 @@
     TRAITS native_token_list ].
 
 ; 旬 "decade (of age)" - classifier/measure word, 八旬
-旬_cl := c_-_le &
+旬_cl := c_-_time-unit_le &
   [ STEM < "旬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旬", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_旬_x_rel",
