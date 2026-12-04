@@ -140,6 +140,7 @@ token_class := sort.
 no_class := token_class.
 named_entity := token_class.
 proper_ne := named_entity.
+latin_ne := named_entity.
 file_ne := proper_ne.
 url_ne := proper_ne.
 email_ne := proper_ne.

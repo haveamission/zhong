@@ -240,6 +240,17 @@ generic_meas_noun_ne := proper-name-lex & nonque-item &
 					  +CARG #carg,
 					  +CLASS meas_ne ] > ].
 
+;;; Latin-script words in Chinese text, recognised by form (tmr/ne1.tdl), with or without
+;;; PoS tags.  Analysed as a name (Musk, Facebook, iPhone).  A second, common-noun entry
+;;; (for 一些 wedgefish) was tried and dropped: two readings per word made six-way
+;;; coordinations of names run out of memory.  The token still carries a +PRED for it.
+generic_latin_name_ne := proper-name-lex & nonque-item &
+  [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
+                          CARG #carg ],
+    STEM < "_generic_latin_name_ne_" >,
+    TOKENS.+LIST generic_token_list & < [ +CARG #carg,
+					  +CLASS latin_ne ] > ].
+
 generic_proper_ne := proper-name-lex & nonque-item &
   [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
                           CARG #carg ],

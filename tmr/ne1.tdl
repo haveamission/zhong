@@ -338,6 +338,53 @@ section_number_ne_tmr := ne_tmt &
   +OUTPUT < [ +CLASS proper_ne ] > ].
 
 ;;
+;; a word written in Latin script inside Chinese text (Musk, iPhone, wedgefish): a name,
+;; or a foreign common noun.  form-driven, like the identifiers above, so it needs no PoS
+;; tag.  it activates generic_latin_name_ne and generic_latin_noun_ne.  (2026-12-04)
+;;
+;; steps: (1) drop the PoS-tagged copy; (2) mark each Latin-script word; (3) give it a +PRED
+;; built from its spelling (kept for a future common-noun reading; the name reading uses
+;; +CARG); (4) join adjacent ones into one token (Karoline Leavitt), repeatedly.
+;; with PoS tags in the input, each token arrives twice: a copy carrying the tag (for
+;; tag-activated generic entries) and an untagged copy.  for a Latin-script word the
+;; spelling decides, so the tagged copy is removed; otherwise both copies would become
+;; the same name and double every analysis.
+latin_word_drop_tagged_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’.&-]*$, +POS null_pos ] >,
+  +INPUT < [ +FORM ^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’.&-]*$,
+             +POS.+TAGS < string, ... > ] >,
+  +OUTPUT < >,
+  +POSITION "I1@C1" ].
+
+latin_word_ne_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’.&-]*$ ] >,
+  +OUTPUT < [ +CLASS latin_ne ] > ].
+
+latin_word_pred_tmr := token_mapping_rule &
+[ +INPUT < [ +FORM #form & ^(.+)$,
+             +TRAIT #trait, +CLASS #class & latin_ne,
+             +PRED anti_string, +CARG #carg,
+             +ID #id, +FROM #from, +TO #to,
+             +POS #pos ] >,
+  +OUTPUT < [ +FORM #form,
+              +TRAIT #trait, +CLASS #class,
+              +PRED "_${lc(I1:+FORM:1)}_n_unknown_rel",
+              +CARG #carg,
+              +ID #id, +FROM #from, +TO #to,
+              +POS #pos ] >,
+  +POSITION "O1@I1" ].
+
+latin_word_join_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^(.+)$, +CLASS #class & latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$,
+             +TRAIT #trait, +POS #pos ],
+           [ +FORM ^(.+)$, +CLASS latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1} ${I2:+FORM:1}",
+              +CARG "${I1:+FORM:1} ${I2:+FORM:1}",
+              +PRED "_${I1:+PRED:1}+${I2:+PRED:1}_n_unknown_rel",
+              +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
+
 ;; phone numbers: （ 一四二 ） 二六八九三七五 
 ;;
 phone_number_ne_tmr := ne_tmt &
