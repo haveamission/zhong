@@ -1187,10 +1187,14 @@ basic-adv-lex :=  single-rel-lex-item & basic-icons-lex-item &
 ;;zzf and fb 2016-11-7  
 ;;raise-index-mod-lex-item its HOOK.INDEX is the same as that of the thing it modifies
 ;;removing SPR as scopal adverbs don't seem to take degree specifiers.
+;; 2026-12-04: [SPEC < >]. Only degree adverbs (deg-int-adv-vp-pre) are specifiers. Without
+;; this, any adverb could be the degree specifier of an adjective or of 很:
+;; [[因此 很] 高兴], (spr-head 又 高).
 basic-scopal-adv-lex := basic-adv-lex & scopal-mod-lex & raise-index-mod-lex-item &
   [ SYNSEM [ PAREN -,
 	     LOCAL.CAT.VAL [ SUBJ < >,
-                             SPR < > ] ] ].
+                             SPR < >,
+                             SPEC < > ] ] ].
 ;;                             SPR < [ LOCAL.CAT [ HEAD adv,
 ;;                                                 VAL.SPEC < [ LOCAL.CAT.HEAD adv ] > ] ] ;;> ] ] ].
 
@@ -1211,11 +1215,28 @@ basic-int-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
 
 ;; WWJ 2015-04-07: Added such that modified item has to be [ MODIFIABLE + ]
 
+;; Approximators before a numeral (2026-12-04): 至少 50 人, 大约 三 个, 近 百 年.
+;; They modify the numeral. Until now they reached it only as a "specifier" of the whole
+;; clause, through the open SPEC that the change below closes.
+int-adv-num-pre := basic-int-adv-lex &
+"""
+<ex>至少 50 人 受伤
+<ex>大约 三 个 人 来 了
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
+;; 2026-12-04: MOD verb -> +vj and [SPEC < >]. A VP adverb modifies an adjectival predicate
+;; as a modifier (他 又 高, 他 已经 很 累); it is not that adjective's degree specifier.
 int-adv-vp-pre := basic-int-adv-lex &
-  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ 	LOCAL.CAT [ HEAD verb & [ MODIFIABLE + ],
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ 	LOCAL.CAT [ HEAD +vj & [ MODIFIABLE + ],
 						  VAL [ SUBJ < [] >,
 							COMPS < > ] ] ] >,
 			 VAL [ COMPS < >,
+			       SPEC < >,
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
@@ -1387,8 +1408,9 @@ This correctly predicts that there are some adverbs that can appear
 both before pre-VP or pre-S. E.g. 可能
 <ex> 可能 他 不 会 去 。
 <ex> 他 可能 不 会 去 。
+2026-12-04: MOD verb -> +vj, for adjectival predicates: 他 也许 很 累, 他 因此 很 高兴.
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD verb,
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
                                                 VAL.COMPS < > ] ] >,
                VAL.COMPS < >,
                POSTHEAD - ] ].

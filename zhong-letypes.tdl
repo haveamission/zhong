@@ -875,6 +875,12 @@ Intersective pre-sentential adverb.
 This should be constrained further to match the type name. We should perhaps have a general type of adverbs that can appear both pre-S and pre-VP (with an adequate name).
 """.
 
+adv_-_num-pre_le := int-adv-num-pre & nonque-item
+"""
+An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
+<ex>至少 50 人 受伤
+""".
+
 adv_-_vp-pre_le := int-adv-vp-pre & nonque-item
 """
 Intersective pre-VP adverb.
