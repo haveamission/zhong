@@ -2731,13 +2731,15 @@ linking ARG1 to XARG as well, which can be used in other places to refer to INDE
 This is the parent type of two other types: prep-n-mod-lex  AND  prep-v-mod-lex
 No letypes inherit directly from this.
 
-It basically says I am going to modify something that is of HEAD verb.
+It basically says I am going to modify something that is of HEAD verb or adjective.
 Must have fully satisfied COMPS.
+2026-12-04: HEAD verb -> +vj. A preposition phrase also precedes an adjectival predicate:
+他 比 我 高, 他 对 我 很 好, 他 在 家 很 高兴.
 
 It links the index of its MOD value with its own XARG and of its ARG1. (Is this how modification works ???)
 """
   [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod &
-					    [ CAT [ HEAD verb,
+					    [ CAT [ HEAD +vj,
 						    VAL.COMPS < > ],
 					      CONT.HOOK [ LTOP #ltop,
 							  INDEX #ind ] ] ] >,
