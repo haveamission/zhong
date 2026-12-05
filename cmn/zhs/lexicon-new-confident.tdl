@@ -52205,3 +52205,13 @@ rdquot-marker-ascii := rparen &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_得_p_compl_rel",
     TRAITS native_token_list ].
+
+;;; 着 closing a background action: 他 笑 着 说, 她 哭 着 走 了 (2026-12-04).
+;;; V 着 before another verb phrase gives the manner or accompanying action of that phrase.
+;;; Same type as 时_sc: the verb phrase before 着 is a subordinate clause that modifies
+;;; the verb phrase after it. The two share a subject in meaning; that is not linked.
+着_sc := conj_-_sub-post_le &
+  [ STEM < "着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_着_subord_rel",
+    TRAITS native_token_list ].
