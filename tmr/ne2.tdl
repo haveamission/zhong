@@ -74,6 +74,16 @@ card_ne_6_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[零〇０一壹二贰三叁四五六七八九十百千万亿兆][零〇０一壹二贰三叁四五六七八九十百千万亿兆，]+$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
+;; digits followed by a Chinese magnitude: |1.4亿| |204万| |21.5亿|  (2026-12-04)
+card_ne_8_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^[0-9０-９]+([.．][0-9０-９]+)?[十百千万亿兆]+$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; an approximate magnitude with 数 or 几: |数十亿| |数百| |几十万|  (2026-12-04)
+card_ne_9_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^[数几][十百千万亿兆]+$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
 card_ne_7_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[０-９]+[．\.][０-９]+$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
