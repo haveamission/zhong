@@ -79,6 +79,9 @@ def main():
     parser.add_argument('--ace', required=True)
     parser.add_argument('--grammar', required=True)
     parser.add_argument('--no-split', action='store_true', help='Disable punctuation splitting')
+    parser.add_argument('--no-pos', action='store_true', help='Send YY tokens without POS tags, so POS-activated generic entries never fire')
+    parser.add_argument('--lattice', action='store_true', help='For a token with no lexical entry that divides into lexicon words, send the division instead (all divisions, as a lattice)')
+    parser.add_argument('--pos-cache', help='JSON file caching spaCy POS tags for this input')
     parser.add_argument('-n', '--max-results', type=int, default=1, help='Max readings per sentence (default 1)')
     args = parser.parse_args()
 
@@ -103,22 +106,25 @@ def main():
         print(f"Split {total} sentences into {n_chunks} chunks", file=sys.stderr)
     sys.stderr.flush()
 
-    import spacy
-    nlp = spacy.load("zh_core_web_trf")
-    nlp.max_length = 2_000_000
-
-    print(f"POS tagging {n_chunks} chunks...", file=sys.stderr)
-    sys.stderr.flush()
-    all_pos = []
-    for i, line in enumerate(chunks):
-        doc = nlp(line)
-        all_pos.append([
-            {'text': t.text, 'tag': t.tag_, 'idx_start': t.idx, 'idx_end': t.idx + len(t.text)}
-            for t in doc
-        ])
-        if (i + 1) % 1000 == 0:
-            print(f"  POS tagged {i+1}/{n_chunks}", file=sys.stderr)
-            sys.stderr.flush()
+    import json, os
+    if args.no_pos:
+        all_pos = [[] for _ in chunks]
+    elif args.pos_cache and os.path.exists(args.pos_cache):
+        all_pos = json.load(open(args.pos_cache, encoding='utf-8'))
+        assert len(all_pos) == n_chunks, 'POS cache does not match input'
+    else:
+        import spacy
+        nlp = spacy.load("zh_core_web_trf")
+        nlp.max_length = 2_000_000
+        all_pos = []
+        for i, line in enumerate(chunks):
+            doc = nlp(line)
+            all_pos.append([
+                {'text': t.text, 'tag': t.tag_, 'idx_start': t.idx, 'idx_end': t.idx + len(t.text)}
+                for t in doc
+            ])
+        if args.pos_cache:
+            json.dump(all_pos, open(args.pos_cache, 'w', encoding='utf-8'), ensure_ascii=False)
 
     print(f"Running REPP batch...", file=sys.stderr)
     sys.stderr.flush()
@@ -143,13 +149,17 @@ def main():
     while len(all_repp) < n_chunks:
         all_repp.append([])
 
+    STEMS = load_stems() if args.lattice else None
     print(f"Building YY strings...", file=sys.stderr)
     sys.stderr.flush()
     yy_lines = []
     for i in range(n_chunks):
         if all_repp[i]:
-            tagged = align(all_repp[i], all_pos[i])
-            yy_lines.append(build_yy(tagged))
+            if args.no_pos:
+                toks = [{'text': t, 'cfrom': cf, 'cto': ct, 'tag': None, 'prob': 1.0} for (t, cf, ct) in all_repp[i]]
+            else:
+                toks = align(all_repp[i], all_pos[i])
+            yy_lines.append(build_lattice(toks, STEMS if args.lattice else None))
         elif all_pos[i]:
             yy_lines.append(fallback_yy(all_pos[i]))
         else:
@@ -259,6 +269,61 @@ def fallback_yy(spacy_tokens):
         tagged.append({'text': s['text'], 'tag': s['tag'], 'prob': 1.0, 'cfrom': pos, 'cto': pos + len(s['text'])})
         pos += len(s['text']) + 1
     return build_yy(tagged)
+
+
+
+def load_stems():
+    """Single-token STEM values of every lexicon file in the current grammar directory."""
+    import glob
+    stems = set()
+    for p in glob.glob('lex*.tdl'):
+        for m in re.finditer(r'STEM\s*<\s*"([^"]*)"\s*>', open(p, encoding='utf-8').read()):
+            stems.add(m.group(1))
+    return stems
+
+
+def pieces(text, stems):
+    """All lexicon words that take part in some complete division of text; [] if none or text is known."""
+    n = len(text)
+    if n < 2 or text in stems or '·' in text or not re.search(r'[\u4e00-\u9fff]', text):
+        return []
+    fwd = [True] + [False] * n
+    for i in range(1, n + 1):
+        fwd[i] = any(fwd[j] and text[j:i] in stems for j in range(i))
+    if not fwd[n]:
+        return []
+    bwd = [False] * n + [True]
+    for j in range(n - 1, -1, -1):
+        bwd[j] = any(bwd[i] and text[j:i] in stems for i in range(j + 1, n + 1))
+    return [(j, i) for j in range(n) for i in range(j + 1, n + 1)
+            if fwd[j] and bwd[i] and text[j:i] in stems]
+
+
+def build_lattice(toks, stems):
+    parts = []
+    v = 0
+    tid = 0
+    for t in toks:
+        ps = pieces(t['text'], stems) if stems is not None else []
+        tagf = '' if t['tag'] is None else ', "%s" %.4f' % (t['tag'], t['prob'])
+        if not ps:
+            esc = t['text'].replace('"', '\\"')
+            parts.append('(%d, %d, %d, <%d:%d>, 1, "%s", 0, "null"%s)' % (tid, v, v + 1, t['cfrom'], t['cto'], esc, tagf))
+            tid += 1
+            v += 1
+        else:
+            # one vertex per character boundary that some piece uses
+            cuts = sorted(set([0, len(t['text'])] + [x for p in ps for x in p]))
+            vx = {c: v + k for k, c in enumerate(cuts)}
+            for (j, i) in ps:
+                parts.append('(%d, %d, %d, <%d:%d>, 1, "%s", 0, "null")' % (tid, vx[j], vx[i], t['cfrom'] + j, t['cfrom'] + i, t['text'][j:i]))
+                tid += 1
+            # the segmenter's own token stays as one more path over the same span
+            esc = t['text'].replace('"', '\\"')
+            parts.append('(%d, %d, %d, <%d:%d>, 1, "%s", 0, "null"%s)' % (tid, v, vx[len(t['text'])], t['cfrom'], t['cto'], esc, tagf))
+            tid += 1
+            v = vx[len(t['text'])]
+    return ' '.join(parts)
 
 
 if __name__ == '__main__':
