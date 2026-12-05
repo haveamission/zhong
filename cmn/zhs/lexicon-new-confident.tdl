@@ -52198,3 +52198,10 @@ rdquot-marker-ascii := rparen &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH one ],
     TRAITS native_token_list ].
 
+
+;;; Complement marker 得 (2026-12-04): 他 跑 得 很 快
+得_compl := x_-_compl-de_le &
+  [ STEM < "得" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_得_p_compl_rel",
+    TRAITS native_token_list ].

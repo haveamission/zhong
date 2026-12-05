@@ -1594,6 +1594,13 @@ p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
 
 p_-_v_le := prep-vmod-lex & nonque-item.
+x_-_compl-de_le := de-compl-lex & nonque-item
+"""
+The complement marker 得 after a verb or adjective, introducing a manner, degree or result
+predicate.
+<ex>他 跑 得 很 快
+<ex>他 高兴 得 跳 起来
+""".
 p_-_v-pre_le := prep-vmod-pre-lex & nonque-item.
 
 p_loc_zai_le := basic-loc-lex & nonque-item.

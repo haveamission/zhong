@@ -831,10 +831,14 @@ It is not clear why this was marked as [PUNCTUATED na-or--] and it was blocking 
 (The email address is abc@google.com)
 
 ;; The head of head-comp-phrase can't be: ['comp']
+
+2026-12-04: [MODIFIED notmod-or-lmod] on the head. A complement to the right combines
+before any post-head modifier does: *他 写 得 很 好 字, *他 跑 到 学校 步.
 """
   [ SYNSEM phr-synsem,
     HEAD-DTR.SYNSEM [ LOCAL.CAT.HEAD +nvjrpdmo,
                       ; PUNCTUATED na-or--,
+                      MODIFIED notmod-or-lmod,
                       POSTCOMP na-or-- ],
     NON-HEAD-DTR.SYNSEM [ R-PERIPH na-or--,
 			  INTERJECTED na-or--,

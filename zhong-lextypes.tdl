@@ -2816,6 +2816,41 @@ prep-vmod-lex := adposition-lex &
                 CONT.HOOK.INDEX #ind2],
               NON-LOCAL.SLASH <!!>,
               OPT - ] > ].
+;;; The complement marker 得 (2026-12-04).
+;;; V 得 XP: 他 跑 得 很 快, 他 写 得 很 好, 他 高兴 得 跳 起来. 得 with the predicate that
+;;; follows it is a post-head modifier of the verb or adjective before it; its relation
+;;; links that verb's event (ARG1) to the event or state of the predicate (ARG2).
+;;; 得 attaches to the verb word itself (lex-synsem), before any object, so 说 中文 cannot
+;;; take it (*他 说 中文 得 很 好). The verb keeps its complements: the object is fronted,
+;;; taken by 把 or dropped, or the verb is copied.
+;;; Who the predicate after 得 is about (the event in 跑 得 很 快, the subject in 高兴 得
+;;; 跳 起来) is left open: its subject is not linked.
+de-compl-lex := adposition-lex &
+"""
+<ex>他 跑 得 很 快
+<ex>他 写 得 很 好
+<nex>他 跑 得
+<nex>他 说 中文 得 很 好
+"""
+  [ SYNSEM [ POSTCOMP -,
+	     LOCAL.CAT [ HEAD prep & [ MOD < lex-synsem &
+					     [ LOCAL intersective-mod &
+						     [ CAT.HEAD +vj,
+						       CONT.HOOK.INDEX #ind ] ] > ],
+			 POSTHEAD +,
+			 VAL [ SPR < >,
+			       COMPS < #comps >,
+			       SUBJ < > ] ],
+	     NON-LOCAL.SLASH <!!>,
+	     LKEYS.KEYREL [ ARG1 #ind,
+			    ARG2 #ind2 ] ],
+    ARG-ST < #comps & phr-synsem &
+		      [ LOCAL [ CAT [ HEAD +vj,
+				      VAL.COMPS < > ],
+				CONT.HOOK.INDEX #ind2 ],
+			NON-LOCAL.SLASH <!!>,
+			OPT - ] > ].
+
 ; `from'
 prep-vmod-pre-lex := prep-vmod-lex &
   [ SYNSEM.LOCAL.CAT.POSTHEAD - ].
