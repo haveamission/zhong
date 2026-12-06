@@ -9,6 +9,9 @@ on:
 env:
   GRAMMAR_NAME: zhs
   GRAMMAR_DIR: cmn/zhs
+  # The Rust port of ACE (haveamission/ACE-RS). An .image loads only in the build that compiled
+  # it, so this commit is the same in all four grammar repos and in GrammarEngine's CI.
+  ACE_RS_REF: c16c0fb01c7914d03707147efcc435aa1c0277da
 
 jobs:
   compile-and-test:
@@ -34,12 +37,32 @@ jobs:
           make DELPHIN_CFLAGS= DELPHIN_LIBS= ace
           cp ace /usr/local/bin/
 
+      - name: Check out the Rust ACE port
+        uses: actions/checkout@v4
+        with:
+          repository: haveamission/ACE-RS
+          ref: ${{ env.ACE_RS_REF }}
+          path: ace-rs
+          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+
+      # Nightly Rust, the date pinned by ACE-RS's rust-toolchain.toml.
+      - name: Build the Rust ACE port
+        run: |
+          apt-get install -y curl ca-certificates
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          . "$HOME/.cargo/env"
+          cd ace-rs
+          rustup toolchain install
+          cargo build --release
+          cp target/release/ace /usr/local/bin/ace-rs
+
       - name: Install pyDelphin
         run: pip install pydelphin
 
       - name: Verify tools
         run: |
           ace -V
+          ace-rs -V
           delphin --version
 
       - name: Compile grammar
@@ -54,6 +77,15 @@ jobs:
           fi
           echo "Compiled successfully:"
           ls -lh ${GRAMMAR_NAME}.dat
+
+          echo "Compiling ${GRAMMAR_NAME}.image (Rust port)..."
+          ace-rs -g ace/config.tdl -G ${GRAMMAR_NAME}.image 2>&1 | tee compile-image.log
+          if [ ! -f "${GRAMMAR_NAME}.image" ]; then
+            echo "::error::Compilation failed - no .image file produced"
+            cat compile-image.log
+            exit 1
+          fi
+          ls -lh ${GRAMMAR_NAME}.image
 
       - name: Run regression tests
         working-directory: ${{ env.GRAMMAR_DIR }}
@@ -110,8 +142,10 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.GRAMMAR_NAME }}-dat
-          path: ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.dat
+          name: ${{ env.GRAMMAR_NAME }}-compiled
+          path: |
+            ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.dat
+            ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.image
           retention-days: 7
 
       - name: Upload MaxEnt model
@@ -139,7 +173,7 @@ jobs:
       - name: Download compiled grammar
         uses: actions/download-artifact@v4
         with:
-          name: ${{ env.GRAMMAR_NAME }}-dat
+          name: ${{ env.GRAMMAR_NAME }}-compiled
 
       - name: Download MaxEnt model
         uses: actions/download-artifact@v4
@@ -154,7 +188,7 @@ jobs:
           ENDPOINT: https://nyc3.digitaloceanspaces.com
         run: |
           set -euo pipefail
-          for f in ${{ env.GRAMMAR_NAME }}.dat zhong.mem; do
+          for f in ${{ env.GRAMMAR_NAME }}.dat ${{ env.GRAMMAR_NAME }}.image zhong.mem; do
             test -f "$f" || { echo "::error::$f was not produced"; exit 1; }
             # Keep the previous file as <name>.bak, as the droplet deploy did.
             if aws s3 ls "$DEST/$f" --endpoint-url "$ENDPOINT" >/dev/null; then
