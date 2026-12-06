@@ -45,7 +45,9 @@ jobs:
           path: ace-rs
           token: ${{ secrets.REPO_ACCESS_TOKEN }}
 
-      # Nightly Rust, the date pinned by ACE-RS's rust-toolchain.toml.
+      # Nightly Rust, the date pinned by ACE-RS's rust-toolchain.toml. --target as ACE-RS's own
+      # Linux builds: its .cargo/config.toml gives Linux targets -Z tls-model=local-exec, which
+      # without --target also reaches the procedural macros, and those cannot link with it.
       - name: Build the Rust ACE port
         run: |
           apt-get install -y curl ca-certificates
@@ -53,8 +55,8 @@ jobs:
           . "$HOME/.cargo/env"
           cd ace-rs
           rustup toolchain install
-          cargo build --release
-          cp target/release/ace /usr/local/bin/ace-rs
+          cargo build --release --target x86_64-unknown-linux-gnu --bin ace
+          cp target/x86_64-unknown-linux-gnu/release/ace /usr/local/bin/ace-rs
 
       - name: Install pyDelphin
         run: pip install pydelphin
