@@ -1629,6 +1629,23 @@ subord-frame-lex := raise-sem-lex-item & no-icons-lex-item & nonque-item &
 							      VAL.COMPS < > ] ] > ] ],
 	     NON-LOCAL.SLASH 0-dlist ] ].
 
+;;; The potential infix 得 / 不 of V 得 C and V 不 C (see potential-compl-phrase).
+pot-infix-lex := single-rel-lex-item & basic-icons-lex-item & nonque-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     LOCAL [ CAT [ HEAD pot-marker,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 SPEC < >,
+				 COMPS < > ] ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #ltop,
+						   ARG0 #index ] ] ].
+
 ;;; Auxiliaries
 
 subj-raise-aux := aux-lex & trans-first-arg-raising-lex-item & verb-no-spr-item &
@@ -3000,7 +3017,8 @@ This lexical rule allows this by pumping auxiliaries to no longer need complemen
 rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   [ SYNSEM lex-synsem &
-           [ RSLT-COMP +,
+           [ COMP-MARKED +,
+             RSLT-COMP +,
              DIR-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,
@@ -3035,7 +3053,8 @@ rslt-comp-both-marking-rule := rslt-comp-marking-rule &
 dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   [ SYNSEM lex-synsem &
-           [ DIR-COMP +,
+           [ COMP-MARKED +,
+             DIR-COMP +,
              RSLT-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,

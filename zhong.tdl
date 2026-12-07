@@ -173,7 +173,17 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     BOUND luk,
     RSLT-COMP luk,
     RSLT-TRANS-SBJ luk,
-    DIR-COMP luk ].
+    DIR-COMP luk,
+    COMP-MARKED luk ].
+
+;;; COMP-MARKED (2026-12-04). The lexical rules that mark a verb as the second member of a
+;;; resultative or directional compound (rslt-comp-懂, dir-comp-来 …) set COMP-MARKED +.
+;;; A marked verb is only the non-head of a compound; it never heads a phrase. Without
+;;; this every 来, 去, 到, 完, 见, 走 … had a second, marked edge that could be the main
+;;; verb, doubling the analyses of any clause it was in.
+headed-phrase :+ [ HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
+		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 
 
 
@@ -527,6 +537,7 @@ lex-item :+
 marker-or-punct := head & 
  [ MOD <> ].
 marker := marker-or-punct.
+pot-marker := marker.
 punct := marker-or-punct.
 
 
@@ -1183,7 +1194,8 @@ absent is complete: an adjective or verb without a degree word (聪明 、 勇�
 		     COORD + ],
              NON-LOCAL #nonloc ],
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
-    NONCONJ-DTR.SYNSEM [ LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
+    NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
+			 LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
                                      VAL.SPR olist ],
                          NON-LOCAL #nonloc,
                          PUNCTUATED na-or-- ] ].
@@ -2378,6 +2390,55 @@ Siblings add semantics and V2 gates.
 					     EMPTY -],
 				MC na-or-- ],
 			  CONT.HOOK.INDEX #arg2 ] ] ].
+
+;;; Potential complements (2026-12-04): 听 得 懂, 听 不 懂, 看 得 见, 回 不 来, 吃 得 完.
+;;; 得 or 不 stands between the two verbs of a resultative or directional compound and says
+;;; whether the result can be reached. Here it joins the second verb first, [不 懂], and
+;;; that unit is still a word-level complement verb (lex-synsem, same CAT, same RSLT-COMP
+;;; and DIR-COMP), so the compound rules take it as they take 懂. The marker's relation
+;;; holds of the second verb's event.
+potential-compl-phrase := basic-binary-phrase &
+"""
+Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter may be.
+<ex>我 听 不 懂
+<ex>我 看 得 见
+<nex>我 不 懂 听
+"""
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND #bound,
+	     ASPECTED #aspected,
+	     RSLT-COMP #rc,
+	     DIR-COMP #dc,
+	     RSLT-TRANS-SBJ #rts,
+	     COMP-MARKED +,
+	     LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc ],
+    ARGS < [ SYNSEM [ LOCAL [ CAT.HEAD pot-marker,
+			      CONT.HOOK.LTOP #ltop ],
+		      LKEYS.KEYREL.ARG1 #event ] ],
+	   [ SYNSEM lex-synsem &
+		    [ LIGHT +,
+		      BOUND #bound,
+		      ASPECTED #aspected,
+		      RSLT-COMP #rc,
+		      DIR-COMP #dc,
+		      RSLT-TRANS-SBJ #rts,
+		      COMP-MARKED +,
+		      LOCAL [ CAT #cat & [ HEAD +vj ],
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL #nonloc ] ] >,
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+potential-rslt-phrase := potential-compl-phrase &
+  [ ARGS < [ ], [ SYNSEM.RSLT-COMP + ] > ].
+
+potential-dir-phrase := potential-compl-phrase &
+  [ ARGS < [ ], [ SYNSEM.DIR-COMP + ] > ].
 
 rslt-compound-phrase := vv-compound-phrase &
 """
