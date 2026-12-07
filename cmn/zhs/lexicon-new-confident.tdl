@@ -52253,3 +52253,271 @@ rdquot-marker-ascii := rparen &
     SYNSEM.LKEYS.KEYREL.PRED "_不到_a_num_rel",
     TRAITS native_token_list ].
 
+
+;;; Verbs with a locative 在 phrase after them (2026-12-04): 他 站 在 门口, 他 住 在 北京,
+;;; 事故 发生 在 周一. Posture, residence, appearance and movement-to-rest verbs take the
+;;; place phrase as a complement, like 坐_v_1 and 待_v_1. Each verb below is followed by 在
+;;; in the 9,752-sentence corpus and had no entry that takes the phrase.
+
+发生_v_pploc := v_pp-pre_le &
+  [ STEM < "发生" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发生_v_1_rel",
+    SYNSEM.LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
+    TRAITS native_token_list ].
+
+出现_v_pploc := v_pp-pre_le &
+  [ STEM < "出现" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_出现_v_1_rel",
+    TRAITS native_token_list ].
+
+站_v_pploc := v_pp-pre_le &
+  [ STEM < "站" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "站", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_站_v_1_rel" ],
+    TRAITS native_token_list ].
+
+住_v_pploc := v_pp-pre_le &
+  [ STEM < "住" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "住", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_住_v_1_rel" ],
+    TRAITS native_token_list ].
+
+生活_v_pploc := v_pp-pre_le &
+  [ STEM < "生活" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_生活_v_1_rel" ],
+    TRAITS native_token_list ].
+
+聚集_v_pploc := v_pp-pre_le &
+  [ STEM < "聚集" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "聚", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_聚集_v_1_rel" ],
+    TRAITS native_token_list ].
+
+躲_v_pploc := v_pp-pre_le &
+  [ STEM < "躲" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "躲", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_躲_v_1_rel" ],
+    TRAITS native_token_list ].
+
+集中_v_pploc := v_pp-pre_le &
+  [ STEM < "集中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "集", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_集中_v_1_rel" ],
+    TRAITS native_token_list ].
+
+留_v_pploc := v_pp-pre_le &
+  [ STEM < "留" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "留", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_留_v_1_rel" ],
+    TRAITS native_token_list ].
+
+躺_v_pploc := v_pp-pre_le &
+  [ STEM < "躺" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "躺", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_躺_v_1_rel" ],
+    TRAITS native_token_list ].
+
+停_v_pploc := v_pp-pre_le &
+  [ STEM < "停" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停_v_1_rel",
+    TRAITS native_token_list ].
+
+降落_v_pploc := v_pp-pre_le &
+  [ STEM < "降落" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_降落_v_1_rel" ],
+    TRAITS native_token_list ].
+
+停留_v_pploc := v_pp-pre_le &
+  [ STEM < "停留" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
+             LKEYS.KEYREL.PRED "_停留_v_1_rel" ],
+    TRAITS native_token_list ].
+
+出生_v_pploc := v_pp-pre_le &
+  [ STEM < "出生" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_出生_v_1_rel" ],
+    TRAITS native_token_list ].
+
+回荡_v_pploc := v_pp-pre_le &
+  [ STEM < "回荡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_回荡_v_1_rel" ],
+    TRAITS native_token_list ].
+
+悬_v_pploc := v_pp-pre_le &
+  [ STEM < "悬" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "悬", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_悬_v_1_rel" ],
+    TRAITS native_token_list ].
+
+居住_v_pploc := v_pp-pre_le &
+  [ STEM < "居住" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "居", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_居住_v_1_rel" ],
+    TRAITS native_token_list ].
+
+睡_v_pploc := v_pp-pre_le &
+  [ STEM < "睡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "睡", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_睡_v_1_rel" ],
+    TRAITS native_token_list ].
+
+滞留_v_pploc := v_pp-pre_le &
+  [ STEM < "滞留" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "滞", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_滞留_v_1_rel" ],
+    TRAITS native_token_list ].
+
+掉_v_pploc := v_pp-pre_le &
+  [ STEM < "掉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "掉", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_掉_v_1_rel" ],
+    TRAITS native_token_list ].
+
+倒_v_pploc := v_pp-pre_le &
+  [ STEM < "倒" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "倒", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_倒_v_1_rel" ],
+    TRAITS native_token_list ].
+
+排_v_pploc := v_pp-pre_le &
+  [ STEM < "排" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_排_v_1_rel" ],
+    TRAITS native_token_list ].
+
+消失_v_pploc := v_pp-pre_le &
+  [ STEM < "消失" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "消", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_消失_v_1_rel" ],
+    TRAITS native_token_list ].
+
+站立_v_pploc := v_pp-pre_le &
+  [ STEM < "站立" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "站", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_站立_v_1_rel" ],
+    TRAITS native_token_list ].
+
+弥漫_v_pploc := v_pp-pre_le &
+  [ STEM < "弥漫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "弥", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_弥漫_v_1_rel" ],
+    TRAITS native_token_list ].
+
+奔跑_v_pploc := v_pp-pre_le &
+  [ STEM < "奔跑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "奔", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_奔跑_v_1_rel" ],
+    TRAITS native_token_list ].
+
+穿行_v_pploc := v_pp-pre_le &
+  [ STEM < "穿行" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "穿", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_穿行_v_1_rel" ],
+    TRAITS native_token_list ].
+
+围坐_v_pploc := v_pp-pre_le &
+  [ STEM < "围坐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "围", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_围坐_v_1_rel" ],
+    TRAITS native_token_list ].
+
+行驶_v_pploc := v_pp-pre_le &
+  [ STEM < "行驶" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "行", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_行驶_v_1_rel" ],
+    TRAITS native_token_list ].
+
+靠_v_pploc := v_pp-pre_le &
+  [ STEM < "靠" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "靠", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_靠_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; Placement verbs: object plus a locative phrase, like 放_v_1 (把 书 放 在 桌子 上,
+;;; 他 被 困 在 电梯 里).
+
+藏_v_nploc := v_np-pp_le &
+  [ STEM < "藏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "藏", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_藏_v_1_rel" ],
+    TRAITS native_token_list ].
+
+困_v_nploc := v_np-pp_le &
+  [ STEM < "困" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "困", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_困_v_1_rel" ],
+    TRAITS native_token_list ].
+
+隐藏_v_nploc := v_np-pp_le &
+  [ STEM < "隐藏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "隐", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_隐藏_v_1_rel" ],
+    TRAITS native_token_list ].
+
+关_v_nploc := v_np-pp_le &
+  [ STEM < "关" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_关_v_1_rel" ],
+    TRAITS native_token_list ].
+
+埋_v_nploc := v_np-pp_le &
+  [ STEM < "埋" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "埋", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_埋_v_1_rel" ],
+    TRAITS native_token_list ].
+
+绑_v_nploc := v_np-pp_le &
+  [ STEM < "绑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绑", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_绑_v_1_rel" ],
+    TRAITS native_token_list ].
+
+关押_v_nploc := v_np-pp_le &
+  [ STEM < "关押" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_关押_v_1_rel" ],
+    TRAITS native_token_list ].
+
+安置_v_nploc := v_np-pp_le &
+  [ STEM < "安置" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_安置_v_1_rel" ], 
+    TRAITS native_token_list ].
+
+放置_v_nploc := v_np-pp_le &
+  [ STEM < "放置" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_放置_v_1_rel" ],
+    TRAITS native_token_list ].
+
+安放_v_nploc := v_np-pp_le &
+  [ STEM < "安放" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_安放_v_1_rel" ],
+    TRAITS native_token_list ].
+
+锁_v_nploc := v_np-pp_le &
+  [ STEM < "锁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "锁", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_锁_v_1_rel" ],
+    TRAITS native_token_list ].
+
+钉_v_nploc := v_np-pp_le &
+  [ STEM < "钉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "钉", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_钉_v_1_rel" ],
+    TRAITS native_token_list ].
+
+挂_v_nploc := v_np-pp_le &
+  [ STEM < "挂" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挂", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_挂_v_1_rel" ],
+    TRAITS native_token_list ].
