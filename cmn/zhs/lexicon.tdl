@@ -3552,7 +3552,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_专卖_v_1_rel" ],
     TRAITS native_token_list ].
 
-专卖店_n_1 := n_-_l_pn_le &
+专卖店_n_1 := n_-_le &
   [ STEM < "专卖店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "专", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "专卖店",
@@ -3606,7 +3606,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_专机_n_1_rel",
     TRAITS native_token_list ].
 
-专柜_n_1 := n_-_l_pn_le &
+专柜_n_1 := n_-_le &
   [ STEM < "专柜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "专", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "专柜",
@@ -3636,7 +3636,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_专用_v_1_rel",
     TRAITS native_token_list ].
 
-专科_n_1 := n_-_l_pn_le &
+专科_n_1 := n_-_le &
   [ STEM < "专科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "专", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "专科",
@@ -3720,7 +3720,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_世居_v_1_rel" ],
     TRAITS native_token_list ].
 
-世界_n_1 := n_-_l_pn_le &
+世界_n_1 := n_-_le &
   [ STEM < "世界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "世界",
@@ -3804,7 +3804,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_业务_n_1_rel",
     TRAITS native_token_list ].
 
-业界_n_1 := n_-_l_pn_le &
+业界_n_1 := n_-_le &
   [ STEM < "业界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "业", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "业界",
@@ -4613,13 +4613,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_中式_a_1_rel",
     TRAITS native_token_list ].
 
-中心_n_1 := n_-_l_pn_le &
+中心_n_1 := n_-_le &
   [ STEM < "中心" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "中心",
     TRAITS native_token_list ].
 
-中心区_n_1 := n_-_l_pn_le &
+中心区_n_1 := n_-_le &
   [ STEM < "中心区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "中心区",
@@ -5834,13 +5834,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_习惯性_n_1_rel",
     TRAITS native_token_list ].
 
-乡_n_1 := n_-_l_pn_le &
+乡_n_1 := n_-_le &
   [ STEM < "乡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乡", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "乡",
     TRAITS native_token_list ].
 
-乡下_n_1 := n_-_l_pn_le &
+乡下_n_1 := n_-_le &
   [ STEM < "乡下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乡", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "乡下",
@@ -5858,7 +5858,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_乡代表_n_1_rel",
     TRAITS native_token_list ].
 
-乡公所_n_1 := n_-_l_pn_le &
+乡公所_n_1 := n_-_le &
   [ STEM < "乡公所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乡", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "乡公所",
@@ -5870,7 +5870,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_乡土_n_1_rel",
     TRAITS native_token_list ].
 
-乡村_n_1 := n_-_l_pn_le &
+乡村_n_1 := n_-_le &
   [ STEM < "乡村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乡", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "乡村",
@@ -5894,7 +5894,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_乡民_n_1_rel",
     TRAITS native_token_list ].
 
-乡镇_n_1 := n_-_l_pn_le &
+乡镇_n_1 := n_-_le &
   [ STEM < "乡镇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乡", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "乡镇",
@@ -5930,7 +5930,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_书商_n_1_rel",
     TRAITS native_token_list ].
 
-书局_n_1 := n_-_l_pn_le &
+书局_n_1 := n_-_le &
   [ STEM < "书局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "书", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "书局",
@@ -5942,7 +5942,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_书展_n_1_rel",
     TRAITS native_token_list ].
 
-书房_n_1 := n_-_l_pn_le &
+书房_n_1 := n_-_le &
   [ STEM < "书房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "书", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "书房",
@@ -6296,7 +6296,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_事务_n_1_rel",
     TRAITS native_token_list ].
 
-事务所_n_1 := n_-_l_pn_le &
+事务所_n_1 := n_-_le &
   [ STEM < "事务所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "事", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "事务所",
@@ -6482,7 +6482,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_二棒_n_1_rel",
     TRAITS native_token_list ].
 
-二楼_n_1 := n_-_l_pn_le &
+二楼_n_1 := n_-_le &
   [ STEM < "二楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "二", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "二楼",
@@ -7494,13 +7494,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_人_n_1_rel",
     TRAITS native_token_list ].
 
-人世_n_1 := n_-_l_pn_le &
+人世_n_1 := n_-_le &
   [ STEM < "人世" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "人世",
     TRAITS native_token_list ].
 
-人世间_n_1 := n_-_l_pn_le &
+人世间_n_1 := n_-_le &
   [ STEM < "人世间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "人世间",
@@ -7741,7 +7741,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_人群_n_1_rel",
     TRAITS native_token_list ].
 
-人行道_n_1 := n_-_l_pn_le &
+人行道_n_1 := n_-_le &
   [ STEM < "人行道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "人行道",
@@ -8084,7 +8084,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_仓库_n_1_rel",
     TRAITS native_token_list ].
 
-仓库_n_2 := n_-_l_pn_le &
+仓库_n_2 := n_-_le &
   [ STEM < "仓库" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仓", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "仓库",
@@ -8163,7 +8163,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_付费_v_1_rel" ],
     TRAITS native_token_list ].
 
-仙境_n_1 := n_-_l_pn_le &
+仙境_n_1 := n_-_le &
   [ STEM < "仙境" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "仙境",
@@ -8555,7 +8555,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_企业主_n_1_rel",
     TRAITS native_token_list ].
 
-企业界_n_1 := n_-_l_pn_le &
+企业界_n_1 := n_-_le &
   [ STEM < "企业界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "企", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "企业界",
@@ -8676,7 +8676,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_休息_v_1_rel" ],
     TRAITS native_token_list ].
 
-休息室_n_1 := n_-_l_pn_le &
+休息室_n_1 := n_-_le &
   [ STEM < "休息室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "休", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "休息室",
@@ -8976,7 +8976,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_会面_v_1_rel" ],
     TRAITS native_token_list ].
 
-会馆_n_1 := n_-_l_pn_le &
+会馆_n_1 := n_-_le &
   [ STEM < "会馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "会", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "会馆",
@@ -9584,7 +9584,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_低调_a_1_rel",
     TRAITS native_token_list ].
 
-低谷_n_1 := n_-_l_pn_le &
+低谷_n_1 := n_-_le &
   [ STEM < "低谷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "低", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "低谷",
@@ -9758,13 +9758,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_体育版_n_1_rel",
     TRAITS native_token_list ].
 
-体育系_n_1 := n_-_l_pn_le &
+体育系_n_1 := n_-_le &
   [ STEM < "体育系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "体", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "体育系",
     TRAITS native_token_list ].
 
-体育馆_n_1 := n_-_l_pn_le &
+体育馆_n_1 := n_-_le &
   [ STEM < "体育馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "体", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "体育馆",
@@ -9837,7 +9837,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_佔领_v_1_rel",
     TRAITS native_token_list ].
 
-佔领区_n_1 := n_-_l_pn_le &
+佔领区_n_1 := n_-_le &
   [ STEM < "佔领区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "佔", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "佔领区",
@@ -9975,7 +9975,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "佛教",
     TRAITS native_token_list ].
 
-佛教界_n_1 := n_-_l_pn_le &
+佛教界_n_1 := n_-_le &
   [ STEM < "佛教界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "佛", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "佛教界",
@@ -10619,7 +10619,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_促进_v_1_rel",
     TRAITS native_token_list ].
 
-促进会_n_1 := n_-_l_pn_le &
+促进会_n_1 := n_-_le &
   [ STEM < "促进会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "促", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "促进会",
@@ -10740,7 +10740,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_保全业_n_1_rel",
     TRAITS native_token_list ].
 
-保养场_n_1 := n_-_l_pn_le &
+保养场_n_1 := n_-_le &
   [ STEM < "保养场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "保养场",
@@ -10812,13 +10812,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_保护_v_1_rel" ],
     TRAITS native_token_list ].
 
-保护区_n_1 := n_-_l_pn_le &
+保护区_n_1 := n_-_le &
   [ STEM < "保护区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "保护区",
     TRAITS native_token_list ].
 
-保护地_n_1 := n_-_l_pn_le &
+保护地_n_1 := n_-_le &
   [ STEM < "保护地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "保护地",
@@ -11154,7 +11154,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_俯冲_v_1_rel" ],
     TRAITS native_token_list ].
 
-俱乐部_n_1 := n_-_l_pn_le &
+俱乐部_n_1 := n_-_le &
   [ STEM < "俱乐部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "俱", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "俱乐部",
@@ -11666,7 +11666,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_停下来_v_1_rel",
     TRAITS native_token_list ].
 
-停机坪_n_1 := n_-_l_pn_le &
+停机坪_n_1 := n_-_le &
   [ STEM < "停机坪" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "停机坪",
@@ -11686,7 +11686,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-停车场_n_1 := n_-_l_pn_le &
+停车场_n_1 := n_-_le &
   [ STEM < "停车场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "停车场",
@@ -12423,7 +12423,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_入浴_v_1_rel" ],
     TRAITS native_token_list ].
 
-入海口_n_1 := n_-_l_pn_le &
+入海口_n_1 := n_-_le &
   [ STEM < "入海口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "入", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "入海口",
@@ -12774,7 +12774,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_公众_a_1_rel",
     TRAITS native_token_list ].
 
-公会_n_1 := n_-_l_pn_le &
+公会_n_1 := n_-_le &
   [ STEM < "公会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "公会",
@@ -12823,13 +12823,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_公告_n_1_rel",
     TRAITS native_token_list ].
 
-公园_n_1 := n_-_l_pn_le &
+公园_n_1 := n_-_le &
   [ STEM < "公园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "公园",
     TRAITS native_token_list ].
 
-公墓_n_1 := n_-_l_pn_le &
+公墓_n_1 := n_-_le &
   [ STEM < "公墓" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "公墓",
@@ -12847,7 +12847,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_公安_n_1_rel",
     TRAITS native_token_list ].
 
-公安局_n_1 := n_-_l_pn_le &
+公安局_n_1 := n_-_le &
   [ STEM < "公安局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "公安局",
@@ -13669,7 +13669,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_养活_v_1_rel" ], 
     TRAITS native_token_list ].
 
-养猪场_n_1 := n_-_l_pn_le &
+养猪场_n_1 := n_-_le &
   [ STEM < "养猪场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "养", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "养猪场",
@@ -13780,7 +13780,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_内涵_n_1_rel",
     TRAITS native_token_list ].
 
-内科_n_1 := n_-_l_pn_le &
+内科_n_1 := n_-_le &
   [ STEM < "内科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "内", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "内科",
@@ -14028,7 +14028,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_军事_n_1_rel",
     TRAITS native_token_list ].
 
-军事区_n_1 := n_-_l_pn_le &
+军事区_n_1 := n_-_le &
   [ STEM < "军事区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "军", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "军事区",
@@ -14082,7 +14082,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_军方_n_1_rel",
     TRAITS native_token_list ].
 
-军校_n_1 := n_-_l_pn_le &
+军校_n_1 := n_-_le &
   [ STEM < "军校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "军", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "军校",
@@ -14184,7 +14184,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_农地_n_1_rel",
     TRAITS native_token_list ].
 
-农场_n_1 := n_-_l_pn_le &
+农场_n_1 := n_-_le &
   [ STEM < "农场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "农", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "农场",
@@ -14208,13 +14208,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "农委会",
     TRAITS native_token_list ].
 
-农家_n_1 := n_-_l_pn_le &
+农家_n_1 := n_-_le &
   [ STEM < "农家" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "农", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "农家",
     TRAITS native_token_list ].
 
-农庄_n_1 := n_-_l_pn_le &
+农庄_n_1 := n_-_le &
   [ STEM < "农庄" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "农", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "农庄",
@@ -14232,7 +14232,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_农曆_n_1_rel",
     TRAITS native_token_list ].
 
-农村_n_1 := n_-_l_pn_le &
+农村_n_1 := n_-_le &
   [ STEM < "农村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "农", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "农村",
@@ -14980,7 +14980,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-出口_n_1 := n_-_l_pn_le &
+出口_n_1 := n_-_le &
   [ STEM < "出口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "出口",
@@ -15080,7 +15080,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_出海_v_1_rel" ],
     TRAITS native_token_list ].
 
-出海口_n_1 := n_-_l_pn_le &
+出海口_n_1 := n_-_le &
   [ STEM < "出海口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "出海口",
@@ -15100,7 +15100,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_出版商_n_1_rel",
     TRAITS native_token_list ].
 
-出版社_n_1 := n_-_l_pn_le &
+出版社_n_1 := n_-_le &
   [ STEM < "出版社" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "出版社",
@@ -15137,7 +15137,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_出租业_n_1_rel",
     TRAITS native_token_list ].
 
-出租店_n_1 := n_-_l_pn_le &
+出租店_n_1 := n_-_le &
   [ STEM < "出租店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "出租店",
@@ -15348,7 +15348,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分享_v_1_rel",
     TRAITS native_token_list ].
 
-分会_n_1 := n_-_l_pn_le &
+分会_n_1 := n_-_le &
   [ STEM < "分会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "分会",
@@ -15412,7 +15412,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_分家_v_1_rel" ],
     TRAITS native_token_list ].
 
-分局_n_1 := n_-_l_pn_le &
+分局_n_1 := n_-_le &
   [ STEM < "分局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "分局",
@@ -15436,7 +15436,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分布_a_1_rel",
     TRAITS native_token_list ].
 
-分店_n_1 := n_-_l_pn_le &
+分店_n_1 := n_-_le &
   [ STEM < "分店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "分店",
@@ -15508,7 +15508,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分枝_n_1_rel",
     TRAITS native_token_list ].
 
-分校_n_1 := n_-_l_pn_le &
+分校_n_1 := n_-_le &
   [ STEM < "分校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "分校",
@@ -15551,7 +15551,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分界点_n_1_rel",
     TRAITS native_token_list ].
 
-分界线_n_1 := n_-_l_pn_le &
+分界线_n_1 := n_-_le &
   [ STEM < "分界线" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "分界线",
@@ -15581,7 +15581,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_分类_v_1_rel" ],
     TRAITS native_token_list ].
 
-分行_n_1 := n_-_l_pn_le &
+分行_n_1 := n_-_le &
   [ STEM < "分行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "分行",
@@ -16205,7 +16205,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.ALTKEYREL.PRED "_别的_n_rel",
     TRAITS native_token_list ].
 
-别馆_n_1 := n_-_l_pn_le &
+别馆_n_1 := n_-_le &
   [ STEM < "别馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "别", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "别馆",
@@ -16608,7 +16608,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_前立委_n_1_rel",
     TRAITS native_token_list ].
 
-前线_n_1 := n_-_l_pn_le &
+前线_n_1 := n_-_le &
   [ STEM < "前线" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "前线",
@@ -16683,7 +16683,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_剥削_v_1_rel" ],
     TRAITS native_token_list ].
 
-剧场_n_1 := n_-_l_pn_le &
+剧场_n_1 := n_-_le &
   [ STEM < "剧场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "剧", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "剧场",
@@ -16707,7 +16707,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_剧目_n_1_rel",
     TRAITS native_token_list ].
 
-剧院_n_1 := n_-_l_pn_le &
+剧院_n_1 := n_-_le &
   [ STEM < "剧院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "剧", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "剧院",
@@ -17010,7 +17010,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_办事_v_1_rel" ],
     TRAITS native_token_list ].
 
-办事处_n_1 := n_-_l_pn_le &
+办事处_n_1 := n_-_le &
   [ STEM < "办事处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "办", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "办事处",
@@ -17178,7 +17178,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_加油机_n_1_rel",
     TRAITS native_token_list ].
 
-加油站_n_1 := n_-_l_pn_le &
+加油站_n_1 := n_-_le &
   [ STEM < "加油站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "加", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "加油站",
@@ -17322,7 +17322,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_动物_n_1_rel",
     TRAITS native_token_list ].
 
-动物园_n_1 := n_-_l_pn_le &
+动物园_n_1 := n_-_le &
   [ STEM < "动物园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "动物园",
@@ -17965,13 +17965,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_匣_n_1_rel",
     TRAITS native_token_list ].
 
-区_n_1 := n_-_l_pn_le &
+区_n_1 := n_-_le &
   [ STEM < "区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "区", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "区",
     TRAITS native_token_list ].
 
-区位_n_1 := n_-_l_pn_le &
+区位_n_1 := n_-_le &
   [ STEM < "区位" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "区", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "区位",
@@ -18003,7 +18003,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_区域_n_1_rel",
     TRAITS native_token_list ].
 
-区域_n_2 := n_-_l_pn_le &
+区域_n_2 := n_-_le &
   [ STEM < "区域" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "区", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "区域",
@@ -18027,19 +18027,19 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_医学_n_1_rel",
     TRAITS native_token_list ].
 
-医学会_n_1 := n_-_l_pn_le &
+医学会_n_1 := n_-_le &
   [ STEM < "医学会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "医", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "医学会",
     TRAITS native_token_list ].
 
-医学界_n_1 := n_-_l_pn_le &
+医学界_n_1 := n_-_le &
   [ STEM < "医学界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "医", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "医学界",
     TRAITS native_token_list ].
 
-医学院_n_1 := n_-_l_pn_le &
+医学院_n_1 := n_-_le &
   [ STEM < "医学院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "医", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "医学院",
@@ -18075,7 +18075,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_医生_n_1_rel",
     TRAITS native_token_list ].
 
-医界_n_1 := n_-_l_pn_le &
+医界_n_1 := n_-_le &
   [ STEM < "医界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "医", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "医界",
@@ -18285,7 +18285,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_十字架_n_1_rel",
     TRAITS native_token_list ].
 
-十字路口_n_1 := n_-_l_pn_le &
+十字路口_n_1 := n_-_le &
   [ STEM < "十字路口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "十", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "十字路口",
@@ -18633,7 +18633,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_协会_n_1_rel",
     TRAITS native_token_list ].
 
-协会_n_2 := n_-_l_pn_le &
+协会_n_2 := n_-_le &
   [ STEM < "协会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "协", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "协会",
@@ -19055,13 +19055,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "博浪沙",
     TRAITS native_token_list ].
 
-博物院_n_1 := n_-_l_pn_le &
+博物院_n_1 := n_-_le &
   [ STEM < "博物院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "博", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "博物院",
     TRAITS native_token_list ].
 
-博物馆_n_1 := n_-_l_pn_le &
+博物馆_n_1 := n_-_le &
   [ STEM < "博物馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "博", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "博物馆",
@@ -19176,7 +19176,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_卧_v_1_rel" ],
     TRAITS native_token_list ].
 
-卧室_n_1 := n_-_l_pn_le &
+卧室_n_1 := n_-_le &
   [ STEM < "卧室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卧", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "卧室",
@@ -19206,7 +19206,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_卫浴_n_1_rel",
     TRAITS native_token_list ].
 
-卫浴室_n_1 := n_-_l_pn_le &
+卫浴室_n_1 := n_-_le &
   [ STEM < "卫浴室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卫", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "卫浴室",
@@ -19242,7 +19242,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_印刷_v_1_rel" ],
     TRAITS native_token_list ].
 
-印刷厂_n_1 := n_-_l_pn_le &
+印刷厂_n_1 := n_-_le &
   [ STEM < "印刷厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "印", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "印刷厂",
@@ -19428,13 +19428,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_卸_v_1_rel" ], 
     TRAITS native_token_list ].
 
-厂_n_1 := n_-_l_pn_le &
+厂_n_1 := n_-_le &
   [ STEM < "厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厂", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "厂",
     TRAITS native_token_list ].
 
-厂区_n_1 := n_-_l_pn_le &
+厂区_n_1 := n_-_le &
   [ STEM < "厂区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厂", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "厂区",
@@ -19446,13 +19446,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_厂商_n_1_rel",
     TRAITS native_token_list ].
 
-厂房_n_1 := n_-_l_pn_le &
+厂房_n_1 := n_-_le &
   [ STEM < "厂房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厂", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "厂房",
     TRAITS native_token_list ].
 
-厅_n_1 := n_-_l_pn_le &
+厅_n_1 := n_-_le &
   [ STEM < "厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厅", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "厅",
@@ -19807,7 +19807,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_厨师_n_1_rel",
     TRAITS native_token_list ].
 
-厨房_n_1 := n_-_l_pn_le &
+厨房_n_1 := n_-_le &
   [ STEM < "厨房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厨", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "厨房",
@@ -19827,7 +19827,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_去世_v_1_rel" ],
     TRAITS native_token_list ].
 
-去处_n_1 := n_-_l_pn_le &
+去处_n_1 := n_-_le &
   [ STEM < "去处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "去", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "去处",
@@ -19839,13 +19839,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_去年_n_1_rel",
     TRAITS native_token_list ].
 
-县_n_1 := n_-_l_pn_le &
+县_n_1 := n_-_le &
   [ STEM < "县" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "县", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "县",
     TRAITS native_token_list ].
 
-县市_n_1 := n_-_l_pn_le &
+县市_n_1 := n_-_le &
   [ STEM < "县市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "县", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "县市",
@@ -19857,13 +19857,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_县市长_n_1_rel",
     TRAITS native_token_list ].
 
-县府_n_1 := n_-_l_pn_le &
+县府_n_1 := n_-_le &
   [ STEM < "县府" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "县", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "县府",
     TRAITS native_token_list ].
 
-县政府_n_1 := n_-_l_pn_le &
+县政府_n_1 := n_-_le &
   [ STEM < "县政府" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "县", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "县政府",
@@ -20383,7 +20383,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_发威_v_1_rel" ],
     TRAITS native_token_list ].
 
-发射站_n_1 := n_-_l_pn_le &
+发射站_n_1 := n_-_le &
   [ STEM < "发射站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "发射站",
@@ -20532,7 +20532,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_发生在_v_1_rel" ],
     TRAITS native_token_list ].
 
-发电厂_n_1 := n_-_l_pn_le &
+发电厂_n_1 := n_-_le &
   [ STEM < "发电厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "发电厂",
@@ -21102,7 +21102,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "古希腊",
     TRAITS native_token_list ].
 
-古庙_n_1 := n_-_l_pn_le &
+古庙_n_1 := n_-_le &
   [ STEM < "古庙" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "古", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "古庙",
@@ -22182,7 +22182,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_合作_a_1_rel",
     TRAITS native_token_list ].
 
-合作社_n_1 := n_-_l_pn_le &
+合作社_n_1 := n_-_le &
   [ STEM < "合作社" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "合作社",
@@ -22772,7 +22772,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "后羿",
     TRAITS native_token_list ].
 
-后花园_n_1 := n_-_l_pn_le &
+后花园_n_1 := n_-_le &
   [ STEM < "后花园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "后花园",
@@ -23791,13 +23791,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_咖啡_n_1_rel",
     TRAITS native_token_list ].
 
-咖啡厅_n_1 := n_-_l_pn_le &
+咖啡厅_n_1 := n_-_le &
   [ STEM < "咖啡厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咖", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "咖啡厅",
     TRAITS native_token_list ].
 
-咖啡屋_n_1 := n_-_l_pn_le &
+咖啡屋_n_1 := n_-_le &
   [ STEM < "咖啡屋" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咖", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "咖啡屋",
@@ -24325,7 +24325,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_商务_n_1_rel",
     TRAITS native_token_list ].
 
-商务舱_n_1 := n_-_l_pn_le &
+商务舱_n_1 := n_-_le &
   [ STEM < "商务舱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "商", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "商务舱",
@@ -24337,7 +24337,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "商务部",
     TRAITS native_token_list ].
 
-商区_n_1 := n_-_l_pn_le &
+商区_n_1 := n_-_le &
   [ STEM < "商区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "商", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "商区",
@@ -25261,13 +25261,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_团队_n_1_rel",
     TRAITS native_token_list ].
 
-园_n_1 := n_-_l_pn_le &
+园_n_1 := n_-_le &
   [ STEM < "园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "园", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "园",
     TRAITS native_token_list ].
 
-园区_n_1 := n_-_l_pn_le &
+园区_n_1 := n_-_le &
   [ STEM < "园区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "园", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "园区",
@@ -25425,7 +25425,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_国人_n_1_rel",
     TRAITS native_token_list ].
 
-国会_n_1 := n_-_l_pn_le &
+国会_n_1 := n_-_le &
   [ STEM < "国会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "国会",
@@ -25743,7 +25743,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "国货店",
     TRAITS native_token_list ].
 
-国都_n_1 := n_-_l_pn_le &
+国都_n_1 := n_-_le &
   [ STEM < "国都" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "国都",
@@ -25995,7 +25995,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "圣修伯里",
     TRAITS native_token_list ].
 
-圣地_n_1 := n_-_l_pn_le &
+圣地_n_1 := n_-_le &
   [ STEM < "圣地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "圣", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "圣地",
@@ -26193,7 +26193,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地勤_n_1_rel",
     TRAITS native_token_list ].
 
-地区_n_1 := n_-_l_pn_le &
+地区_n_1 := n_-_le &
   [ STEM < "地区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地区",
@@ -26235,7 +26235,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地壳_n_1_rel",
     TRAITS native_token_list ].
 
-地带_n_1 := n_-_l_pn_le &
+地带_n_1 := n_-_le &
   [ STEM < "地带" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地带",
@@ -26247,7 +26247,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地形_n_1_rel",
     TRAITS native_token_list ].
 
-地摊_n_1 := n_-_l_pn_le &
+地摊_n_1 := n_-_le &
   [ STEM < "地摊" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地摊",
@@ -26313,13 +26313,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地理_n_1_rel",
     TRAITS native_token_list ].
 
-地窖_n_1 := n_-_l_pn_le &
+地窖_n_1 := n_-_le &
   [ STEM < "地窖" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地窖",
     TRAITS native_token_list ].
 
-地表_n_1 := n_-_l_pn_le &
+地表_n_1 := n_-_le &
   [ STEM < "地表" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地表",
@@ -26361,7 +26361,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地雷_n_1_rel",
     TRAITS native_token_list ].
 
-地面_n_1 := n_-_l_pn_le &
+地面_n_1 := n_-_le &
   [ STEM < "地面" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "地面",
@@ -26373,7 +26373,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_地鼠_n_1_rel",
     TRAITS native_token_list ].
 
-场_n_1 := n_-_l_pn_le &
+场_n_1 := n_-_le &
   [ STEM < "场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "场", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "场",
@@ -26819,7 +26819,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_城市_n_1_rel",
     TRAITS native_token_list ].
 
-城市_n_2 := n_-_l_pn_le &
+城市_n_2 := n_-_le &
   [ STEM < "城市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "城", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "城市",
@@ -26831,7 +26831,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_城池_n_1_rel",
     TRAITS native_token_list ].
 
-城镇_n_1 := n_-_l_pn_le &
+城镇_n_1 := n_-_le &
   [ STEM < "城镇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "城", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "城镇",
@@ -26903,7 +26903,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_基准法_n_1_rel",
     TRAITS native_token_list ].
 
-基地_n_1 := n_-_l_pn_le &
+基地_n_1 := n_-_le &
   [ STEM < "基地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "基", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "基地",
@@ -26987,7 +26987,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_基金_n_1_rel",
     TRAITS native_token_list ].
 
-基金会_n_1 := n_-_l_pn_le &
+基金会_n_1 := n_-_le &
   [ STEM < "基金会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "基", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "基金会",
@@ -26999,7 +26999,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "基隆",
     TRAITS native_token_list ].
 
-堂_n_1 := n_-_l_pn_le &
+堂_n_1 := n_-_le &
   [ STEM < "堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "堂", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "堂",
@@ -27077,7 +27077,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_堆积_v_1_rel" ],
     TRAITS native_token_list ].
 
-堆积场_n_1 := n_-_l_pn_le &
+堆积场_n_1 := n_-_le &
   [ STEM < "堆积场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "堆", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "堆积场",
@@ -27203,7 +27203,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_墓_n_1_rel",
     TRAITS native_token_list ].
 
-墓地_n_1 := n_-_l_pn_le &
+墓地_n_1 := n_-_le &
   [ STEM < "墓地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "墓", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "墓地",
@@ -28017,7 +28017,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_外祖母_n_1_rel",
     TRAITS native_token_list ].
 
-外科_n_1 := n_-_l_pn_le &
+外科_n_1 := n_-_le &
   [ STEM < "外科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "外科",
@@ -28278,7 +28278,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_夜_n_1_rel",
     TRAITS native_token_list ].
 
-夜市_n_1 := n_-_l_pn_le &
+夜市_n_1 := n_-_le &
   [ STEM < "夜市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "夜市",
@@ -28314,7 +28314,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_夜盗蛾_n_1_rel",
     TRAITS native_token_list ].
 
-夜空_n_1 := n_-_l_pn_le &
+夜空_n_1 := n_-_le &
   [ STEM < "夜空" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "夜空",
@@ -28530,7 +28530,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "大华",
     TRAITS native_token_list ].
 
-大厅_n_1 := n_-_l_pn_le &
+大厅_n_1 := n_-_le &
   [ STEM < "大厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "大厅",
@@ -28584,7 +28584,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "大园",
     TRAITS native_token_list ].
 
-大国_n_1 := n_-_l_pn_le &
+大国_n_1 := n_-_le &
   [ STEM < "大国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "大国",
@@ -28891,7 +28891,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_大牌_n_1_rel",
     TRAITS native_token_list ].
 
-大牢_n_1 := n_-_l_pn_le &
+大牢_n_1 := n_-_le &
   [ STEM < "大牢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "大牢",
@@ -28975,7 +28975,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_大睡_v_1_rel" ],
     TRAITS native_token_list ].
 
-大礼堂_n_1 := n_-_l_pn_le &
+大礼堂_n_1 := n_-_le &
   [ STEM < "大礼堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "大礼堂",
@@ -29041,7 +29041,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_大臣_n_1_rel",
     TRAITS native_token_list ].
 
-大自然_n_1 := n_-_l_pn_le &
+大自然_n_1 := n_-_le &
   [ STEM < "大自然" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "大自然",
@@ -29071,7 +29071,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_大行其道_a_1_rel",
     TRAITS native_token_list ].
 
-大街小巷_n_1 := n_-_l_pn_le &
+大街小巷_n_1 := n_-_le &
   [ STEM < "大街小巷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "大街小巷",
@@ -29161,7 +29161,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_大队_n_1_rel",
     TRAITS native_token_list ].
 
-大陆_n_1 := n_-_l_pn_le &
+大陆_n_1 := n_-_le &
   [ STEM < "大陆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "大陆",
@@ -29256,13 +29256,13 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_天地_n_1_rel",
     TRAITS native_token_list ].
 
-天地_n_2 := n_-_l_pn_le &
+天地_n_2 := n_-_le &
   [ STEM < "天地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "天地",
     TRAITS native_token_list ].
 
-天堂_n_1 := n_-_l_pn_le &
+天堂_n_1 := n_-_le &
   [ STEM < "天堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "天堂",
@@ -29328,7 +29328,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_天气_n_1_rel",
     TRAITS native_token_list ].
 
-天涯_n_1 := n_-_l_pn_le &
+天涯_n_1 := n_-_le &
   [ STEM < "天涯" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "天涯",
@@ -29364,7 +29364,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_天皇_n_1_rel",
     TRAITS native_token_list ].
 
-天空_n_1 := n_-_l_pn_le &
+天空_n_1 := n_-_le &
   [ STEM < "天空" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "天空",
@@ -29759,7 +29759,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_头等_a_1_rel",
     TRAITS native_token_list ].
 
-头等舱_n_1 := n_-_l_pn_le &
+头等舱_n_1 := n_-_le &
   [ STEM < "头等舱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "头", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "头等舱",
@@ -30792,7 +30792,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_妆镜_n_1_rel",
     TRAITS native_token_list ].
 
-妇产科_n_1 := n_-_l_pn_le &
+妇产科_n_1 := n_-_le &
   [ STEM < "妇产科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妇", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "妇产科",
@@ -31020,7 +31020,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_委员会_n_1_rel",
     TRAITS native_token_list ].
 
-委员会_n_2 := n_-_l_pn_le &
+委员会_n_2 := n_-_le &
   [ STEM < "委员会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "委", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "委员会",
@@ -31799,7 +31799,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_学人_n_1_rel",
     TRAITS native_token_list ].
 
-学会_n_1 := n_-_l_pn_le &
+学会_n_1 := n_-_le &
   [ STEM < "学会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "学会",
@@ -31865,7 +31865,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_学术_n_1_rel",
     TRAITS native_token_list ].
 
-学术界_n_1 := n_-_l_pn_le &
+学术界_n_1 := n_-_le &
   [ STEM < "学术界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "学术界",
@@ -31889,7 +31889,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_学生证_n_1_rel",
     TRAITS native_token_list ].
 
-学界_n_1 := n_-_l_pn_le &
+学界_n_1 := n_-_le &
   [ STEM < "学界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "学界",
@@ -32214,7 +32214,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM [ LKEYS.KEYREL.PRED "_安置_v_1_rel" ], 
     TRAITS native_token_list ].
 
-安老院_n_1 := n_-_l_pn_le &
+安老院_n_1 := n_-_le &
   [ STEM < "安老院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "安老院",
@@ -32372,7 +32372,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_宗教_n_1_rel",
     TRAITS native_token_list ].
 
-宗教界_n_1 := n_-_l_pn_le &
+宗教界_n_1 := n_-_le &
   [ STEM < "宗教界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宗", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "宗教界",
@@ -32462,7 +32462,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_官能_n_1_rel",
     TRAITS native_token_list ].
 
-官邸_n_1 := n_-_l_pn_le &
+官邸_n_1 := n_-_le &
   [ STEM < "官邸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "官", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "官邸",
@@ -32774,7 +32774,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM [ LKEYS.KEYREL.PRED "_实验_v_1_rel" ],
     TRAITS native_token_list ].
 
-实验室_n_1 := n_-_l_pn_le &
+实验室_n_1 := n_-_le &
   [ STEM < "实验室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "实", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "实验室",
@@ -32852,7 +32852,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_客厅_n_1_rel",
     TRAITS native_token_list ].
 
-客厅_n_2 := n_-_l_pn_le &
+客厅_n_2 := n_-_le &
   [ STEM < "客厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "客", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "客厅",
@@ -32876,7 +32876,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_客户_n_1_rel",
     TRAITS native_token_list ].
 
-客房_n_1 := n_-_l_pn_le &
+客房_n_1 := n_-_le &
   [ STEM < "客房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "客", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "客房",
@@ -32984,7 +32984,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM [ LKEYS.KEYREL.PRED "_宣读_v_1_rel" ],
     TRAITS native_token_list ].
 
-室_n_1 := n_-_l_pn_le &
+室_n_1 := n_-_le &
   [ STEM < "室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "室", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "室",
@@ -33020,7 +33020,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_宪警_n_1_rel",
     TRAITS native_token_list ].
 
-宫_n_1 := n_-_l_pn_le &
+宫_n_1 := n_-_le &
   [ STEM < "宫" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宫", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "宫",
@@ -33038,7 +33038,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_宫女_n_1_rel",
     TRAITS native_token_list ].
 
-宫廷_n_1 := n_-_l_pn_le &
+宫廷_n_1 := n_-_le &
   [ STEM < "宫廷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "宫廷",
@@ -34057,7 +34057,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "小人国",
     TRAITS native_token_list ].
 
-小儿科_n_1 := n_-_l_pn_le &
+小儿科_n_1 := n_-_le &
   [ STEM < "小儿科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "小儿科",
@@ -36263,7 +36263,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_市值_n_1_rel",
     TRAITS native_token_list ].
 
-市公所_n_1 := n_-_l_pn_le &
+市公所_n_1 := n_-_le &
   [ STEM < "市公所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "市", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "市公所",
@@ -37486,7 +37486,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_幼儿_n_1_rel",
     TRAITS native_token_list ].
 
-幼儿区_n_1 := n_-_l_pn_le &
+幼儿区_n_1 := n_-_le &
   [ STEM < "幼儿区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幼", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "幼儿区",
@@ -37904,7 +37904,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "庙埕",
     TRAITS native_token_list ].
 
-庙堂_n_1 := n_-_l_pn_le &
+庙堂_n_1 := n_-_le &
   [ STEM < "庙堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "庙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "庙堂",
@@ -38012,7 +38012,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_座车_n_1_rel",
     TRAITS native_token_list ].
 
-庭_n_1 := n_-_l_pn_le &
+庭_n_1 := n_-_le &
   [ STEM < "庭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "庭", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "庭",
@@ -38207,7 +38207,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_建筑物_n_1_rel",
     TRAITS native_token_list ].
 
-建筑科_n_1 := n_-_l_pn_le &
+建筑科_n_1 := n_-_le &
   [ STEM < "建筑科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "建", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "建筑科",
@@ -39513,7 +39513,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_彩券_n_1_rel",
     TRAITS native_token_list ].
 
-彩券科_n_1 := n_-_l_pn_le &
+彩券科_n_1 := n_-_le &
   [ STEM < "彩券科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "彩", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "彩券科",
@@ -39567,7 +39567,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_影像_n_1_rel",
     TRAITS native_token_list ].
 
-影剧圈_n_1 := n_-_l_pn_le &
+影剧圈_n_1 := n_-_le &
   [ STEM < "影剧圈" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "影", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "影剧圈",
@@ -41207,7 +41207,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_总代理_n_1_rel",
     TRAITS native_token_list ].
 
-总会_n_1 := n_-_l_pn_le &
+总会_n_1 := n_-_le &
   [ STEM < "总会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "总会",
@@ -41233,7 +41233,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_总医院_n_1_rel",
     TRAITS native_token_list ].
 
-总医院_n_2 := n_-_l_pn_le &
+总医院_n_2 := n_-_le &
   [ STEM < "总医院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "总医院",
@@ -41251,7 +41251,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_总奖金_n_1_rel",
     TRAITS native_token_list ].
 
-总工会_n_1 := n_-_l_pn_le &
+总工会_n_1 := n_-_le &
   [ STEM < "总工会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "总工会",
@@ -41353,7 +41353,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_总质询_v_1_rel" ],
     TRAITS native_token_list ].
 
-总部_n_1 := n_-_l_pn_le &
+总部_n_1 := n_-_le &
   [ STEM < "总部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "总部",
@@ -42371,7 +42371,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_感动_v_1_rel",
     TRAITS native_token_list ].
 
-感化院_n_1 := n_-_l_pn_le &
+感化院_n_1 := n_-_le &
   [ STEM < "感化院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "感化院",
@@ -42964,7 +42964,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_成药_n_1_rel",
     TRAITS native_token_list ].
 
-成衣厂_n_1 := n_-_l_pn_le &
+成衣厂_n_1 := n_-_le &
   [ STEM < "成衣厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "成衣厂",
@@ -48934,7 +48934,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_政治秀_n_1_rel",
     TRAITS native_token_list ].
 
-政治系_n_1 := n_-_l_pn_le &
+政治系_n_1 := n_-_le &
   [ STEM < "政治系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "政", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "政治系",
@@ -48988,7 +48988,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_故业_n_1_rel",
     TRAITS native_token_list ].
 
-故乡_n_1 := n_-_l_pn_le &
+故乡_n_1 := n_-_le &
   [ STEM < "故乡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "故", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "故乡",
@@ -49006,7 +49006,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_故事书_n_1_rel",
     TRAITS native_token_list ].
 
-故宅_n_1 := n_-_l_pn_le &
+故宅_n_1 := n_-_le &
   [ STEM < "故宅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "故", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "故宅",
@@ -49018,7 +49018,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "故宫",
     TRAITS native_token_list ].
 
-故居_n_1 := n_-_l_pn_le &
+故居_n_1 := n_-_le &
   [ STEM < "故居" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "故", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "故居",
@@ -49246,7 +49246,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_教书_v_1_rel" ],
     TRAITS native_token_list ].
 
-教会_n_1 := n_-_l_pn_le &
+教会_n_1 := n_-_le &
   [ STEM < "教会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "教会",
@@ -49270,7 +49270,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_教养_v_1_rel" ],
     TRAITS native_token_list ].
 
-教务处_n_1 := n_-_l_pn_le &
+教务处_n_1 := n_-_le &
   [ STEM < "教务处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "教务处",
@@ -49288,7 +49288,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_教友_n_1_rel",
     TRAITS native_token_list ].
 
-教堂_n_1 := n_-_l_pn_le &
+教堂_n_1 := n_-_le &
   [ STEM < "教堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "教堂",
@@ -49300,7 +49300,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_教学_v_1_rel" ],
     TRAITS native_token_list ].
 
-教室_n_1 := n_-_l_pn_le &
+教室_n_1 := n_-_le &
   [ STEM < "教室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "教室",
@@ -49384,7 +49384,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "教育厅",
     TRAITS native_token_list ].
 
-教育局_n_1 := n_-_l_pn_le &
+教育局_n_1 := n_-_le &
   [ STEM < "教育局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "教育局",
@@ -49402,7 +49402,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "教育所",
     TRAITS native_token_list ].
 
-教育系_n_1 := n_-_l_pn_le &
+教育系_n_1 := n_-_le &
   [ STEM < "教育系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "教育系",
@@ -50568,7 +50568,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_旅客_n_1_rel",
     TRAITS native_token_list ].
 
-旅店_n_1 := n_-_l_pn_le &
+旅店_n_1 := n_-_le &
   [ STEM < "旅店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旅", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "旅店",
@@ -50598,13 +50598,13 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_旅游团_n_1_rel",
     TRAITS native_token_list ].
 
-旅游局_n_1 := n_-_l_pn_le &
+旅游局_n_1 := n_-_le &
   [ STEM < "旅游局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旅", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "旅游局",
     TRAITS native_token_list ].
 
-旅社_n_1 := n_-_l_pn_le &
+旅社_n_1 := n_-_le &
   [ STEM < "旅社" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旅", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "旅社",
@@ -50622,7 +50622,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_旅行团_n_1_rel",
     TRAITS native_token_list ].
 
-旅行社_n_1 := n_-_l_pn_le &
+旅行社_n_1 := n_-_le &
   [ STEM < "旅行社" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旅", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "旅行社",
@@ -50634,7 +50634,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_旅费_n_1_rel",
     TRAITS native_token_list ].
 
-旅馆_n_1 := n_-_l_pn_le &
+旅馆_n_1 := n_-_le &
   [ STEM < "旅馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旅", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "旅馆",
@@ -51263,7 +51263,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_旧_a_1_rel",
     TRAITS native_token_list ].
 
-旧区_n_1 := n_-_l_pn_le &
+旧区_n_1 := n_-_le &
   [ STEM < "旧区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旧", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "旧区",
@@ -51534,7 +51534,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_昆虫类_n_1_rel",
     TRAITS native_token_list ].
 
-昆虫系_n_1 := n_-_l_pn_le &
+昆虫系_n_1 := n_-_le &
   [ STEM < "昆虫系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "昆", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "昆虫系",
@@ -52216,7 +52216,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晒谷_v_1_rel",
     TRAITS native_token_list ].
 
-晒谷场_n_1 := n_-_l_pn_le &
+晒谷场_n_1 := n_-_le &
   [ STEM < "晒谷场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晒", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "晒谷场",
@@ -52469,7 +52469,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晴朗_a_1_rel",
     TRAITS native_token_list ].
 
-晴空_n_1 := n_-_l_pn_le &
+晴空_n_1 := n_-_le &
   [ STEM < "晴空" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "晴空",
@@ -52919,7 +52919,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_最先_a_1_rel",
     TRAITS native_token_list ].
 
-最前线_n_1 := n_-_l_pn_le &
+最前线_n_1 := n_-_le &
   [ STEM < "最前线" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "最前线",
@@ -53459,7 +53459,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_服饰_n_1_rel",
     TRAITS native_token_list ].
 
-服饰界_n_1 := n_-_l_pn_le &
+服饰界_n_1 := n_-_le &
   [ STEM < "服饰界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "服", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "服饰界",
@@ -53556,7 +53556,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_朝向_v_1_rel" ],
     TRAITS native_token_list ].
 
-朝廷_n_1 := n_-_l_pn_le &
+朝廷_n_1 := n_-_le &
   [ STEM < "朝廷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "朝", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "朝廷",
@@ -53962,7 +53962,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_本身_n_rel",
     TRAITS native_token_list ].
 
-本部_n_1 := n_-_l_pn_le &
+本部_n_1 := n_-_le &
   [ STEM < "本部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "本部",
@@ -54076,7 +54076,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_机器人_n_1_rel",
     TRAITS native_token_list ].
 
-机场_n_1 := n_-_l_pn_le &
+机场_n_1 := n_-_le &
   [ STEM < "机场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "机", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "机场",
@@ -54208,7 +54208,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_杂草丛生_a_1_rel",
     TRAITS native_token_list ].
 
-杂货店_n_1 := n_-_l_pn_le &
+杂货店_n_1 := n_-_le &
   [ STEM < "杂货店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "杂", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "杂货店",
@@ -54418,7 +54418,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_材质_n_1_rel",
     TRAITS native_token_list ].
 
-村_n_1 := n_-_l_pn_le &
+村_n_1 := n_-_le &
   [ STEM < "村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "村", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "村",
@@ -54430,7 +54430,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_村子_n_1_rel",
     TRAITS native_token_list ].
 
-村庄_n_1 := n_-_l_pn_le &
+村庄_n_1 := n_-_le &
   [ STEM < "村庄" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "村", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "村庄",
@@ -54961,7 +54961,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "林光宏",
     TRAITS native_token_list ].
 
-林场_n_1 := n_-_l_pn_le &
+林场_n_1 := n_-_le &
   [ STEM < "林场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "林", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "林场",
@@ -55111,13 +55111,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "林长城",
     TRAITS native_token_list ].
 
-果园_n_1 := n_-_l_pn_le &
+果园_n_1 := n_-_le &
   [ STEM < "果园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "果", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "果园",
     TRAITS native_token_list ].
 
-果园区_n_1 := n_-_l_pn_le &
+果园区_n_1 := n_-_le &
   [ STEM < "果园区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "果", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "果园区",
@@ -55135,7 +55135,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_果实_n_1_rel",
     TRAITS native_token_list ].
 
-果岭_n_1 := n_-_l_pn_le &
+果岭_n_1 := n_-_le &
   [ STEM < "果岭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "果", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "果岭",
@@ -55375,7 +55375,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_柜台_n_1_rel",
     TRAITS native_token_list ].
 
-柜台_n_2 := n_-_l_pn_le &
+柜台_n_2 := n_-_le &
   [ STEM < "柜台" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "柜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "柜台",
@@ -55627,7 +55627,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_树林_n_1_rel",
     TRAITS native_token_list ].
 
-树林_n_2 := n_-_l_pn_le &
+树林_n_2 := n_-_le &
   [ STEM < "树林" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "树", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "树林",
@@ -55645,7 +55645,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_树根_n_1_rel",
     TRAITS native_token_list ].
 
-树梢_n_1 := n_-_l_pn_le &
+树梢_n_1 := n_-_le &
   [ STEM < "树梢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "树", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "树梢",
@@ -55717,13 +55717,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_校_n_1_rel",
     TRAITS native_token_list ].
 
-校_n_2 := n_-_l_pn_le &
+校_n_2 := n_-_le &
   [ STEM < "校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "校", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "校",
     TRAITS native_token_list ].
 
-校园_n_1 := n_-_l_pn_le &
+校园_n_1 := n_-_le &
   [ STEM < "校园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "校", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "校园",
@@ -56347,7 +56347,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_棒球_n_1_rel",
     TRAITS native_token_list ].
 
-棒球场_n_1 := n_-_l_pn_le &
+棒球场_n_1 := n_-_le &
   [ STEM < "棒球场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "棒", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "棒球场",
@@ -56425,7 +56425,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_植物_n_1_rel",
     TRAITS native_token_list ].
 
-植物园_n_1 := n_-_l_pn_le &
+植物园_n_1 := n_-_le &
   [ STEM < "植物园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "植", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "植物园",
@@ -57033,7 +57033,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_歌剧_n_1_rel",
     TRAITS native_token_list ].
 
-歌剧院_n_1 := n_-_l_pn_le &
+歌剧院_n_1 := n_-_le &
   [ STEM < "歌剧院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "歌", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "歌剧院",
@@ -57658,7 +57658,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 
 
-母国_n_1 := n_-_l_pn_le &
+母国_n_1 := n_-_le &
   [ STEM < "母国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "母", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "母国",
@@ -58418,7 +58418,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_水果_n_1_rel",
     TRAITS native_token_list ].
 
-水果店_n_1 := n_-_l_pn_le &
+水果店_n_1 := n_-_le &
   [ STEM < "水果店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "水", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "水果店",
@@ -58490,7 +58490,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_水电_n_1_rel",
     TRAITS native_token_list ].
 
-水电站_n_1 := n_-_l_pn_le &
+水电站_n_1 := n_-_le &
   [ STEM < "水电站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "水", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "水电站",
@@ -58773,7 +58773,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "汉学界",
     TRAITS native_token_list ].
 
-汉学系_n_1 := n_-_l_pn_le &
+汉学系_n_1 := n_-_le &
   [ STEM < "汉学系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "汉", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "汉学系",
@@ -58917,7 +58917,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "池上",
     TRAITS native_token_list ].
 
-池塘_n_1 := n_-_l_pn_le &
+池塘_n_1 := n_-_le &
   [ STEM < "池塘" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "池", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "池塘",
@@ -59302,7 +59302,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "河南",
     TRAITS native_token_list ].
 
-河岸_n_1 := n_-_l_pn_le &
+河岸_n_1 := n_-_le &
   [ STEM < "河岸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "河", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "河岸",
@@ -59314,7 +59314,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_河川_n_1_rel",
     TRAITS native_token_list ].
 
-河段_n_1 := n_-_l_pn_le &
+河段_n_1 := n_-_le &
   [ STEM < "河段" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "河", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "河段",
@@ -59332,7 +59332,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_河流_n_1_rel",
     TRAITS native_token_list ].
 
-河谷_n_1 := n_-_l_pn_le &
+河谷_n_1 := n_-_le &
   [ STEM < "河谷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "河", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "河谷",
@@ -59608,7 +59608,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_泊船_v_1_rel" ],
     TRAITS native_token_list ].
 
-泌尿科_n_1 := n_-_l_pn_le &
+泌尿科_n_1 := n_-_le &
   [ STEM < "泌尿科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "泌", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "泌尿科",
@@ -59710,7 +59710,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_法师_n_1_rel",
     TRAITS native_token_list ].
 
-法庭_n_1 := n_-_l_pn_le &
+法庭_n_1 := n_-_le &
   [ STEM < "法庭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "法", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "法庭",
@@ -59722,7 +59722,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_法律_n_1_rel",
     TRAITS native_token_list ].
 
-法律系_n_1 := n_-_l_pn_le &
+法律系_n_1 := n_-_le &
   [ STEM < "法律系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "法", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "法律系",
@@ -59770,7 +59770,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "法赫德",
     TRAITS native_token_list ].
 
-法院_n_1 := n_-_l_pn_le &
+法院_n_1 := n_-_le &
   [ STEM < "法院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "法", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "法院",
@@ -60215,7 +60215,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_洋葱_n_1_rel",
     TRAITS native_token_list ].
 
-洋行_n_1 := n_-_l_pn_le &
+洋行_n_1 := n_-_le &
   [ STEM < "洋行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "洋", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "洋行",
@@ -60413,7 +60413,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "洪门",
     TRAITS native_token_list ].
 
-洲_n_1 := n_-_l_pn_le &
+洲_n_1 := n_-_le &
   [ STEM < "洲" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "洲", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "洲",
@@ -60449,7 +60449,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_活动_v_1_rel" ],
     TRAITS native_token_list ].
 
-活动区_n_1 := n_-_l_pn_le &
+活动区_n_1 := n_-_le &
   [ STEM < "活动区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "活", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "活动区",
@@ -60557,7 +60557,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_派出_v_1_rel" ],
     TRAITS native_token_list ].
 
-派出所_n_1 := n_-_l_pn_le &
+派出所_n_1 := n_-_le &
   [ STEM < "派出所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "派", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "派出所",
@@ -61033,13 +61033,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_浮靡_a_1_rel",
     TRAITS native_token_list ].
 
-浴场_n_1 := n_-_l_pn_le &
+浴场_n_1 := n_-_le &
   [ STEM < "浴场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "浴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "浴场",
     TRAITS native_token_list ].
 
-浴室_n_1 := n_-_l_pn_le &
+浴室_n_1 := n_-_le &
   [ STEM < "浴室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "浴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "浴室",
@@ -61075,7 +61075,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "海伦凯勒",
     TRAITS native_token_list ].
 
-海关_n_1 := n_-_l_pn_le &
+海关_n_1 := n_-_le &
   [ STEM < "海关" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海关",
@@ -61087,7 +61087,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海军_n_1_rel",
     TRAITS native_token_list ].
 
-海军_n_2 := n_-_l_pn_le &
+海军_n_2 := n_-_le &
   [ STEM < "海军" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海军",
@@ -61117,7 +61117,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海域_n_1_rel",
     TRAITS native_token_list ].
 
-海堤_n_1 := n_-_l_pn_le &
+海堤_n_1 := n_-_le &
   [ STEM < "海堤" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海堤",
@@ -61147,7 +61147,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海峡_n_1_rel",
     TRAITS native_token_list ].
 
-海崖_n_1 := n_-_l_pn_le &
+海崖_n_1 := n_-_le &
   [ STEM < "海崖" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海崖",
@@ -61210,7 +61210,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海浪_n_1_rel",
     TRAITS native_token_list ].
 
-海港_n_1 := n_-_l_pn_le &
+海港_n_1 := n_-_le &
   [ STEM < "海港" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海港",
@@ -61222,7 +61222,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "海港城",
     TRAITS native_token_list ].
 
-海滨_n_1 := n_-_l_pn_le &
+海滨_n_1 := n_-_le &
   [ STEM < "海滨" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "海滨",
@@ -61306,7 +61306,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海鲜_n_1_rel",
     TRAITS native_token_list ].
 
-海鲜摊_n_1 := n_-_l_pn_le &
+海鲜摊_n_1 := n_-_le &
   [ STEM < "海鲜摊" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "海鲜摊",
@@ -61680,7 +61680,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_深山_n_1_rel",
     TRAITS native_token_list ].
 
-深巷_n_1 := n_-_l_pn_le &
+深巷_n_1 := n_-_le &
   [ STEM < "深巷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "深巷",
@@ -61716,7 +61716,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_深水养殖法_n_1_rel",
     TRAITS native_token_list ].
 
-深水港_n_1 := n_-_l_pn_le &
+深水港_n_1 := n_-_le &
   [ STEM < "深水港" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "深水港",
@@ -62016,7 +62016,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_渔人_n_1_rel",
     TRAITS native_token_list ].
 
-渔会_n_1 := n_-_l_pn_le &
+渔会_n_1 := n_-_le &
   [ STEM < "渔会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渔", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "渔会",
@@ -62046,7 +62046,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_渔政_n_1_rel",
     TRAITS native_token_list ].
 
-渔村_n_1 := n_-_l_pn_le &
+渔村_n_1 := n_-_le &
   [ STEM < "渔村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渔", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "渔村",
@@ -62064,7 +62064,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_渔民_n_1_rel",
     TRAITS native_token_list ].
 
-渔港_n_1 := n_-_l_pn_le &
+渔港_n_1 := n_-_le &
   [ STEM < "渔港" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渔", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "渔港",
@@ -62094,7 +62094,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_渡假_v_1_rel" ],
     TRAITS native_token_list ].
 
-渡头_n_1 := n_-_l_pn_le &
+渡头_n_1 := n_-_le &
   [ STEM < "渡头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渡", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "渡头",
@@ -62124,7 +62124,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_温习_v_1_rel" ],
     TRAITS native_token_list ].
 
-温室_n_1 := n_-_l_pn_le &
+温室_n_1 := n_-_le &
   [ STEM < "温室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "温", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "温室",
@@ -62136,7 +62136,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "温布莱",
     TRAITS native_token_list ].
 
-温带_n_1 := n_-_l_pn_le &
+温带_n_1 := n_-_le &
   [ STEM < "温带" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "温", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "温带",
@@ -62178,13 +62178,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_港_n_1_rel",
     TRAITS native_token_list ].
 
-港_n_2 := n_-_l_pn_le &
+港_n_2 := n_-_le &
   [ STEM < "港" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "港", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "港",
     TRAITS native_token_list ].
 
-港口_n_1 := n_-_l_pn_le &
+港口_n_1 := n_-_le &
   [ STEM < "港口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "港", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "港口",
@@ -62238,13 +62238,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_游_v_2_rel" ],
     TRAITS native_token_list ].
 
-游乐区_n_1 := n_-_l_pn_le &
+游乐区_n_1 := n_-_le &
   [ STEM < "游乐区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "游乐区",
     TRAITS native_token_list ].
 
-游乐园_n_1 := n_-_l_pn_le &
+游乐园_n_1 := n_-_le &
   [ STEM < "游乐园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "游乐园",
@@ -62419,7 +62419,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_湖泊型_a_1_rel",
     TRAITS native_token_list ].
 
-湖面_n_1 := n_-_l_pn_le &
+湖面_n_1 := n_-_le &
   [ STEM < "湖面" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "湖", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "湖面",
@@ -62467,7 +62467,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_溪_n_1_rel",
     TRAITS native_token_list ].
 
-溪岸_n_1 := n_-_l_pn_le &
+溪岸_n_1 := n_-_le &
   [ STEM < "溪岸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "溪", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "溪岸",
@@ -63334,7 +63334,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_灯光_n_1_rel",
     TRAITS native_token_list ].
 
-灯具厂_n_1 := n_-_l_pn_le &
+灯具厂_n_1 := n_-_le &
   [ STEM < "灯具厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灯", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "灯具厂",
@@ -63739,13 +63739,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_烤熟_v_1_rel" ],
     TRAITS native_token_list ].
 
-烤肉区_n_1 := n_-_l_pn_le &
+烤肉区_n_1 := n_-_le &
   [ STEM < "烤肉区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "烤", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "烤肉区",
     TRAITS native_token_list ].
 
-烤肉店_n_1 := n_-_l_pn_le &
+烤肉店_n_1 := n_-_le &
   [ STEM < "烤肉店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "烤", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "烤肉店",
@@ -64810,7 +64810,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_牧人_n_1_rel",
     TRAITS native_token_list ].
 
-牧场_n_1 := n_-_l_pn_le &
+牧场_n_1 := n_-_le &
   [ STEM < "牧场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "牧", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "牧场",
@@ -64870,7 +64870,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_物流_n_1_rel",
     TRAITS native_token_list ].
 
-物理系_n_1 := n_-_l_pn_le &
+物理系_n_1 := n_-_le &
   [ STEM < "物理系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "物", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "物理系",
@@ -65020,7 +65020,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_特攻队_n_1_rel",
     TRAITS native_token_list ].
 
-特教系_n_1 := n_-_l_pn_le &
+特教系_n_1 := n_-_le &
   [ STEM < "特教系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "特教系",
@@ -65334,7 +65334,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "狮岛",
     TRAITS native_token_list ].
 
-狱_n_1 := n_-_l_pn_le &
+狱_n_1 := n_-_le &
   [ STEM < "狱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "狱", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "狱",
@@ -65346,7 +65346,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_猎人_n_1_rel",
     TRAITS native_token_list ].
 
-猎场_n_1 := n_-_l_pn_le &
+猎场_n_1 := n_-_le &
   [ STEM < "猎场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "猎", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "猎场",
@@ -65667,7 +65667,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "王安石",
     TRAITS native_token_list ].
 
-王宫_n_1 := n_-_l_pn_le &
+王宫_n_1 := n_-_le &
   [ STEM < "王宫" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "王", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "王宫",
@@ -66118,7 +66118,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_班_n_1_rel",
     TRAITS native_token_list ].
 
-班_n_2 := n_-_l_pn_le &
+班_n_2 := n_-_le &
   [ STEM < "班" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "班", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "班",
@@ -66160,7 +66160,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_球团_n_1_rel",
     TRAITS native_token_list ].
 
-球场_n_1 := n_-_l_pn_le &
+球场_n_1 := n_-_le &
   [ STEM < "球场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "球", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "球场",
@@ -66244,7 +66244,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_理会_v_1_rel" ],
     TRAITS native_token_list ].
 
-理发厅_n_1 := n_-_l_pn_le &
+理发厅_n_1 := n_-_le &
   [ STEM < "理发厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "理", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "理发厅",
@@ -66854,7 +66854,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_生物界_n_1_rel",
     TRAITS native_token_list ].
 
-生物系_n_1 := n_-_l_pn_le &
+生物系_n_1 := n_-_le &
   [ STEM < "生物系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "生物系",
@@ -67070,7 +67070,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_田径_n_1_rel",
     TRAITS native_token_list ].
 
-田野_n_1 := n_-_l_pn_le &
+田野_n_1 := n_-_le &
   [ STEM < "田野" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "田", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "田野",
@@ -67169,7 +67169,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_电动_a_1_rel",
     TRAITS native_token_list ].
 
-电台_n_1 := n_-_l_pn_le &
+电台_n_1 := n_-_le &
   [ STEM < "电台" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "电台",
@@ -67181,7 +67181,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_电器_n_1_rel",
     TRAITS native_token_list ].
 
-电器行_n_1 := n_-_l_pn_le &
+电器行_n_1 := n_-_le &
   [ STEM < "电器行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "电器行",
@@ -67193,7 +67193,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_电子_n_1_rel",
     TRAITS native_token_list ].
 
-电子厂_n_1 := n_-_l_pn_le &
+电子厂_n_1 := n_-_le &
   [ STEM < "电子厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "电子厂",
@@ -67217,7 +67217,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_电影片_n_1_rel",
     TRAITS native_token_list ].
 
-电影院_n_1 := n_-_l_pn_le &
+电影院_n_1 := n_-_le &
   [ STEM < "电影院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "电影院",
@@ -67319,7 +67319,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_电视_n_1_rel",
     TRAITS native_token_list ].
 
-电视台_n_1 := n_-_l_pn_le &
+电视台_n_1 := n_-_le &
   [ STEM < "电视台" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "电视台",
@@ -67784,7 +67784,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_疑难_a_rel",
     TRAITS native_token_list ].
 
-疗养院_n_1 := n_-_l_pn_le &
+疗养院_n_1 := n_-_le &
   [ STEM < "疗养院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "疗", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "疗养院",
@@ -67930,7 +67930,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_病情_n_1_rel",
     TRAITS native_token_list ].
 
-病房_n_1 := n_-_l_pn_le &
+病房_n_1 := n_-_le &
   [ STEM < "病房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "病", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "病房",
@@ -68622,7 +68622,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 
 
-百货界_n_1 := n_-_l_pn_le &
+百货界_n_1 := n_-_le &
   [ STEM < "百货界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "百货界",
@@ -68676,7 +68676,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "皇娘娘台",
     TRAITS native_token_list ].
 
-皇室_n_1 := n_-_l_pn_le &
+皇室_n_1 := n_-_le &
   [ STEM < "皇室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "皇", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "皇室",
@@ -68814,7 +68814,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_盎然_a_1_rel",
     TRAITS native_token_list ].
 
-监_n_1 := n_-_l_pn_le &
+监_n_1 := n_-_le &
   [ STEM < "监" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "监", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "监",
@@ -68826,7 +68826,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_监控_v_1_rel" ],
     TRAITS native_token_list ].
 
-监狱_n_1 := n_-_l_pn_le &
+监狱_n_1 := n_-_le &
   [ STEM < "监狱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "监", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "监狱",
@@ -69102,7 +69102,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_目的_n_1_rel",
     TRAITS native_token_list ].
 
-目的地_n_1 := n_-_l_pn_le &
+目的地_n_1 := n_-_le &
   [ STEM < "目的地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "目", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "目的地",
@@ -69480,7 +69480,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_省_n_1_rel",
     TRAITS native_token_list ].
 
-省_n_2 := n_-_l_pn_le &
+省_n_2 := n_-_le &
   [ STEM < "省" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "省", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "省",
@@ -69504,7 +69504,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "省体",
     TRAITS native_token_list ].
 
-省府_n_1 := n_-_l_pn_le &
+省府_n_1 := n_-_le &
   [ STEM < "省府" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "省", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "省府",
@@ -69524,7 +69524,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_省政_n_1_rel",
     TRAITS native_token_list ].
 
-省政府_n_1 := n_-_l_pn_le &
+省政府_n_1 := n_-_le &
   [ STEM < "省政府" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "省", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "省政府",
@@ -69548,7 +69548,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_省视_v_1_rel" ],
     TRAITS native_token_list ].
 
-省议会_n_1 := n_-_l_pn_le &
+省议会_n_1 := n_-_le &
   [ STEM < "省议会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "省", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "省议会",
@@ -69928,7 +69928,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_眯眯_a_1_rel",
     TRAITS native_token_list ].
 
-眷区_n_1 := n_-_l_pn_le &
+眷区_n_1 := n_-_le &
   [ STEM < "眷区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "眷", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "眷区",
@@ -69940,7 +69940,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_眷属_n_1_rel",
     TRAITS native_token_list ].
 
-眷村_n_1 := n_-_l_pn_le &
+眷村_n_1 := n_-_le &
   [ STEM < "眷村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "眷", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "眷村",
@@ -70537,7 +70537,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_石骨_n_1_rel",
     TRAITS native_token_list ].
 
-矿场_n_1 := n_-_l_pn_le &
+矿场_n_1 := n_-_le &
   [ STEM < "矿场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "矿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "矿场",
@@ -70591,7 +70591,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_研发_v_1_rel" ],
     TRAITS native_token_list ].
 
-研发部_n_1 := n_-_l_pn_le &
+研发部_n_1 := n_-_le &
   [ STEM < "研发部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "研", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "研发部",
@@ -70633,7 +70633,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_研究员_n_1_rel",
     TRAITS native_token_list ].
 
-研究所_n_1 := n_-_l_pn_le &
+研究所_n_1 := n_-_le &
   [ STEM < "研究所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "研", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "研究所",
@@ -70651,7 +70651,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_研究者_n_1_rel",
     TRAITS native_token_list ].
 
-研究院_n_1 := n_-_l_pn_le &
+研究院_n_1 := n_-_le &
   [ STEM < "研究院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "研", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "研究院",
@@ -70783,7 +70783,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_硕士_n_1_rel",
     TRAITS native_token_list ].
 
-硕士班_n_1 := n_-_l_pn_le &
+硕士班_n_1 := n_-_le &
   [ STEM < "硕士班" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "硕", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "硕士班",
@@ -71192,7 +71192,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_祖先_n_1_rel",
     TRAITS native_token_list ].
 
-祖国_n_1 := n_-_l_pn_le &
+祖国_n_1 := n_-_le &
   [ STEM < "祖国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祖", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "祖国",
@@ -71367,7 +71367,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_神话_n_1_rel",
     TRAITS native_token_list ].
 
-祠堂_n_1 := n_-_l_pn_le &
+祠堂_n_1 := n_-_le &
   [ STEM < "祠堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祠", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "祠堂",
@@ -71427,7 +71427,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_禁不起_v_1_rel",
     TRAITS native_token_list ].
 
-禁区_n_1 := n_-_l_pn_le &
+禁区_n_1 := n_-_le &
   [ STEM < "禁区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "禁区",
@@ -71591,7 +71591,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_离家_v_1_rel" ],
     TRAITS native_token_list ].
 
-离岛_n_1 := n_-_l_pn_le &
+离岛_n_1 := n_-_le &
   [ STEM < "离岛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "离", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "离岛",
@@ -71640,7 +71640,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_私下_a_1_rel",
     TRAITS native_token_list ].
 
-私塾_n_1 := n_-_l_pn_le &
+私塾_n_1 := n_-_le &
   [ STEM < "私塾" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "私", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "私塾",
@@ -71802,7 +71802,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_科学史_n_1_rel",
     TRAITS native_token_list ].
 
-科学园区_n_1 := n_-_l_pn_le &
+科学园区_n_1 := n_-_le &
   [ STEM < "科学园区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科学园区",
@@ -71820,7 +71820,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_科学类_n_1_rel",
     TRAITS native_token_list ].
 
-科学院_n_1 := n_-_l_pn_le &
+科学院_n_1 := n_-_le &
   [ STEM < "科学院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科学院",
@@ -72308,7 +72308,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_穴_n_1_rel",
     TRAITS native_token_list ].
 
-穴位_n_1 := n_-_l_pn_le &
+穴位_n_1 := n_-_le &
   [ STEM < "穴位" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "穴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "穴位",
@@ -72386,7 +72386,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_空军_n_1_rel",
     TRAITS native_token_list ].
 
-空军_n_2 := n_-_l_pn_le &
+空军_n_2 := n_-_le &
   [ STEM < "空军" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "空", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "空军",
@@ -72717,7 +72717,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_竖起_v_1_rel" ],
     TRAITS native_token_list ].
 
-站_n_1 := n_-_l_pn_le &
+站_n_1 := n_-_le &
   [ STEM < "站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "站", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "站",
@@ -73593,13 +73593,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_管理员_n_1_rel",
     TRAITS native_token_list ].
 
-管理处_n_1 := n_-_l_pn_le &
+管理处_n_1 := n_-_le &
   [ STEM < "管理处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "管", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "管理处",
     TRAITS native_token_list ].
 
-管理局_n_1 := n_-_l_pn_le &
+管理局_n_1 := n_-_le &
   [ STEM < "管理局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "管", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "管理局",
@@ -73985,7 +73985,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_精神_n_1_rel",
     TRAITS native_token_list ].
 
-精神科_n_1 := n_-_l_pn_le &
+精神科_n_1 := n_-_le &
   [ STEM < "精神科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "精", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "精神科",
@@ -74676,7 +74676,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_纪念品_n_1_rel",
     TRAITS native_token_list ].
 
-纪念堂_n_1 := n_-_l_pn_le &
+纪念堂_n_1 := n_-_le &
   [ STEM < "纪念堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纪", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "纪念堂",
@@ -74688,7 +74688,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_纪念碑_n_1_rel",
     TRAITS native_token_list ].
 
-纪念馆_n_1 := n_-_l_pn_le &
+纪念馆_n_1 := n_-_le &
   [ STEM < "纪念馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纪", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "纪念馆",
@@ -75128,7 +75128,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_终点_n_1_rel",
     TRAITS native_token_list ].
 
-终点站_n_1 := n_-_l_pn_le &
+终点站_n_1 := n_-_le &
   [ STEM < "终点站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "终", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "终点站",
@@ -75236,7 +75236,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_经济学_n_1_rel",
     TRAITS native_token_list ].
 
-经济系_n_1 := n_-_l_pn_le &
+经济系_n_1 := n_-_le &
   [ STEM < "经济系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "经济系",
@@ -76207,7 +76207,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_网球_n_1_rel",
     TRAITS native_token_list ].
 
-网球场_n_1 := n_-_l_pn_le &
+网球场_n_1 := n_-_le &
   [ STEM < "网球场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "网", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "网球场",
@@ -76219,7 +76219,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_网球赛_n_1_rel",
     TRAITS native_token_list ].
 
-网站_n_1 := n_-_l_pn_le &
+网站_n_1 := n_-_le &
   [ STEM < "网站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "网", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "网站",
@@ -76412,7 +76412,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_置身_v_1_rel" ],
     TRAITS native_token_list ].
 
-署_n_1 := n_-_l_pn_le &
+署_n_1 := n_-_le &
   [ STEM < "署" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "署", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "署",
@@ -76580,7 +76580,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_美学_n_1_rel",
     TRAITS native_token_list ].
 
-美容院_n_1 := n_-_l_pn_le &
+美容院_n_1 := n_-_le &
   [ STEM < "美容院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "美容院",
@@ -76646,13 +76646,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_美术奖_n_1_rel",
     TRAITS native_token_list ].
 
-美术系_n_1 := n_-_l_pn_le &
+美术系_n_1 := n_-_le &
   [ STEM < "美术系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "美术系",
     TRAITS native_token_list ].
 
-美术馆_n_1 := n_-_l_pn_le &
+美术馆_n_1 := n_-_le &
   [ STEM < "美术馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "美术馆",
@@ -77121,7 +77121,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_老年人_n_1_rel",
     TRAITS native_token_list ].
 
-老店_n_1 := n_-_l_pn_le &
+老店_n_1 := n_-_le &
   [ STEM < "老店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "老店",
@@ -77223,7 +77223,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_老虎_n_1_rel",
     TRAITS native_token_list ].
 
-老街_n_1 := n_-_l_pn_le &
+老街_n_1 := n_-_le &
   [ STEM < "老街" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "老街",
@@ -77634,7 +77634,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_职责_n_1_rel",
     TRAITS native_token_list ].
 
-联会_n_1 := n_-_l_pn_le &
+联会_n_1 := n_-_le &
   [ STEM < "联会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "联", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "联会",
@@ -78000,7 +78000,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "股友社",
     TRAITS native_token_list ].
 
-股市_n_1 := n_-_l_pn_le &
+股市_n_1 := n_-_le &
   [ STEM < "股市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "股", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "股市",
@@ -78126,7 +78126,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_育乐_n_1_rel",
     TRAITS native_token_list ].
 
-育幼院_n_1 := n_-_l_pn_le &
+育幼院_n_1 := n_-_le &
   [ STEM < "育幼院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "育", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "育幼院",
@@ -78929,7 +78929,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_自此_a_1_rel",
     TRAITS native_token_list ].
 
-自治区_n_1 := n_-_l_pn_le &
+自治区_n_1 := n_-_le &
   [ STEM < "自治区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "自治区",
@@ -79079,7 +79079,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_自费_v_1_rel" ],
     TRAITS native_token_list ].
 
-臭氧层_n_1 := n_-_l_pn_le &
+臭氧层_n_1 := n_-_le &
   [ STEM < "臭氧层" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "臭", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "臭氧层",
@@ -79319,7 +79319,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_舞台_n_1_rel",
     TRAITS native_token_list ].
 
-舞台_n_2 := n_-_l_pn_le &
+舞台_n_2 := n_-_le &
   [ STEM < "舞台" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "舞", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "舞台",
@@ -79619,7 +79619,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_艺术家_n_1_rel",
     TRAITS native_token_list ].
 
-艺能科_n_1 := n_-_l_pn_le &
+艺能科_n_1 := n_-_le &
   [ STEM < "艺能科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "艺", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "艺能科",
@@ -79812,7 +79812,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_花园_n_1_rel",
     TRAITS native_token_list ].
 
-花园_n_2 := n_-_l_pn_le &
+花园_n_2 := n_-_le &
   [ STEM < "花园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "花", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "花园",
@@ -80136,7 +80136,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.CARG "苗",
     TRAITS native_token_list ].
 
-苗圃_n_1 := n_-_l_pn_le &
+苗圃_n_1 := n_-_le &
   [ STEM < "苗圃" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "苗", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "苗圃",
@@ -80468,7 +80468,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_茶商_n_1_rel",
     TRAITS native_token_list ].
 
-茶园_n_1 := n_-_l_pn_le &
+茶园_n_1 := n_-_le &
   [ STEM < "茶园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "茶", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "茶园",
@@ -80564,13 +80564,13 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_茶艺_n_1_rel",
     TRAITS native_token_list ].
 
-茶艺馆_n_1 := n_-_l_pn_le &
+茶艺馆_n_1 := n_-_le &
   [ STEM < "茶艺馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "茶", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "茶艺馆",
     TRAITS native_token_list ].
 
-茶行_n_1 := n_-_l_pn_le &
+茶行_n_1 := n_-_le &
   [ STEM < "茶行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "茶", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "茶行",
@@ -80588,7 +80588,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_茶食_n_1_rel",
     TRAITS native_token_list ].
 
-茶馆_n_1 := n_-_l_pn_le &
+茶馆_n_1 := n_-_le &
   [ STEM < "茶馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "茶", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "茶馆",
@@ -80636,7 +80636,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_草原_n_1_rel",
     TRAITS native_token_list ].
 
-草地_n_1 := n_-_l_pn_le &
+草地_n_1 := n_-_le &
   [ STEM < "草地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "草", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "草地",
@@ -81213,19 +81213,19 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_营利_v_1_rel" ],
     TRAITS native_token_list ].
 
-营区_n_1 := n_-_l_pn_le &
+营区_n_1 := n_-_le &
   [ STEM < "营区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "营", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "营区",
     TRAITS native_token_list ].
 
-营地_n_1 := n_-_l_pn_le &
+营地_n_1 := n_-_le &
   [ STEM < "营地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "营", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "营地",
     TRAITS native_token_list ].
 
-营火区_n_1 := n_-_l_pn_le &
+营火区_n_1 := n_-_le &
   [ STEM < "营火区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "营", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "营火区",
@@ -82535,7 +82535,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_行囊_n_1_rel",
     TRAITS native_token_list ].
 
-行宫_n_1 := n_-_l_pn_le &
+行宫_n_1 := n_-_le &
   [ STEM < "行宫" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "行", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "行宫",
@@ -83342,7 +83342,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_要务_n_1_rel",
     TRAITS native_token_list ].
 
-要塞_n_1 := n_-_l_pn_le &
+要塞_n_1 := n_-_le &
   [ STEM < "要塞" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "要塞",
@@ -83476,7 +83476,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_观光_v_1_rel" ],
     TRAITS native_token_list ].
 
-观光区_n_1 := n_-_l_pn_le &
+观光区_n_1 := n_-_le &
   [ STEM < "观光区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "观光区",
@@ -83494,7 +83494,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_观光客_n_1_rel",
     TRAITS native_token_list ].
 
-观光点_n_1 := n_-_l_pn_le &
+观光点_n_1 := n_-_le &
   [ STEM < "观光点" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "观光点",
@@ -83736,7 +83736,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_角色_n_1_rel",
     TRAITS native_token_list ].
 
-角落_n_1 := n_-_l_pn_le &
+角落_n_1 := n_-_le &
   [ STEM < "角落" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "角", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "角落",
@@ -84039,13 +84039,13 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_警察_n_1_rel",
     TRAITS native_token_list ].
 
-警察局_n_1 := n_-_l_pn_le &
+警察局_n_1 := n_-_le &
   [ STEM < "警察局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "警察局",
     TRAITS native_token_list ].
 
-警局_n_1 := n_-_l_pn_le &
+警局_n_1 := n_-_le &
   [ STEM < "警局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "警局",
@@ -84410,7 +84410,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_训练_v_1_rel" ],
     TRAITS native_token_list ].
 
-训练班_n_1 := n_-_l_pn_le &
+训练班_n_1 := n_-_le &
   [ STEM < "训练班" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "训", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "训练班",
@@ -84428,7 +84428,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_议事_n_1_rel",
     TRAITS native_token_list ].
 
-议会_n_1 := n_-_l_pn_le &
+议会_n_1 := n_-_le &
   [ STEM < "议会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "议", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "议会",
@@ -85015,7 +85015,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_诊_n_1_rel",
     TRAITS native_token_list ].
 
-诊所_n_1 := n_-_l_pn_le &
+诊所_n_1 := n_-_le &
   [ STEM < "诊所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "诊", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "诊所",
@@ -85117,13 +85117,13 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_试验_n_1_rel",
     TRAITS native_token_list ].
 
-试验场_n_1 := n_-_l_pn_le &
+试验场_n_1 := n_-_le &
   [ STEM < "试验场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "试", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "试验场",
     TRAITS native_token_list ].
 
-试验所_n_1 := n_-_l_pn_le &
+试验所_n_1 := n_-_le &
   [ STEM < "试验所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "试", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "试验所",
@@ -86648,7 +86648,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_购求_v_1_rel" ],
     TRAITS native_token_list ].
 
-购物区_n_1 := n_-_l_pn_le &
+购物区_n_1 := n_-_le &
   [ STEM < "购物区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "购", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "购物区",
@@ -87372,7 +87372,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_走完_v_1_rel" ],
     TRAITS native_token_list ].
 
-走廊_n_1 := n_-_l_pn_le &
+走廊_n_1 := n_-_le &
   [ STEM < "走廊" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "走廊",
@@ -87763,13 +87763,13 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_超势线_n_1_rel",
     TRAITS native_token_list ].
 
-超商_n_1 := n_-_l_pn_le &
+超商_n_1 := n_-_le &
   [ STEM < "超商" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "超商",
     TRAITS native_token_list ].
 
-超市_n_1 := n_-_l_pn_le &
+超市_n_1 := n_-_le &
   [ STEM < "超市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "超市",
@@ -88254,7 +88254,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_路线_n_1_rel",
     TRAITS native_token_list ].
 
-路肩_n_1 := n_-_l_pn_le &
+路肩_n_1 := n_-_le &
   [ STEM < "路肩" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "路", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "路肩",
@@ -88644,7 +88644,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_车窗_n_1_rel",
     TRAITS native_token_list ].
 
-车站_n_1 := n_-_l_pn_le &
+车站_n_1 := n_-_le &
   [ STEM < "车站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "车", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "车站",
@@ -89135,7 +89135,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_辅导员_n_1_rel",
     TRAITS native_token_list ].
 
-辅导系_n_1 := n_-_l_pn_le &
+辅导系_n_1 := n_-_le &
   [ STEM < "辅导系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "辅", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "辅导系",
@@ -89713,7 +89713,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_运动员_n_1_rel",
     TRAITS native_token_list ].
 
-运动场_n_1 := n_-_l_pn_le &
+运动场_n_1 := n_-_le &
   [ STEM < "运动场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "运", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "运动场",
@@ -90473,7 +90473,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_连贯_v_1_rel" ],
     TRAITS native_token_list ].
 
-连锁店_n_1 := n_-_l_pn_le &
+连锁店_n_1 := n_-_le &
   [ STEM < "连锁店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "连", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "连锁店",
@@ -91973,7 +91973,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "郁汉良",
     TRAITS native_token_list ].
 
-郊区_n_1 := n_-_l_pn_le &
+郊区_n_1 := n_-_le &
   [ STEM < "郊区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "郊", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "郊区",
@@ -92063,13 +92063,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_郝柏村式_a_1_rel",
     TRAITS native_token_list ].
 
-郡_n_1 := n_-_l_pn_le &
+郡_n_1 := n_-_le &
   [ STEM < "郡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "郡", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "郡",
     TRAITS native_token_list ].
 
-部_n_1 := n_-_l_pn_le &
+部_n_1 := n_-_le &
   [ STEM < "部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "部", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "部",
@@ -92117,7 +92117,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_部署_v_1_rel" ],
     TRAITS native_token_list ].
 
-部落_n_1 := n_-_l_pn_le &
+部落_n_1 := n_-_le &
   [ STEM < "部落" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "部", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "部落",
@@ -92191,13 +92191,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_都_a_1_rel",
     TRAITS native_token_list ].
 
-都会_n_1 := n_-_l_pn_le &
+都会_n_1 := n_-_le &
   [ STEM < "都会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "都会",
     TRAITS native_token_list ].
 
-都会区_n_1 := n_-_l_pn_le &
+都会区_n_1 := n_-_le &
   [ STEM < "都会区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "都会区",
@@ -92215,7 +92215,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_都市_n_1_rel",
     TRAITS native_token_list ].
 
-都市_n_2 := n_-_l_pn_le &
+都市_n_2 := n_-_le &
   [ STEM < "都市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "都市",
@@ -92299,7 +92299,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_酒_n_1_rel",
     TRAITS native_token_list ].
 
-酒吧_n_1 := n_-_l_pn_le &
+酒吧_n_1 := n_-_le &
   [ STEM < "酒吧" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "酒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "酒吧",
@@ -92311,7 +92311,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_酒宴_n_1_rel",
     TRAITS native_token_list ].
 
-酒店_n_1 := n_-_l_pn_le &
+酒店_n_1 := n_-_le &
   [ STEM < "酒店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "酒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "酒店",
@@ -92725,7 +92725,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_重量级_n_1_rel",
     TRAITS native_token_list ].
 
-重镇_n_1 := n_-_l_pn_le &
+重镇_n_1 := n_-_le &
   [ STEM < "重镇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "重镇",
@@ -92803,7 +92803,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_野食_n_1_rel",
     TRAITS native_token_list ].
 
-野餐区_n_1 := n_-_l_pn_le &
+野餐区_n_1 := n_-_le &
   [ STEM < "野餐区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "野", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "野餐区",
@@ -92833,7 +92833,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_量价_n_1_rel",
     TRAITS native_token_list ].
 
-量贩店_n_1 := n_-_l_pn_le &
+量贩店_n_1 := n_-_le &
   [ STEM < "量贩店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "量", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "量贩店",
@@ -93025,7 +93025,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_金融_n_1_rel",
     TRAITS native_token_list ].
 
-金融界_n_1 := n_-_l_pn_le &
+金融界_n_1 := n_-_le &
   [ STEM < "金融界" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "金", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "金融界",
@@ -93147,7 +93147,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_针灸_n_1_rel",
     TRAITS native_token_list ].
 
-针灸科_n_1 := n_-_l_pn_le &
+针灸科_n_1 := n_-_le &
   [ STEM < "针灸科" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "针", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "针灸科",
@@ -93406,7 +93406,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_铁定_a_1_rel",
     TRAITS native_token_list ].
 
-铁工厂_n_1 := n_-_l_pn_le &
+铁工厂_n_1 := n_-_le &
   [ STEM < "铁工厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "铁", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "铁工厂",
@@ -93592,7 +93592,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_银色_n_1_rel",
     TRAITS native_token_list ].
 
-银行_n_1 := n_-_l_pn_le &
+银行_n_1 := n_-_le &
   [ STEM < "银行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "银", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "银行",
@@ -93610,7 +93610,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_铺写出_v_1_rel" ],
     TRAITS native_token_list ].
 
-铺子_n_1 := n_-_l_pn_le &
+铺子_n_1 := n_-_le &
   [ STEM < "铺子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "铺", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "铺子",
@@ -93791,7 +93791,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_锻炼_v_1_rel" ],
     TRAITS native_token_list ].
 
-镇_n_1 := n_-_l_pn_le &
+镇_n_1 := n_-_le &
   [ STEM < "镇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "镇", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "镇",
@@ -94163,7 +94163,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_门_n_1_rel",
     TRAITS native_token_list ].
 
-门市_n_1 := n_-_l_pn_le &
+门市_n_1 := n_-_le &
   [ STEM < "门市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "门", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "门市",
@@ -94450,7 +94450,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_阁楼_n_1_rel",
     TRAITS native_token_list ].
 
-阅览室_n_1 := n_-_l_pn_le &
+阅览室_n_1 := n_-_le &
   [ STEM < "阅览室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阅", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "阅览室",
@@ -94703,7 +94703,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_阵_n_1_rel",
     TRAITS native_token_list ].
 
-阵地_n_1 := n_-_l_pn_le &
+阵地_n_1 := n_-_le &
   [ STEM < "阵地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阵", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "阵地",
@@ -95051,7 +95051,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_陈列出_v_1_rel" ],
     TRAITS native_token_list ].
 
-陈列室_n_1 := n_-_l_pn_le &
+陈列室_n_1 := n_-_le &
   [ STEM < "陈列室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "陈", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "陈列室",
@@ -95312,7 +95312,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_陡立_a_1_rel",
     TRAITS native_token_list ].
 
-院_n_1 := n_-_l_pn_le &
+院_n_1 := n_-_le &
   [ STEM < "院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "院", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "院",
@@ -95438,13 +95438,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_陪葬_v_1_rel" ],
     TRAITS native_token_list ].
 
-陵_n_1 := n_-_l_pn_le &
+陵_n_1 := n_-_le &
   [ STEM < "陵" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "陵", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "陵",
     TRAITS native_token_list ].
 
-陵墓_n_1 := n_-_l_pn_le &
+陵墓_n_1 := n_-_le &
   [ STEM < "陵墓" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "陵", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "陵墓",
@@ -96318,7 +96318,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_露营_v_1_rel" ],
     TRAITS native_token_list ].
 
-露营区_n_1 := n_-_l_pn_le &
+露营区_n_1 := n_-_le &
   [ STEM < "露营区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "露", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "露营区",
@@ -96817,7 +96817,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_革新_v_1_rel" ],
     TRAITS native_token_list ].
 
-靶场_n_1 := n_-_l_pn_le &
+靶场_n_1 := n_-_le &
   [ STEM < "靶场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "靶", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "靶场",
@@ -96835,7 +96835,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_鞋_n_1_rel",
     TRAITS native_token_list ].
 
-鞋厂_n_1 := n_-_l_pn_le &
+鞋厂_n_1 := n_-_le &
   [ STEM < "鞋厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鞋", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "鞋厂",
@@ -97268,7 +97268,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_领_v_1_rel" ],
     TRAITS native_token_list ].
 
-领事馆_n_1 := n_-_l_pn_le &
+领事馆_n_1 := n_-_le &
   [ STEM < "领事馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "领", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "领事馆",
@@ -97574,7 +97574,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_风景_n_1_rel",
     TRAITS native_token_list ].
 
-风景区_n_1 := n_-_l_pn_le &
+风景区_n_1 := n_-_le &
   [ STEM < "风景区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "风", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "风景区",
@@ -98194,7 +98194,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "馀额",
     TRAITS native_token_list ].
 
-馆_n_1 := n_-_l_pn_le &
+馆_n_1 := n_-_le &
   [ STEM < "馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "馆", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "馆",
@@ -98290,7 +98290,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_首要_n_1_rel",
     TRAITS native_token_list ].
 
-首都_n_1 := n_-_l_pn_le &
+首都_n_1 := n_-_le &
   [ STEM < "首都" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "首都",
@@ -98783,7 +98783,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_驾驶_v_1_rel" ],
     TRAITS native_token_list ].
 
-驿站_n_1 := n_-_l_pn_le &
+驿站_n_1 := n_-_le &
   [ STEM < "驿站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "驿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "驿站",
@@ -98928,7 +98928,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_高三_n_1_rel",
     TRAITS native_token_list ].
 
-高中_n_1 := n_-_l_pn_le &
+高中_n_1 := n_-_le &
   [ STEM < "高中" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "高中",
@@ -99061,7 +99061,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_高尔夫球_n_1_rel",
     TRAITS native_token_list ].
 
-高尔夫球场_n_1 := n_-_l_pn_le &
+高尔夫球场_n_1 := n_-_le &
   [ STEM < "高尔夫球场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "高尔夫球场",
@@ -99265,7 +99265,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_高科技_n_1_rel",
     TRAITS native_token_list ].
 
-高空_n_1 := n_-_l_pn_le &
+高空_n_1 := n_-_le &
   [ STEM < "高空" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "高空",
@@ -99289,7 +99289,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_高耸_a_1_rel",
     TRAITS native_token_list ].
 
-高职_n_1 := n_-_l_pn_le &
+高职_n_1 := n_-_le &
   [ STEM < "高职" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "高职",
@@ -99932,7 +99932,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_鸽灰色_n_1_rel",
     TRAITS native_token_list ].
 
-鸿沟_n_1 := n_-_l_pn_le &
+鸿沟_n_1 := n_-_le &
   [ STEM < "鸿沟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鸿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "鸿沟",
@@ -100286,7 +100286,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_黑函_n_1_rel",
     TRAITS native_token_list ].
 
-黑市_n_1 := n_-_l_pn_le &
+黑市_n_1 := n_-_le &
   [ STEM < "黑市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黑", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "黑市",
@@ -100364,7 +100364,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_黑角舞蛾_n_1_rel",
     TRAITS native_token_list ].
 
-黑道_n_1 := n_-_l_pn_le &
+黑道_n_1 := n_-_le &
   [ STEM < "黑道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黑", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "黑道",
