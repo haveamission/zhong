@@ -790,6 +790,12 @@ This type refers to numbers, percentages and a couple other special numeral entr
 They are marked as  [CARDINAL +].
 """.
 
+a_-_ord-prefix_le := ord-prefix-lex & nonque-item
+"""
+The ordinal prefix 第.
+<ex>第 二 个
+""".
+
 a_noncard-num_le := noncard-num-adj-lex & nonque-item
 """
 This type is strictly for non-cardinal numerals. Currently only 二 is considered non-cardinal.

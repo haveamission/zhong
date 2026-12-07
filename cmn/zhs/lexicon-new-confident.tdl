@@ -3162,7 +3162,7 @@
 
 ; 第五 "fifth" - common noun, ordinal number used as noun (获得第五名)
 第五_n_1 := n_-_le &
-  [ STEM < "第五" >,
+  [ STEM < "第", "五" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第五_n_1_rel",
     TRAITS native_token_list ].
@@ -50030,7 +50030,7 @@
 ; 第一 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
 ; Ordinal number: "第一 天", "第一 个".
 第一_j_2 := a_-_att_le &
-  [ STEM < "第一" >,
+  [ STEM < "第", "一" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第一_a_1_rel",
     TRAITS native_token_list ].
@@ -50038,7 +50038,7 @@
 ; 第二 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
 ; Ordinal number: "第二 天", "第二 次".
 第二_j_2 := a_-_att_le &
-  [ STEM < "第二" >,
+  [ STEM < "第", "二" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第二_a_1_rel",
     TRAITS native_token_list ].
@@ -52520,4 +52520,21 @@ rdquot-marker-ascii := rparen &
   [ STEM < "挂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挂", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_挂_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;;; Ordinals (2026-12-04): 第 + numeral is an ordinal numeral and stands where a numeral
+;;; does, before a classifier: 第 一 个 是 蛋, 第 二 次, 第 三 本 书.
+第_ord := a_-_ord-prefix_le &
+  [ STEM < "第" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_第_a_ord_rel",
+    TRAITS native_token_list ].
+
+;;; The copula with a clause after it (2026-12-04): 问题 是 他 不 来, 原因 是 天气 不 好,
+;;; 这 是 中国 第二 次 在 夜间 接回 航天员.
+是_v_cop_s := v_s_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+	     LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].

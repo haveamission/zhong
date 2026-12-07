@@ -2517,6 +2517,35 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 
 
 
+ord-prefix-lex := single-rel-lex-item & basic-icons-lex-item &
+"""
+The ordinal prefix 第 (2026-12-04). 第 takes a numeral and the two form an ordinal numeral,
+which stands where a cardinal numeral does, before a classifier. It is [CARDINAL +] whatever
+the numeral is, so 第 二 个 is fine although *二 个 is not.
+<ex>第 一 个 是 蛋
+<ex>第 二 次
+<ex>第 三 本 书 很 好
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ VAL [ COMPS < [ OPT -,
+					   LOCAL [ CAT [ HEAD num,
+							 VAL.COMPS < > ],
+						   CONT.HOOK [ LTOP #lbl,
+							       INDEX #index ] ] ] >,
+				 SUBJ < >,
+				 SPR < > ],
+			   HEAD num & [ CARDINAL +,
+					MOD < > ] ],
+		     CONT [ HOOK [ LTOP #lbl,
+				   INDEX #index ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
+						   ARG1 #index ] ] ].
+
 card-num-adj-lex:= num-adj-lex &
 """
 This is a subtype for numbers that distinguishes between cardinal and noncardinal.

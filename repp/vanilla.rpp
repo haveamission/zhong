@@ -126,8 +126,8 @@
 ; ORDINAL PREFIX 第 (DI) -- splits from numeral
 ;===============================================================================
 ! (第)([一二三四五六七八九十百千]+) 					 \1 \2 
-! (第) 一 							 \1一 
-! (第) 二 							 \1二 
+; 2026-12-04: 第一 and 第二 are no longer rejoined. Every ordinal is 第 + numeral; the
+; entries for 第一 / 第二 as words have two-token stems.
 
 ;===============================================================================
 ; COPULA 是 (SHI) -- split when attached to preceding word
