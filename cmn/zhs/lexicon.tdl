@@ -19943,11 +19943,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_参赛_v_1_rel" ],
     TRAITS native_token_list ].
 
-又_c := conj-lex & nonque-item &
+; 2026-12-04: was conj-lex with CFORM "2". No coordination rule uses strategy 2, so the entry
+; never applied. As conj_-_le the second 又 of 又 高 又 帅 joins the two predicates; the first
+; 又 is the adverb 又_r_1.
+又_c := conj_-_le &
   [ STEM < "又" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "又", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_又_coord_rel",
-    CFORM "2",
     TRAITS native_token_list ].
 
 又_r_1 := adv_-_vp-pre_le &

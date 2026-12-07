@@ -1173,6 +1173,10 @@ bottom-coord-rule := conj-first-bottom-coord-rule &
 ZZF 2016-11-30 added [PUNCTUATED na-or--] to nonconj-dtr so that punctuations are attached later; added SPR < > to nonconj-dtr to close it off and allow same VAL for the two coordinated elements.
 
 This rule joins a conjunction with a head 'non-conjunction' phrase (e.g. a comma with a NP).
+
+2026-12-04: SPR < > -> olist on the nonconj-dtr. A conjunct whose specifier is optional and
+absent is complete: an adjective or verb without a degree word (聪明 、 勇敢, 又 高 又 帅,
+再 坚强 、 再 独立).
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   MC - ],
@@ -1180,7 +1184,7 @@ This rule joins a conjunction with a head 'non-conjunction' phrase (e.g. a comma
              NON-LOCAL #nonloc ],
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
     NONCONJ-DTR.SYNSEM [ LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
-                                     VAL.SPR < > ],
+                                     VAL.SPR olist ],
                          NON-LOCAL #nonloc,
                          PUNCTUATED na-or-- ] ].
 ; #|
