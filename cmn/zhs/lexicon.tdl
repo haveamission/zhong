@@ -9452,6 +9452,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 但是_c := conj_-_le &
   [ STEM < "但是" >,
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "但", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_但是_coord_rel",
     CFORM "1",
@@ -37382,6 +37383,7 @@ nphr. small town
 
 并_c := conj_-_le &
   [ STEM < "并" >,
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_并_coord_rel",
     TRAITS native_token_list ].
@@ -77361,6 +77363,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 而_c := conj_-_le &
   [ STEM < "而" >,
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_而_coord_rel",
     TRAITS native_token_list ].
@@ -77373,6 +77376,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 而且_c := conj_-_le &
   [ STEM < "而且" >,
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_而且_coord_rel",
     CFORM "1",

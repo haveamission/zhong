@@ -567,8 +567,15 @@ fragment_head := head.
 ;;; 2026-12-08: a fragment built from one phrase (simple) and a line that opens with a
 ;;; label and a colon (labelled). Both are utterances and satisfy the fragment roots. A
 ;;; speaker label takes a simple fragment, never a labelled one.
-simple_fragment_head := fragment_head.
+unlabelled_fragment_head := fragment_head.
+simple_fragment_head := unlabelled_fragment_head.
 labelled_fragment_head := fragment_head.
+;;; a noun phrase standing alone (frg-np) and an adverbial standing alone (frag-vmod-*)
+np_fragment_head := simple_fragment_head.
+mod_fragment_head := simple_fragment_head.
+;;; a chunk that opens with a connective and is not a clause (以及 他 的 朋友, 但 第 二 天 ，).
+;;; It takes a speaker label like any other fragment.
+connective_fragment_head := unlabelled_fragment_head.
 
 ;;; (DPF and FCB 2009-02) Allow saturated valences to include zero pronouns
 ;;; maybe SPR is also olist?
@@ -3726,6 +3733,8 @@ unary-frag-rule := basic-frag-rule & unary-phrase &
 
 frag-np-rule := unary-frag-rule &
 """
+2026-12-08: the mother is HEAD np_fragment_head.
+
 We are requiring that NP frags not be bound. 
 The prevents things like the complements of separable verbs to go through this rule.
 
@@ -3735,7 +3744,8 @@ EMPTY + technically means I'm the output of a pumping rule (related to putting a
 Leaving [EMPTY -] actually prevents quite common sentences like '这 本 呢 ？' etc. 
 LMC: I have removed it and will check how bad the ambiguity gets. [FIXME] most Cls should be marked as nontime.
 """
- [ ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD  noun & 
+ [ SYNSEM.LOCAL.CAT.HEAD np_fragment_head,
+   ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD  noun & 
 					 [ ; EMPTY -,                ;TESTING
 ; 					 [ EMPTY bool,
 					   GENERIC - ],
@@ -3749,8 +3759,15 @@ LMC: I have removed it and will check how bad the ambiguity gets. [FIXME] most C
 frag-vmod-rule := unary-frag-rule &
 """
 Fragment stand alone intersective adverb or pp
+2026-12-08: the mother is HEAD mod_fragment_head.
+2026-12-08: not a vocative ([R-PERIPH na-or-+]; np-voc-adp is R-PERIPH -). A name and a
+comma standing alone (妈妈 ，) is a noun phrase fragment (frg-np). As an adverbial fragment
+it was a second reading of every such chunk, and after 但 or 而 any noun phrase with a
+comma passed for the adverbial that opens the clause (subconj-mod-frag).
 """
- [  ARGS < [ SYNSEM.LOCAL.CAT [ HEAD +rp &
+ [  SYNSEM.LOCAL.CAT.HEAD mod_fragment_head,
+    ARGS < [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL.CAT [ HEAD +rp &
 				     [ MOD < [ ] > ],
 				VAL saturated ] ] > ].
 
@@ -3848,10 +3865,124 @@ speaker-label-s-spr-phrase := speaker-label-phrase &
 
 speaker-label-frag-phrase := speaker-label-phrase &
   [ ARGS < [ ],
-	   [ SYNSEM.LOCAL.CAT [ HEAD simple_fragment_head,
+	   [ SYNSEM.LOCAL.CAT [ HEAD unlabelled_fragment_head,
 				VAL [ SUBJ < >,
 				      SPR < >,
 				      COMPS < > ] ] ] > ].
+
+;;;
+;;; A chunk that opens with a connective and is not a clause (2026-12-08)
+;;;
+;;; The sentence splitter cuts at the comma, so the last conjunct of a list and the
+;;; adverbial that opens a 但 clause stand alone:
+;;;   …… ， 以及 多 名 高级 核科学家 。         conjunction + noun phrase
+;;;   但 第 二 天 ， ……                        connective + adverbial
+;;; The ERG has the first as a fragment rule of its own (np_cnj-frg_c, |And the cat.|;
+;;; looked up in constructions.tdl and syntax.tdl): the conjunction keeps its relation, and
+;;; the conjunct that is not there stays unbound. Both rules here do the same. The result is
+;;; a fragment of its own kind (connective_fragment_head): root only, or under a speaker
+;;; label.
+
+connective-fragment-phrase := binary-phrase &
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD connective_fragment_head & [ MOD < > ],
+			   VAL super-saturated ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < word-or-lexrule &
+	   [ SYNSEM lex-synsem & [ PUNCTUATED -,
+				   NON-LOCAL [ REL <! !>,
+					       QUE <! !>,
+					       SLASH <! !> ] ] ],
+	   [ SYNSEM [ PAREN #paren,
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ] >,
+    C-CONT [ HCONS <! !>,
+	     ICONS <! !> ] ].
+
+conj-np-fragment-phrase := connective-fragment-phrase & c-cont-1 &
+"""
+A coordinating conjunction and a noun phrase: the last conjunct of a coordination whose
+other conjuncts are in an earlier chunk. The noun phrase is the right conjunct of the
+conjunction's relation; the left conjunct is unbound.
+<ex>以及 他 的 朋友 。
+<ex>或者 他 的 朋友 。
+<nex>以及 。
+"""
+  [ ARGS < [ NO-CONJ-FRAG na-or--,
+	     SYNSEM [ LOCAL [ CAT.HEAD conj,
+			      CONT.HOOK.INDEX #cind ],
+		      LKEYS.KEYREL.R-INDEX #nind ] ],
+	   [ SYNSEM [ BOUND -,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD noun & [ GENERIC - ],
+				    VAL saturated ],
+			      CONT.HOOK.INDEX #nind & [ SF #sf ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #lbl,
+		    INDEX #event & [ SF #sf ] ],
+	     RELS <! unknown-v-relation & [ LBL #lbl,
+					    ARG0 #event,
+					    ARG #cind ] !> ] ].
+
+conj-s-fragment-phrase := connective-fragment-phrase &
+"""
+A coordinating conjunction and a clause: the last conjunct of a coordination of clauses or
+verb phrases whose other conjuncts are in an earlier chunk. Not for a coordinator that
+is barred from it (NO-CONJ-FRAG +, see basic-conj-lex): 而且 很 便宜 。 is 而且_sc.
+<ex>以及 从 中国 筹集 资金 。
+<ex>或者 你 也 可以 来 。
+<nex>和 他 来 了 。
+"""
+  [ ARGS < [ NO-CONJ-FRAG na-or--,
+	     SYNSEM [ LOCAL [ CAT.HEAD conj,
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #cind ] ],
+		      LKEYS.KEYREL [ R-INDEX #sind,
+				     R-HNDL #sltop ] ] ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					COMPS < > ] ],
+			    CONT.HOOK [ LTOP #sltop,
+					INDEX #sind ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #cind ],
+	     RELS <! !> ] ].
+
+;;; the two root conditions for a clause, as for speaker-label-s-phrase
+conj-s-fragment-plain-phrase := conj-s-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG na-or-- ] > ].
+
+conj-s-fragment-spr-phrase := conj-s-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG +,
+				     VAL.SPR < > ] ] > ].
+
+subconj-mod-fragment-phrase := connective-fragment-phrase &
+"""
+A clause connective (但, 而, 然而, 可是 …) and an adverbial standing alone: the adverbial
+opens the clause the connective introduces, and the clause itself is in the next chunk.
+The adverbial stands in for that clause as the connective's argument.
+<ex>但 第 二 天 ，
+<ex>而 事实上 ，
+<nex>但 他 的 朋友 。   (by this rule)
+"""
+  [ ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD adv,
+				  VAL.COMPS < [ OPT -,
+						LOCAL [ CAT [ HEAD +vj,
+							      MC - ],
+							CONT.HOOK.LTOP #fltop ] ] > ],
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM.LOCAL [ CAT [ HEAD mod_fragment_head,
+				  VAL super-saturated ],
+			    CONT.HOOK [ LTOP #fltop,
+					INDEX #index ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! !> ] ].
 
 field-label-phrase := labelled-line-phrase &
 """

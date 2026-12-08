@@ -53509,6 +53509,7 @@ s_更多_d := d_-_nocls_le &
 和_c_2 := conj_-_e_le &
   [ STEM < "和" >,
     CFORM "1v",
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_和_coord_rel",
     TRAITS native_token_list ].

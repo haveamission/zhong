@@ -430,6 +430,12 @@ speaker-s-spr := speaker-label-s-spr-phrase.
 speaker-frag := speaker-label-frag-phrase.
 field-label := field-label-phrase.
 
+;;; a chunk that opens with a connective and is not a clause (2026-12-08)
+conj-np-frag := conj-np-fragment-phrase.
+conj-s-frag := conj-s-fragment-plain-phrase.
+conj-s-spr-frag := conj-s-fragment-spr-phrase.
+subconj-mod-frag := subconj-mod-fragment-phrase.
+
 
 
 

@@ -1663,6 +1663,18 @@ Strictly post-sentence interjections.
 conj-lex :+
   [ SYNSEM.PUNCTUATED - ].
 
+;;; NO-CONJ-FRAG (2026-12-08): + on a coordinator that does not open a conjunct standing
+;;; alone (rules conj-np-frag and conj-s-frag: 以及 他 的 朋友 。, 以及 从 中国 筹集 资金 。).
+;;; Two kinds:
+;;; - a coordinator that also has an entry as a clause connective (而_c / 而_sc, 并_c, 而且_c,
+;;;   但是_c). At the start of a chunk such a word is the connective (而且 很 便宜 。 is
+;;;   frag-vmod-scop over 而且_sc). The coordinator entry joins predicates inside a clause
+;;;   (高 而 瘦, 讨论 并 通过); none of the four joins noun phrases.
+;;; - 和_c_2, which joins verbs that share an object.
+;;; The rules ask for na-or--, so the feature is left open on every other conjunction.
+basic-conj-lex :+
+  [ NO-CONJ-FRAG luk ].
+
 conj-x-lex := conj-lex &
   [ SYNSEM.LKEYS.KEYREL [ L-INDEX ref-ind,
                           R-INDEX ref-ind ] ] . 
