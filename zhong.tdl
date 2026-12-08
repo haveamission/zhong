@@ -3392,7 +3392,14 @@ In pumping rules we need to pass CONT if we want the labels and indexes (etc.) t
 [LOC -] because these shouldn't be able to be pumped into location-adverbs. 
 [SORT nontime-s] to block pumped numbers from become time adverbials by themselves;
 
-2026-12-08: [NKIND nk-name]: a number standing as a noun names that number (its relation, card_rel, is
+2026-12-08: the number is a word, and the noun's index is the ARG0 of its key relation
+(LKEYS.KEYREL). This was written as a condition on the daughter's RELS list (exactly one
+relation, whose ARG0 is the index). RELS is not looked at when edges are packed, so a
+condition on a daughter's RELS is checked only when a reading is taken out of the forest.
+Numerals are words with one relation, and a phrase with a numeral head (第 二) has two, so
+the two conditions pick out the same daughters.
+
+[NKIND nk-name]: a number standing as a noun names that number (its relation, card_rel, is
 a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, as before:
 999 和 1,099 美元.
 
@@ -3412,9 +3419,10 @@ a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, 
 		     CONT.HOOK [ INDEX #index & [SORT nontime-s],
 				 LTOP #ltop ] ],
 	     NON-LOCAL [ SLASH <! !> ] ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD num ],
-			      CONT [ HOOK.LTOP #ltop,
-				     RELS <! [ARG0 #index ] !>] ] ] ] >,
+    ARGS < [ SYNSEM lex-synsem &
+		    [ LOCAL [ CAT [ HEAD num ],
+			      CONT.HOOK.LTOP #ltop ],
+		      LKEYS.KEYREL.ARG0 #index ] ] >,
     C-CONT [ RELS <! !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
