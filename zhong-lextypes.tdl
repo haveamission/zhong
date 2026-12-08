@@ -123,7 +123,7 @@ norm_rel.
 ;;; Nouns
 
 arg1-noun-lex := norm-sem-lex-item & basic-icons-lex-item & 
-  [ SYNSEM [ LOCAL.CAT.HEAD noun,
+  [ SYNSEM [ LOCAL.CAT.HEAD noun & [ NKIND nk-common ],
 	     LKEYS.KEYREL noun-arg1-relation ]].
 
 
@@ -203,7 +203,7 @@ The restriction [COMPS < >] for the relational noun's complement is to future pr
     SYNSEM [ PAREN -,
 	     POSTCOMP +,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD noun,
+	     LOCAL [ CAT [ HEAD noun & [ NKIND nk-loc ],
 			   VAL [ COMPS < #comp & synsem &
 					 [ LOCAL [ CAT [ HEAD noun,
 							 VAL [ SPR < >,
@@ -280,7 +280,8 @@ common-noun-lex := noun-lex &
 """
 
 """
-  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT common-s ].
+  [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-common,
+		   CONT.HOOK.INDEX.SORT common-s ] ].
 
 
 nonloc-common-noun-lex := common-noun-lex &
@@ -316,7 +317,7 @@ Inheriting from 'non-loc-lex-item' (i.e. [LOC na-or--]) ensures that a NP headed
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD noun,
+	     LOCAL [ CAT [ HEAD noun & [ NKIND nk-time ],
 			   VAL.SUBJ < > ],
 ; 			   VAL.SUBJ < >,
 ; 			   NONSUBJ + ],
@@ -364,7 +365,8 @@ This type introduces named_rel and proper_q_rel in named entities.
 
 One could select this by saying it's a named relation;
 """
-  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT pronproper-s,
+  [ SYNSEM.LOCAL.CAT.HEAD.NKIND nk-name,
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT pronproper-s,
     SYNSEM.LKEYS.KEYREL named-relation,
     SYNSEM.LKEYS.ALTKEYREL.PRED proper_q_rel].
 
@@ -426,7 +428,8 @@ basic-pronoun-lex := quant-pronproper-lex &
 """
 Pronouns don't have NON-LOCAL.SLASH and REL
 """
-  [ SYNSEM.LKEYS.KEYREL.PRED pron_rel ].
+  [ SYNSEM.LOCAL.CAT.HEAD.NKIND nk-pron,
+    SYNSEM.LKEYS.KEYREL.PRED pron_rel ].
 
 
 personal-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & non-loc-lex-item &
@@ -440,7 +443,8 @@ One important distinction is that some of these should not be able to be pumped 
 
 It is very likely that, in the future, 什么_n_q would be removed from this cat (to become an adjectival question word), but the problem will remain with 谁, 哪, etc. 
 """
-  [SYNSEM [ LOCAL.CONT [ HOOK [ INDEX #index & [ PNG.PERNUM 3rd ],
+  [SYNSEM [ LOCAL.CAT.HEAD.NKIND nk-wh,
+            LOCAL.CONT [ HOOK [ INDEX #index & [ PNG.PERNUM 3rd ],
                                 ICONS-KEY #icons,
 				CLAUSE-KEY #clause ],
                          ICONS <! semantic-focus & #icons &
@@ -456,7 +460,8 @@ This is the subtype for generic, it is assumed that it CANNOT be pumped to a pla
 
 [LOC -] blocking these from being pumped into place locatives, without the use of a preposition or locative noun. 
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.LOC - ].
+  [ SYNSEM.LOCAL.CAT.HEAD [ LOC -,
+			    NKIND nk-wh ] ].
 
 loc-wh-pronoun := super-wh-pronoun &
 """
@@ -481,7 +486,8 @@ zhong.tdl:147:place_n_rel := generic_n_rel.
 zhong.tdl:148:person_n_rel := generic_n_rel.
 zhong.tdl:149:time_n_rel := generic_n_rel 
 """
-  [ SYNSEM [ LOCAL.CONT.RELS <! relation,
+  [ SYNSEM [ LOCAL.CAT.HEAD.NKIND nk-indef,
+	     LOCAL.CONT.RELS <! relation,
 			      #altkeyrel !>,
 	     LKEYS [ KEYREL.PRED generic_n_rel,
 		     ALTKEYREL #altkeyrel ] ] ].
@@ -494,7 +500,7 @@ nominalizer-lex := lex-item &
   [ ARG-ST < #spr >,
     SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD noun,
+	     LOCAL [ CAT [ HEAD noun & [ NKIND nk-de ],
                            VAL [ COMPS < >,
                                  SUBJ < >,
                                  SPR < #spr &
@@ -526,7 +532,7 @@ partitive-lex := basic-one-arg & no-icons-lex-item &
     SYNSEM [ PAREN -,
 	     PUNCTUATED -,
 	     LOCAL 
-		   [ CAT [ HEAD noun,
+		   [ CAT [ HEAD noun & [ NKIND nk-part ],
 			   VAL [ COMPS < #comp &
 					 [ LOCAL [ CAT [ HEAD adj &
 							      [ MOD < [ LOCAL.CONT.HOOK.INDEX 
