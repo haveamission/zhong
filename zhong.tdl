@@ -1487,17 +1487,26 @@ the verb; it is not a topic. This stops a lone classifier homograph (带, 站, �
 being read as a fronted object.
 <ex>这 本 书 我 看 过
 <nex>本 书 我 买 了
+
+2026-12-07: the comment's SPR is olist, was < > (through VAL shared with the mother). Verbs
+of feeling keep an optional degree adverb on SPR (verb-spr-item: 喜欢, 想, 爱), and a clause
+headed by one could be a root or take a subject but could not take a topic.
+<ex>他 我 喜欢
+<ex>张三 我 喜欢
 """
   [ SYNSEM [ L-PERIPH +,
-	     LOCAL.CAT [ VAL #val,
+	     LOCAL.CAT [ VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < >,
+			       SPEC < > ],
 			 MC + ] ],
     HEAD-DTR.SYNSEM [ L-PERIPH -,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD verb,
-				    VAL #val & [ SUBJ < >,
-						 COMPS < >,
-						 SPR < >,
-						 SPEC < > ] ],
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR olist,
+					  SPEC < > ] ],
 			      CONT.HOOK #hook & [ INDEX #clause,
 						  CLAUSE-KEY #clause ] ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
