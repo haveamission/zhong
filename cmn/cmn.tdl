@@ -482,17 +482,20 @@ v-nominalization-tr-lex-rule := const-lex-rule &
 ;;; 2026-12-08: adjectives as nouns. "A verb or an adjective may be taken as a noun ... only
 ;;; in a given context" (Yip & Rimmington 2004, 1.6, looked up; their example is 外表 的 美
 ;;; 不 等于 内心 的 美), and "the presence of an attributive makes any item it qualifies ...
-;;; nominalised" (5.1, looked up). So far only verbs had the rule: 国家 安全, 心理 健康,
-;;; 他 的 聪明, 身后 的 危险 had the adjective as a predicate only, with the words before it
-;;; as its subject ((subj-head (国家) (安全)) as the object of 出于; 他 的 as a headless
-;;; noun phrase), or no analysis at all (他 喜欢 国防 和 边境 安全).
+;;; nominalised" (5.1, looked up). So far only verbs had the rule: 他 的 聪明, 身后 的 危险,
+;;; 评论 和 幽默, 带来 欢乐 had the adjective as a predicate only, with the words before it
+;;; as its subject (他 的 as a headless noun phrase), or no analysis.
 ;;; The input is a predicative adjective (it has a subject; [MOD < >]) of two or more
 ;;; syllables. One-syllable adjectives are left out, as one-syllable transitive verbs are:
-;;; after 的 they do occur (外表 的 美), in compounds they do not (*天气 冷 as a noun phrase).
-;;; The noun is [NKIND nk-nomz-a]: it is the head of a compound or of a modified noun phrase,
-;;; not the first member of a compound (健康 问题 is adjective + noun), and its filter in
-;;; lfr.tdl keeps it only after a noun, a determiner, an adposition (的, 对, 为了) or a
-;;; transitive verb.
+;;; after 的 they do occur (外表 的 美); this is a gap.
+;;; The noun is [NKIND nk-nomz-a]. The filtering rules in lfr.tdl keep it only where
+;;; something marks it as a nominal: after a 的 phrase, a determiner, a preposition or a
+;;; coordinating conjunction, after an adjective with an attributive entry, or after a
+;;; transitive verb when no adverb or adjective follows; and never before a noun. After a
+;;; plain noun it is not kept (气氛 紧张 is subject and predicate), so 国家 安全 and 心理
+;;; 健康 rest on noun entries for 安全 and 健康, not on this rule. It is not the first member
+;;; of a compound (健康 问题 is adjective + noun) nor the head of a compound with a
+;;; nominalized verb.
 a-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &

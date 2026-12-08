@@ -3254,7 +3254,8 @@ phrase's behalf. The preposition's first argument (the INDEX of its MOD) is the 
 variable, and the two share a label, so 对 北京 的 访问 is visit(x), 对(e, x, 北京). The
 complement is a preposition with its own complement found ([HEAD prep, COMPS < >]); a 的
 phrase or a place word with 上 / 里 is [HEAD postp] and goes through the noun-phrase 的 as
-before.
+before. A noun phrase standing as a time adverbial (np-time-adp, also [HEAD prep] but
+[EMPTY +]) is not a preposition phrase: 后来 的 任务 is noun phrase + 的.
 <ex>他 对 自己 的 照顾 很 好
 <ex>关于 这 件 事 的 讨论 很 多
 <nex>对 的 照顾
@@ -3266,7 +3267,8 @@ before.
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
 					 LOCAL [ CAT [ HEAD prep &
-							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+							    [ EMPTY -,
+							      MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
 						       VAL [ SUBJ < >,
 							     COMPS < > ] ],
 						 CONT.HOOK.LTOP #ltop ],
