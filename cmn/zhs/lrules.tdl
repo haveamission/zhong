@@ -39,6 +39,12 @@ rslt-comp-走 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "走" ].
 rslt-comp-开 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "开" ].
+;; 2026-12-07: the unit potential complements 不 了 and 得 了 (去 不 了, 受 得 了), picked out
+;; by their predicate since their first token is shared with other words.
+rslt-comp-不了 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LKEYS.KEYREL.PRED "_不了_v_pot_rel" ].
+rslt-comp-得了 := rslt-comp-both-marking-rule &
+  [ DTR.SYNSEM.LKEYS.KEYREL.PRED "_得了_v_pot_rel" ].
 
 dir-comp-来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "来" ].

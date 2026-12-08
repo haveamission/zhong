@@ -52960,3 +52960,53 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "首",
     TRAITS native_token_list ].
+
+;;; 这 一 directly before a noun, no classifier (2026-12-07): 这 一 提议, 这 一 问题.
+;;; Formal written Chinese.
+这一_d := d_-_d-prox-nocls_le &
+  [ STEM < "这", "一" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED prox_dem_q_rel,
+    TRAITS native_token_list ].
+
+;;; More approximators before a numeral (2026-12-07): 超 过 2000 个 航班, 多达 50 万 辆.
+超过_r_num := adv_-_num-pre_le &
+  [ STEM < "超", "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超过_a_num_rel",
+    TRAITS native_token_list ].
+
+多达_r_num := adv_-_num-pre_le &
+  [ STEM < "多达" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多达_a_num_rel",
+    TRAITS native_token_list ].
+
+不足_r_num := adv_-_num-pre_le &
+  [ STEM < "不足" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不足_a_num_rel",
+    TRAITS native_token_list ].
+
+;;; 极 了 after an adjective (2026-12-07): 高兴 极 了.
+极了_r := adv_-_deg-post_le &
+  [ STEM < "极", "了" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_极了_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 不 了 / 得 了 after a verb (2026-12-07): 去 不 了, 骗 不 了 别人, 受 得 了. The potential form
+;;; with 了 (liǎo) "manage to". Entered as two-token verbs that the rules rslt-comp-不了 and
+;;; rslt-comp-得了 mark as second members of a compound; a verb entry for 了 itself would
+;;; compete with the aspect marker after every verb.
+不了_v_pot := v_-_le &
+  [ STEM < "不", "了" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不了_v_pot_rel",
+    TRAITS native_token_list ].
+
+得了_v_pot := v_-_le &
+  [ STEM < "得", "了" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_得了_v_pot_rel",
+    TRAITS native_token_list ].

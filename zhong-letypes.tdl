@@ -881,6 +881,12 @@ Intersective pre-sentential adverb.
 This should be constrained further to match the type name. We should perhaps have a general type of adverbs that can appear both pre-S and pre-VP (with an adequate name).
 """.
 
+adv_-_deg-post_le := deg-adv-post-lex & nonque-item
+"""
+A degree word after its adjective: 极了.
+<ex>她 高兴 极 了
+""".
+
 adv_-_num-pre_le := int-adv-num-pre & nonque-item
 """
 An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.

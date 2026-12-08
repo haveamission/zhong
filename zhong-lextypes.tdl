@@ -1215,6 +1215,19 @@ basic-int-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
 
 ;; WWJ 2015-04-07: Added such that modified item has to be [ MODIFIABLE + ]
 
+;; Degree words after an adjective (2026-12-07): 高兴 极 了, 美好 极 了.
+deg-adv-post-lex := basic-int-adv-lex &
+"""
+<ex>她 高兴 极 了
+<nex>她 极 了 高兴
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD adj,
+						  VAL.SUBJ < [] > ] ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD + ] ] ].
+
 ;; Approximators before a numeral (2026-12-04): 至少 50 人, 大约 三 个, 近 百 年.
 ;; They modify the numeral. Until now they reached it only as a "specifier" of the whole
 ;; clause, through the open SPEC that the change below closes.
