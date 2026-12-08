@@ -5154,15 +5154,17 @@ However, this would be predicting that it could take 'time'-complements too.
 ; This is very preliminary work [FIXME]; it ought to be reworked soon.
 ;============================================================================
 
-tm_点_cl := tm_cl_le &
+tm_点_cl := n_num_hour_le &
 """
 This entry is to allow sentences like:
 <ex> 你 几 点 起床  ?
 '几 点' can be analysed as a time adverbial. 
+
+2026-12-07: was tm_cl_le, a classifier of a time noun that was never there. It is the hour
+of a clock time, after its numeral (下午 4 点, 几 点); the name is kept.
 """
   [ STEM < "点" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "点", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED _点_x_rel,
     TRAITS native_token_list ].
 
 tm_分_cl := tm_cl_le &

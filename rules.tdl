@@ -258,6 +258,10 @@ nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
+
+;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.
+num-unit := num-unit-phrase.
+date-seq := date-seq-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 

@@ -52671,6 +52671,7 @@ rdquot-marker-ascii := rparen &
 半_num := a_-_num_le &
   [ STEM < "半" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH one ],
+    SYNSEM.LOCAL.CAT.HEAD.SERIAL -,
     SYNSEM.LKEYS.KEYREL.CARG "半",
     TRAITS native_token_list ].
 
@@ -53557,4 +53558,31 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "被" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "被", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_被_v_affect_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-07: the numbered units of a date and of a clock time (see date-unit-noun-lex in
+;; zhong-lextypes.tdl): 9 月, 21 日, 21 号, 4 点 07 分.  年 is 年_n_1 and 点 is tm_点_cl.
+月_n_3 := n_num_month_le &
+  [ STEM < "月" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
+    TRAITS native_token_list ].
+
+日_n_3 := n_num_day_le &
+  [ STEM < "日" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "日", LENGTH one ],
+    TRAITS native_token_list ].
+
+号_n_2 := n_num_day_le &
+  [ STEM < "号" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "号", LENGTH one ],
+    TRAITS native_token_list ].
+
+分_n_3 := n_num_minute_le &
+  [ STEM < "分" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH one ],
+    TRAITS native_token_list ].
+
+月份_n_2 := n_num_month_le &
+  [ STEM < "月份" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH two ],
     TRAITS native_token_list ].

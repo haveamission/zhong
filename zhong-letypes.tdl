@@ -671,6 +671,43 @@ and that cannot be used by themselves.
 
 
 
+n_num_year_le := year-noun-lex & nonque-item
+"""
+年 as the year of a date, after its numeral (2026-12-07). See date-unit-noun-lex.
+<ex>他 2025 年 来 了
+<ex>于 2025 年 9 月 21 日 生效
+""".
+
+n_num_month_le := month-noun-lex & nonque-item
+"""
+月 as the month of a date, after its numeral: 9 月 "September", 一 月 "January". One month
+is 一 个 月, with the free noun 月.
+<ex>他 9 月 来 了
+<ex>9 月 的 会议
+""".
+
+n_num_day_le := day-noun-lex & nonque-item
+"""
+日 and 号 as the day of the month, after the numeral.
+<ex>9 月 21 日
+<ex>他 21 号 来
+<nex>21 日 9 月
+""".
+
+n_num_hour_le := hour-noun-lex & nonque-item
+"""
+点 and 时 as the hour of a clock time, after the numeral.
+<ex>下午 4 点
+<ex>你 几 点 起床
+""".
+
+n_num_minute_le := minute-noun-lex & nonque-item
+"""
+分 as the minutes of a clock time. Only after the hour.
+<ex>下午 4 点 07 分
+<nex>他 07 分 来 了
+""".
+
 n_-_tm_le := time-noun-lex & nonque-item
 """
 These are nouns that can be transformed into time-adverbs
@@ -758,15 +795,19 @@ Units of time are c_-_time-unit_le.
 """
   [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
 
-c_-_time-unit_le := classifier-lex & nonque-item
+c_-_time-unit_le := classifier-lex & nonque-item &
 """
+2026-12-07: the noun it classifies is not a numbered unit of a date ([TUNIT nondate-u]):
+三 年 时间 is three years of time, but 2025 年 9 月 is not 2025 years of September.
+
 Classifiers that are units of time (年, 月, 周, 小时, 秒). BARE-SORT is left open: with a noun
 they classify it (三 年 时间, 两 年 中文); bare after a numeral or determiner they can be a time
 adverbial (他 三 年 没 回家, 他 每 年 都 来).
 <ex>他 三 年 没 回家
 <ex>他 每 年 都 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD.TUNIT nondate-u ] > ].
 
 tm_cl_le := time-classifier-lex & nonque-item
 """

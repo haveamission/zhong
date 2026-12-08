@@ -118,6 +118,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
 """
   [ STEM < "两" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "两", LENGTH one ],
+    SYNSEM.LOCAL.CAT.HEAD.SERIAL na,
     SYNSEM.LKEYS.KEYREL.CARG "2",
     TRAITS native_token_list ].
 

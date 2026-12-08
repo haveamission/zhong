@@ -15302,6 +15302,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 分_n_2 := n_-_le &
   [ STEM < "分" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "分",
     TRAITS native_token_list ].
@@ -21945,6 +21946,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 号_n_1 := n_-_le &
   [ STEM < "号" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "号", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_号_n_1_rel",
     TRAITS native_token_list ].
@@ -29217,6 +29219,7 @@ s_不是_sc := conj_-_sub-pre_le &
 As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
 """
   [ STEM < "天" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_天_n_1_rel",
     TRAITS native_token_list ].
@@ -37236,14 +37239,16 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_平高盘_n_1_rel",
     TRAITS native_token_list ].
 
-年_n_1 := n_-_tm_le &
+;; 2026-12-07: was n_-_tm_le, a time noun standing alone, which 年 is not (*一 个 年;
+;; Yip & Rimmington 2016 p. 45).  It is the year of a date, after its numeral: 2025 年.
+年_n_1 := n_num_year_le &
   [ STEM < "年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_年_n_1_rel",
     TRAITS native_token_list ].
 
 年_n_2 := n_-_le &
   [ STEM < "年" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_年_n_2_rel",
     TRAITS native_token_list ].
@@ -51004,6 +51009,7 @@ nphr. small town
 
 日_n_1 := n_-_le &
   [ STEM < "日" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "日", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_日_n_1_rel",
     TRAITS native_token_list ].
@@ -53013,12 +53019,14 @@ Japanese Person
 
 月_n_1 := n_-_le &
   [ STEM < "月" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_月_n_1_rel",
     TRAITS native_token_list ].
 
 月_n_2 := n_-_tm_le &
   [ STEM < "月" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_月_n_2_rel",
     TRAITS native_token_list ].
@@ -53031,6 +53039,7 @@ Japanese Person
 
 月份_n_1 := n_-_le &
   [ STEM < "月份" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_月份_n_1_rel",
     TRAITS native_token_list ].
@@ -63544,6 +63553,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 点_n_2 := n_-_le &
   [ STEM < "点" >,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "点", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "点",
     TRAITS native_token_list ].

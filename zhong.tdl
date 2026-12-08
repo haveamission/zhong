@@ -284,6 +284,8 @@ generic_q_rel := q_rel.
 
 related_p_rel := predsort.
 compound_p_rel := related_p_rel.
+;; 2026-12-07: links a part of a date or clock time to the larger unit it belongs to (date-seq)
+of_p_rel := related_p_rel.
 ;poss_p_rel := related_p_rel.
 
 dem_rel := predsort.
@@ -598,6 +600,13 @@ nm := noun.
 
 num :+ 
  [ CARDINAL bool ].
+
+;; 2026-12-07: SERIAL says whether a numeral can number a unit in a date or clock time.
+;; Left open by numerals in general (2025 年, 九 月, 二十一 日). 两 is [SERIAL na]: it counts
+;; (两 年 is two years, never the year 2, which is 二 年) except with the hour (两 点 is two
+;; o'clock). 半 is [SERIAL -]: it numbers nothing.
+num :+
+ [ SERIAL luk ].
 
 
 ;; SSH 2015-04-16: The following are revised. 
@@ -2208,6 +2217,10 @@ So we would have to do something further because we don't want them as Noun-Noun
 ;; why +njd? This includes classifier, which should be handled using head-specifier rule
 
 [EMPTY -] on the HEAD-DTR to prevent empty nouns from applying (e.g., from 0-nom-cls... which are essentially classifier phrases)
+
+2026-12-07: [TUNIT nounit-u] on the head: not a word for a unit of time. A numeral directly
+before 年, 月, 日, 天, 号, 点 or 分 is the numeral of the classifier (两 年) or of the numbered
+unit (9 月), never of the free noun, which is counted with a classifier (三 个 月).
 """
   [ SYNSEM.LOCAL.CAT [ NONCOMP +,
 		       HEAD [ MEASURE + ],
@@ -2220,6 +2233,7 @@ So we would have to do something further because we don't want them as Noun-Noun
 					    INDEX #nhind ] ],
     HEAD-DTR.SYNSEM lex-synsem & [ BARE -,
 				   LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+							       TUNIT nounit-u,
 							       GENERIC na-or--,
 							       CLASSIFIED na-or-- ],
 						 VAL.SPR < [ ] > ],
@@ -2297,6 +2311,9 @@ a clause or a noun phrase standing alone (外婆 ， 您好). With the interject
 是, 对 and 不 it also attached to a bare noun inside a clause, and the result went on into a
 compound: (n-n-compound (mod-head-scop (是_ij) (由_n_1)) (馄饨_n_1)).
 
+2026-12-07: the head is not a numbered unit of a date or clock time (9 月, 21 日, 4 点):
+what stands to the left of one is taken by date-seq, which checks the order of the units.
+
 My result is light - 
 """
   [ SYNSEM [ LOCAL.CAT #cat,
@@ -2304,7 +2321,8 @@ My result is light -
 	     LIGHT -  ],
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 		      LOCAL [ CAT #cat & 
-				  [ HEAD noun & [ EMPTY - ],
+				  [ HEAD noun & [ EMPTY -,
+						  TUNIT nondate-u ],
 				    VAL.COMPS < > ],
 			      CONT.HOOK [ LTOP #ltop,
                                       INDEX #hind ] ],
@@ -2349,8 +2367,11 @@ e.g. adding a HUMAN +/- feature for all nouns
     C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
 
 ;; for propernoun+noun, "中国 老师"
+;; 2026-12-07: the first relation is a named-relation, was [ PRED named_rel ], which also
+;; unified with relations whose PRED is a string (the numbered units of a date: 两 点 钟 had
+;; 两 点 as the name).  The same correction as in noun-proper-compound-phrase below.
 propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST [ PRED named_rel ], 
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST named-relation & [ PRED named_rel ], 
     C-CONT.RELS <! [ PRED compound_p_rel ] !> ].
 
 ;; yet another for noun-propernoun phrases for appositions, treating as compounds now
@@ -2414,6 +2435,88 @@ The rule allows both interpretations, leaving the ambiguity for statistical rank
 				            ARG2 #nhind ] !>,
              HCONS <! qeq & [ HARG #harg,
                               LARG #larg ] !> ] ].
+
+num-unit-phrase := basic-head-1st-comp-phrase & head-final &
+"""
+2026-12-07. A numbered unit of the calendar or the clock: the unit word and the numeral in
+front of it, which is its complement (date-unit-noun-lex in zhong-lextypes.tdl).
+<ex>2025 年
+<ex>9 月
+<ex>几 点
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD noun & [ TUNIT date-u ],
+    HEAD-DTR.SYNSEM [ POSTCOMP +,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+			  INTERJECTED na-or--,
+			  LOCAL.CAT.HEAD num ] ].
+
+date-seq-phrase := head-final &
+"""
+2026-12-07. A date or clock time of more than one part: a numbered unit and, to its left,
+what it is a part of. The parts go from the larger unit to the smaller (Yip & Rimmington
+2016, 7.1), so the structure is [[[2025 年] 9 月] 21 日] and [[下午 4 点] 07 分].
+- The head is numeral + unit, nothing larger and not a single word (phr-synsem-min and
+  [LIGHT +], which only num-unit gives a noun; [SORT time-s] keeps nominalized verbs, whose
+  lexical rule copies LIGHT, out), and its TPREV names the unit that
+  may precede it: a month follows a year, a day a month, an hour a day, minutes an hour.
+  Nouns that are not numbered units leave TUNIT open and can precede any unit (去年 9 月,
+  今天 下午 3 点, 北京 时间 8 点).
+- The head's variable is the phrase's; the left part is linked to it by of_p_rel (the 21st
+  of September of 2025) and bound by a quantifier, as the first noun of a compound is.
+- The phrase has a specifier of its own, so minutes, which cannot stand alone, can after
+  an hour.
+<ex>2025 年 9 月 21 日
+<ex>下午 4 点 07 分
+<nex>21 日 9 月
+<nex>2025 年 21 日
+"""
+  [ SYNSEM [ LIGHT -,
+	     PUNCTUATED #punct,
+	     LOCAL.CAT [ POSTHEAD #ph,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < [ LOCAL.CAT [ HEAD det,
+						   VAL.SPR < > ],
+				       OPT + ] > ] ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM phr-synsem-min &
+		    [ LIGHT +,
+		      INTERJECTED na-or--,
+		      PUNCTUATED #punct,
+		      LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+						  TUNIT date-u,
+						  TPREV #prev ],
+				    POSTHEAD #ph,
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR < [ ] > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind & [ SORT time-s ] ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM [ INTERJECTED na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+							TUNIT #prev ],
+					  VAL [ SUBJ < >,
+						COMPS < >,
+						SPR < synsem > ],
+					  POSTHEAD - ],
+				    CONT.HOOK [ LTOP #larg,
+						INDEX #nhind ] ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+             RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #nhind,
+					RSTR #harg ],
+                      arg12-ev-relation & [ LBL #ltop,
+                                            PRED of_p_rel,
+                                            ARG1 #hind, 
+				            ARG2 #nhind ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+	     ICONS <! !> ] ].
 
 nom-noun-compound-phrase := basic-n-n-compound-phrase &
 """Forms a nominalized-verb + noun compound phrase.

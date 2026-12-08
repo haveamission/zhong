@@ -354,6 +354,146 @@ Maybe only for: 'o'clock' and 'minute'
 			  HCONS <! !> ] ] ].
 
 
+;;; ===========================================================================
+;;; Calendar dates and clock times (2026-12-07)
+;;; ===========================================================================
+;;; A date or a clock time names a point in time; its parts stand in the order year, month,
+;;; day, part of the day, hour, minute, second, "the larger unit always precedes the
+;;; smaller one" (Yip & Rimmington 2016, 7.1: 一九八七年 六月 五日 星期五 上午 九时 四十三分
+;;; 二十一秒).  In each part the numeral is the number of the unit (the 2025th year, the
+;;; ninth month, the 21st day), not a count: 一 月 is January and 一 个 月 is one month, 月
+;;; being a noun in both (Yip & Rimmington 2016, 2.8.2 on measures, p. 45).  The same
+;;; words count durations as classifiers (两 年, 五 天) or as nouns after 个 (三 个 月).
+;;;
+;;; The analysis follows Jacy (toshi-lex, gatsu-lex, nichi-lex with yofc, mofy and dofm
+;;; relations; the day word selects the month, the month word the year) and the ERG
+;;; (yofc_rel, mofy_rel, dofm_rel, numbered_hour_rel, minute_rel, with the day and the
+;;; year selected by the month noun):
+;;; - the unit word is a noun whose complement is the numeral in front of it (rule
+;;;   num-unit).  Its relation says which unit it is; the numeral is predicated of the
+;;;   same variable, as it is with 第 (第 三 本).
+;;; - a unit phrase takes the next larger unit to its left (rule date-seq), so a date is
+;;;   [[[2025 年] 9 月] 21 日] and nothing else.
+;;;
+;;; TUNIT says what kind of time-unit word a noun is; TPREV what may stand to the left of
+;;; a numbered unit in a date.
+;;;   nounit-u     not a unit of time
+;;;   free-unit-u  the free noun that names a unit (月 in 三 个 月, 年 in 大选 年, 天, 日, 号,
+;;;                点, 分): counted through a classifier only, so a numeral directly before
+;;;                it is the classifier or the numbered unit, never this noun
+;;;   date-u       a numbered unit of the calendar or the clock
+;;; Nouns leave TUNIT open unless they are unit words, so the rules below that ask for
+;;; nondate-u or nounit-u still take every other noun.
+tunit := *top*.
+nondate-u := tunit.
+unit-u := tunit.
+nounit-u := nondate-u.
+free-unit-u := nondate-u & unit-u.
+date-u := unit-u.
+year-u := date-u.
+month-u := date-u.
+day-u := date-u.
+hour-u := date-u.
+minute-u := date-u.
+second-u := date-u.
+
+noun :+ [ TUNIT tunit,
+	  TPREV tunit ].
+
+basic-date-unit-noun-lex := single-rel-lex-item & basic-icons-lex-item & non-loc-lex-item &
+"""
+A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日 and 号 in 21 日,
+点 in 4 点, 分 in 07 分.
+- [SORT time-s]: the phrase is a point in time and can be a time adverbial (np-time-adp).
+- [MEASURE -] keeps it out of the numeral + noun rule (rbst-meas-np).
+- [HC-LIGHT +]: numeral + unit is [LIGHT +], which date-seq asks of its head, so a date
+  has one bracketing.
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     LOCAL [ CAT [ HEAD noun & [ TUNIT date-u,
+					 EMPTY -,
+					 MEASURE - ],
+			   HC-LIGHT +,
+			   VAL.SUBJ < > ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index & ref-ind & [ SORT time-s ] ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL #rel & date-unit-relation & [ LBL #ltop,
+							ARG0 #index ] ] ].
+
+date-unit-relation := noun-relation.
+
+date-unit-noun-lex := basic-date-unit-noun-lex &
+"""
+The unit word takes the numeral in front of it as its complement. The numeral is a single
+word (lex-synsem): 第 一 年 "the first year" counts years and is the classifier 年.
+<ex>2025 年
+<ex>他 9 月 来 了
+<ex>你 几 点 起床
+"""
+  [ SYNSEM [ POSTCOMP +,
+	     LOCAL [ CAT.VAL.COMPS < lex-synsem &
+				     [ OPT -,
+				       LOCAL [ CAT [ HEAD num & [ MOD < > ],
+						     VAL.COMPS < > ],
+					       CONT.HOOK [ LTOP #ltop,
+							   INDEX #index ] ] ] >,
+		     CONT.HOOK [ LTOP #ltop,
+				 INDEX #index ] ] ] ].
+
+free-date-unit-noun-lex := date-unit-noun-lex &
+"""
+A unit that can stand without a larger unit before it: 2025 年, 9 月, 21 日, 4 点.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD det,
+					     VAL.SPR < > ],
+				 OPT + ] > ].
+
+sub-date-unit-noun-lex := date-unit-noun-lex &
+"""
+A unit that only follows the next larger one: the minutes of a clock time (4 点 07 分) and
+its seconds. Alone, 07 分 is not a time; the specifier that can never be filled keeps the
+phrase from standing as a noun phrase (as in bound-time-noun-lex), and date-seq builds a
+new one.
+<ex>下午 4 点 07 分
+<nex>他 07 分 来 了
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < anti-synsem & [ OPT - ] > ].
+
+year-noun-lex := free-date-unit-noun-lex &
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT year-u,
+				TPREV nondate-u ],
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "yofc_rel" ] ].
+
+month-noun-lex := free-date-unit-noun-lex &
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT month-u,
+				TPREV year-u ],
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "mofy_rel" ] ].
+
+day-noun-lex := free-date-unit-noun-lex &
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT day-u,
+				TPREV month-u ],
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "dofm_rel" ] ].
+
+hour-noun-lex := free-date-unit-noun-lex &
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT hour-u,
+				TPREV day-u ],
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL na-or-+ ] > ],
+	     LKEYS.KEYREL.PRED "numbered_hour_rel" ] ].
+
+minute-noun-lex := sub-date-unit-noun-lex &
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT minute-u,
+				TPREV hour-u ],
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "minute_rel" ] ].
+
+
 proper-name-lex := quant-pronproper-lex & zero-arg-nonque &
 """
 This type introduces named_rel and proper_q_rel in named entities.

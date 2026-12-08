@@ -22,11 +22,28 @@
 ;;;
 
 ;;
-;; (candidate) days of the month: |2| to |9|, |10| to |29|, |30|, and |31|
+;; 2026-12-07: `card_or_dom_ne_tmr' is gone.  it came from the ERG and made |2| to |31|
+;; candidate days of the month (English `on the 21'), which here also made each of them a
+;; time noun (generic_time_noun_ne) beside the numeral.  in Chinese a bare numeral is not
+;; a day or an hour: the unit word follows it (21 日, 21 号, 9 点), and the unit word, not
+;; the numeral, makes the time expression.  these digits are now plain cardinals
+;; (card_ne_1_tmr below).
 ;;
-card_or_dom_ne_tmr := ne_tmt &
-[ +INPUT < [ +FORM ^([2-9]|[1-2][0-9]|3[01])$ ] >,
-  +OUTPUT < [ +CLASS card_or_dom_ne ] > ].
+
+;;
+;; 2026-12-07: digits before the unit word 年 are a numeral (2025 年), the complement of
+;; the year word; they are not themselves a year name.  only where no 年 follows can
+;; digits alone name a year (2025 世界杯, 1980 和 1990 年代), next rule.
+;;
+card_before_year_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM "年" ] >,
+  +INPUT < [ +FORM #form & ^[12]?[0-9]{3}$, +CLASS non_ne,
+             +PRED #pred, +CARG #carg,
+             +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT generic_trait, +CLASS card_ne,
+              +PRED #pred, +CARG #carg,
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "I1<C1, O1@I1" ].
 
 ;;
 ;; (candidate) years: |950|, |1805|, |1957|, |2005|, et al.
