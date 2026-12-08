@@ -1190,8 +1190,7 @@ unary-phrase :+
 ;;; attaches after it, neither a word nor a mark nor a particle. OPEN is left open on every
 ;;; other sign; the only requirement anywhere is na-or--, which an open value meets.
 basic-binary-phrase :+
-  [ SYNSEM [ PUNCTUATED #punc,
-             LPAREN #lparen,
+  [ SYNSEM [ LPAREN #lparen,
              OPEN #open,
              NON-LOCAL.QUE [ LIST #first,
 			   LAST #last ] ],
@@ -1199,10 +1198,53 @@ basic-binary-phrase :+
 			     OPEN na-or--,
 			     NON-LOCAL.QUE [ LIST #first,
 					     LAST #middle ] ] ],
-	   sign & [ SYNSEM [ PUNCTUATED #punc,
-			     OPEN #open,
+	   sign & [ SYNSEM [ OPEN #open,
                              NON-LOCAL.QUE [ LIST #middle,
 				             LAST #last ] ] ] > ].
+
+;;; One attachment site for each punctuation mark (2026-12-08).
+;;;
+;;; Until now every binary phrase took PUNCTUATED from its second daughter, whatever the
+;;; value, in the addendum above. A mark at the right edge of a phrase could then attach to
+;;; every constituent that ends there: 他 喜欢 西甲 ， had the comma on 西甲 and on the
+;;; clause, with one meaning. The sharing is now stated on two types instead.
+;;;
+;;; plain-binary-phrase: every binary phrase that is not built by a marker rule. It takes
+;;; PUNCTUATED from its second daughter, and that daughter does not end in a comma, full
+;;; stop, colon, question mark, exclamation mark, semicolon or dash ([PUNCTUATED
+;;; unmarked-or-paren]: no mark, or a closing quote or bracket). So among the constituents
+;;; that end where the mark stands, the mark attaches to the largest one: the one that is
+;;; a first daughter (小迪 ， …; 如果 他 来 ， …) or the whole chunk. Every smaller one is a
+;;; second daughter of the next and is closed to the mark.
+;;;
+;;; punct-from-second-phrase: the sharing without the restriction, for the marker rules
+;;; (base-comp-marker-phrase), the labelled line (labelled-line-phrase: 小迪 ： 我 喜欢 恐龙 。)
+;;; and the connective fragment (connective-fragment-phrase: 以及 他 的 朋友 。). In the last
+;;; two the mark ends the utterance inside; the result takes no mark of its own, so there
+;;; is one site there too. The marker rules no longer inherit head-initial and head-final,
+;;; which carry the restriction; marker-head-initial and basic-head-final give the order
+;;; of their daughters.
+punct-from-second-phrase := basic-binary-phrase &
+  [ SYNSEM.PUNCTUATED #punc,
+    ARGS < sign, sign & [ SYNSEM.PUNCTUATED #punc ] > ].
+
+plain-binary-phrase := punct-from-second-phrase &
+  [ ARGS < sign, sign & [ SYNSEM.PUNCTUATED unmarked-or-paren ] > ].
+
+binary-headed-phrase :+ plain-binary-phrase.
+basic-head-subj-nmc-phrase :+ plain-binary-phrase.
+sform :+ plain-binary-phrase.
+basic-filler-phrase :+ plain-binary-phrase.
+nc-filler-phrase :+ plain-binary-phrase.
+coord-phrase :+ plain-binary-phrase.
+binary-bottom-coord-rule :+ plain-binary-phrase.
+omni-binary-bottom-coord-rule :+ plain-binary-phrase.
+omni-binary-left-coord-rule :+ plain-binary-phrase.
+
+marker-head-initial := basic-binary-headed-phrase &
+  [ HEAD-DTR #head,
+    NON-HEAD-DTR #non-head,
+    ARGS < #head, #non-head > ].
 
 head-nexus-phrase := head-nexus-rel-phrase
 """
@@ -3132,7 +3174,7 @@ with 进 and 来 as two tokens is analysed through that (and so is the wrong
 ;;; that unit is still a word-level complement verb (lex-synsem, same CAT, same RSLT-COMP
 ;;; and DIR-COMP), so the compound rules take it as they take 懂. The marker's relation
 ;;; holds of the second verb's event.
-potential-compl-phrase := basic-binary-phrase &
+potential-compl-phrase := plain-binary-phrase &
 """
 Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter may be.
 <ex>我 听 不 懂
@@ -3184,7 +3226,7 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 ;;; still a marked directional second verb. 了 selects the verb it marks through its
 ;;; COMPS; the unit keeps that in INFIX-HOST, and dir-compound-phrase identifies it with
 ;;; the first verb, which makes the first verb's event perfective.
-pfv-dir-compl-phrase := basic-binary-phrase &
+pfv-dir-compl-phrase := plain-binary-phrase &
 """
 <ex>他 走 了 出去
 <ex>他 把 书 拿 了 出来
@@ -4222,6 +4264,7 @@ to discharge optional complements.
 base-comp-marker-phrase := head-valence-phrase &
 			    head-compositional &
 			    basic-binary-headed-phrase &
+			    punct-from-second-phrase &
 """
 The comp-marker is technically a HEAD-marker phrase. The head is the marker's COMP.
 ;;ZZF 2016-12-06 Markers are defined to take COMPS, but the head is still the non-marker node, non-head is the marker
@@ -4232,7 +4275,7 @@ R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase us
 type directly, so that a closing quote resets the periphery of a quoted sentence.
 
 2026-12-08: PUNCTUATED is no longer shared between the mother and the marker here. Every
-binary phrase takes PUNCTUATED from its second daughter (basic-binary-phrase). When the
+binary phrase takes PUNCTUATED from its second daughter (punct-from-second-phrase). When the
 marker comes last that is the marker, as before. When it comes first (an opening quote or
 bracket) the mother has the mark at the right edge of what the marker opens: “ 好 。 ends
 in a full stop, （ LaLiga ） in a bracket. Both sharings together made the opening mark
@@ -4275,11 +4318,11 @@ basic-comp-marker-phrase := base-comp-marker-phrase &
 			  R-PERIPH #rperiph ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
-comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & head-initial & 
+comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.POSTHEAD na-or-+,
     HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
-marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & head-final &
+marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & basic-head-final &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
 
 ;;; Stacked marks at the right edge (2026-12-04). comp-marker-phrase takes one mark and
@@ -4289,7 +4332,7 @@ marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & head-fi
 ;;; two orders. PAREN tells the kinds of mark apart: + on quotes and brackets, - on the
 ;;; rest (set on the lexical types).
 
-paren-after-punct-phrase := base-comp-marker-phrase & marker-final-phrase & head-initial &
+paren-after-punct-phrase := base-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 """
 A closing quote or bracket after a phrase that already ends in a punctuation mark.
 L-PERIPH and R-PERIPH are not passed up: the full stop inside the quotes ends the quoted
@@ -4304,7 +4347,7 @@ sentence, not the sentence that contains it, so the quotation can be a complemen
     HEAD-DTR.SYNSEM [ PUNCTUATED +,
 		      PAREN - ] ].
 
-punct-after-paren-phrase := basic-comp-marker-phrase & marker-final-phrase & head-initial &
+punct-after-paren-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 """
 A full stop, comma, question or exclamation mark after a phrase that ends in (or opens
 with) a quote or bracket.
@@ -4477,7 +4520,7 @@ basic-binary-phrase :+
 bridge-head := head-min &
   [ BRIDGED luk ].
 
-bridge-binary-phrase := basic-binary-phrase &
+bridge-binary-phrase := plain-binary-phrase &
   [ SYNSEM [ LOCAL [ CAT [ HEAD bridge-head & [ BRIDGED + ],
                            VAL [ SUBJ < >,
                                  SPR < >,
@@ -4610,7 +4653,7 @@ frag-vmod-int-rule := frag-vmod-rule &
 ;;; The result is an utterance of its own kind (labelled_fragment_head): it takes no
 ;;; further mark, is no complement of 说, and takes no second label.
 
-labelled-line-phrase := binary-phrase & c-cont-1 &
+labelled-line-phrase := binary-phrase & punct-from-second-phrase & c-cont-1 &
   [ SYNSEM [ PAREN #paren,
 	     LOCAL [ COORD -,
 		     CAT [ HEAD labelled_fragment_head & [ MOD < > ],
@@ -4698,7 +4741,7 @@ speaker-label-frag-phrase := speaker-label-phrase &
 ;;; a fragment of its own kind (connective_fragment_head): root only, or under a speaker
 ;;; label.
 
-connective-fragment-phrase := binary-phrase &
+connective-fragment-phrase := binary-phrase & punct-from-second-phrase &
   [ SYNSEM [ PAREN #paren,
 	     LOCAL [ COORD -,
 		     CAT [ HEAD connective_fragment_head & [ MOD < > ],
