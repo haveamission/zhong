@@ -2987,6 +2987,44 @@ the numeral and 第 are both predicated of the adjective's state.
 	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
 						   ARG1 #index ] ] ].
 
+ord-supl-prefix-lex := single-rel-lex-item & basic-icons-lex-item &
+"""
+2026-12-08. 第 + numeral before an attributive superlative, a word that begins with 最 (最佳,
+最大, 最高): 第 12 最佳 电影 "the twelfth best film", 第 二 最大 城市. As ord-deg-prefix-lex, but the
+adjective has no subject and no specifier slot, so 第 + numeral modifies it (mod-head-int).
+The superlative is told by its first character, which the lexicon records on every entry.
+<ex>第 12 最佳 电影
+<nex>第 12 红色 电影
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ POSTHEAD -,
+			   VAL [ COMPS < [ OPT -,
+					   LOCAL [ CAT [ HEAD num,
+							 VAL.COMPS < > ],
+						   CONT.HOOK [ LTOP #lbl,
+							       INDEX #index ] ] ] >,
+				 SUBJ < >,
+				 SPR < >,
+				 SPEC < > ],
+			   HEAD adv & [ MOD < [ INTERJECTED -,
+						LOCAL intersective-mod &
+						      [ CAT [ HEAD adj & [ CHAR.FCHAR "最" ],
+							      VAL [ SUBJ < >,
+								    COMPS < > ] ],
+							CONT.HOOK [ LTOP #lbl,
+								    INDEX #index ] ] ] > ] ],
+		     CONT [ HOOK [ LTOP #lbl,
+				   INDEX #index,
+				   XARG #index ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
+						   ARG1 #index ] ] ].
+
+
 card-num-adj-lex:= num-adj-lex &
 """
 This is a subtype for numbers that distinguishes between cardinal and noncardinal.
