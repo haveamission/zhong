@@ -704,7 +704,8 @@ compounds. It was argued (to be confirmed) that these nouns cannot participate
 in certain N-N compounds, so it is actually a useful type. This is being done 
 directly on the compound rules.
 """
-  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT timepoint-s ].
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT timepoint-s ] ].
 
 n_-_extent_le := time-noun-lex & nonque-item &
 """
@@ -717,7 +718,8 @@ Includes single tokens of numeral + unit (三年, 一天), which can also name a
 <ex>他 一会儿 就 来
 <nex>他 来 了 昨天
 """
-  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT extent-s ].
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT extent-s ] ].
 
 n_-_tm-unit_le := time-noun-lex & nonque-item &
 """
@@ -1779,7 +1781,8 @@ x_-_fqpart_le := frag-qpart-lex-item.
 ;
 adv_-_scop_q_le := scop-adv-lex & question-item.
 adv_-_scop-post_q_le := scop-adv-posthd-lex & question-item.
-n_-_tm_q_le := time-noun-lex & question-item.
+n_-_tm_q_le := time-noun-lex & question-item &
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
 
 ; a_-_pred_q_le := pred-adj-lex & question-item
 a_-_pred_q_le := pred-adj-nospr-lex & question-item

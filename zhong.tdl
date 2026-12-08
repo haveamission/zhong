@@ -1959,13 +1959,15 @@ bare-np-unit-phrase := bare-np-type &
 A counted unit noun of time as a noun phrase: 两 个 小时, 三 个 月, 几 个 星期. These nouns
 (n_-_tm-unit_le) have an obligatory specifier, so bare-np does not take the bare noun
 (*他 等 了 小时); this rule takes the noun once a numeral and classifier have modified it
-([LIGHT -]: a phrase, not the word).
+([LIGHT -, MODIFIED lmod]: a modified phrase, not the word and not a compound).
 <ex>他 等 了 两 个 小时
 <ex>三 个 月 很 长
 <nex>他 等 了 小时
 """
   [ HEAD-DTR.SYNSEM [ LIGHT -,
-		      LOCAL [ CAT.VAL.SPR < [ OPT - ] >,
+		      MODIFIED lmod,
+		      LOCAL [ CAT [ HEAD.EMPTY -,
+				    VAL.SPR < [ OPT - ] > ],
 			      CONT.HOOK.INDEX.SORT extent-s ] ] ].
 
 
@@ -3099,9 +3101,10 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 
 head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
 """
-Supertype of the two extent rules. The head is a verb or an adjective (他 忙 了 一 天,
-教室 里 安静 了 几 秒钟); it must be unmodified, so the extent attaches before any adverb
-and only one extent attaches.
+Supertype of the two extent rules. The head is a main verb, not an auxiliary and not the
+copula (*是 三 次); it must be unmodified, so the extent attaches before any adverb and
+only one extent attaches. The extent is an ordinary noun phrase ([KEY norm_rel]: not the
+noun half of a separable verb).
 """
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
 			 MC #mc,
@@ -3112,7 +3115,8 @@ and only one extent attaches.
 	     NON-LOCAL.SLASH #slash,
 	     INTERJECTED #interj,
 	     LIGHT - ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD +vj,
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD verb & [ AUX -,
+						  COP - ],
 				    VAL #val & [ SUBJ < [ ] > ],
 				    MC #mc,
 				    POSTHEAD #ph,
@@ -3128,7 +3132,7 @@ and only one extent attaches.
 		      R-PERIPH na-or--,
 		      BOUND na-or--,
 		      POSTCOMP na-or-- ],
-    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD noun,
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD noun & [ KEYS.KEY norm_rel ],
 					VAL [ SPR < >,
 					      COMPS < > ] ],
 				  CONT.HOOK.INDEX #nind & [ SORT extent-s ] ],
@@ -3156,8 +3160,7 @@ vp-extent-type := head-extent-phrase &
 ;;; is the value head-comp accepts.
 v-extent-type := head-extent-phrase &
   [ SYNSEM.MODIFIED lmod-nonaspect,
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD verb,
-				VAL.COMPS < canonical-synsem & [ LOCAL.CAT.HEAD noun ] > ] ].
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < canonical-synsem & [ LOCAL.CAT.HEAD noun ] > ].
 
 vp-extent-phrase := vp-extent-type
 """
