@@ -2705,6 +2705,27 @@ dir-1_1-obj-phrase := dir-1_1-phrase & object-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
+dir-1_1-sbj-phrase := dir-1_1-phrase & subject-oriented-phrase &
+"""
+2026-12-04. Both verbs intransitive, one subject: the plain motion + direction compound.
+The directional family had no rule for it; 他 走 进来 failed.
+<ex>他 走 进来 了
+<ex>他 站 起来 了
+<ex>他 跑 出去 了
+<ex>天气 热 起来 了
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+
+dir-1_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
+"""
+2026-12-04. Intransitive motion verb + directional verb that takes the place as its object.
+<ex>他 走 进 教室
+<ex>他 跑 回 家
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 

@@ -305,6 +305,8 @@ dir-12_1-obj := dir-12_1-obj-phrase.
 dir-12_1-sbj := dir-12_1-sbj-phrase.
 dir-1_1-obj := dir-1_1-obj-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] > ].
+dir-1_1-sbj := dir-1_1-sbj-phrase.
+dir-1_12 := dir-1_12-phrase.
 
 ;; li:90 (p. 200)
 ;;张三 带 给 李四 苹果

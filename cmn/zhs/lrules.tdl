@@ -77,3 +77,10 @@ dir-comp-进去 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进去" ].
 dir-comp-回去 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回去" ].
+;; 2026-12-04: 起来, 起 and 过去 complete the set (站 起来, 流行 起来, 拿 起, 走 过去).
+dir-comp-起来 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "起来" ].
+dir-comp-起 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "起" ].
+dir-comp-过去 := dir-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过去" ].
