@@ -1789,8 +1789,33 @@ alts :+
 ;     C-CONs-coord-phraseT.HOOK #hook ].
 ; |#
 
+;; 2026-12-08: two rules by whether the comment has its subject.
+;; - filler-head (filler-head-phrase): the comment has a subject that is there
+;;   ([SUBJK sc-overt]): 这 本 书 我 看 过.
+;; - filler-head-ns (filler-head-ns-phrase): the comment has no subject ([SUBJK sc-none]),
+;;   the notional passive: 鸡 吃 了, 信 寄 走 了. Yip & Rimmington 2004, 13.2 (looked up):
+;;   it "is really an 'object (now turned topic) || transitive verb' construction ... the
+;;   notional passive naturally has a transitive verb in the comment". So the comment is
+;;   not headed by the copula ([COP -]): the complement of 是 is not an object, and
+;;   [辞职 [是 __]] "(it) is resignation" with 辞职 fronted is no reading of 辞职 是 ….
+;;   With a subject in the comment the fronted complement of 是 stays possible.
+;;   Animate and pronoun topics are not excluded: 他 的 助手 借 走 了 has both readings
+;;   (same section), and so 他 说 keeps its fronted-object reading as long as 说 has an
+;;   entry with a noun phrase object.
+filler-head-phrase := basic-filler-head-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK sc-overt ].
+
+filler-head-ns-phrase := basic-filler-head-phrase &
+"""
+<ex>鸡 吃 了
+<ex>信 寄 走 了
+<nex>学生 是   (with 学生 as the fronted complement of 是)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [ SUBJK sc-none,
+				     COP - ] ].
+
 ;; SSH 2015-07-13 : [MC +]
-filler-head-phrase := basic-head-filler-phrase & head-final & 
+basic-filler-head-phrase := basic-head-filler-phrase & head-final &
 		      topic-comment &
 """
 2026-12-04: the topic is [COG-ST uniq-or-more]. A bare classifier phrase (个 人, 本 书, with

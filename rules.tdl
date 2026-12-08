@@ -254,7 +254,7 @@ opt-subj-decl := opt-subj-declarative-phrase & [ STYLE robust ].
 comp-head-final := comp-head-final-phrase & [ STYLE robust ].
 
 filler-head := filler-head-phrase & [ STYLE robust ].
-
+filler-head-ns := filler-head-ns-phrase & [ STYLE robust ].
 ;; 2026-12-08: a topic before a full clause, with no gap (see basic-gapless-topic-phrase).
 topic-clause := gapless-topic-phrase.
 topic-mod-clause := gapless-topic-mod-phrase.
