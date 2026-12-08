@@ -3986,6 +3986,7 @@ punctuation := nonque-item &
 
 punctuation-end := punctuation &
   [ SYNSEM [ PAREN -,
+	     PUNCTUATED noncomma+,
 	     L-PERIPH +,
 	     R-PERIPH + ] ].
 
@@ -4069,11 +4070,13 @@ rparen := rparen-super &
 lquote := lparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 rquote := rparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 bullet := symbol &
-  [ SYNSEM [ L-PERIPH +,
+  [ SYNSEM [ PUNCTUATED noncomma+,
+	     L-PERIPH +,
 	     R-PERIPH +,
 	     LOCAL [ CAT [ VAL.COMPS < [ LOCAL.CAT [ HEAD +nvj,
 						     VAL [ SUBJ <>, COMPS <> ] ] ] >,
 			   POSTHEAD - ] ] ] ].
 
-appositive-dash := comma-or-colon.
+appositive-dash := comma-or-colon &
+  [ SYNSEM.PUNCTUATED dash+ ].
 

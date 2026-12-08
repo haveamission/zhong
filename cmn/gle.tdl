@@ -166,7 +166,8 @@ generic_ij := interjection-lex &
 				+PRED #pred ] > ].
 
 generic_pu := symbol &
- [ SYNSEM.LKEYS.KEYREL.CARG #carg,
+ [ SYNSEM.PUNCTUATED noncomma+,
+   SYNSEM.LKEYS.KEYREL.CARG #carg,
    STEM < "_generic_pu_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "PU" >,

@@ -31,8 +31,13 @@
 root := phrase &
 """
 ZZF FB 6-4-2016 taking out 'rp' so PP and ADVP won't be S
+
+2026-12-08: [R-PERIPH na-or-+], here and in root-sprobl. Only a vocative is R-PERIPH -
+(np-voc-adp); it is a preposition-headed phrase and passed for a sentence by itself
+(妈妈 ， as a root). A vocative needs the clause it addresses.
 """
-  [ SYNSEM [ LOCAL [ COORD -,
+  [ SYNSEM [ R-PERIPH na-or-+,
+	     LOCAL [ COORD -,
 		     CAT [ VAL [ SUBJ < >,
 				 COMPS < > ],
 			   MC +,
@@ -49,7 +54,8 @@ Root for verbs with obligatory degree specifier (SPR-OBLIG +).
 Requires SPR < > — the degree modifier must be present.
 Used for 有 in constructions like 很有力量.
 """
-  [ SYNSEM [ LOCAL [ COORD -,
+  [ SYNSEM [ R-PERIPH na-or-+,
+	     LOCAL [ COORD -,
 		     CAT [ VAL [ SUBJ < >,
 				 COMPS < >,
 				 SPR < > ],

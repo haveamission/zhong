@@ -556,9 +556,17 @@ na-or-- :+ nocolon.
 na-or-- :+ unmarked-or-bracket.
 na-or-- :+ nonparen.
 plain+ := + & nonparen.
-colon+ := plain+.
+;;; vocmark+: the marks that follow a vocative, the colon and the comma.
+vocmark+ := plain+.
+colon+ := vocmark+.
 noncolon+ := + & nocolon.
 other+ := noncolon+ & plain+.
+comma+ := other+ & vocmark+.
+;;; every other+ mark that is not a comma says noncomma+ (punctuation-end, the semicolon,
+;;; the dash, bullets), so that it is closed against vocmark+.
+noncomma+ := other+.
+;;; the dash (——, —, and the hyphen written for it)
+dash+ := noncomma+.
 paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
 quote+ := paren+ & nonbracket.
@@ -2636,6 +2644,47 @@ basic-bracket-appos-phrase := head-initial & c-cont-1 &
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
 
+;;; 2026-12-08: a noun phrase, a dash, and the noun phrase that names or explains it.
+;;;   Amy 最 喜欢 的 日子 —— 圣诞节      媒体 公司 Waystar Royco —— 一 家 大 公司
+;;; (GB/T 15834 on the dash: it marks what follows as an explanation of what precedes;
+;;; recalled, not looked up.) The same relation as the bracketed gloss, appos_rel(head,
+;;; apposition); the ERG's apposition rules also take a dash-marked head (comment in
+;;; syntax.tdl at basic_appos_phr: |program trading - the popular practice …|, looked up).
+;;; The dash is the mark on the first noun phrase (comp-marker), as the comma is on a
+;;; vocative; this rule takes the dash-marked phrase and the second noun phrase.
+dash-appos-phrase := head-initial & c-cont-1 &
+"""
+<ex>这 是 他 最 喜欢 的 日子 —— 圣诞节 。
+<nex>这 是 他 最 喜欢 的 日子 ， 圣诞节 。  (by this rule)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM [ PUNCTUATED dash+,
+		      INTERJECTED na-or--,
+		      LOCAL [ COORD -,
+			      CAT #cat & [ HEAD noun & [ EMPTY - ],
+					   VAL [ SPR < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ BOUND -,
+			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
 bracket-appos-np-phrase := basic-bracket-appos-phrase &
 """
 2026-12-08 (second version). The gloss attaches to the whole noun phrase: the name, or
@@ -4327,6 +4376,14 @@ np-voc-adp-phrase := np-adp-phrase &
 push vocative noun to be prepositional phrase representing discoursal addressee
 <ex> 张三 ， 你 来 了 。
 
+2026-12-08 (second change): the daughter is [PUNCTUATED vocmark+], a comma or a colon; a
+semicolon, dash or full stop does not mark a vocative (小迪 ； 我 喜欢 恐龙 。 had that
+reading). The roots ask for [R-PERIPH na-or-+] and a vocative is R-PERIPH -, so a
+vocative is not an utterance by itself: it needs the
+clause it addresses. A name and a comma standing alone (妈妈 ，) is a noun phrase fragment.
+<nex>小迪 ； 我 喜欢 恐龙 。
+<nex>妈妈 ，   (as a vocative)
+
 2026-12-08: [PUNCTUATED plain+] on the daughter (was +). The mark after a vocative is a
 comma, a colon or an exclamation mark. A closing bracket or quote also makes a phrase
 [PUNCTUATED +], so 西甲 （ LaLiga ） 很 好 had the bracketed name as a vocative.
@@ -4335,7 +4392,7 @@ comma, a colon or an exclamation mark. A closing bracket or quote also makes a p
   [ SYNSEM [ L-PERIPH +,
              R-PERIPH -,
              LOCAL.CAT.HEAD.PFORM voc ],
-    ARGS < [ SYNSEM [ PUNCTUATED plain+,
+    ARGS < [ SYNSEM [ PUNCTUATED vocmark+,
                       LOCAL [ COORD -,
                               CONT.HOOK.INDEX.PNG.ANIMACY human ] ] ] >,
     C-CONT.RELS <! [ PRED addressee_p_rel ] !> ].
@@ -4602,7 +4659,8 @@ force; the label adds who says it, as np-voc-adp adds who is addressed.
 ;;; of the roots `root', `root-sprobl' and `frag' (roots.tdl).
 speaker-label-s-phrase := speaker-label-phrase &
   [ ARGS < [ ],
-	   [ SYNSEM.LOCAL [ COORD -,
+	   [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL [ COORD -,
 			    CAT [ HEAD +vjpc & [ FORM finite,
 						 SPR-OBLIG na-or-- ],
 				  MC +,
@@ -4611,7 +4669,8 @@ speaker-label-s-phrase := speaker-label-phrase &
 
 speaker-label-s-spr-phrase := speaker-label-phrase &
   [ ARGS < [ ],
-	   [ SYNSEM.LOCAL [ COORD -,
+	   [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL [ COORD -,
 			    CAT [ HEAD +vjpc & [ FORM finite,
 						 SPR-OBLIG + ],
 				  MC +,
