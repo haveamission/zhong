@@ -1887,8 +1887,7 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
 		       MC bool],
     HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
-				    VAL [ SPR < [ LOCAL.CAT.HEAD det,
-						  OPT + ] >,
+				    VAL [ SPR < [ LOCAL.CAT.HEAD det ] >,
 					  SUBJ < >,
 					  COMPS olist ] ],
                               CONT.HOOK [ INDEX #index,
@@ -1904,7 +1903,7 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
              HOOK [ INDEX #index,
                     LTOP #ltop ] ] ].
 
-bare-np-phrase := basic-bare-np-phrase & c-cont-1 &
+bare-np-type := basic-bare-np-phrase & c-cont-1 &
 """
 This rule transforms a common noun without a determiner to be NP.
 This results on a NP marked as [BARE +].
@@ -1938,6 +1937,26 @@ Added [INTERJECTED #interjected] to copying. This helps block modification (with
                       NON-LOCAL.QUE #que ],
     C-CONT [ RELS <! [ PRED exist_q_rel ] !>,
              HCONS <! qeq !> ] ].
+
+;;; 2026-12-07: the [OPT +] on the head's specifier was in basic-bare-np-phrase; it is now
+;;; on the two rules that had it, so that bare-np-unit can take a noun whose specifier is
+;;; obligatory.
+bare-np-phrase := bare-np-type &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
+
+bare-np-unit-phrase := bare-np-type &
+"""
+A counted unit noun of time as a noun phrase: 两 个 小时, 三 个 月, 几 个 星期. These nouns
+(n_-_tm-unit_le) have an obligatory specifier, so bare-np does not take the bare noun
+(*他 等 了 小时); this rule takes the noun once a numeral and classifier have modified it
+([LIGHT -]: a phrase, not the word).
+<ex>他 等 了 两 个 小时
+<ex>三 个 月 很 长
+<nex>他 等 了 小时
+"""
+  [ HEAD-DTR.SYNSEM [ LIGHT -,
+		      LOCAL [ CAT.VAL.SPR < [ OPT - ] >,
+			      CONT.HOOK.INDEX.SORT extent-s ] ] ].
 
 
 ;; CL-phrase => nominal phrase
@@ -2127,6 +2146,7 @@ The classifier's SPR is unsatisfied (still has one element).
 		  INDEX #index ] ].
 
 generic-np-phrase := basic-bare-np-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ] &
   [ SYNSEM [ LOCAL.CAT [ HEAD noun & [ GENERIC + ],
 			 NONCOMP + ],
 	     NON-LOCAL.SLASH 0-dlist ],
@@ -3011,6 +3031,11 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 ;;; every extent expression in a sentence.
 
 head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
+"""
+Supertype of the two extent rules. The head is a verb or an adjective (他 忙 了 一 天,
+教室 里 安静 了 几 秒钟); it must be unmodified, so the extent attaches before any adverb
+and only one extent attaches.
+"""
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
 			 MC #mc,
 			 POSTHEAD #ph,
@@ -3020,7 +3045,7 @@ head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
 	     NON-LOCAL.SLASH #slash,
 	     INTERJECTED #interj,
 	     LIGHT - ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD verb & [ AUX - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD +vj,
 				    VAL #val & [ SUBJ < [ ] > ],
 				    MC #mc,
 				    POSTHEAD #ph,
@@ -3053,32 +3078,39 @@ head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
 
-vp-extent-phrase := head-extent-phrase &
-"""
-The extent after a verb phrase with no complement left to take: the verb is intransitive,
-its object has been taken, dropped or extracted.
-<ex>他 等 了 两 个 小时
-<ex>我 去 过 三 次
-<ex>我 去 过 北京 三 次
-<ex>他 等 了 我 两 个 小时
-<nex>我 去 了 昨天
-<nex>他 等 了 两 本
-"""
+;;; The extent after the predicate and its object, or between them.
+vp-extent-type := head-extent-phrase &
   [ SYNSEM.MODIFIED rmod,
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
 
-v-extent-phrase := head-extent-phrase &
+;;; Between verb and object: the mother still wants the object and only head-comp gives it
+;;; one (canonical-synsem: not dropped by opt-comp, not extracted; for those the extent
+;;; attaches after opt-comp or extracted-comp, through vp-extent). [MODIFIED lmod-nonaspect]
+;;; is the value head-comp accepts.
+v-extent-type := head-extent-phrase &
+  [ SYNSEM.MODIFIED lmod-nonaspect,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD verb,
+				VAL.COMPS < canonical-synsem & [ LOCAL.CAT.HEAD noun ] > ] ].
+
+vp-extent-phrase := vp-extent-type
 """
-The extent between the verb and its object. The mother still wants the object, and
-head-comp takes it ([MODIFIED lmod-nonaspect] is the value head-comp accepts; a second
-extent cannot attach because the head must be [MODIFIED notmod]).
+<ex>他 等 了 两 个 小时
+<ex>我 去 过 三 次
+<ex>我 去 过 北京 三 次
+<ex>他 等 了 我 一会儿
+<ex>他 被 刺 了 三 次
+<nex>我 去 了 昨天
+<nex>他 等 了 两 本
+<nex>他 等 了 小时
+""".
+
+v-extent-phrase := v-extent-type
+"""
 <ex>我 学 了 两 年 中文
 <ex>我 去 过 三 次 北京
 <ex>我 每 天 看 两 个 小时 书
 <nex>我 学 了 昨天 中文
-"""
-  [ SYNSEM.MODIFIED lmod-nonaspect,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD noun ] > ].
+""".
 
 
 
@@ -3152,7 +3184,9 @@ nontime-s := semsort.
 ;;; adverbials (np-time-adp takes time-s: 他 昨天 来 了, 他 三 年 没 回家, 他 三 次 去 北京).
 ;;; Only an extent stands after the verb as a duration or frequency complement (他 等 了
 ;;; 两 个 小时, 我 去 过 三 次, *我 去 了 昨天): the head-extent rules take extent-s.
-;;; An expression that can be either (三 月, 这 个 月 / 三 个 月) is left as time-s.
+;;; An expression that can be either (2019 年 / 三 年, 三 月) is left as time-s.
+;;; Unit nouns counted with 个 (小时, 星期, 月) are extent-s too; they never stand bare
+;;; (see n_-_tm-unit_le and bare-np-unit).
 timepoint-s := time-s.
 extent-s := time-s.
 

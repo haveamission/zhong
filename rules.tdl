@@ -83,6 +83,8 @@ Both (猫) and (两 只 猫) are bare NPs.
  
 ;;assuming nominalization is done using adj+DE
 ;;0-nom-j := bare-nominal-adj-phrase.
+bare-np-unit := bare-np-unit-phrase.
+
 0-nom-p := bare-nominal-postp-phrase.
 0-nom-d := bare-nominal-det-cl-phrase.
 0-nom-d-nocl := bare-nominal-det-nocl-phrase.
