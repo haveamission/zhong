@@ -53039,3 +53039,11 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搬", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_搬到_v_2_rel" ],
     TRAITS native_token_list ].
+
+; 2026-12-07 "many times" as a frequency complement after the verb (他 被 刺 多次, 去 过 多次);
+; the adverb 多次_r_1 covers the position before the verb (多次 质疑).
+多次_n_1 := n_-_extent_le &
+  [ STEM < "多次" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多次_n_1_rel",
+    TRAITS native_token_list ].
