@@ -1472,6 +1472,14 @@ alts :+
 ;; SSH 2015-07-13 : [MC +]
 filler-head-phrase := basic-head-filler-phrase & head-final & 
 		      topic-comment &
+"""
+2026-12-04: the topic is [COG-ST uniq-or-more]. A bare classifier phrase (个 人, 本 书, with
+the numeral 一 understood) is a nonspecific indefinite, [COG-ST type-id], and stays after
+the verb; it is not a topic. This stops a lone classifier homograph (带, 站, 排, 把) from
+being read as a fronted object.
+<ex>这 本 书 我 看 过
+<nex>本 书 我 买 了
+"""
   [ SYNSEM [ L-PERIPH +,
 	     LOCAL.CAT [ VAL #val,
 			 MC + ] ],
@@ -1487,7 +1495,7 @@ filler-head-phrase := basic-head-filler-phrase & head-final &
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED na-or--,
 			  LOCAL [ CAT.HEAD noun,
-				  CONT.HOOK.INDEX #index ],
+				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
     C-CONT [ HOOK #hook,
 	     RELS <! !>, HCONS <! !>, 
