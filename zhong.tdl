@@ -2324,12 +2324,26 @@ propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
 
 ;; yet another for noun-propernoun phrases for appositions, treating as compounds now
 noun-proper-compound-phrase := basic-n-n-compound-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT [ RELS.LIST.FIRST noun-relation,
-                                 HOOK.INDEX.SORT nontime-s],
+"""
+A title or description followed by a name: 州长 张三, 他 父亲 张三, 日本 央行.
+
+2026-12-07:
+- The first member is a full noun phrase (SPR < >). The rule adds no quantifier for it (the
+  noun-noun compound rule does), so a bare noun there left its variable unbound, and every
+  title plus name had two readings, 州长 with bare-np and without.
+- The head's first relation is a named-relation, was [ PRED named_rel ]. A PRED value alone
+  also unified with words whose first relation has no fixed PRED (大部分), which then stood
+  as the name.
+<ex>州长 张三 来 了
+<ex>日本 央行 停止 了 政策
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < >,
+				CONT [ RELS.LIST.FIRST noun-relation,
+				       HOOK.INDEX.SORT nontime-s ] ],
     HEAD-DTR.SYNSEM [ LIGHT +,
                       LOCAL [ CAT.VAL.SPR < >,                                       
                               CONT [ HOOK.INDEX #nhind,
-                                     RELS.LIST.FIRST [ PRED named_rel ] ] ] ], 
+                                     RELS.LIST.FIRST named-relation ] ] ], 
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ LBL #ltop,
