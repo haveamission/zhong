@@ -2397,8 +2397,14 @@ vv-compound-phrase := head-initial &
 Structural base for V1+V2 compound constructions (resultative, directional).
 No C-CONT, no V2 gate (RSLT-COMP/DIR-COMP), no V1 LENGTH constraint.
 Siblings add semantics and V2 gates.
+2026-12-07: a compound is not a marked second verb (COMP-MARKED na-or--) and not a goal
+second verb (GOAL-COMP -). RSLT-COMP and DIR-COMP are still open on the mother: 走 [进 来]
+with 进 and 来 as two tokens is analysed through that (and so is the wrong
+变化 [联系 起来]); a rule for two-token directional complements should replace it.
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD #head,
+  [ SYNSEM [ GOAL-COMP -,
+	     COMP-MARKED na-or--,
+	     LOCAL.CAT [ HEAD #head,
 			 VAL [ SPR #spr,
 			       SPEC #spec ],
 			 MC luk,
@@ -2807,11 +2813,12 @@ as a 把 clause.
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #theme & non-canonical &
 					    [ LOCAL.CONT.HOOK.INDEX #tind ] > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < expressed-synsem &
-					       [ LOCAL.CONT.HOOK.INDEX #tind ] >,
-					COMPS < #goal & canonical-synsem &
-						[ OPT -,
-						  LOCAL.CAT.HEAD noun ] > ] ].
+    NON-HEAD-DTR.SYNSEM [ COMP-MARKED +,
+			  LOCAL.CAT.VAL [ SUBJ < expressed-synsem &
+						 [ LOCAL.CONT.HOOK.INDEX #tind ] >,
+					  COMPS < #goal & canonical-synsem &
+						  [ OPT -,
+						    LOCAL.CAT.HEAD noun ] > ] ] ].
 
 goal-compound-phrase := vv-compound-phrase &
 """
