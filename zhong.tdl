@@ -2287,20 +2287,27 @@ basic-n-n-compound-phrase := head-final &
 <ex> 中国 学生 们 来 了 。
 The goal being (中国 (学生 们)) 来 了 。
 
+2026-12-07: neither member is [INTERJECTED +]. An interjection attaches to a whole utterance,
+a clause or a noun phrase standing alone (外婆 ， 您好). With the interjection homographs of
+是, 对 and 不 it also attached to a bare noun inside a clause, and the result went on into a
+compound: (n-n-compound (mod-head-scop (是_ij) (由_n_1)) (馄饨_n_1)).
+
 My result is light - 
 """
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
 	     LIGHT -  ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT #cat & 
+    HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+		      LOCAL [ CAT #cat & 
 				  [ HEAD noun & [ EMPTY - ],
 				    VAL.COMPS < > ],
 			      CONT.HOOK [ LTOP #ltop,
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
-				      VAL.COMPS < >,
-				      POSTHEAD - ] ],
+    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					VAL.COMPS < >,
+					POSTHEAD - ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
 	     ICONS <! !> ] ].
