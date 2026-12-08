@@ -1053,6 +1053,18 @@ An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
 """.
 
+adv_-_np-pre_le := int-adv-np-pre & nonque-item
+"""
+A focus adverb before a noun phrase: 尤其是.
+<ex>尤其是 苹果
+""".
+
+adv_-_pp-pre_le := int-adv-pp-pre & nonque-item
+"""
+A focus adverb before a preposition phrase: 尤其是.
+<ex>尤其是 在 周三
+""".
+
 adv_-_vp-pre_le := int-adv-vp-pre & nonque-item
 """
 Intersective pre-VP adverb.
