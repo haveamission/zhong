@@ -537,10 +537,12 @@ appos_rel := predsort.
 ;;; nocolon: no mark at all, or a mark that is not a colon.
 ;;; plain+: a colon or an other+ mark, i.e. not a bracket or quote.
 ;;; bracket+ and quote+ are also the values of PAREN and LPAREN on the marks themselves.
-;;; unmarked-or-bracket: no mark, or a closing bracket.
+;;; unmarked-or-bracket: no mark, or a closing bracket. unmarked-or-paren: no mark, or a
+;;; closing bracket or quote.
 ;;; paren+: a bracket or a quote. nonparen: no mark, or a mark that is neither.
 nocolon := luk.
-unmarked-or-bracket := luk.
+unmarked-or-paren := luk.
+unmarked-or-bracket := unmarked-or-paren.
 nonparen := luk.
 na-or-- :+ nocolon.
 na-or-- :+ unmarked-or-bracket.
@@ -549,7 +551,7 @@ plain+ := + & nonparen.
 colon+ := plain+.
 noncolon+ := + & nocolon.
 other+ := noncolon+ & plain+.
-paren+ := noncolon+.
+paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
 quote+ := paren+.
 
@@ -2384,6 +2386,11 @@ basic-n-n-compound-phrase := head-final &
 <ex> 中国 学生 们 来 了 。
 The goal being (中国 (学生 们)) 来 了 。
 
+2026-12-08: the first member is [PUNCTUATED unmarked-or-paren]: it ends in no mark, or in
+a closing bracket or quote (辉瑞 （ Pfizer ） 疫苗, “ 毒丸 ” 计划). A comma, colon, dash or full
+stop does not stand inside a compound: 体裁 ： 绝句, A , B 和 C and 日子 — 圣诞节 all had a
+compound reading with the mark after the first member.
+
 2026-12-07: neither member is [INTERJECTED +]. An interjection attaches to a whole utterance,
 a clause or a noun phrase standing alone (外婆 ， 您好). With the interjection homographs of
 是, 对 and 不 it also attached to a bare noun inside a clause, and the result went on into a
@@ -2402,7 +2409,7 @@ My result is light -
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
-			  PUNCTUATED nocolon,
+			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
 					VAL.COMPS < >,
 					POSTHEAD - ] ] ],

@@ -53593,3 +53593,14 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "被", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_被_v_affect_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: the ASCII comma between noun phrases (A , B 和 C), beside comma_c (between
+;; clauses) and like ，_c_2 for the full-width comma. Until now the only reading of such a
+;; list had the comma inside a compound noun ((n-prp-compound (comp-marker A ,) …)); that
+;; reading is gone since a compound takes no comma after its first member.
+comma_c_2 := conj_-_x_le &
+  [ STEM < "," >,
+    CFORM "1c",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ",", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_，_coord_rel",
+    TRAITS native_token_list ].
