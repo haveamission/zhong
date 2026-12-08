@@ -4049,5 +4049,5 @@ bullet := symbol &
 			   POSTHEAD - ] ] ] ].
 
 appositive-dash := comma-or-colon &
-  [ SYNSEM.PUNCTUATED noncomma+ ].
+  [ SYNSEM.PUNCTUATED dash+ ].
 

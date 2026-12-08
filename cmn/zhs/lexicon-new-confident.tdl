@@ -53688,3 +53688,35 @@ comma_c_2 := conj_-_x_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_第_a_ord_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: the dash between two clauses (a break, or the second clause explains the
+;; first), as a clause coordinator like ，_c_1 for the comma; and the hyphen written for a
+;; dash, as the mark of an apposition (like emdash-marker) and between clauses.
+emdash_c := conj_-_e_le &
+  [ STEM < "——" >,
+    CFORM "1c",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "——", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_——_coord_rel",
+    TRAITS native_token_list ].
+
+emdash_c_single := conj_-_e_le &
+  [ STEM < "—" >,
+    CFORM "1c",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "—", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_——_coord_rel",
+    TRAITS native_token_list ].
+
+hyphen_c := conj_-_e_le &
+  [ STEM < "-" >,
+    CFORM "1c",
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "-", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_——_coord_rel",
+    TRAITS native_token_list ].
+
+hyphen-dash-marker := appositive-dash &
+  [ STEM < "-" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "-", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "——",
+    TRAITS native_token_list ].

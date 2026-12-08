@@ -564,6 +564,8 @@ comma+ := other+ & vocmark+.
 ;;; every other+ mark that is not a comma says noncomma+ (punctuation-end, the semicolon,
 ;;; the dash, bullets), so that it is closed against vocmark+.
 noncomma+ := other+.
+;;; the dash (——, —, and the hyphen written for it)
+dash+ := noncomma+.
 paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
 quote+ := paren+ & nonbracket.
@@ -2536,6 +2538,47 @@ basic-bracket-appos-phrase := head-initial & c-cont-1 &
 			  PUNCTUATED bracket+,
 			  PAREN #paren & +,
 			  BOUND -,
+			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-08: a noun phrase, a dash, and the noun phrase that names or explains it.
+;;;   Amy 最 喜欢 的 日子 —— 圣诞节      媒体 公司 Waystar Royco —— 一 家 大 公司
+;;; (GB/T 15834 on the dash: it marks what follows as an explanation of what precedes;
+;;; recalled, not looked up.) The same relation as the bracketed gloss, appos_rel(head,
+;;; apposition); the ERG's apposition rules also take a dash-marked head (comment in
+;;; syntax.tdl at basic_appos_phr: |program trading - the popular practice …|, looked up).
+;;; The dash is the mark on the first noun phrase (comp-marker), as the comma is on a
+;;; vocative; this rule takes the dash-marked phrase and the second noun phrase.
+dash-appos-phrase := head-initial & c-cont-1 &
+"""
+<ex>这 是 他 最 喜欢 的 日子 —— 圣诞节 。
+<nex>这 是 他 最 喜欢 的 日子 ， 圣诞节 。  (by this rule)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM [ PUNCTUATED dash+,
+		      INTERJECTED na-or--,
+		      LOCAL [ COORD -,
+			      CAT #cat & [ HEAD noun & [ EMPTY - ],
+					   VAL [ SPR < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ BOUND -,
 			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
 					VAL [ SPR < >,
 					      COMPS < > ] ],
