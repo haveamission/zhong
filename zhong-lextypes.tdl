@@ -706,12 +706,18 @@ v_s-comp-spr-lex := s-comp-verb-lex & verb-spr-item.
 
 
 vp-comp-verb-lex := main-verb-lex & basic-two-arg & basic-icons-lex-item & aspect-rule-dtr &
+"""
+2026-12-07: the subject of the VP complement is unexpressed, as in np-xp-comp-verb-lex and
+subj-raise-aux. It was an unconstrained synsem. The VP's SLASH is the sum of its arguments'
+SLASH values, so the never-realised subject left it open, and 这 本 书 他 打算 看 parsed with
+the topic bound to nothing (看 with a dropped object) instead of to the object of 看.
+"""
   [ SYNSEM [ LOCAL.CAT.VAL.COMPS < #comp >,
 	     LKEYS.KEYREL [ ARG1 #ind ] ],
     ARG-ST < [ LOCAL[ CAT.HEAD noun,
 		      CONT.HOOK.INDEX #ind ] ],
 	     #comp &
-             [ LOCAL[ CAT [ VAL [ SUBJ < [] >,
+             [ LOCAL[ CAT [ VAL [ SUBJ < unexpressed >,
 				  SPR < >,
 				  COMPS < > ],
 			    HEAD verb ] ],
@@ -863,11 +869,17 @@ Currently all ditransitive verbs are [BOUND -], blocking the complements of sepa
                                  COMPS < > ] ],
                OPT +] >].
 
-ditrans-verb-lex := ditransitive-lex-item & super-ditrans-verb-lex
+ditrans-verb-lex := ditransitive-lex-item & super-ditrans-verb-lex &
 """
-
+2026-12-07: the second object is a noun phrase. super-ditrans-verb-lex leaves the head of
+the second complement open (its other subtype takes a PP there), so anything with empty SPR
+and COMPS and a referential index could be the second object of 告诉 or 给. A chunk-final
+comma conjunction was one such thing, and its SLASH is unconstrained, so it also licensed a
+topic with no gap.
+<ex>我 告诉 她 一 个 消息
+<nex>我 告诉 她 和
 """
-.
+  [ ARG-ST < [], [], [ LOCAL.CAT.HEAD noun ] > ].
 
 ditransitive-lex-item-2 := basic-three-arg & basic-icons-lex-item &
 """
@@ -2181,7 +2193,12 @@ basic-attr-adj-lex := basic-int-mod-adj-lex &
 		   [ ARG0 #arg0, 
 		     ARG1 #index ] ] ].
 
-attr-adj-lex := basic-attr-adj-lex &
+attr-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
+"""
+2026-12-07: an attributive adjective has no arguments and so no gap (zero-arg-nonslash).
+Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH (面临 with
+严重 as its clause) then had an open SLASH that a topic could bind with no gap anywhere.
+"""
   [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
 		       HEAD.MOD < [ LOCAL.CAT.VAL.SPR < [] > ] >,
 		       VAL [ COMPS < >,
