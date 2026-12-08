@@ -648,6 +648,10 @@ head :+
 ;;; The mother of a verb-phrase coordination has a head of its own (not a daughter's): - too.
 ;;; Clause coordination says the same in s-coord-phrase.
 vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
+;;; 2026-12-08: coordinated predicates have no specifier left to find, or an optional one
+;;; (聪明 、 勇敢, 又 高 又 帅). This was on the conjunction + conjunct rule
+;;; (bottom-coord-rule) until today; see there.
+event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 
 ;;; 2026-12-08: NKIND, the kind of noun the head word of a nominal is.
 ;;; The compound rules that take a pronoun, a name or "a real noun" as a member used to
@@ -1349,6 +1353,15 @@ np-coord-phrase :+
   LCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.NKIND #nkind,
 			    CONT.HOOk.INDEX.SORT #sort ] ].
 
+;; 2026-12-08: a coordination of noun phrases is bare when its first conjunct is. A
+;; modifier or relative clause takes a head that is [BARE -] (adj-head-int-mc), so it
+;; attaches to a coordination of names or pronouns (美丽 的 北京 和 上海) and not to one
+;; that begins with a bare common noun: 新 的 [老师 和 学生] with 新 的 over both is the
+;; coordination of nouns (n1bar-top-coord) under the modifier, one analysis instead of two.
+np-coord-phrase :+
+[ SYNSEM.BARE #bare,
+  LCOORD-DTR.SYNSEM.BARE #bare ].
+
 basic-np-top-coord-rule := np-coord-phrase & c-cont-1 &
 """
 This is a redefinition from Matrix.
@@ -1391,6 +1404,58 @@ This was redefined from Matrix.
 n1-top-coord-rule := basic-np-top-coord-rule & monopoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 
+;;; 2026-12-08: coordination of nouns below the noun phrase.
+;;;   [商业 和 社会] 方面   潜在 的 [伦理 和 生态] 风险   许多 [社区 、 桥梁 和 道路]
+;;;   这些 [老师 和 学生]   一些 让 粉丝 担心 的 [自拍照 和 文字]
+;;; The conjuncts are nouns that still lack a determiner (SPR not empty: a noun, a compound,
+;;; a modified noun; not a name or pronoun), and so is the result: it is the first member
+;;; or the head of a compound, takes a determiner or quantity word, or is modified as a
+;;; whole. Until now only full noun phrases coordinated (n1-top-coord), so a coordination
+;;; could not be a compound member: 在 [商业 和 [社会 方面]] was the only bracketing, and
+;;; 许多 took the first conjunct alone.
+;;; (Coordinated nouns sharing one head or one attributive: Yip & Rimmington 2004, ch. 5,
+;;; attributives, have 工农业 生产-type and 男女 学生-type examples; recalled, not looked up.
+;;; The ERG has the same split: N-bar coordination n-j_crd-*, noun-phrase coordination
+;;; np_crd-*; recalled.)
+;;; Semantics: each conjunct's variable gets its own quantifier here (the conjuncts are not
+;;; noun phrases, so nothing else binds them); the coordination's variable is bound by
+;;; whatever completes the noun phrase (determiner, bare-np over a modifier, or the
+;;; compound rule when it is a first member).
+;;; One analysis for the plain case: the result is [MODIFIED coord-notmod], which bare-np
+;;; refuses, so 老师 和 学生 alone is only the coordination of two noun phrases; with a
+;;; modifier or determiner over both, or inside a compound, it is this rule.
+;;; A 、 B 和 C nests to the right like the noun-phrase rule.
+;;; <ex>在 商业 和 社会 方面
+;;; <ex>这些 老师 和 学生 来 了
+;;; <nex>他 和 学生 方面   (a pronoun is a noun phrase)
+n1bar-top-coord-rule := n-coord-phrase & monopoly-top-coord-rule &
+  [ SYNSEM [ MODIFIED coord-notmod,
+	     LIGHT -,
+	     LOCAL [ COORD-STRAT "1",
+		     CAT [ HEAD.EMPTY -,
+			   VAL [ SPR < [ ] >,
+				 COMPS < >,
+				 SUBJ < > ] ] ] ],
+    LCOORD-DTR.SYNSEM [ PUNCTUATED na-or--,
+			INTERJECTED na-or--,
+			LOCAL [ CAT.HEAD.EMPTY -,
+				CONT.HOOK [ LTOP #ll,
+					    INDEX #li ] ] ],
+    RCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.EMPTY -,
+			      CONT.HOOK [ LTOP #rl,
+					  INDEX #ri ] ],
+    C-CONT [ RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #li,
+					RSTR #lh ],
+		     quant-relation & [ PRED exist_q_rel,
+					ARG0 #ri,
+					RSTR #rh ] !>,
+	     HCONS <! qeq & [ HARG #lh,
+			      LARG #ll ],
+		      qeq & [ HARG #rh,
+			      LARG #rl ] !>,
+	     ICONS <! !> ] ].
+
 n1-mid-coord-rule := basic-np-mid-coord-rule & monopoly-mid-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 
@@ -1424,6 +1489,12 @@ coordination rules read the second conjunct's label from this phrase (R-HNDL of 
 coordination relation for predicates; the restriction of the quantifier for coordinated
 nouns below), and it was bound to nothing: in 他 很 高 、 很 帅 the R-HNDL was a handle no
 relation had.
+
+2026-12-08: [VAL.SPR olist] moved from the nonconj-dtr here to the coordination rules for
+predicates and numerals (event-coord-phrase, num-coord-phrase), where it has the same
+effect (the conjuncts and the mother share VAL). On this rule it also made the specifier
+of a noun conjunct `unexpressed', so coordinated nouns could never take a determiner
+(这些 老师 和 学生, n1bar-top-coord). Noun-phrase coordination asks for [SPR < >].
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   MC - ],
@@ -1433,8 +1504,7 @@ relation had.
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
 			 INTERJECTED na-or--,
-			 LOCAL [ CAT [ HEAD +nvjrpcdm & #head ,
-				       VAL.SPR olist ],
+			 LOCAL [ CAT.HEAD +nvjrpcdm & #head,
 				 CONT.HOOK.LTOP #ltop ],
                          NON-LOCAL #nonloc,
                          PUNCTUATED unmarked-or-paren ] ].
@@ -1463,8 +1533,9 @@ vp1-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
 ;; and each numeral is predicated of its own conjunct. Until 2026-12-07 the only reading
 ;; with [999 和 1,099] as a unit took the two numbers as a proper name compounded with 美元.
 num-coord-phrase := coord-phrase &
-  [ SYNSEM.LOCAL.CAT.HEAD num & [ CARDINAL +,
-				  SERIAL na-or-+ ],
+  [ SYNSEM.LOCAL.CAT [ HEAD num & [ CARDINAL +,
+				    SERIAL na-or-+ ],
+		       VAL.SPR olist ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD num,
     RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD num ].
 
@@ -2222,8 +2293,12 @@ Added [INTERJECTED #interjected] to copying. This helps block modification (with
 ;;; 2026-12-07: the [OPT +] on the head's specifier was in basic-bare-np-phrase; it is now
 ;;; on the two rules that had it, so that bare-np-unit can take a noun whose specifier is
 ;;; obligatory.
+;;; 2026-12-08: not directly over a coordination of nouns (n1bar-top-coord, [MODIFIED
+;;; coord-notmod]): 老师 和 学生 with no determiner or modifier is the coordination of two
+;;; noun phrases.
 bare-np-phrase := bare-np-type &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
+  [ HEAD-DTR.SYNSEM [ MODIFIED noncoord-mod,
+		      LOCAL.CAT.VAL.SPR < [ OPT + ] > ] ].
 
 bare-np-unit-phrase := bare-np-type &
 """

@@ -159,6 +159,9 @@ mod-head-scop := adj-head-scop-phrase & [ STYLE robust ].
 
 n1-top-coord := n1-top-coord-rule & [ STYLE robust ].
 
+;; 2026-12-08: coordination of nouns below the noun phrase, see zhong.tdl.
+n1bar-top-coord := n1bar-top-coord-rule.
+
 ;; 2026-12-08: coordinated numerals before a shared classifier or unit, see zhong.tdl.
 num1-top-coord := num1-top-coord-rule.
 

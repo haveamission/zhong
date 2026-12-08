@@ -859,10 +859,17 @@ not-aspect-lmod := xmod.
 notmod := notmod-or-rmod & notmod-or-lmod & not-aspect-lmod.
 
 hasmod := xmod.
-lmod := hasmod & notmod-or-lmod.
+lmod := hasmod & notmod-or-lmod & noncoord-mod.
 lmod-nonaspect := lmod & not-aspect-lmod.
 lmod-aspect := lmod.
-rmod := hasmod & notmod-or-rmod.
+rmod := hasmod & notmod-or-rmod & noncoord-mod.
+
+;; 2026-12-08 (Zhong): coord-notmod is the MODIFIED value of a coordination of nouns that
+;; still lack their determiner (n1bar-top-coord in zhong.tdl); noncoord-mod is every other
+;; value. A word that says [MODIFIED notmod] is compatible with both until a rule asks.
+noncoord-mod := xmod.
+plain-notmod := notmod & noncoord-mod.
+coord-notmod := notmod.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;  Basic types
