@@ -488,6 +488,7 @@ bridge_x_rel := predsort.
 ;;for nouns being used as PP modifying verbs
 place_p_rel := predsort.
 time_p_rel := predsort.
+extent_p_rel := predsort.
 addressee_p_rel := predsort.
 
 fragment_head := head.
@@ -2882,6 +2883,91 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
     C-CONT.RELS <! [ PRED time_p_rel ] !> ].
 
 
+;;; Duration and frequency complements (时量补语, 动量补语), 2026-12-07.
+;;; An extent expression after the verb says how long the event lasted or how many times
+;;; it happened: 他 等 了 两 个 小时, 我 去 过 三 次, 我 看 了 一 遍, 它们 飞 了 一会儿.
+;;; It is a dependent of the verb, not its object: the verb keeps its valence, and the
+;;; extent's index is the ARG2 of extent_p_rel, whose ARG1 is the verb's event.
+;;; With an object there are three orders (Li & Thompson 1981 on quantity adverbial
+;;; phrases; Huang, Li & Li 2009 on duration and frequency phrases; both recalled):
+;;;   V Obj Ext   我 去 过 北京 三 次, 他 等 了 我 两 个 小时      (vp-extent)
+;;;   V Ext Obj   我 学 了 两 年 中文, 我 去 过 三 次 北京          (v-extent, then head-comp)
+;;;   V Obj V Ext 他 看 书 看 了 三 个 小时                       (verb copying)
+;;; The extent is a noun phrase of [SORT extent-s]; a time point is not one (*我 去 了 昨天).
+;;; The two rules take the noun phrase itself as daughter, so no unary edge is built for
+;;; every extent expression in a sentence.
+
+head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH #slash,
+	     INTERJECTED #interj,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD verb & [ AUX - ],
+				    VAL #val & [ SUBJ < [ ] > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH #slash,
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      PUNCTUATED na-or--,
+		      R-PERIPH na-or--,
+		      BOUND na-or--,
+		      POSTCOMP na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD noun,
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nind & [ SORT extent-s ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! arg12-ev-relation &
+		   [ PRED extent_p_rel,
+		     LBL #ltop,
+		     ARG1 #event,
+		     ARG2 #nind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+vp-extent-phrase := head-extent-phrase &
+"""
+The extent after a verb phrase with no complement left to take: the verb is intransitive,
+its object has been taken, dropped or extracted.
+<ex>他 等 了 两 个 小时
+<ex>我 去 过 三 次
+<ex>我 去 过 北京 三 次
+<ex>他 等 了 我 两 个 小时
+<nex>我 去 了 昨天
+<nex>他 等 了 两 本
+"""
+  [ SYNSEM.MODIFIED rmod,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+v-extent-phrase := head-extent-phrase &
+"""
+The extent between the verb and its object. The mother still wants the object, and
+head-comp takes it ([MODIFIED lmod-nonaspect] is the value head-comp accepts; a second
+extent cannot attach because the head must be [MODIFIED notmod]).
+<ex>我 学 了 两 年 中文
+<ex>我 去 过 三 次 北京
+<ex>我 每 天 看 两 个 小时 书
+<nex>我 学 了 昨天 中文
+"""
+  [ SYNSEM.MODIFIED lmod-nonaspect,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD noun ] > ].
+
+
 
 
 
@@ -2945,6 +3031,17 @@ non-coord-ref-ind := non-coord-index & ref-ind.
 
 time-s := semsort.
 nontime-s := semsort.
+
+;;; 2026-12-07: two kinds of time expression.
+;;; timepoint-s: a point or named stretch on the time line (昨天, 星期三, 现在, 唐朝). It says
+;;; when. extent-s: an amount of time or a number of occurrences (三 年, 两 个 小时, 一会儿,
+;;; 三 次, 一 遍). It says how long or how often. Both stand before the verb as time
+;;; adverbials (np-time-adp takes time-s: 他 昨天 来 了, 他 三 年 没 回家, 他 三 次 去 北京).
+;;; Only an extent stands after the verb as a duration or frequency complement (他 等 了
+;;; 两 个 小时, 我 去 过 三 次, *我 去 了 昨天): the head-extent rules take extent-s.
+;;; An expression that can be either (三 月, 这 个 月 / 三 个 月) is left as time-s.
+timepoint-s := time-s.
+extent-s := time-s.
 
 
 common-s := nontime-s

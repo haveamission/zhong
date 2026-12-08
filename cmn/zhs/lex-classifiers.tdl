@@ -5,7 +5,7 @@
 ;;;;;;;;;;;;;;;;;;;
 
 
-下_cl := c_-_le &
+下_cl := c_-_verbal_le &
   [ STEM < "下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _下_x_rel,
@@ -549,7 +549,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _品_x_rel,
     TRAITS native_token_list ].
 
-回_cl := c_-_le &
+回_cl := c_-_verbal_le &
   [ STEM < "回" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _回_x_rel,
@@ -1712,7 +1712,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _畦畦_x_rel,
     TRAITS native_token_list ].
 
-番_cl := c_-_le &
+番_cl := c_-_verbal_le &
   [ STEM < "番" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "番", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _番_x_rel,
@@ -2228,7 +2228,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _起_x_rel,
     TRAITS native_token_list ].
 
-趟_cl := c_-_le &
+趟_cl := c_-_verbal_le &
   [ STEM < "趟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "趟", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _趟_x_rel,
@@ -2312,7 +2312,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _通_x_rel,
     TRAITS native_token_list ].
 
-遍_cl := c_-_le &
+遍_cl := c_-_verbal_le &
   [ STEM < "遍" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遍", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _遍_x_rel,
@@ -2474,7 +2474,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _项_x_rel,
     TRAITS native_token_list ].
 
-顿_cl := c_-_le &
+顿_cl := c_-_verbal_le &
   [ STEM < "顿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "顿", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _顿_x_rel,

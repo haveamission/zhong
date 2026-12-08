@@ -671,10 +671,14 @@ and that cannot be used by themselves.
 
 
 
-n_-_tm_le := time-noun-lex & nonque-item
+n_-_tm_le := time-noun-lex & nonque-item &
 """
 These are nouns that can be transformed into time-adverbs
 (using np-time-adp) and used to modify predicates. 
+
+2026-12-07: [SORT timepoint-s]. These nouns say when, not how long, so they are not
+duration or frequency complements after the verb (*我 去 了 昨天). Nouns that name an amount
+of time are n_-_tm-dur_le; unit nouns counted with 个 are n_-_tm-unit_le.
 
 <ex> 她 星期天 喜欢 看 书 。
 (She likes to read on Sundays)
@@ -699,6 +703,28 @@ This noun type is also being blocked from spurious ambiguity through Noun-Noun
 compounds. It was argued (to be confirmed) that these nouns cannot participate 
 in certain N-N compounds, so it is actually a useful type. This is being done 
 directly on the compound rules.
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT timepoint-s ].
+
+n_-_tm-dur_le := time-noun-lex & nonque-item &
+"""
+Time nouns that name an amount of time (一会儿, 半天, 片刻, 多年, 不久, 一下). Before the verb
+they are time adverbials like other time nouns (他 一会儿 就 来); after the verb they are
+duration complements (他 等 了 一会儿, 我 看 了 一下).
+Includes single tokens of numeral + unit (三年, 一天), which can also name a point.
+<ex>它们 飞 了 一会儿
+<ex>他 等 了 半天
+<ex>他 一会儿 就 来
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT extent-s ].
+
+n_-_tm-unit_le := time-noun-lex & nonque-item
+"""
+Unit nouns of time that are counted with 个 (小时, 钟头, 月, 星期, 礼拜). SORT is left as
+time-s: with a numeral they make an amount (两 个 小时, 三 个 月), with a demonstrative a
+point (这 个 月, 上 个 星期).
+<ex>他 等 了 两 个 小时
+<ex>他 这 个 月 没 来
 """.
 
 
@@ -767,6 +793,16 @@ adverbial (他 三 年 没 回家, 他 每 年 都 来).
 <ex>他 每 年 都 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
 """.
+
+c_-_verbal_le := classifier-lex & nonque-item &
+"""
+Verbal classifiers (动量词: 遍, 趟, 回, 下, 顿, 番). With a numeral and no noun they count
+occurrences of the event and are frequency complements (我 看 了 一 遍, 他 去 了 两 趟); with a
+noun they classify it like any classifier (一 趟 车, 一 顿 饭).
+<ex>我 看 了 一 遍
+<ex>他 吃 了 一 顿 饭
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT extent-s ].
 
 tm_cl_le := time-classifier-lex & nonque-item
 """

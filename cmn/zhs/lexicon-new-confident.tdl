@@ -414,7 +414,7 @@
     TRAITS native_token_list ].
 
 ; Time noun "many years" — 中断多年, 多年来; directly modifies predicates
-多年_n_1 := n_-_tm_le &
+多年_n_1 := n_-_tm-dur_le &
   [ STEM < "多年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_多年_n_1_rel",
@@ -1478,7 +1478,7 @@
     TRAITS native_token_list ].
 
 ; Time noun: "一周" means one week, can modify predicates (一周前)
-一周_n_1 := n_-_tm_le &
+一周_n_1 := n_-_tm-dur_le &
   [ STEM < "一周" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一周_n_1_rel",
@@ -4113,7 +4113,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "a few days", functions as time duration NP (争论了几天, 几天内)
-几天_n_1 := n_-_tm_le &
+几天_n_1 := n_-_tm-dur_le &
   [ STEM < "几天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "几", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_几天_n_1_rel",
@@ -7583,7 +7583,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - "several years", can modify predicates directly (几年前)
-几年_n_1 := n_-_tm_le &
+几年_n_1 := n_-_tm-dur_le &
   [ STEM < "几年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "几", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_几年_n_1_rel",
@@ -11048,7 +11048,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - modifies predicates directly (思考了片刻), functions as temporal adverbial
-片刻_n_1 := n_-_tm_le &
+片刻_n_1 := n_-_tm-dur_le &
   [ STEM < "片刻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "片", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_片刻_n_1_rel",
@@ -14289,7 +14289,7 @@
     TRAITS native_token_list ].
 
 ; 半天 used as a time duration meaning "a long while" - functions as time noun modifying predicates directly (看了半天)
-半天_n_1 := n_-_tm_le &
+半天_n_1 := n_-_tm-dur_le &
   [ STEM < "半天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半天_n_1_rel",
@@ -15815,7 +15815,7 @@
     TRAITS native_token_list ].
 
 ; 一瞬间 = an instant/a moment, time noun that can modify predicates directly
-一瞬间_n_1 := n_-_tm_le &
+一瞬间_n_1 := n_-_tm-dur_le &
   [ STEM < "一瞬间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一瞬间_n_1_rel",
@@ -16263,7 +16263,7 @@
     TRAITS native_token_list ].
 
 ; 数周 = several weeks, time noun that can modify predicates (持续数周)
-数周_n_1 := n_-_tm_le &
+数周_n_1 := n_-_tm-dur_le &
   [ STEM < "数周" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数周_n_1_rel",
@@ -24171,7 +24171,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - "hundred years/century", modifies predicates directly (百年未见)
-百年_n_1 := n_-_tm_le &
+百年_n_1 := n_-_tm-dur_le &
   [ STEM < "百年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_百年_n_1_rel",
@@ -28343,7 +28343,7 @@
     TRAITS native_token_list ].
 
 ; Classifier: 天 in 九天 is a time duration; 九天 means "nine days"
-九天_n_1 := n_-_tm_le &
+九天_n_1 := n_-_tm-dur_le &
   [ STEM < "九天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "九", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_九天_n_1_rel",
@@ -29148,7 +29148,7 @@
     TRAITS native_token_list ].
 
 ; 半小时 means half an hour - time noun
-半小时_n_1 := n_-_tm_le &
+半小时_n_1 := n_-_tm-dur_le &
   [ STEM < "半小时" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半小时_n_1_rel",
@@ -31255,7 +31255,7 @@
     TRAITS native_token_list ].
 
 ; 数月 means "several months", time noun that can modify predicates (拖延数月)
-数月_n_1 := n_-_tm_le &
+数月_n_1 := n_-_tm-dur_le &
   [ STEM < "数月" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数月_n_1_rel",
@@ -31269,7 +31269,7 @@
     TRAITS native_token_list ].
 
 ; 整夜 means "the whole night", time noun modifying predicates directly (他整夜都在)
-整夜_n_1 := n_-_tm_le &
+整夜_n_1 := n_-_tm-dur_le &
   [ STEM < "整夜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "整", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_整夜_n_1_rel",
@@ -41244,7 +41244,7 @@
     TRAITS native_token_list ].
 
 ; Time duration expression "several years", functions as a time noun modifying predicates
-好几年_n_1 := n_-_tm_le &
+好几年_n_1 := n_-_tm-dur_le &
   [ STEM < "好几年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "好", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_好几年_n_1_rel",
@@ -42588,7 +42588,7 @@
     TRAITS native_token_list ].
 
 ; Time noun meaning "several years"; modifies predicates directly
-数年_n_1 := n_-_tm_le &
+数年_n_1 := n_-_tm-dur_le &
   [ STEM < "数年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数年_n_1_rel",
@@ -44541,7 +44541,7 @@
     TRAITS native_token_list ].
 
 ; 终生 means "lifelong/one's whole life" - time noun modifying predicates directly
-终生_n_1 := n_-_tm_le &
+终生_n_1 := n_-_tm-dur_le &
   [ STEM < "终生" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "终", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_终生_n_1_rel",
@@ -46830,7 +46830,7 @@
     TRAITS native_token_list ].
 
 ; "all night" - time adverb modifying predicate directly (彻夜难眠)
-彻夜_n_1 := n_-_tm_le &
+彻夜_n_1 := n_-_tm-dur_le &
   [ STEM < "彻夜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "彻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_彻夜_n_1_rel",
@@ -47887,7 +47887,7 @@
     TRAITS native_token_list ].
 
 ; 短时间 "short time" - time noun, used with 在...内 to modify predicates
-短时间_n_1 := n_-_tm_le &
+短时间_n_1 := n_-_tm-dur_le &
   [ STEM < "短时间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_短时间_n_1_rel",

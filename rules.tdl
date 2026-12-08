@@ -346,6 +346,10 @@ Rule to pump numbers nouns.
 
 np-time-adp := np-time-adp-phrase.
 
+vp-extent := vp-extent-phrase.
+
+v-extent := v-extent-phrase.
+
 
 comp-marker := comp-marker-phrase.
 
