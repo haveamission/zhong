@@ -553,6 +553,14 @@
 ! ([^. …]{1,2}) ?一下 							 \1一下 
 
 ;;;
+;;; A 了 A -> A了々  and  A 了 AB -> AB了々  (2026-12-04)
+;;; 笑 了 笑, 看 了 看, 点 了 点头. The verb is repeated around 了: a brief, completed
+;;; action. Whole tokens only: the pattern starts and ends at a space.
+; 她 点 了 点头
+! ([^. … ]) 了 \1([^. … ]) 					 \1\2了々 
+; 她 笑 了 笑
+! ([^. … ]{1,2}) 了 \1 					 \1了々 
+
 ;;; A 了 一下 -> A了一下
 ;;; 
 
