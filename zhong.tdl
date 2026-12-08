@@ -3099,12 +3099,11 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 ;;; The two rules take the noun phrase itself as daughter, so no unary edge is built for
 ;;; every extent expression in a sentence.
 
-head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
+basic-head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
 """
-Supertype of the two extent rules. The head is a main verb, not an auxiliary and not the
-copula (*是 三 次); it must be unmodified, so the extent attaches before any adverb and
-only one extent attaches. The extent is an ordinary noun phrase ([KEY norm_rel]: not the
-noun half of a separable verb).
+A predicate followed by a noun phrase that measures it. The head must be unmodified, so
+the measure attaches before any adverb and only one attaches. The measure is an ordinary
+noun phrase ([KEY norm_rel]: not the noun half of a separable verb).
 """
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
 			 MC #mc,
@@ -3115,9 +3114,7 @@ noun half of a separable verb).
 	     NON-LOCAL.SLASH #slash,
 	     INTERJECTED #interj,
 	     LIGHT - ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD verb & [ AUX -,
-						  COP - ],
-				    VAL #val & [ SUBJ < [ ] > ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ VAL #val & [ SUBJ < [ ] > ],
 				    MC #mc,
 				    POSTHEAD #ph,
 				    NONSUBJ #ns,
@@ -3135,7 +3132,7 @@ noun half of a separable verb).
     NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD noun & [ KEYS.KEY norm_rel ],
 					VAL [ SPR < >,
 					      COMPS < > ] ],
-				  CONT.HOOK.INDEX #nind & [ SORT extent-s ] ],
+				  CONT.HOOK.INDEX #nind ],
 			  NON-LOCAL [ SLASH 0-dlist,
 				      REL 0-dlist ],
 			  INTERJECTED na-or--,
@@ -3148,6 +3145,15 @@ noun half of a separable verb).
 		     ARG2 #nind ] !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+head-extent-phrase := basic-head-extent-phrase &
+"""
+Supertype of the two rules for duration and frequency. The head is a main verb, not an
+auxiliary and not the copula (*是 三 次); the extent is [SORT extent-s].
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD verb & [ AUX -,
+					    COP - ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT extent-s ].
 
 ;;; The extent after the predicate and its object, or between them.
 vp-extent-type := head-extent-phrase &
@@ -3181,6 +3187,95 @@ v-extent-phrase := v-extent-type
 <ex>我 每 天 看 两 个 小时 书
 <nex>我 学 了 昨天 中文
 """.
+
+;;; Measure phrases with adjectives (2026-12-07).
+;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
+;;; 厘米, 他 比 我 大 三 岁, 这 件 贵 十 块. Before a dimension adjective it is the amount
+;;; itself: 三 米 高, 5 英尺 长 的 眼镜蛇, 两 公斤 重. (Li & Thompson 1981 on comparison; Lü
+;;; Shuxiang 八百词 under 高, 长; both recalled.)
+;;; The measure is the numeral + unit phrase itself (a classifier phrase with its numeral,
+;;; [BARE-SORT measure-s]), not a noun phrase: a 的-nominal or a bare determiner is not a
+;;; measure, and their sort does not say so. The rule supplies what 0-nom-cls and bare-np
+;;; would (generic_n_rel and its quantifier) and extent_p_rel, whose ARG1 is the
+;;; adjective's state and ARG2 the amount.
+
+measure-adj-phrase := head-nexus-phrase & phrasal & binary-headed-phrase &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH #slash,
+	     INTERJECTED #interj,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD adj,
+				    VAL #val & [ SUBJ < [ ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH #slash,
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL.CAT [ HEAD classifier &
+					   [ BARE-SORT measure-s,
+					     MOD < [ LOCAL.CONT.HOOK [ LTOP #nltop,
+								       INDEX #nind ] ] > ],
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! arg12-ev-relation &
+		   [ PRED extent_p_rel,
+		     LBL #ltop,
+		     ARG1 #event,
+		     ARG2 #nind ],
+		   noun-relation &
+		   [ PRED generic_n_rel,
+		     LBL #nltop,
+		     ARG0 #nind ],
+		   quant-relation &
+		   [ PRED exist_q_rel,
+		     ARG0 #nind,
+		     RSTR #harg ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #nltop ] !>,
+	     ICONS <! !> ] ].
+
+ap-extent-phrase := measure-adj-phrase & head-initial &
+"""
+The measure after the adjective: the amount of difference.
+<ex>他 比 我 高 三 厘米
+<ex>他 比 我 大 三 岁
+<ex>这 件 贵 十 块
+<nex>他 高 三 本
+<nex>他 高 红 的
+"""
+  [ SYNSEM.MODIFIED rmod,
+    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+		      R-PERIPH na-or-- ] ].
+
+measure-ap-phrase := measure-adj-phrase & head-final &
+"""
+The measure before the adjective. The adjective is the bare word (*三 米 很 高 with 三 米
+as its measure).
+<ex>三 米 高
+<ex>这 张 桌子 三 米 长
+<ex>5 英尺 长 的 眼镜蛇
+<nex>三 本 高 (with 三 本 as a measure)
+"""
+  [ SYNSEM.MODIFIED lmod-nonaspect,
+    HEAD-DTR.SYNSEM lex-synsem,
+    NON-HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
 
 
@@ -3259,6 +3354,14 @@ nontime-s := semsort.
 ;;; (see n_-_tm-unit_le and bare-np-unit).
 timepoint-s := time-s.
 extent-s := time-s.
+
+;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
+;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
+;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
+;;; plain-s: the other classifiers (三 本, 两 个): a thing.
+;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
+measure-s := nontime-s.
+plain-s := nontime-s.
 
 
 common-s := nontime-s

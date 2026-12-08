@@ -781,14 +781,26 @@ This includes a list of a few of the common surnames.
 c_-_le := classifier-lex & nonque-item &
 """
 The default classifiers. They may classify any noun, time nouns included (两 个 月), but a
-bare numeral or determiner plus one of these (这 些, 一 份, 两 个) is [SORT nontime-s] and
+bare numeral or determiner plus one of these (这 些, 一 份, 两 个) is [SORT plain-s] and
 cannot be pumped into a time adverbial by np-time-adp. Until 2026-12-04 nothing closed
 this, so every such phrase could be a time adverbial.
 Units of time are c_-_time-unit_le.
 <ex>他 两 个 月 没 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT plain-s ].
+
+c_-_measure_le := nontime-classifier-lex & nonque-item &
+"""
+Units of measure: length, weight, area, volume, temperature, age, money, multiples (米,
+厘米, 公斤, 斤, 亩, 升, 度, 岁, 元, 块, 美元, 倍). With a noun they measure it (三 公斤 苹果, 十 块
+钱); with a numeral and no noun they are an amount ([BARE-SORT measure-s]) that measures an
+adjective (三 米 高, 高 三 厘米).
+<ex>三 米 高
+<ex>他 比 我 高 三 厘米
+<ex>他 买 了 三 公斤 苹果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT measure-s ].
 
 c_-_time-unit_le := classifier-lex & nonque-item
 """
@@ -816,11 +828,12 @@ Currently used only for ambiguous cases, where a classifier can be both time wor
 these classifiers are allowed to be pumped into a time adverbial.
 """.
 
-ntm_cl_le := nontime-classifier-lex & nonque-item
+ntm_cl_le := nontime-classifier-lex & nonque-item &
 """
 Currently used only for ambiguous cases, where a classifier can be both time words and normal classifiers (to reduce ambiguity). 
 these classifiers are prevented from 
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT plain-s ].
 
 ;============================================================================
 ; ADJECTIVAL TYPES

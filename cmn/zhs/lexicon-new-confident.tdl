@@ -10222,7 +10222,7 @@
     TRAITS native_token_list ].
 
 ; Classifier for monetary unit "pound" — 英镑
-镑_cl := c_-_le &
+镑_cl := c_-_measure_le &
   [ STEM < "镑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "镑", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_镑_x_rel",
@@ -40607,7 +40607,7 @@
     TRAITS native_token_list ].
 
 ; Classifier/measure word meaning "pint"
-品脱_cl := c_-_le &
+品脱_cl := c_-_measure_le &
   [ STEM < "品脱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "品", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_品脱_x_rel",

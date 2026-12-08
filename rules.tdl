@@ -349,6 +349,10 @@ vp-extent := vp-extent-phrase.
 
 v-extent := v-extent-phrase.
 
+ap-extent := ap-extent-phrase.
+
+measure-ap := measure-ap-phrase.
+
 
 comp-marker := comp-marker-phrase.
 
