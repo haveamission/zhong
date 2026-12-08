@@ -1944,7 +1944,6 @@ This is the supertype for interrogative and non-interrogative determiners that d
 This level exists because we currently want to say that non-interrogative determiners are [SORT nontime-s] -- which seems to hold true, and spares a lot of ambiguity. But interrogative determiners cannot have this restriction because of 什么, e.g. '什么 时候'.
 
 By default, determiners check the SORT type of the classifiers they take when they are being pumped into a NP. When they do not take classifiers, the default assumption is that they CANNOT be pumped into a time adverbial.
-
 """
   [ SYNSEM.LOCAL [ CAT.VAL.COMPS < > ] ].
 

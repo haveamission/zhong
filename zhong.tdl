@@ -3259,6 +3259,7 @@ v-extent-phrase := v-extent-type
 ;;; measure, and their sort does not say so. The rule supplies what 0-nom-cls and bare-np
 ;;; would (generic_n_rel and its quantifier) and extent_p_rel, whose ARG1 is the
 ;;; adjective's state and ARG2 the amount.
+;;; The adjective is the bare word (*三 米 很 高 with 三 米 as its measure; not a compound).
 
 measure-adj-phrase := head-nexus-phrase & phrasal & binary-headed-phrase &
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
@@ -3270,7 +3271,8 @@ measure-adj-phrase := head-nexus-phrase & phrasal & binary-headed-phrase &
 	     NON-LOCAL.SLASH #slash,
 	     INTERJECTED #interj,
 	     LIGHT - ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD adj,
+    HEAD-DTR.SYNSEM lex-synsem &
+		    [ LOCAL [ CAT [ HEAD adj,
 				    VAL #val & [ SUBJ < [ ] >,
 						 COMPS < > ],
 				    MC #mc,
@@ -3327,15 +3329,13 @@ The measure after the adjective: the amount of difference.
 
 measure-ap-phrase := measure-adj-phrase & head-final &
 """
-The measure before the adjective. The adjective is the bare word (*三 米 很 高 with 三 米
-as its measure).
+The measure before the adjective.
 <ex>三 米 高
 <ex>这 张 桌子 三 米 长
 <ex>5 英尺 长 的 眼镜蛇
 <nex>三 本 高 (with 三 本 as a measure)
 """
   [ SYNSEM.MODIFIED lmod-nonaspect,
-    HEAD-DTR.SYNSEM lex-synsem,
     NON-HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
 
