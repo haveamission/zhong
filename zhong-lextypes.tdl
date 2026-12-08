@@ -1600,6 +1600,34 @@ int-adv-num-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;; Focus adverbs before a noun phrase or a preposition phrase (2026-12-08): 尤其是 苹果,
+;; 尤其是 在 本 周三 和 周四. 尤其(是) picks out one member of what was just said; what follows
+;; it is a nominal or a preposition phrase as well as a predicate (recalled: Lü Shuxiang,
+;; 八百词, 尤其: 尤其是 + 名). The phrase keeps the category of its head, so 尤其是 在 周三 is
+;; a preposition phrase (a modifier, or a fragment on its own) and 尤其是 苹果 a noun phrase.
+;; The ERG has the same split: "especially" before a verb phrase and before NP or PP.
+int-adv-xp-pre := basic-int-adv-lex &
+"""
+<ex>尤其是 在 周三
+<ex>尤其是 苹果
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +np,
+						  VAL [ SPR olist,
+							COMPS < > ] ],
+				      NON-LOCAL.SLASH 0-dlist ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
+;; Before a nominal: the head word is a noun, pronoun or name, not a nominalized verb
+;; (他 尤其是 喜欢 苹果 is the adverb on the verb).
+int-adv-np-pre := int-adv-xp-pre &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] > ].
+
+int-adv-pp-pre := int-adv-xp-pre &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD prep ] > ].
+
 ;; 2026-12-04: MOD verb -> +vj and [SPEC < >]. A VP adverb modifies an adjectival predicate
 ;; as a modifier (他 又 高, 他 已经 很 累); it is not that adjective's degree specifier.
 int-adv-vp-pre := basic-int-adv-lex &
@@ -2284,8 +2312,12 @@ determiner-nocls-lex := super-determiner-nocls-lex &
 """
 By default, determiners check the SORT type of the classifiers they take when they are being pumped into a NP. When they do not take classifiers, the default assumption is that they CANNOT be pumped into a time adverbial.
 
+2026-12-08: that is [BARE-SORT nontime-s], what the determiner stands for with no noun after
+it (0-nom-d gives the nominal this SORT). It was [INDEX.SORT nontime-s]; the determiner's
+index is the index of the noun it specifies, so no such determiner could stand before a
+time noun: 本 周三, 很多 时候, 其他 时间.
 """
-  [ SYNSEM.LOCAL [ CONT.HOOK.INDEX.SORT nontime-s ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
 
 
 
