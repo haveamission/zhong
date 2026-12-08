@@ -25,9 +25,9 @@ rslt-comp-致死 := rslt-comp-obj-marking-rule &
 
 rslt-comp-死 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "死" ].
-rslt-comp-到 := rslt-comp-both-marking-rule &
+rslt-comp-到 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "到" ].
-rslt-comp-成 := rslt-comp-both-marking-rule &
+rslt-comp-成 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
 rslt-comp-完 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
@@ -91,3 +91,17 @@ dir-comp-起 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "起" ].
 dir-comp-过去 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过去" ].
+
+;; 2026-12-07: second verbs of goal compounds that are not also resultative or directional
+;; second verbs (命名 为, 看 作, 塞 在, 递 给, 放 入). 到 and 成 are marked by rslt-comp-到 and
+;; rslt-comp-成.
+goal-comp-为 := goal-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "为" ].
+goal-comp-作 := goal-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "作" ].
+goal-comp-在 := goal-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "在" ].
+goal-comp-给 := goal-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "给" ].
+goal-comp-入 := goal-comp-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "入" ].

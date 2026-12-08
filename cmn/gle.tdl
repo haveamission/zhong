@@ -76,55 +76,44 @@
 
 
 
-generic_name := proper-name-lex &
+generic_name := proper-name-lex & nonque-item &
  [ SYNSEM.LKEYS.KEYREL.CARG #carg,
    STEM < "_generic_name_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "NR" >,
 				+CARG #carg ] > ].
 
-generic_foreign-word := proper-name-lex &
+generic_foreign-word := proper-name-lex & nonque-item &
  [ SYNSEM.LKEYS.KEYREL.CARG #carg,
    STEM < "_generic_fw_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "FW" >,
 				+CARG #carg ] > ].
 
-;; 2026-12-07: the generic entries below that are built on a bare lexical type (generic_card,
-;; generic_common-noun, generic_temp-noun, generic_classifier, generic_vv, generic_va,
-;; generic_jj, generic_num_ne) say [QUE 0-dlist] in the entry. Their types leave QUE open, so
-;; a statement with a number in digits also parsed as a question (他 买 了 16 本 书 had a
-;; q-phrase reading; 他 买 了 三 本 书 did not). The constraint is in the entry, not added as
-;; "& nonque-item", so the lexical type name of each entry stays what it was.
-
-generic_card := num-adj-lex &
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.CARG #carg,
+generic_card := num-adj-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.CARG #carg,
    STEM < "_generic_card_ne_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "CD" >,
 				+CARG #carg ] > ].
 
 
-generic_common-noun := count-noun-lex & 
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED #pred,
+generic_common-noun := count-noun-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_cn_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "NN" >,
 			        +PRED #pred ] > ].
 
-generic_temp-noun := time-noun-lex & 
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED #pred,
+generic_temp-noun := time-noun-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_tn_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "NT" >,
 			        +PRED #pred ] > ].
 
-generic_classifier := classifier-lex & 
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED cl_x_rel,
+generic_classifier := classifier-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED cl_x_rel,
    STEM < "_generic_cl_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "M" > ] > ].
@@ -141,9 +130,8 @@ generic_classifier := classifier-lex &
 ;			    < [ +POS.+TAGS < "VV" >,
 ;				+PRED #pred ] > ].
 ;; Temporally, it is assumed as a transitive verb
-generic_vv := v_trans-verb-lex &
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED #pred,
+generic_vv := v_trans-verb-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_vv_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "VV" >,
@@ -151,17 +139,15 @@ generic_vv := v_trans-verb-lex &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
-generic_va := pred-adj-lex &
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED #pred,
+generic_va := pred-adj-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_va_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "VA" >,
 				+PRED #pred ] > ].
 
-generic_jj := attr-adj-lex &
- [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-   SYNSEM.LKEYS.KEYREL.PRED #pred,
+generic_jj := attr-adj-lex & nonque-item &
+ [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_jj_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "JJ" >,
@@ -184,9 +170,11 @@ generic_pu := symbol &
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-generic_num_ne := num-adj-lex & 
-  [ SYNSEM.NON-LOCAL.QUE 0-dlist,
-    SYNSEM.LKEYS.KEYREL.CARG #carg,
+;; 2026-12-07: nonque-item on the generic numeral, name, noun, classifier, verb and adjective
+;; entries (generic_vv and generic_va included). With QUE open, a digit string made a statement a question
+;; (他 买 了 3 本 书 had a q-phrase reading).
+generic_num_ne := num-adj-lex & nonque-item &
+  [ SYNSEM.LKEYS.KEYREL.CARG #carg,
     STEM < "_generic_num_ne_" >,
     TOKENS.+LIST generic_token_list & < [ +POS.+TAGS null,
 					  +CARG #carg,
@@ -265,6 +253,15 @@ generic_latin_name_ne := proper-name-lex & nonque-item &
     STEM < "_generic_latin_name_ne_" >,
     TOKENS.+LIST generic_token_list & < [ +CARG #carg,
 					  +CLASS latin_ne ] > ].
+
+;;; Names of people written in Chinese characters that the lexicon does not list, recognised
+;;; by form (tmr/ne1.tdl): 乔·拜登.  The same lexical type as the listed names of people.
+generic_han_name_ne := n_-_h_pn_le &
+  [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
+                          CARG #carg ],
+    STEM < "_generic_han_name_ne_" >,
+    TOKENS.+LIST generic_token_list & < [ +CARG #carg,
+					  +CLASS han_name_ne ] > ].
 
 generic_proper_ne := proper-name-lex & nonque-item &
   [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
