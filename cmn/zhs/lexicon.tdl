@@ -1949,7 +1949,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM.LKEYS.KEYREL.CARG "万里长城",
     TRAITS native_token_list ].
 
-丈夫_n_1 := n_-_le &
+丈夫_n_1 := n_-_rel_le &
   [ STEM < "丈夫" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "丈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_丈夫_n_1_rel",
@@ -7427,7 +7427,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_亲情_n_1_rel",
     TRAITS native_token_list ].
 
-亲戚_n_1 := n_-_le &
+亲戚_n_1 := n_-_rel_le &
   [ STEM < "亲戚" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "亲", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_亲戚_n_rel",
@@ -9324,7 +9324,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "伯恩斯坦",
     TRAITS native_token_list ].
 
-伯母_n_1 := n_-_le &
+伯母_n_1 := n_-_rel_le &
   [ STEM < "伯母" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伯", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_伯母_n_1_rel",
@@ -11927,7 +11927,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_儿女_n_1_rel",
     TRAITS native_token_list ].
 
-儿子_n_1 := n_-_le &
+儿子_n_1 := n_-_rel_le &
   [ STEM < "儿子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "儿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_儿子_n_1_rel",
@@ -11987,7 +11987,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_元首_n_1_rel",
     TRAITS native_token_list ].
 
-兄弟_n_1 := n_-_le &
+兄弟_n_1 := n_-_rel_le &
   [ STEM < "兄弟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "兄", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_兄弟_n_1_rel",
@@ -12090,7 +12090,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_先烈_n_1_rel",
     TRAITS native_token_list ].
 
-先生_n_1 := n_-_h_le &
+先生_n_1 := n_-_h-rel_le &
   [ STEM < "先生" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "先", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_先生_n_1_rel",
@@ -13756,7 +13756,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_内容_n_1_rel",
     TRAITS native_token_list ].
 
-内心_n_1 := n_-_le &
+内心_n_1 := n_-_rel_le &
   [ STEM < "内心" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "内", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_内心_n_1_rel",
@@ -18741,7 +18741,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_单亲_a_1_rel",
     TRAITS native_token_list ].
 
-单位_n_1 := n_-_le &
+单位_n_1 := n_-_rel_le &
   [ STEM < "单位" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "单", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_单位_n_1_rel",
@@ -20681,7 +20681,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_发黄_a_1_rel",
     TRAITS native_token_list ].
 
-叔叔_n_1 := n_-_h_le &
+叔叔_n_1 := n_-_h-rel_le &
   [ STEM < "叔叔" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "叔", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_叔叔_n_1_rel",
@@ -22394,7 +22394,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_同乡_n_1_rel",
     TRAITS native_token_list ].
 
-同事_n_1 := n_-_le &
+同事_n_1 := n_-_rel_le &
   [ STEM < "同事" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同事_n_1_rel",
@@ -22424,7 +22424,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "同场",
     TRAITS native_token_list ].
 
-同学_n_1 := n_-_le &
+同学_n_1 := n_-_rel_le &
   [ STEM < "同学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同学_n_1_rel",
@@ -24039,7 +24039,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_哥_n_1_rel",
     TRAITS native_token_list ].
 
-哥哥_n_1 := n_-_h_le &
+哥哥_n_1 := n_-_h-rel_le &
   [ STEM < "哥哥" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哥", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_哥哥_n_1_rel",
@@ -25523,7 +25523,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_国宝级_n_1_rel",
     TRAITS native_token_list ].
 
-国家_n_1 := n_-_le &
+国家_n_1 := n_-_rel_le &
   [ STEM < "国家" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_国家_n_1_rel",
@@ -27951,7 +27951,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_外套_n_1_rel",
     TRAITS native_token_list ].
 
-外婆_n_1 := n_-_h_le &
+外婆_n_1 := n_-_h-rel_le &
   [ STEM < "外婆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_外婆_n_1_rel",
@@ -29450,7 +29450,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.ALTKEYREL.PRED "_太多_n_rel",
     TRAITS native_token_list ].
 
-太太_n_1 := n_-_h_le &
+太太_n_1 := n_-_h-rel_le &
   [ STEM < "太太" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "太", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_太太_n_1_rel",
@@ -29564,7 +29564,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "太鲁阁",
     TRAITS native_token_list ].
 
-夫人_n_1 := n_-_le &
+夫人_n_1 := n_-_rel_le &
   [ STEM < "夫人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_夫人_n_1_rel",
@@ -30300,7 +30300,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_女伴_n_1_rel",
     TRAITS native_token_list ].
 
-女儿_n_1 := n_-_le &
+女儿_n_1 := n_-_rel_le &
   [ STEM < "女儿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "女", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_女儿_n_1_rel",
@@ -30421,7 +30421,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_奴隶_n_1_rel",
     TRAITS native_token_list ].
 
-奶奶_n_1 := n_-_h_le &
+奶奶_n_1 := n_-_h-rel_le &
   [ STEM < "奶奶" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "奶", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_奶奶_n_1_rel",
@@ -30818,7 +30818,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_妇幼_n_1_rel",
     TRAITS native_token_list ].
 
-妈妈_n_1 := n_-_h_le &
+妈妈_n_1 := n_-_h-rel_le &
   [ STEM < "妈妈" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_妈妈_n_1_rel",
@@ -30875,7 +30875,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_妹_n_1_rel",
     TRAITS native_token_list ].
 
-妹妹_n_1 := n_-_le &
+妹妹_n_1 := n_-_rel_le &
   [ STEM < "妹妹" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妹", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_妹妹_n_1_rel",
@@ -30887,7 +30887,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_妻_n_1_rel",
     TRAITS native_token_list ].
 
-妻子_n_1 := n_-_le &
+妻子_n_1 := n_-_rel_le &
   [ STEM < "妻子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_妻子_n_1_rel",
@@ -30935,13 +30935,13 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_始终_a_1_rel",
     TRAITS native_token_list ].
 
-姐妹_n_1 := n_-_le &
+姐妹_n_1 := n_-_rel_le &
   [ STEM < "姐妹" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "姐", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_姐妹_n_rel",
     TRAITS native_token_list ].
 
-姐姐_n_1 := n_-_h_le &
+姐姐_n_1 := n_-_h-rel_le &
   [ STEM < "姐姐" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "姐", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_姐姐_n_rel",
@@ -30965,7 +30965,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_姑妈_n_1_rel",
     TRAITS native_token_list ].
 
-姑姑_n_1 := n_-_h_le &
+姑姑_n_1 := n_-_h-rel_le &
   [ STEM < "姑姑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "姑", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_姑姑_n_1_rel",
@@ -31567,13 +31567,13 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "孙大川",
     TRAITS native_token_list ].
 
-孙女_n_1 := n_-_le &
+孙女_n_1 := n_-_rel_le &
   [ STEM < "孙女" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "孙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_孙女_n_1_rel",
     TRAITS native_token_list ].
 
-孙子_n_1 := n_-_le &
+孙子_n_1 := n_-_rel_le &
   [ STEM < "孙子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "孙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_孙子_n_1_rel",
@@ -31873,7 +31873,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "学术界",
     TRAITS native_token_list ].
 
-学校_n_1 := n_-_le &
+学校_n_1 := n_-_rel_le &
   [ STEM < "学校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_学校_n_1_rel",
@@ -31963,7 +31963,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_学院式_a_1_rel",
     TRAITS native_token_list ].
 
-孩子_n_1 := n_-_le &
+孩子_n_1 := n_-_rel_le &
   [ STEM < "孩子" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "孩", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_孩子_n_1_rel",
@@ -33112,7 +33112,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_宵禁_n_1_rel",
     TRAITS native_token_list ].
 
-家_n_1 := n_-_c_le &
+家_n_1 := n_-_c-rel_le &
   [ STEM < "家" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_家_n_1_rel",
@@ -33125,7 +33125,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_家世_n_1_rel",
     TRAITS native_token_list ].
 
-家乡_n_1 := n_-_le &
+家乡_n_1 := n_-_rel_le &
 """
 [jiā xiāng] home town
 """
@@ -33140,7 +33140,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_家事_n_1_rel",
     TRAITS native_token_list ].
 
-家人_n_1 := n_-_le &
+家人_n_1 := n_-_rel_le &
   [ STEM < "家人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_家人_n_1_rel",
@@ -33230,7 +33230,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_家数_n_1_rel",
     TRAITS native_token_list ].
 
-家族_n_1 := n_-_le &
+家族_n_1 := n_-_rel_le &
   [ STEM < "家族" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_家族_n_1_rel",
@@ -38831,7 +38831,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_弟子_n_1_rel",
     TRAITS native_token_list ].
 
-弟弟_n_1 := n_-_h_le &
+弟弟_n_1 := n_-_h-rel_le &
   [ STEM < "弟弟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "弟", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_弟弟_n_1_rel",
@@ -48990,7 +48990,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_故业_n_1_rel",
     TRAITS native_token_list ].
 
-故乡_n_1 := n_-_le &
+故乡_n_1 := n_-_rel_le &
   [ STEM < "故乡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "故", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "故乡",
@@ -53958,7 +53958,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_本质_n_1_rel",
     TRAITS native_token_list ].
 
-本身_n_1 := n_-_le &
+本身_n_1 := n_-_rel_le &
   [ STEM < "本身" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_本身_n_rel",
@@ -57640,7 +57640,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_母_n_1_rel",
     TRAITS native_token_list ].
 
-母亲_n_1 := n_-_le &
+母亲_n_1 := n_-_rel_le &
   [ STEM < "母亲" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "母", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_母亲_n_1_rel",
@@ -64406,7 +64406,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_爱乐_a_1_rel",
     TRAITS native_token_list ].
 
-爱人_n_1 := n_-_le &
+爱人_n_1 := n_-_rel_le &
   [ STEM < "爱人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爱", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_爱人_n_1_rel",
@@ -64542,13 +64542,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "父与子",
     TRAITS native_token_list ].
 
-父亲_n_1 := n_-_le &
+父亲_n_1 := n_-_rel_le &
   [ STEM < "父亲" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "父", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_父亲_n_1_rel",
     TRAITS native_token_list ].
 
-父母_n_1 := n_-_le &
+父母_n_1 := n_-_rel_le &
   [ STEM < "父母" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "父", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_父母_n_1_rel",
@@ -64560,19 +64560,19 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_父母亲_n_1_rel",
     TRAITS native_token_list ].
 
-爷爷_n_1 := n_-_h_le &
+爷爷_n_1 := n_-_h-rel_le &
   [ STEM < "爷爷" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爷", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_爷爷_n_1_rel",
     TRAITS native_token_list ].
 
-爸_n_1 := n_-_le &
+爸_n_1 := n_-_rel_le &
   [ STEM < "爸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爸", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_爸_n_1_rel",
     TRAITS native_token_list ].
 
-爸爸_n_1 := n_-_h_le &
+爸爸_n_1 := n_-_h-rel_le &
   [ STEM < "爸爸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爸", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_爸爸_n_1_rel",
@@ -66114,13 +66114,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_珠鸡_n_1_rel",
     TRAITS native_token_list ].
 
-班_n_1 := n_-_le &
+班_n_1 := n_-_rel_le &
   [ STEM < "班" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "班", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_班_n_1_rel",
     TRAITS native_token_list ].
 
-班_n_2 := n_-_le &
+班_n_2 := n_-_rel_le &
   [ STEM < "班" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "班", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "班",
@@ -71194,19 +71194,19 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_祖先_n_1_rel",
     TRAITS native_token_list ].
 
-祖国_n_1 := n_-_le &
+祖国_n_1 := n_-_rel_le &
   [ STEM < "祖国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祖", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "祖国",
     TRAITS native_token_list ].
 
-祖母_n_1 := n_-_le &
+祖母_n_1 := n_-_rel_le &
   [ STEM < "祖母" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祖", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_祖母_n_1_rel",
     TRAITS native_token_list ].
 
-祖父_n_1 := n_-_le &
+祖父_n_1 := n_-_rel_le &
   [ STEM < "祖父" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "祖", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_祖父_n_1_rel",
@@ -77014,7 +77014,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_老先生_n_1_rel",
     TRAITS native_token_list ].
 
-老公_n_1 := n_-_c_le &
+老公_n_1 := n_-_c-rel_le &
   [ STEM < "老公" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_老公_n_1_rel",
@@ -77074,7 +77074,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_老太太_n_1_rel",
     TRAITS native_token_list ].
 
-老婆_n_1 := n_-_c_le &
+老婆_n_1 := n_-_c-rel_le &
   [ STEM < "老婆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_老婆_n_1_rel",
@@ -77159,7 +77159,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_老朽_a_1_rel",
     TRAITS native_token_list ].
 
-老板_n_1 := n_-_le &
+老板_n_1 := n_-_rel_le &
   [ STEM < "老板" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_老板_n_1_rel",
@@ -79201,7 +79201,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_致词_v_1_rel" ],
     TRAITS native_token_list ].
 
-舅舅_n_1 := n_-_h_le &
+舅舅_n_1 := n_-_h-rel_le &
   [ STEM < "舅舅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "舅", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_舅舅_n_1_rel",
@@ -91957,7 +91957,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_邻国_n_1_rel",
     TRAITS native_token_list ].
 
-邻居_n_1 := n_-_le &
+邻居_n_1 := n_-_rel_le &
   [ STEM < "邻居" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "邻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_邻居_n_1_rel",
@@ -94807,7 +94807,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "阿姆斯壮",
     TRAITS native_token_list ].
 
-阿姨_n_1 := n_-_le &
+阿姨_n_1 := n_-_rel_le &
   [ STEM < "阿姨" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_阿姨_n_1_rel",

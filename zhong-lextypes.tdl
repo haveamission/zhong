@@ -11,6 +11,14 @@ animate-lex-item := lex-item &
  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ]. 
 human-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY human ]. 
+close-assoc-item := lex-item &
+"""
+A noun that a personal pronoun stands before with no 的: 我 妈妈, 他 朋友, 我们 学校, 他 自己.
+See pronoun-noun-compound-phrase.
+"""
+ [ SYNSEM.LOCAL.CAT.HEAD.CLOSE-ASSOC + ].
+not-close-assoc-item := lex-item &
+ [ SYNSEM.LOCAL.CAT.HEAD.CLOSE-ASSOC - ].
 non-human-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY non-human ]. 
 inanimate-lex-item := lex-item & 

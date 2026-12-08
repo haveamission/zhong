@@ -72,7 +72,7 @@ The pronoun should appear in place of a full noun phrase.
 (What does she want)
 """.
 
-n_-_indef-pr_le := quant-common-noun-lex & nonque-item
+n_-_indef-pr_le := quant-common-noun-lex & nonque-item & not-close-assoc-item
 """
 These are generic indefinite pronouns that should have a noun head and some quantifier binding it.
 These can be set directly on the lexical entry (e.g. every+person, some+thing).
@@ -135,7 +135,27 @@ n_-_pr-loc_le := loc-pronoun-lex & nonque-item.
 ;
 ;
 ;============================================================================
-n_-_le := nonloc-common-noun-lex & nonque-item
+n_-_rel_le := nonloc-common-noun-lex & nonque-item & close-assoc-item
+"""
+Common nouns of close personal association: kin terms, personal relations, one's institutions.
+A personal pronoun stands before them with no 的.
+<ex>他 妻子 来 了
+<ex>我们 学校 很 大
+""".
+
+n_-_h-rel_le := nonloc-common-noun-lex & nonque-item & human-lex-item & close-assoc-item
+"""
+As n_-_rel_le, for the nouns typed human (n_-_h_le).
+<ex>我 妈妈 来 了
+""".
+
+n_-_c-rel_le := count-noun-lex & nonque-item & close-assoc-item
+"""
+As n_-_rel_le, for count nouns (n_-_c_le).
+<ex>我 家 很 大
+""".
+
+n_-_le := nonloc-common-noun-lex & nonque-item & not-close-assoc-item
 """
 Currently, general nouns such as dongxi (东西), shi (事).
 these nouns can 
@@ -269,7 +289,7 @@ proper names
 """.
 
 
-n_-_c_le := count-noun-lex & nonque-item
+n_-_c_le := count-noun-lex & nonque-item & not-close-assoc-item
 """
 e.g. nouns like 山 (only listed as n_-_c_le countable noun) 
 These nouns are marked as (i.e. BARE -)
@@ -282,7 +302,7 @@ there really BARE - nouns in Mandarin (things that can't be bare?)?
 这 个 山 很 高 。
 """.
 
-n_-_m_le := mass-noun-lex & nonque-item
+n_-_m_le := mass-noun-lex & nonque-item & not-close-assoc-item
 """
 Includes mass nouns such as: 水， 米饭， 饭
 There are only 11 of such nouns... which sounds slightly ridiculous.
@@ -655,13 +675,13 @@ Same as 双方 ... cannot take these morphemes
 """.
 
 
-n_-_h_le := nonloc-common-noun-lex & nonque-item & human-lex-item
+n_-_h_le := nonloc-common-noun-lex & nonque-item & human-lex-item & not-close-assoc-item
 """
 Includes nouns such as 爷爷, 爸爸, 老师
 """
 .
 
-n_-_tm-bound_le := bound-time-noun-lex & nonque-item
+n_-_tm-bound_le := bound-time-noun-lex & nonque-item & not-close-assoc-item
 """
 Currently, this type includes only: 点, 分, 分钟. 
 This type should like be used for nouns that must be preceeded by a number,
@@ -671,7 +691,7 @@ and that cannot be used by themselves.
 
 
 
-n_-_tm_le := time-noun-lex & nonque-item
+n_-_tm_le := time-noun-lex & nonque-item & not-close-assoc-item
 """
 These are nouns that can be transformed into time-adverbs
 (using np-time-adp) and used to modify predicates. 
