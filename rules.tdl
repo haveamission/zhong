@@ -357,8 +357,8 @@ punct-after-paren := punct-after-paren-phrase.
 
 ;;; 2026-12-08: PUNCTUATED of the marker and of the head stated here (it came from
 ;;; base-comp-marker-phrase). A marker that is not a mark shares it with what it marks, as
-;;; before. An opening quote or bracket takes a phrase that has a mark at its right edge
-;;; (“ 好 。  “ 好 ”  （ LaLiga ）), also as before.
+;;; before. An opening quote or bracket has two rules: punct-comp when what it opens ends
+;;; in a closing quote or bracket (“ 好 ”  “ 好 。 ”  （ LaLiga ）), punct-comp-open otherwise.
 marker-comp := marker-comp-phrase &
   [ SYNSEM.PUNCTUATED #punc,
     NON-HEAD-DTR.SYNSEM [ PUNCTUATED #punc,
@@ -367,9 +367,31 @@ marker-comp := marker-comp-phrase &
 			  LOCAL.CAT [ HEAD marker ] ] ].
 
 punct-comp := marker-comp-phrase &
-  [ HEAD-DTR.SYNSEM.PUNCTUATED +,
+  [ HEAD-DTR.SYNSEM.PUNCTUATED paren+,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
 
+punct-comp-open := marker-comp-phrase &
+"""
+2026-12-08. An opening quote or bracket that is not closed in what it opens: the closing
+mark is in a later chunk, or missing. What it opens ends in a comma, full stop or other
+mark that is not a closing quote or bracket.
+<ex>“ 我 来 了 ，
+<ex>他 说 ： “ 我 来 了 ，
+The result is [OPEN +]: what an unclosed quote opens runs to the end, and nothing attaches
+after an [OPEN +] phrase (basic-binary-phrase in zhong.tdl).
+<nex>“ 张三 ， 你 来 了   (with the quote opening 张三 ， only)
+<nex>“ 我 来 了 ，       (with the comma outside the quote)
+Until 2026-12-08 punct-comp covered the case with a mark (“ 我 来 了 ，), without the bar on
+what follows. The case without any mark at the right edge (“ 我 来 了) has no rule: it was
+built and tested, moves like-for-like edges on the 50 from -10.8% to -3.9%, and no failing
+chunk of the corpus needs it (chunks end in a mark). The rule is kept outside the grammar
+in agent_scratch/punct/punct-comp-open-bare.tdl.
+<nex>“ 我 来 了
+"""
+  [ SYNSEM.OPEN +,
+    HEAD-DTR.SYNSEM.PUNCTUATED plain+,
+    NON-HEAD-DTR.SYNSEM [ PAREN +,
+			  LOCAL.CAT [ HEAD punct ] ] ].
 
 head-2nd-comp := head-2nd-comp-phrase
 """

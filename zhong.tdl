@@ -142,10 +142,12 @@ basic-unary-phrase :+
   [ STYLE #style,
     SYNSEM [ PAREN #paren,
              LPAREN #lparen,
+             OPEN #open,
              PUNCTUATED #punc ],
     ARGS < [ STYLE #style,
 	     SYNSEM [ PAREN #paren,
                       LPAREN #lparen,
+                      OPEN #open,
                       PUNCTUATED #punc ] ] > ].
 
 phrase :+ [ SYNSEM.ASPECT-MARKING - ].
@@ -165,6 +167,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     INTERJECTED luk,
     PAREN luk,
     LPAREN luk,
+    OPEN luk,
     ASPECTED luk,
     ASPECT-MARKING luk,
     POSTCOMP luk,
@@ -535,16 +538,20 @@ appos_rel := predsort.
 ;;; plain+: a colon or an other+ mark, i.e. not a bracket or quote.
 ;;; bracket+ and quote+ are also the values of PAREN and LPAREN on the marks themselves.
 ;;; unmarked-or-bracket: no mark, or a closing bracket.
+;;; paren+: a bracket or a quote. nonparen: no mark, or a mark that is neither.
 nocolon := luk.
 unmarked-or-bracket := luk.
+nonparen := luk.
 na-or-- :+ nocolon.
 na-or-- :+ unmarked-or-bracket.
-plain+ := +.
+na-or-- :+ nonparen.
+plain+ := + & nonparen.
 colon+ := plain+.
 noncolon+ := + & nocolon.
 other+ := noncolon+ & plain+.
-bracket+ := noncolon+ & unmarked-or-bracket.
-quote+ := noncolon+.
+paren+ := noncolon+.
+bracket+ := paren+ & unmarked-or-bracket.
+quote+ := paren+.
 
 ;;; A specifier list that does not ask for a determiner: empty (a noun phrase, a clause) or
 ;;; asking for a degree word (a verb or adjective). A noun that still wants its determiner
@@ -1084,15 +1091,24 @@ unary-phrase :+
 				      HEARER-KEY #hkey ] ] > ]. 
 
 
+;;; OPEN (2026-12-08): + on a phrase opened by a quote or bracket that is not closed in it
+;;; (punct-comp-open, “ 我 来 了 ，), and on every phrase that has such a phrase at its right
+;;; edge (the mother takes OPEN from its second daughter). The first daughter of a binary
+;;; phrase is never [OPEN +]: what an unclosed quote opens runs to the end, and nothing
+;;; attaches after it, neither a word nor a mark nor a particle. OPEN is left open on every
+;;; other sign; the only requirement anywhere is na-or--, which an open value meets.
 basic-binary-phrase :+
   [ SYNSEM [ PUNCTUATED #punc,
              LPAREN #lparen,
+             OPEN #open,
              NON-LOCAL.QUE [ LIST #first,
 			   LAST #last ] ],
     ARGS < sign & [ SYNSEM [ LPAREN #lparen,
+			     OPEN na-or--,
 			     NON-LOCAL.QUE [ LIST #first,
 					     LAST #middle ] ] ],
 	   sign & [ SYNSEM [ PUNCTUATED #punc,
+			     OPEN #open,
                              NON-LOCAL.QUE [ LIST #middle,
 				             LAST #last ] ] ] > ].
 
