@@ -384,7 +384,7 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_自行车_n_1_rel",
     TRAITS native_token_list ].
 
-个子_n_1 := n_-_le &
+个子_n_1 := n_-_rel_le &
 """ height, stature, build, size """
   [ STEM < "个子" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "个", LENGTH two ],
@@ -2519,12 +2519,13 @@ thief
     SYNSEM.LKEYS.KEYREL.PRED "_小偷_n_1_rel",
     TRAITS native_token_list ].
 
-妈_n_1 := n_-_h_le &
+妈_n_1 := n_-_kin_le &
 """
 [mā] short handle for 妈妈; 
 Common enough (e.g. 我 妈) that it needs its own entry.
 """
   [ STEM < "妈" >,
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY human,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妈", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_妈_n_1_rel",
     TRAITS native_token_list ].
@@ -2580,11 +2581,12 @@ Common enough (e.g. 我 妈) that it needs its own entry.
     SYNSEM.LKEYS.KEYREL.PRED "_马来西亚人_n_1_rel",
     TRAITS native_token_list ].
 
-朋友_n_1 := n_-_h_le &
+朋友_n_1 := n_-_kin_le &
 """
 []
 """
   [ STEM < "朋友" >,
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY human,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "朋", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_朋友_n_1_rel",
     TRAITS native_token_list ].

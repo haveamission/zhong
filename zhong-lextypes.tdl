@@ -290,6 +290,27 @@ nonloc-common-noun-lex := common-noun-lex &
 Inheriting from 'non-loc-lex-item' (i.e. [LOC na-or--]) ensures that a NP headed by 'common-noun-lex' can't be pumped into a locative adjunct.  
 """.
 
+inalienable-noun-lex := noun-lex & non-loc-lex-item &
+"""
+2026-12-08. A common noun for a part or an attribute that is named relative to its whole:
+body parts (头, 腿, 眼睛), attributes of a person (脾气, 年纪, 运气), attributes of a thing
+(颜色, 封面). [NKIND nk-rel], otherwise as nonloc-common-noun-lex. See sp-predicate-phrase
+in zhong.tdl.
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-rel,
+		   CONT.HOOK.INDEX.SORT common-s ] ].
+
+kin-noun-lex := noun-lex & non-loc-lex-item &
+"""
+2026-12-08. Kin terms, personal relations and the institutions one belongs to (妈妈, 丈夫,
+朋友; 高中): [NKIND nk-kin]. After a pronoun without 的 they make a noun phrase that stands
+anywhere, as a subject too (他 妻子 笑 了, 他们 高中 新来 的 转学生); see
+pronoun-noun-compound-phrase in zhong.tdl. Otherwise as nonloc-common-noun-lex; the entries
+that were n_-_h_le say [ANIMACY human] themselves.
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-kin,
+		   CONT.HOOK.INDEX.SORT common-s ] ].
+
 count-noun-lex := nonloc-common-noun-lex &
   [ SYNSEM [ BARE -,
 	     LOCAL.CONT.HOOK.INDEX.SPECI + ] ].

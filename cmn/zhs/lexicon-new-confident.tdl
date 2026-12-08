@@ -15809,7 +15809,7 @@
     TRAITS native_token_list ].
 
 ; 运气 = luck/fortune, general common noun (运气很好)
-运气_n_1 := n_-_le &
+运气_n_1 := n_-_rel_le &
   [ STEM < "运气" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "运", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_运气_n_1_rel",
@@ -48442,7 +48442,7 @@
     TRAITS native_token_list ].
 
 ; 观察力 - observational ability, general common noun
-观察力_n_1 := n_-_le &
+观察力_n_1 := n_-_rel_le &
   [ STEM < "观察力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_观察力_n_1_rel",
@@ -53722,4 +53722,23 @@ hyphen-dash-marker := appositive-dash &
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "-", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "——",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 幸亏 before the subject (幸亏 消防队 来 得 快, 幸亏 你 来 了). 幸亏_r_1 is a
+;; pre-verbal adverb only; 幸亏 stands before or after the subject (Lü Shuxiang, 现代汉语八百词,
+;; 幸亏; recalled, not looked up; Li & Thompson 1978, 5.7.3 (85) 那 场 火 幸亏 消防队 来 得 快,
+;; looked up). Not in the corpus; the test sentence is the cited one.
+幸亏_r_2 := adv_-_scop_le &
+  [ STEM < "幸亏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幸", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_幸亏_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 指责 + person + what the person is blamed for doing (指责 他们 干涉 该国 内政),
+;; as 指控_v_pivot. 指责_v_1 takes a noun phrase only, so the chunk had no verb reading; its
+;; only parse was the noun 指责 as a topic before 他们 干涉 ….
+指责_v_2 := v_np-vp_oequi_le &
+  [ STEM < "指责" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_指责_v_2_rel",
     TRAITS native_token_list ].

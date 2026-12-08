@@ -254,10 +254,19 @@ opt-subj-decl := opt-subj-declarative-phrase & [ STYLE robust ].
 comp-head-final := comp-head-final-phrase & [ STYLE robust ].
 
 filler-head := filler-head-phrase & [ STYLE robust ].
+filler-head-ns := filler-head-ns-phrase & [ STYLE robust ].
+;; 2026-12-08: a topic before a full clause, with no gap (see basic-gapless-topic-phrase).
+topic-clause := gapless-topic-phrase.
+topic-mod-clause := gapless-topic-mod-phrase.
+topic-prn-clause := gapless-topic-prn-phrase.
 
 extracted-comp := extracted-comp-phrase.
 
 extracted-subj := extracted-subj-phrase.
+
+;; 2026-12-08: 他 头 疼, 大象 鼻子 长 (subject-predicate predicate; see sp-predicate-phrase).
+sp-pred := sp-predicate-phrase.
+sp-pred-mod := sp-predicate-mod-phrase.
 
 
 
@@ -267,6 +276,8 @@ extracted-subj := extracted-subj-phrase.
 n-n-compound := noun-noun-compound-phrase.
 nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
+;; 2026-12-08: pronoun possessor before an ordinary noun; not a subject or topic.
+prn-n-compound-ns := pronoun-noun-ns-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
