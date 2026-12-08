@@ -90,8 +90,16 @@ generic_foreign-word := proper-name-lex &
 			    < [ +POS.+TAGS < "FW" >,
 				+CARG #carg ] > ].
 
+;; 2026-12-07: the generic entries below that are built on a bare lexical type (generic_card,
+;; generic_common-noun, generic_temp-noun, generic_classifier, generic_vv, generic_va,
+;; generic_jj, generic_num_ne) say [QUE 0-dlist] in the entry. Their types leave QUE open, so
+;; a statement with a number in digits also parsed as a question (他 买 了 16 本 书 had a
+;; q-phrase reading; 他 买 了 三 本 书 did not). The constraint is in the entry, not added as
+;; "& nonque-item", so the lexical type name of each entry stays what it was.
+
 generic_card := num-adj-lex &
- [ SYNSEM.LKEYS.KEYREL.CARG #carg,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.CARG #carg,
    STEM < "_generic_card_ne_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "CD" >,
@@ -99,21 +107,24 @@ generic_card := num-adj-lex &
 
 
 generic_common-noun := count-noun-lex & 
- [ SYNSEM.LKEYS.KEYREL.PRED #pred,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_cn_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "NN" >,
 			        +PRED #pred ] > ].
 
 generic_temp-noun := time-noun-lex & 
- [ SYNSEM.LKEYS.KEYREL.PRED #pred,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_tn_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "NT" >,
 			        +PRED #pred ] > ].
 
 generic_classifier := classifier-lex & 
- [ SYNSEM.LKEYS.KEYREL.PRED cl_x_rel,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED cl_x_rel,
    STEM < "_generic_cl_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "M" > ] > ].
@@ -131,7 +142,8 @@ generic_classifier := classifier-lex &
 ;				+PRED #pred ] > ].
 ;; Temporally, it is assumed as a transitive verb
 generic_vv := v_trans-verb-lex &
- [ SYNSEM.LKEYS.KEYREL.PRED #pred,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_vv_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "VV" >,
@@ -140,14 +152,16 @@ generic_vv := v_trans-verb-lex &
 
 
 generic_va := pred-adj-lex &
- [ SYNSEM.LKEYS.KEYREL.PRED #pred,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_va_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "VA" >,
 				+PRED #pred ] > ].
 
 generic_jj := attr-adj-lex &
- [ SYNSEM.LKEYS.KEYREL.PRED #pred,
+ [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+   SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_jj_" >,
    TOKENS.+LIST generic_token_list & 
 			    < [ +POS.+TAGS < "JJ" >,
@@ -171,7 +185,8 @@ generic_pu := symbol &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 generic_num_ne := num-adj-lex & 
-  [ SYNSEM.LKEYS.KEYREL.CARG #carg,
+  [ SYNSEM.NON-LOCAL.QUE 0-dlist,
+    SYNSEM.LKEYS.KEYREL.CARG #carg,
     STEM < "_generic_num_ne_" >,
     TOKENS.+LIST generic_token_list & < [ +POS.+TAGS null,
 					  +CARG #carg,
