@@ -857,9 +857,20 @@ Using OPT on non-head-dtr to prevent a special DeP from being taken as a normal 
                           LOCAL.CAT.HEAD.MOD < [ OPT na-or-- ] > ] ].
 
 ;; WWJ (2015-03-28): NHD's SPART and Phrase's NHD are identified... is this ok?
+;; 2026-12-07: the head is a clause (SUBJ < >). A scopal modifier after its head is a
+;; subordinate clause that follows the main clause (他 来 了 因为 下雨, 演变 而 来). It
+;; could attach to the bare verb, to the VP and to the clause. With nothing scopal before
+;; the verb the three give the same predications and handle constraints. It now attaches
+;; once the subject is realised, dropped or extracted.
+;; One reading goes with this: a scopal adverb before the verb no longer takes the following
+;; clause in its scope. 他 没 来 因为 下雨 keeps "because it rained, he did not come" and
+;; loses "it is not because it rained that he came" (没 over [来 因为 下雨]).
+;; The position between subject and verb (他 因为 下雨 没 来) is mod-head-scop and is not
+;; affected.
 head-adj-scop-phrase :+
   [ SYNSEM.SPART #spart,
-    HEAD-DTR.SYNSEM.ASPECTED +-or--,
+    HEAD-DTR.SYNSEM [ ASPECTED +-or--,
+		      LOCAL.CAT.VAL.SUBJ < > ],
     NON-HEAD-DTR.SYNSEM [ BOUND -, 
                           SPART #spart ] ].
 
@@ -1286,6 +1297,20 @@ s1-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
 ;                    COORD-REL.PRED "_and_coord_rel" ] ].
 ; |#
 
+;;; Coordination Strategy 1v (和 between verbs that share a complement), 2026-12-07.
+;;; 和 joins nominals (和_c, strategy 1). Between verbs it is possible only when the verbs have
+;;; a complement or adverbial in common: 讨论 和 通过 了 预算, 调查 和 了解 情况 (Lü Shuxiang,
+;;; 现代汉语八百词, 和; recalled, not looked up). This rule covers the shared complement: the
+;;; conjuncts' VAL is one (coord-phrase), and COMPS is not empty, so the verbs take the same
+;;; object, which follows the coordination. Two full predicates joined by 和 stay out.
+;;; <ex>他 买 和 卖 书
+;;; <ex>在 中国 创建 和 交易 数字 货币 一直 是 非法 的
+;;; <nex>他 唱歌 和 跳舞
+;;; <nex>他 来 和 买 书   (来 has no object to share)
+v1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT.VAL.COMPS < [ ], ... > ] ].
+
 ;;; Coordination Strategy 1c (clause-boundary commas)
 
 vp1c-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
@@ -1507,17 +1532,26 @@ the verb; it is not a topic. This stops a lone classifier homograph (带, 站, �
 being read as a fronted object.
 <ex>这 本 书 我 看 过
 <nex>本 书 我 买 了
+
+2026-12-07: the comment's SPR is olist, was < > (through VAL shared with the mother). Verbs
+of feeling keep an optional degree adverb on SPR (verb-spr-item: 喜欢, 想, 爱), and a clause
+headed by one could be a root or take a subject but could not take a topic.
+<ex>他 我 喜欢
+<ex>张三 我 喜欢
 """
   [ SYNSEM [ L-PERIPH +,
-	     LOCAL.CAT [ VAL #val,
+	     LOCAL.CAT [ VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < >,
+			       SPEC < > ],
 			 MC + ] ],
     HEAD-DTR.SYNSEM [ L-PERIPH -,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD verb,
-				    VAL #val & [ SUBJ < >,
-						 COMPS < >,
-						 SPR < >,
-						 SPEC < > ] ],
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR olist,
+					  SPEC < > ] ],
 			      CONT.HOOK #hook & [ INDEX #clause,
 						  CLAUSE-KEY #clause ] ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
@@ -1536,9 +1570,15 @@ extracted-comp-phrase := basic-extracted-comp-phrase &
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
 ;; SSH 2014-09-02: added [MC +] for blocking overgeneration 
 ;; FZZ 2017-01-12: removed [VAL.COMPS < >] from mother to allow verbs taking >1 comps
+
+2026-12-07: the mother is [MC na-or-+], was [MC +]. A verb that takes a VP complement wants
+it [MC na-or--] (vp-comp-verb-seq-lex), so with [MC +] here no object could be extracted
+from under 打算 or 开始, and a topic that belongs to the lower verb had no gap to bind.
+[MC -] contexts (clauses under a subordinating conjunction) stay closed to a gap, as before.
+<ex>这 本 书 他 打算 看
 """
   [ SYNSEM [ MODIFIED #modified,
-             LOCAL.CAT.MC + ],
+             LOCAL.CAT.MC na-or-+ ],
     HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
 		      LOCAL [ CAT.HEAD verb,
@@ -2247,20 +2287,27 @@ basic-n-n-compound-phrase := head-final &
 <ex> 中国 学生 们 来 了 。
 The goal being (中国 (学生 们)) 来 了 。
 
+2026-12-07: neither member is [INTERJECTED +]. An interjection attaches to a whole utterance,
+a clause or a noun phrase standing alone (外婆 ， 您好). With the interjection homographs of
+是, 对 and 不 it also attached to a bare noun inside a clause, and the result went on into a
+compound: (n-n-compound (mod-head-scop (是_ij) (由_n_1)) (馄饨_n_1)).
+
 My result is light - 
 """
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
 	     LIGHT -  ],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT #cat & 
+    HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+		      LOCAL [ CAT #cat & 
 				  [ HEAD noun & [ EMPTY - ],
 				    VAL.COMPS < > ],
 			      CONT.HOOK [ LTOP #ltop,
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
-				      VAL.COMPS < >,
-				      POSTHEAD - ] ],
+    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					VAL.COMPS < >,
+					POSTHEAD - ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
 	     ICONS <! !> ] ].
@@ -2303,12 +2350,26 @@ propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
 
 ;; yet another for noun-propernoun phrases for appositions, treating as compounds now
 noun-proper-compound-phrase := basic-n-n-compound-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT [ RELS.LIST.FIRST noun-relation,
-                                 HOOK.INDEX.SORT nontime-s],
+"""
+A title or description followed by a name: 州长 张三, 他 父亲 张三, 日本 央行.
+
+2026-12-07:
+- The first member is a full noun phrase (SPR < >). The rule adds no quantifier for it (the
+  noun-noun compound rule does), so a bare noun there left its variable unbound, and every
+  title plus name had two readings, 州长 with bare-np and without.
+- The head's first relation is a named-relation, was [ PRED named_rel ]. A PRED value alone
+  also unified with words whose first relation has no fixed PRED (大部分), which then stood
+  as the name.
+<ex>州长 张三 来 了
+<ex>日本 央行 停止 了 政策
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < >,
+				CONT [ RELS.LIST.FIRST noun-relation,
+				       HOOK.INDEX.SORT nontime-s ] ],
     HEAD-DTR.SYNSEM [ LIGHT +,
                       LOCAL [ CAT.VAL.SPR < >,                                       
                               CONT [ HOOK.INDEX #nhind,
-                                     RELS.LIST.FIRST [ PRED named_rel ] ] ] ], 
+                                     RELS.LIST.FIRST named-relation ] ] ], 
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ LBL #ltop,

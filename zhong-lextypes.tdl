@@ -707,12 +707,18 @@ v_s-comp-spr-lex := s-comp-verb-lex & verb-spr-item.
 
 
 vp-comp-verb-lex := main-verb-lex & basic-two-arg & basic-icons-lex-item & aspect-rule-dtr &
+"""
+2026-12-07: the subject of the VP complement is unexpressed, as in np-xp-comp-verb-lex and
+subj-raise-aux. It was an unconstrained synsem. The VP's SLASH is the sum of its arguments'
+SLASH values, so the never-realised subject left it open, and 这 本 书 他 打算 看 parsed with
+the topic bound to nothing (看 with a dropped object) instead of to the object of 看.
+"""
   [ SYNSEM [ LOCAL.CAT.VAL.COMPS < #comp >,
 	     LKEYS.KEYREL [ ARG1 #ind ] ],
     ARG-ST < [ LOCAL[ CAT.HEAD noun,
 		      CONT.HOOK.INDEX #ind ] ],
 	     #comp &
-             [ LOCAL[ CAT [ VAL [ SUBJ < [] >,
+             [ LOCAL[ CAT [ VAL [ SUBJ < unexpressed >,
 				  SPR < >,
 				  COMPS < > ],
 			    HEAD verb ] ],
@@ -864,11 +870,17 @@ Currently all ditransitive verbs are [BOUND -], blocking the complements of sepa
                                  COMPS < > ] ],
                OPT +] >].
 
-ditrans-verb-lex := ditransitive-lex-item & super-ditrans-verb-lex
+ditrans-verb-lex := ditransitive-lex-item & super-ditrans-verb-lex &
 """
-
+2026-12-07: the second object is a noun phrase. super-ditrans-verb-lex leaves the head of
+the second complement open (its other subtype takes a PP there), so anything with empty SPR
+and COMPS and a referential index could be the second object of 告诉 or 给. A chunk-final
+comma conjunction was one such thing, and its SLASH is unconstrained, so it also licensed a
+topic with no gap.
+<ex>我 告诉 她 一 个 消息
+<nex>我 告诉 她 和
 """
-.
+  [ ARG-ST < [], [], [ LOCAL.CAT.HEAD noun ] > ].
 
 ditransitive-lex-item-2 := basic-three-arg & basic-icons-lex-item &
 """
@@ -2214,7 +2226,12 @@ basic-attr-adj-lex := basic-int-mod-adj-lex &
 		   [ ARG0 #arg0, 
 		     ARG1 #index ] ] ].
 
-attr-adj-lex := basic-attr-adj-lex &
+attr-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
+"""
+2026-12-07: an attributive adjective has no arguments and so no gap (zero-arg-nonslash).
+Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH (面临 with
+严重 as its clause) then had an open SLASH that a topic could bind with no gap anywhere.
+"""
   [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
 		       HEAD.MOD < [ LOCAL.CAT.VAL.SPR < [] > ] >,
 		       VAL [ COMPS < >,
@@ -2610,6 +2627,46 @@ the numeral is, so 第 二 个 is fine although *二 个 is not.
 	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
 						   ARG1 #index ] ] ].
 
+ord-deg-prefix-lex := single-rel-lex-item & basic-icons-lex-item &
+"""
+2026-12-07. 第 + numeral before an adjective gives a rank on the adjective's scale: 第二 好 的
+比赛 "the second best match", 第三 大 城市 "the third largest city". The ordinal stands where
+最 does, as the adjective's degree specifier (spr-head-noncl), not as a second modifier of the
+noun: 第二 好 的 N is not an N that is second and good.
+第 takes the numeral and specifies the adjective. The numeral's index is the adjective's, so
+the numeral and 第 are both predicated of the adjective's state.
+<ex>这 是 第 二 好 的 比赛
+<ex>第 三 大 的 城市
+<nex>第 二 买 了 书
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ POSTHEAD -,
+			   VAL [ COMPS < [ OPT -,
+					   LOCAL [ CAT [ HEAD num,
+							 VAL.COMPS < > ],
+						   CONT.HOOK [ LTOP #lbl,
+							       INDEX #index ] ] ] >,
+				 SUBJ < >,
+				 SPR < >,
+				 SPEC < #mod & [ INTERJECTED - ] > ],
+			   HEAD adv & [ MOD < #mod &
+					      [ LOCAL intersective-mod &
+						      [ CAT [ HEAD adj & [ MODIFIABLE + ],
+							      VAL [ SUBJ < [ ] >,
+								    COMPS < > ] ],
+							CONT.HOOK [ LTOP #lbl,
+								    INDEX #index ] ] ] > ] ],
+		     CONT [ HOOK [ LTOP #lbl,
+				   INDEX #index,
+				   XARG #index ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
+						   ARG1 #index ] ] ].
+
 card-num-adj-lex:= num-adj-lex &
 """
 This is a subtype for numbers that distinguishes between cardinal and noncardinal.
@@ -2754,6 +2811,39 @@ on the slash. So it's not clear why it allows opt-subj-decl  in relative clauses
                           REL <! !>,
                           QUE <! !> ] ] ].
 
+
+de-attr-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item &
+"""
+2026-12-07. 的 after an attributive-only adjective (区别词): 非法 的 活动, 主要 的 问题, and,
+with no noun, 这 是 非法 的. These adjectives cannot be predicates; they stand before a noun
+or before 的 (Zhu Dexi, 语法讲义, 区别词; Lü and Rao 1981, 试论非谓形容词; both recalled, not
+looked up). The relative-clause 的 (de-comp-lex) needs a clause with a gap, and such an
+adjective has no subject to extract. While its SLASH was unconstrained it passed as that
+clause, with its ARG1 bound to nothing.
+
+Here 的 takes the adjective and modifies what the adjective would modify: the two MOD values
+share INDEX, which is the adjective's ARG1, and the label. The head type is postp-comp, so
+the headless use (0-nom-p) works as for a relative clause.
+<ex>非法 的 活动
+<ex>这 是 非法 的
+<nex>很 红 的 书   (a predicative adjective goes through 的_comp)
+"""
+  [ SYNSEM [ PAREN -,
+             LOCAL.CAT [ HEAD postp-comp &
+			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+							  LTOP #ltop ] ] > ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD adj &
+							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+						       VAL [ SUBJ < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.LTOP #ltop ],
+					 NON-LOCAL [ SLASH 0-dlist,
+						     REL 0-dlist ] ] > ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE <! !> ] ] ].
 
 ;;FB & ZZF 2015-10-28 nominalizing DE,
 ;; creating empty noun (NONCOMP +), in lexicon 的_nom_n gives "generic_n_rel".

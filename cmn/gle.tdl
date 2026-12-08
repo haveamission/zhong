@@ -130,7 +130,7 @@ generic_classifier := classifier-lex & nonque-item &
 ;			    < [ +POS.+TAGS < "VV" >,
 ;				+PRED #pred ] > ].
 ;; Temporally, it is assumed as a transitive verb
-generic_vv := v_trans-verb-lex &
+generic_vv := v_trans-verb-lex & nonque-item &
  [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_vv_" >,
    TOKENS.+LIST generic_token_list & 
@@ -139,7 +139,7 @@ generic_vv := v_trans-verb-lex &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
-generic_va := pred-adj-lex &
+generic_va := pred-adj-lex & nonque-item &
  [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_va_" >,
    TOKENS.+LIST generic_token_list & 
@@ -170,8 +170,8 @@ generic_pu := symbol &
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; 2026-12-07: nonque-item on the generic numeral, name, noun, classifier and attributive
-;; adjective entries. With QUE open, a digit string made a statement a question
+;; 2026-12-07: nonque-item on the generic numeral, name, noun, classifier, verb and adjective
+;; entries (generic_vv and generic_va included). With QUE open, a digit string made a statement a question
 ;; (他 买 了 3 本 书 had a q-phrase reading).
 generic_num_ne := num-adj-lex & nonque-item &
   [ SYNSEM.LKEYS.KEYREL.CARG #carg,
