@@ -236,6 +236,18 @@ lex-rule :+ [ SYNSEM.ENCLOSED - ].
 basic-unary-phrase :+ [ SYNSEM.ENCLOSED - ].
 inner-unary-phrase := basic-unary-phrase &
   [ ARGS < [ SYNSEM.ENCLOSED na-or-- ] > ].
+
+;;; A unary rule applies before a comma, colon, semicolon, dash or full stop attaches, not
+;;; after: its daughter is [PUNCTUATED unmarked-or-paren]. This is the unary counterpart of
+;;; plain-binary-phrase: of the constituents that end where the mark stands, the mark takes
+;;; the largest. The comma, the full stop and the question and exclamation marks already
+;;; asked for a complete clause, and the semicolon and colon were kept out of the robust
+;;; rules by STYLE; the dash was not: 感谢 —— had the dash on the verb, on the verb without
+;;; its object and on the clause (3 readings, one meaning).
+;;; Not for np-voc-adp, which takes the comma-marked or colon-marked noun phrase, and not
+;;; for the fragment rules, which stand over the marks.
+unmarked-unary-phrase := inner-unary-phrase &
+  [ ARGS < [ SYNSEM.PUNCTUATED unmarked-or-paren ] > ].
 ;;; (the unary phrase types that inherit it are listed at the end of this file)
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
@@ -4362,16 +4374,15 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
 ; 着了过 aspect markers & sentence final 了 & sentence final question particle 
 
 2026-12-04: split from basic-comp-marker-phrase. This type says nothing about L-PERIPH and
-R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase uses this
-type directly, so that a closing quote resets the periphery of a quoted sentence.
+R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase used this
+type directly, so that a closing quote resets the periphery of a quoted sentence; since
+2026-12-08 the opening mark does that (punct-comp-open), and paren-unmatched-phrase.
 
-2026-12-08: PUNCTUATED is no longer shared between the mother and the marker here. Every
-binary phrase takes PUNCTUATED from its second daughter (punct-from-second-phrase). When the
-marker comes last that is the marker, as before. When it comes first (an opening quote or
-bracket) the mother has the mark at the right edge of what the marker opens: “ 好 。 ends
-in a full stop, （ LaLiga ） in a bracket. Both sharings together made the opening mark
-and the closing mark carry one value, which fails once the value says which mark it is.
-The rule instances marker-comp and punct-comp (rules.tdl) say what they need of the head.
+2026-12-08: PUNCTUATED is no longer shared between the mother and the marker here, and
+none of the edge features (PUNCTUATED, LPAREN, OPEN, ENCLOSED) is stated here. Each
+subtype says how it passes them: comp-marker-phrase, marker-comp-phrase and
+punct-after-paren-phrase as an ordinary binary phrase does (binary-edges-phrase);
+opener-comp-phrase, paren-close-phrase and paren-unmatched-phrase in their own way.
 """
   [ STYLE #style,
     SYNSEM phr-synsem & [ PAREN #paren,
@@ -5025,11 +5036,13 @@ A term, a colon, and the noun phrase that fills it: an identity statement withou
 		       ARG2 #value ] !> ] ].
 
 ;;; Unary rules that do not apply to an [ENCLOSED +] daughter (see ENCLOSED): all but the
-;;; fragment rules.
-head-only :+ inner-unary-phrase.
-question-phrase :+ inner-unary-phrase.
-basic-bare-nominal-phrase :+ inner-unary-phrase.
-nominal-pred-phrase :+ inner-unary-phrase.
+;;; fragment rules. All of these but np-voc-adp also refuse a daughter that ends in a
+;;; comma, colon, dash or other plain mark (unmarked-unary-phrase).
+head-only :+ unmarked-unary-phrase.
+question-phrase :+ unmarked-unary-phrase.
+basic-bare-nominal-phrase :+ unmarked-unary-phrase.
+nominal-pred-phrase :+ unmarked-unary-phrase.
 np-adp-phrase :+ inner-unary-phrase.
-np-num-phrase :+ inner-unary-phrase.
-unary-bottom-coord-rule :+ inner-unary-phrase.
+np-time-adp-phrase :+ unmarked-unary-phrase.
+np-num-phrase :+ unmarked-unary-phrase.
+unary-bottom-coord-rule :+ unmarked-unary-phrase.

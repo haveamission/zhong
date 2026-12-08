@@ -410,6 +410,14 @@ marker-comp := marker-comp-phrase &
 ;;; Until 2026-12-08 punct-comp took a phrase that already ended in the closing mark, and
 ;;; punct-comp-open only an unclosed one. Both now come before the closing mark
 ;;; (paren-close), and both give [OPEN +]; a phrase that is never closed stays so.
+;;; The mother of punct-comp is [PUNCTUATED unclosed+]: it is closed by paren-close or it
+;;; is the whole chunk (“ 我 来 了), and it is not a second daughter. Without this every
+;;; stretch after an opening mark was built as an unclosed quotation and then combined
+;;; with everything to its left (edges on chunks with quotes or brackets +20% instead of
+;;; -10% against c38_9856067). The mother of punct-comp-open has the opening mark's
+;;; value (quote+, bracket+) and is a second daughter like a closed quotation: a chunk
+;;; ends in a mark, so an unclosed quotation inside a larger phrase ends in one
+;;; (他 说 ： “ 我 来 了 ，). Not covered, as before: 他 说 ： “ 我 来 了 with no mark at all.
 punct-comp := opener-comp-phrase &
   [ SYNSEM [ PUNCTUATED unclosed+,
 	     L-PERIPH #lperiph,
