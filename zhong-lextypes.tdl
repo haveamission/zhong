@@ -1104,6 +1104,8 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 
 ;; SSH 2014-09-02: To block overgeneration (e.g. *李四 被 了 张三 追赶),
 ;; I added [POSTHEAD +].
+;; 2026-12-07: the subject was OPT -, so a 把 or 被 clause could never lack a subject
+;; (把 门 关 上 ; 却 被 挡 了 回去 。). It is an ordinary subject and drops like any other.
 v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
 			 VAL [ COMPS <[ LOCAL [ CAT [ HEAD noun,
@@ -1122,8 +1124,7 @@ v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item
 			       SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						      VAL [ SPR <>, 
 							    COMPS <>]]],
-					NON-LOCAL.SLASH #slash,
-					OPT -] > ],
+					NON-LOCAL.SLASH #slash ] > ],
 			 HEAD [ AUX +] ],
 		   CONT [ HOOK #hook,
 			  RELS <!!>]],
