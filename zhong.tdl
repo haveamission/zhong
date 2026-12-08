@@ -2471,22 +2471,13 @@ pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
 ;;; The second daughter is enclosed in brackets: an opening bracket at its left edge
 ;;; (LPAREN) and a closing bracket at its right edge (PUNCTUATED). The mother is the noun
 ;;; again; its left edge is the noun's, so it is not itself a gloss for a noun before it.
-bracket-appos-phrase := head-initial & c-cont-1 &
-"""
-<ex>西甲 （ LaLiga ） 很 好 。
-<ex>他 喜欢 西甲 （ LaLiga ） 。
-<nex>西甲 “ LaLiga ” 很 好 。
-"""
+basic-bracket-appos-phrase := head-initial & c-cont-1 &
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
-	     LIGHT +,
 	     PAREN #paren,
 	     INTERJECTED #interj ],
     HEAD-DTR [ NOMINALIZED -,
-	       SYNSEM [ LIGHT +,
-			BARE na-or--,
-			PUNCTUATED na-or--,
-			INTERJECTED #interj & na-or--,
+	       SYNSEM [ INTERJECTED #interj & na-or--,
 			LOCAL [ COORD -,
 				CAT #cat & [ HEAD noun & [ EMPTY - ],
 					     VAL.COMPS < > ],
@@ -2512,6 +2503,29 @@ bracket-appos-phrase := head-initial & c-cont-1 &
 					   ARG2 #nhind ] !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+bracket-appos-phrase := basic-bracket-appos-phrase &
+"""
+The glossed noun is a word.
+<ex>西甲 （ LaLiga ） 很 好 。
+<ex>他 喜欢 西甲 （ LaLiga ） 。
+<nex>西甲 “ LaLiga ” 很 好 。
+"""
+  [ SYNSEM.LIGHT +,
+    HEAD-DTR.SYNSEM [ LIGHT +,
+		      BARE na-or--,
+		      PUNCTUATED na-or-- ] ].
+
+bracket-appos-quoted-phrase := basic-bracket-appos-phrase &
+"""
+The glossed name stands in quotes or title marks: the gloss follows the closing mark, so
+it attaches to the quoted phrase as a whole.
+<ex>“ 世界 新闻 摄影奖 ” （ World Press Photo of the Year ） 很 好 。
+<ex>《 海王 》 （ Aquaman ） 很 好 。
+<nex>“ 好 ” （ 张三 ）   (not a noun in the quotes)
+"""
+  [ HEAD-DTR.SYNSEM [ LPAREN quote+,
+		      PUNCTUATED quote+ ] ].
 
 ;; ZZF 2016-9-23: for pronoun+noun.
 pronoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &

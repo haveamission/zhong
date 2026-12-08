@@ -263,6 +263,7 @@ n-prp-compound := noun-proper-compound-phrase.
 
 ;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)
 bracket-appos := bracket-appos-phrase.
+bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
