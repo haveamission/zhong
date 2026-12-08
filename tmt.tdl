@@ -141,6 +141,11 @@ no_class := token_class.
 named_entity := token_class.
 proper_ne := named_entity.
 latin_ne := named_entity.
+;; a name written in Chinese characters that the lexicon does not list, recognised by its
+;; form (tmr/ne1.tdl).  it activates generic_han_name_ne.  subtypes by pattern:
+;; a transliterated foreign name with a middle dot (乔·拜登).
+han_name_ne := named_entity.
+dot_name_ne := han_name_ne.
 file_ne := proper_ne.
 url_ne := proper_ne.
 email_ne := proper_ne.
