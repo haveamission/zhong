@@ -684,28 +684,73 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;; TDL is monotonic: a noun type or a rule that builds a noun head of its own and does not
 ;;; say its NKIND leaves it open, and an open value passes every test. Every new one must
 ;;; set it.
-nkind := sort.
+nkind := avm & [ SCLASS sclass ].
 nk-nominal-or-empty := nkind.
 nk-nominal-or-nomz := nkind.
 nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz.
-nk-empty := nk-nominal-or-empty.
-nk-name-or-indef := nk-nominal.
-nk-pron := nk-nominal.
-nk-name := nk-name-or-indef.
-nk-common := nk-nominal.
-nk-rel := nk-nominal.
-nk-time := nk-nominal.
-nk-loc := nk-nominal.
-nk-wh := nk-nominal.
-nk-indef := nk-name-or-indef.
-nk-nomz := nk-nominal-or-nomz.
-nk-de := nkind.
-nk-part := nkind.
-nk-headless := nkind.
+nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
+nk-close := nk-nominal.
+nk-far := nk-nominal.
+nk-name-or-indef := nk-far.
+nk-pron := nk-far & [ SCLASS sc-pron ].
+nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
+nk-common := nk-far & [ SCLASS sc-plain ].
+nk-rel := nk-close & [ SCLASS sc-rel ].
+nk-kin := nk-close & [ SCLASS sc-kin ].
+nk-time := nk-far & [ SCLASS sc-other ].
+nk-loc := nk-far & [ SCLASS sc-other ].
+nk-wh := nk-far & [ SCLASS sc-pron ].
+nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
+nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
+nk-de := nkind & [ SCLASS sc-plain ].
+nk-part := nkind & [ SCLASS sc-plain ].
+nk-headless := nkind & [ SCLASS sc-plain ].
+nk-notnoun := nkind & [ SCLASS sc-plain ].
 
-noun :+ [ NKIND nkind ].
+;;; 2026-12-08: SUBJK, what kind of subject a clause has. A head feature of the predicate,
+;;; open in the lexicon and on the verb phrase, and fixed by the rule that discharges the
+;;; subject: subj-head identifies it with the class (SCLASS) of the subject's NKIND, the
+;;; rules that leave the subject out or extract it (opt-subj-decl, extracted-subj) say
+;;; sc-none. Being a head feature it stays on the clause when adverbs and particles attach,
+;;; and it is kept when edges are packed. It is read by the rules for a topic before a full
+;;; clause (basic-gapless-topic-phrase): the comment of such a topic has a subject of its
+;;; own. So that subj-head can copy it, NKIND is declared on every head; a head that is not
+;;; a noun is [NKIND nk-notnoun] (a clause or a predicate as subject).
+;;; SCLASS is a feature of the NKIND value, fixed by its type, with few values. The first
+;;; version copied NKIND itself; two clauses over the same words whose subjects differed in
+;;; kind then no longer packed, and like-for-like edges on the 50 went up by 9%. Measured
+;;; on the 50 without the topic rules: telling a subject from none costs 3.5%; a class for
+;;; time and place nouns 1.1%; separate classes for names and for subjects that are not
+;;; nominal another 4%, so those two are in sc-plain; sc-pron, sc-rel and sc-kin cost nothing
+;;; measurable.
+;;;   sc-overt   the subject is there
+;;;     sc-pron      a pronoun, an interrogative or a quantifying nominal (我, 谁, 大家)
+;;;     sc-nonpron
+;;;       sc-plain     a common noun, a name, a nominalized verb, a headless nominal, and
+;;;                    a subject that is not nominal (a clause)
+;;;       sc-kin       a kin term
+;;;       sc-other     a time or place noun
+;;;     sc-rel       a relational noun (a topic before a relational noun and its predicate
+;;;                  is the outer subject of a subject-predicate predicate, sp-pred)
+;;;   sc-none    no subject: dropped or extracted
+;;; nk-close (nk-rel, nk-kin) and nk-far (the other nominals) divide the heads of the two
+;;; pronoun-noun rules; see pronoun-noun-compound-phrase.
+;;; DROPC is the same device for complements: the rule that leaves a complement out
+;;; (opt-comp) marks the head [DROPC +]; nothing else sets it.
+sclass := sort.
+sc-overt := sclass.
+sc-none := sclass.
+sc-pron := sc-overt.
+sc-nonpron := sc-overt.
+sc-rel := sc-overt.
+sc-plain := sc-nonpron.
+sc-kin := sc-nonpron.
+sc-other := sc-nonpron.
 
-
+head :+ [ NKIND nkind,
+	  SUBJK sclass,
+	  DROPC luk ].
++vjrpcdmo :+ [ NKIND nk-notnoun ].
 lex-item :+ 
  [ STEM.FIRST #str,
    SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR #str ].
@@ -1298,11 +1343,12 @@ Or
 <ex> 昨天 很 热 。
 This restriction was removed for the time being.
 <ex> 今天 过 了 以后 我 可以 吃 饭 。
-"""
-  [ SYNSEM.LOCAL.CAT [ MC #mc ],
+"""  [ SYNSEM.LOCAL.CAT [ MC #mc ],
     SYNSEM.SPART #spart,
-    HEAD-DTR.SYNSEM [ LOCAL.CAT [ MC #mc, 
-				  VAL [ 
+    SYNSEM.MODIFIED notmod,
+    HEAD-DTR.SYNSEM [ LOCAL.CAT [ MC #mc,
+				  HEAD.SUBJK #subjk,
+				  VAL [
 				      COMPS < > ],
 				  POSTHEAD + ],
                       SPART #spart,
@@ -1311,7 +1357,7 @@ This restriction was removed for the time being.
 			   R-PERIPH na-or--,
 			   INTERJECTED na-or--,
 			   LOCAL [ CAT [ MC +,
-                                         HEAD +nvjp,
+                                         HEAD +nvjp & [ NKIND.SCLASS #subjk ],
 					 NONSUBJ -,
 					 VAL.SPR olist ] ],
 ; 					 VAL.SPR olist ],
@@ -1365,12 +1411,14 @@ s-coord-phrase := event-coord-phrase &
 """
 ;; MATRIX REDEFINITION
 ;;ZZF 2016-11-29 included adj and removed "RCOORD-DTR.SYNSEM.LOCAL.CAT.MC #mc", as right item usually has a conj leading the construction, which is MC -. And ROOT requires MC +.
-"""
-  [ SYNSEM.LOCAL.CAT [ MC #mc,
-                       HEAD verb & [ SPR-OBLIG - ],
-                       VAL.SUBJ < > ],
-    LCOORD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
-                                  MC #mc ],
+"""  [ SYNSEM [ MODIFIED #modified,
+	     LOCAL.CAT [ MC #mc,
+			 HEAD verb & [ SPR-OBLIG -,
+				       SUBJK #subjk ],
+			 VAL.SUBJ < > ] ],
+    LCOORD-DTR.SYNSEM [ MODIFIED #modified,
+			LOCAL.CAT [ HEAD +vj & [ SUBJK #subjk ],
+				    MC #mc ] ],
     RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD +vj ].
 
 
@@ -1784,7 +1832,102 @@ headed by one could be a root or take a subject but could not take a topic.
 		    [ IARG1 #clause,
                       IARG2 #index ] !> ] ].
 
-extracted-comp-phrase := basic-extracted-comp-phrase & 
+;;; A topic before a full clause (2026-12-08): the "Chinese-style", gapless or hanging topic.
+;;;   水果 我 喜欢 苹果      那 场 火 幸亏 消防队 来 得 快
+;;;   平安夜 周末 上映 的 《 海王 2 》 三 天 内 票房 收入 为 2770 万 美元
+;;; Li & Thompson 1978 (An Exploration of Mandarin Chinese, in Lehmann (ed.), Syntactic
+;;; Typology, 5.3; looked up in the online text): 那 块 田 我们 种 稻子 'That field (topic),
+;;; we grow rice (on it)': "there is no selectional relationship between this topic and the
+;;; comment"; topics are "definite by definition" and "always preverbal". Their 5.7.3 (85)
+;;; is 那 场 火 幸亏 消防队 来 得 快, and 5.4.2.1 (18) 那 座 房子 幸亏 去年 没 下雨.
+;;; The topic binds nothing in the comment (SLASH is empty; filler-head-phrase is the rule
+;;; for a topic that is the fronted object). What keeps an ordinary subject from also being
+;;; such a topic:
+;;; - the comment is a clause with a subject of its own, which is there ([SUBJK
+;;;   sc-overt]; a clause with a dropped or extracted subject is sc-none);
+;;; - nothing is left out of the comment that the topic could be: no complement of the
+;;;   comment's head is dropped ([DROPC na-or--]; 这 本 书 我 看 过 has the gap analysis only);
+;;; - the comment's subject is not a relational noun (他 从小 身体 不 好 is a
+;;;   subject-predicate predicate, sp-pred);
+;;; - the topic is definite or generic ([COG-ST uniq-or-more], as for filler-head-phrase) and
+;;;   is not a time word (今天 我 来: an adverbial).
+;;; SUBJK is open on anything no subject rule has built, and an attributive adjective has an
+;;; empty SUBJ list from the lexicon; [MOD < >] on the comment keeps those out (最 重要 的
+;;; 关系 is not a topic 最 and a comment 重要).
+;;; Two rules, by what stands after the topic:
+;;; - gapless-topic-phrase: the subject of the comment is a pronoun or a quantifying or
+;;;   interrogative nominal (水果 我 喜欢 苹果, 水果 谁 都 喜欢 苹果);
+;;; - gapless-topic-mod-phrase: the subject is a noun or a name and an adverbial stands
+;;;   before it (幸亏 消防队 ……, 三 天 内 票房 收入 ……). A noun directly before a bare noun or
+;;;   a name is the first member of a compound (美国 总统, 总统 拜登) or the outer subject of
+;;;   a subject-predicate predicate; with no word between, the string has those analyses and
+;;;   not this one. The topic here is definite in form: a noun phrase with a determiner, a
+;;;   name, a pronoun, not a bare noun ([BARE na-or--]). Li & Thompson's examples of this
+;;;   kind all have 那 + classifier; a bare noun as topic is attested before a pronoun
+;;;   subject (水果 我 喜欢 苹果). With bare nouns the rule gave a 37-word chunk its only
+;;;   parses, all wrong: [调查 … 众议院] as topic of [[特别 委员会 敦促 … 对 前] [总统 … 提起 …]].
+;;; Semantics as for filler-head-phrase: the topic is linked to the clause by an ICONS of
+;;; type topic, and that is all; no argument role.
+basic-gapless-topic-phrase := head-final & head-compositional & topic-comment &
+  [ SYNSEM [ L-PERIPH +,
+	     LOCAL.CAT [ POSTHEAD +,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < >,
+			       SPEC < > ],
+			 MC + ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 QUE #que,
+			 REL 0-dlist ] ],
+    HEAD-DTR.SYNSEM [ L-PERIPH -,
+		      BOUND na-or--,		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-overt,
+						 DROPC na-or--,
+						 MOD < > ],
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR olist,
+					  SPEC < > ] ],
+			      CONT.HOOK [ INDEX #clause,
+					  CLAUSE-KEY #clause ] ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  QUE #que,
+				  REL 0-dlist ] ],
+    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+			  PUNCTUATED unmarked-or-paren,
+			  LOCAL [ CAT [ HEAD noun & [ NKIND nk-nominal ],
+					VAL [ SUBJ olist,
+					      COMPS olist,
+					      SPR < > ] ],
+				  CTXT.ACTIVATED +,
+				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more,
+							     SORT nontime-s ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      QUE 0-dlist,
+				      REL 0-dlist ] ],
+    C-CONT [ RELS <! !>, HCONS <! !>,
+	     ICONS <! topic &
+		    [ IARG1 #clause,
+                      IARG2 #index ] !> ] ].
+
+gapless-topic-phrase := basic-gapless-topic-phrase &
+"""
+<ex>水果 我 喜欢 苹果
+<ex>这 件 事 他 很 高兴
+<nex>水果 我 喜欢   (by this rule: the object is the gap)
+<nex>他 朋友 来 了   (by this rule)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK sc-pron ].
+
+gapless-topic-mod-phrase := basic-gapless-topic-phrase &
+"""
+<ex>那 场 火 幸亏 消防队 来 得 快
+<nex>那 场 火 消防队 来 得 快   (by this rule)
+<nex>他 从小 身体 不 好   (by this rule)
+"""  [ HEAD-DTR.SYNSEM [ MODIFIED lmod,
+		      LOCAL.CAT.HEAD.SUBJK sc-nonpron ],
+    NON-HEAD-DTR.SYNSEM.BARE na-or-- ].
+
+extracted-comp-phrase := basic-extracted-comp-phrase &
 """
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
 ;; SSH 2014-09-02: added [MC +] for blocking overgeneration 
@@ -1819,10 +1962,9 @@ from under 打算 or 开始, and a topic that belongs to the lower verb had no g
 extracted-subj-phrase := basic-extracted-subj-phrase & 
   [ SYNSEM [ MODIFIED #modified,
 	     LOCAL.CAT [ MC +,
-			 VAL.SPEC < [] > ] ], 
-    HEAD-DTR.SYNSEM [ MODIFIED #modified,
+			 VAL.SPEC < [] > ] ],    HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
-		      LOCAL [ CAT [ HEAD +vj,
+		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-none ],
                                     VAL [ SUBJ < [ LOCAL.CAT.NONSUBJ - ] >,
                                           COMPS < > ] ],
 			      CONT.HOOK #hook ] ],
@@ -2633,9 +2775,9 @@ statement with a dropped subject, a question, or a command. Chinese does not mar
 difference on the verb (去 公园 is "[he] goes to the park" or "go to the park!"), so one
 underspecified analysis replaces the pair opt-subj-decl / opt-subj-imp, which gave every
 bare subjectless clause two readings (a fifth of all edges on the 50-sentence subset).
-"""
-  [ SYNSEM.LOCAL.CAT.MC #mc,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.MC #mc ].
+"""  [ SYNSEM.LOCAL.CAT.MC #mc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ MC #mc,
+				HEAD.SUBJK sc-none ] ].
 
 opt-subj-declarative-phrase := any-force-head-opt-subj-phrase &
 """
@@ -4200,10 +4342,9 @@ head-opt-comp-phrase := basic-head-opt-comp-phrase &
 LMC 2021-02-21: With the introduction of relational (locative) nouns -- which include variants with optional complements, this is no longer exclusive to verbs and prepositions. Added nouns as well.
 
 [FIXME]  Why would prepositions be able to have optional complements. Need to check this further.
-"""
-  [ SYNSEM phr-synsem, 
+"""  [ SYNSEM phr-synsem,
     HEAD-DTR.SYNSEM [ ASPECTED +-or--,
-		      LOCAL.CAT.HEAD +nvp ] ].
+		      LOCAL.CAT.HEAD +nvp & [ DROPC + ] ] ].
 
 
 sent-subj-phrase := head-valence-phrase & head-only &
@@ -4372,19 +4513,24 @@ bracket) the mother has the mark at the right edge of what the marker opens: “
 in a full stop, （ LaLiga ） in a bracket. Both sharings together made the opening mark
 and the closing mark carry one value, which fails once the value says which mark it is.
 The rule instances marker-comp and punct-comp (rules.tdl) say what they need of the head.
+
+2026-12-08: MODIFIED goes up from the head. A particle or a punctuation mark is not a
+modifier, and the value was open on the mother, so a marked phrase passed both as modified
+and as unmodified (我 来 了 as a clause with an adverbial in front).
 """
   [ STYLE #style,
     SYNSEM phr-synsem & [ PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
+			  MODIFIED #modified,
 			  LOCAL.CAT [ VAL [ SUBJ #subj,
 					    COMPS #comps,
 					    SPR #spr,
 					    SPEC #spec ],
                                       MC #mc,
-				      POSTHEAD #ph ] ],
-    HEAD-DTR.SYNSEM #synsem & [ POSTCOMP na-or--,
+				      POSTHEAD #ph ] ],    HEAD-DTR.SYNSEM #synsem & [ POSTCOMP na-or--,
 				INTERJECTED #interjected,
+				MODIFIED #modified,
 				LOCAL [ CAT [ VAL [ SUBJ #subj,
 						    COMPS #comps,
 						    SPR #spr,
@@ -4487,13 +4633,15 @@ This currently is being used for A-NOT-A questions. A-Not-A is blocking QUE by a
              NON-LOCAL [ SLASH  #slash,
                          QUE 0-dlist & [ LIST < > ],
                          REL #rel ],
+             MODIFIED #modified,
              SPART ma ],
     C-CONT [ HCONS <! !>,
 	     ICONS <! !>,
              RELS <! !> ],
     ARGS < #hdtr >,
-    HEAD-DTR #hdtr & 
-             [ SYNSEM [ LOCAL [ CAT.VAL #val,
+    HEAD-DTR #hdtr &
+             [ SYNSEM [ MODIFIED #modified,
+			LOCAL [ CAT.VAL #val,
                                 CONT.HOOK [ LTOP #ltop,
 				            INDEX #index & [SF prop-or-ques],
 				            XARG #xarg ] ],

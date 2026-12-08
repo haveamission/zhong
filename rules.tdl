@@ -255,6 +255,10 @@ comp-head-final := comp-head-final-phrase & [ STYLE robust ].
 
 filler-head := filler-head-phrase & [ STYLE robust ].
 
+;; 2026-12-08: a topic before a full clause, with no gap (see basic-gapless-topic-phrase).
+topic-clause := gapless-topic-phrase.
+topic-mod-clause := gapless-topic-mod-phrase.
+
 extracted-comp := extracted-comp-phrase.
 
 extracted-subj := extracted-subj-phrase.
