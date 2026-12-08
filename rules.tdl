@@ -83,6 +83,8 @@ Both (猫) and (两 只 猫) are bare NPs.
  
 ;;assuming nominalization is done using adj+DE
 ;;0-nom-j := bare-nominal-adj-phrase.
+bare-np-unit := bare-np-unit-phrase.
+
 0-nom-p := bare-nominal-postp-phrase.
 0-nom-d := bare-nominal-det-cl-phrase.
 0-nom-d-nocl := bare-nominal-det-nocl-phrase.
@@ -262,6 +264,10 @@ n-prp-compound := noun-proper-compound-phrase.
 ;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.
 num-unit := num-unit-phrase.
 date-seq := date-seq-phrase.
+
+;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)
+bracket-appos := bracket-appos-phrase.
+bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
@@ -349,6 +355,18 @@ Rule to pump numbers nouns.
 
 np-time-adp := np-time-adp-phrase.
 
+vp-extent := vp-extent-phrase.
+
+v-extent := v-extent-phrase.
+
+ap-extent := ap-extent-phrase.
+
+measure-ap := measure-ap-phrase.
+
+time-pred := time-pred-phrase.
+
+measure-pred := measure-pred-phrase.
+
 
 comp-marker := comp-marker-phrase.
 
@@ -356,14 +374,43 @@ paren-after-punct := paren-after-punct-phrase.
 
 punct-after-paren := punct-after-paren-phrase.
 
+;;; 2026-12-08: PUNCTUATED of the marker and of the head stated here (it came from
+;;; base-comp-marker-phrase). A marker that is not a mark shares it with what it marks, as
+;;; before. An opening quote or bracket has two rules: punct-comp when what it opens ends
+;;; in a closing quote or bracket (“ 好 ”  “ 好 。 ”  （ LaLiga ）), punct-comp-open otherwise.
 marker-comp := marker-comp-phrase &
-  [ NON-HEAD-DTR.SYNSEM [ L-PERIPH na-or--,
+  [ SYNSEM.PUNCTUATED #punc,
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED #punc,
+			  L-PERIPH na-or--,
 			  R-PERIPH na-or--,
 			  LOCAL.CAT [ HEAD marker ] ] ].
 
 punct-comp := marker-comp-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
+  [ HEAD-DTR.SYNSEM.PUNCTUATED paren+,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
 
+punct-comp-open := marker-comp-phrase &
+"""
+2026-12-08. An opening quote or bracket that is not closed in what it opens: the closing
+mark is in a later chunk, or missing. What it opens ends in a comma, full stop or other
+mark that is not a closing quote or bracket.
+<ex>“ 我 来 了 ，
+<ex>他 说 ： “ 我 来 了 ，
+The result is [OPEN +]: what an unclosed quote opens runs to the end, and nothing attaches
+after an [OPEN +] phrase (basic-binary-phrase in zhong.tdl).
+<nex>“ 张三 ， 你 来 了   (with the quote opening 张三 ， only)
+<nex>“ 我 来 了 ，       (with the comma outside the quote)
+Until 2026-12-08 punct-comp covered the case with a mark (“ 我 来 了 ，), without the bar on
+what follows. The case without any mark at the right edge (“ 我 来 了) has no rule: it was
+built and tested, moves like-for-like edges on the 50 from -10.8% to -3.9%, and no failing
+chunk of the corpus needs it (chunks end in a mark). The rule is kept outside the grammar
+in agent_scratch/punct/punct-comp-open-bare.tdl.
+<nex>“ 我 来 了
+"""
+  [ SYNSEM.OPEN +,
+    HEAD-DTR.SYNSEM.PUNCTUATED plain+,
+    NON-HEAD-DTR.SYNSEM [ PAREN +,
+			  LOCAL.CAT [ HEAD punct ] ] ].
 
 head-2nd-comp := head-2nd-comp-phrase
 """
@@ -395,6 +442,18 @@ frg-np := frag-np-rule.
 
 frag-vmod-int := frag-vmod-int-rule.
 frag-vmod-scop := frag-vmod-scop-rule.
+
+;;; lines that open with a label and a colon (2026-12-08)
+speaker-s := speaker-label-s-phrase.
+speaker-s-spr := speaker-label-s-spr-phrase.
+speaker-frag := speaker-label-frag-phrase.
+field-label := field-label-phrase.
+
+;;; a chunk that opens with a connective and is not a clause (2026-12-08)
+conj-np-frag := conj-np-fragment-phrase.
+conj-s-frag := conj-s-fragment-plain-phrase.
+conj-s-spr-frag := conj-s-fragment-spr-phrase.
+subconj-mod-frag := subconj-mod-fragment-phrase.
 
 
 

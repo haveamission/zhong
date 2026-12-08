@@ -5189,7 +5189,7 @@ tm_次_cl := tm_cl_le &
     SYNSEM.LKEYS.KEYREL.PRED _次_x_rel,
     TRAITS native_token_list ].
 
-岁_cl := ntm_cl_le &
+岁_cl := c_-_measure_le &
   [ STEM < "岁" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "岁", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _岁_x_rel,

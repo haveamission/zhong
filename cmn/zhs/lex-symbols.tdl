@@ -94,14 +94,14 @@ Comma-marker can be taken up by a phrase through the 'comp-marker' preventing it
 
 
 
-colon-marker := comma-or-colon &
+colon-marker := colon-mark &
   [ STEM < "：" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "：", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "：",
     TRAITS native_token_list ].
 
-rbst-colon-marker := comma-or-colon &
+rbst-colon-marker := colon-mark &
 """
 Non-full-width character.
 """
@@ -128,28 +128,28 @@ Non-full-width character.
     SYNSEM.LKEYS.KEYREL.CARG "；",
     TRAITS native_token_list ].
 
-ldquot-marker := lparen &
+ldquot-marker := lquote &
   [ STEM < "“" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "“",
     TRAITS native_token_list ].
 
-rdquot-marker := rparen &
+rdquot-marker := rquote &
   [ STEM < "”" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "”",
     TRAITS native_token_list ].
 
-lsquot-marker := lparen &
+lsquot-marker := lquote &
   [ STEM < "‘" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "‘", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "‘",
     TRAITS native_token_list ].
 
-rsquot-marker := rparen &
+rsquot-marker := rquote &
   [ STEM < "’" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "’", LENGTH one ],
@@ -184,70 +184,70 @@ rparen-marker-robust := rparen &
     SYNSEM.LKEYS.KEYREL.CARG "）",
     TRAITS native_token_list ].
 
-ldcorner-marker := lparen &
+ldcorner-marker := lquote &
   [ STEM < "『" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "『", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "『",
     TRAITS native_token_list ].
 
-rdcorner-marker := rparen &
+rdcorner-marker := rquote &
   [ STEM < "』" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "』", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "』",
     TRAITS native_token_list ].
 
-lscorner-marker := lparen &
+lscorner-marker := lquote &
   [ STEM < "「" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "「", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "「",
     TRAITS native_token_list ].
 
-rscorner-marker := rparen &
+rscorner-marker := rquote &
   [ STEM < "」" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "」", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "」",
     TRAITS native_token_list ].
 
-ldangle-marker := lparen &
+ldangle-marker := lquote &
   [ STEM < "《" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "《", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "《",
     TRAITS native_token_list ].
 
-rdangle-marker := rparen &
+rdangle-marker := rquote &
   [ STEM < "》" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "》", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "》",
     TRAITS native_token_list ].
 
-lsangle-marker := lparen &
+lsangle-marker := lquote &
   [ STEM < "＜" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "＜", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＜",
     TRAITS native_token_list ].
 
-lsangle-marker-robust := lparen &
+lsangle-marker-robust := lquote &
   [ STEM < "<" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "<", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＜",
     TRAITS native_token_list ].
 
-rsangle-marker := rparen &
+rsangle-marker := rquote &
   [ STEM < "＞" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "＞", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＞",
     TRAITS native_token_list ].
 
-rsangle-marker-robust := rparen &
+rsangle-marker-robust := rquote &
   [ STEM < ">" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ">", LENGTH one ],

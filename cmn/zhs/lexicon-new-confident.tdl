@@ -414,7 +414,7 @@
     TRAITS native_token_list ].
 
 ; Time noun "many years" — 中断多年, 多年来; directly modifies predicates
-多年_n_1 := n_-_tm_le &
+多年_n_1 := n_-_extent_le &
   [ STEM < "多年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_多年_n_1_rel",
@@ -1478,7 +1478,7 @@
     TRAITS native_token_list ].
 
 ; Time noun: "一周" means one week, can modify predicates (一周前)
-一周_n_1 := n_-_tm_le &
+一周_n_1 := n_-_extent_le &
   [ STEM < "一周" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一周_n_1_rel",
@@ -4113,7 +4113,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "a few days", functions as time duration NP (争论了几天, 几天内)
-几天_n_1 := n_-_tm_le &
+几天_n_1 := n_-_extent_le &
   [ STEM < "几天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "几", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_几天_n_1_rel",
@@ -7583,7 +7583,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - "several years", can modify predicates directly (几年前)
-几年_n_1 := n_-_tm_le &
+几年_n_1 := n_-_extent_le &
   [ STEM < "几年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "几", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_几年_n_1_rel",
@@ -10222,7 +10222,7 @@
     TRAITS native_token_list ].
 
 ; Classifier for monetary unit "pound" — 英镑
-镑_cl := c_-_le &
+镑_cl := c_-_measure_le &
   [ STEM < "镑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "镑", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_镑_x_rel",
@@ -11048,7 +11048,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - modifies predicates directly (思考了片刻), functions as temporal adverbial
-片刻_n_1 := n_-_tm_le &
+片刻_n_1 := n_-_extent_le &
   [ STEM < "片刻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "片", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_片刻_n_1_rel",
@@ -14289,7 +14289,7 @@
     TRAITS native_token_list ].
 
 ; 半天 used as a time duration meaning "a long while" - functions as time noun modifying predicates directly (看了半天)
-半天_n_1 := n_-_tm_le &
+半天_n_1 := n_-_extent_le &
   [ STEM < "半天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半天_n_1_rel",
@@ -15815,7 +15815,7 @@
     TRAITS native_token_list ].
 
 ; 一瞬间 = an instant/a moment, time noun that can modify predicates directly
-一瞬间_n_1 := n_-_tm_le &
+一瞬间_n_1 := n_-_extent_le &
   [ STEM < "一瞬间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一瞬间_n_1_rel",
@@ -16263,7 +16263,7 @@
     TRAITS native_token_list ].
 
 ; 数周 = several weeks, time noun that can modify predicates (持续数周)
-数周_n_1 := n_-_tm_le &
+数周_n_1 := n_-_extent_le &
   [ STEM < "数周" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数周_n_1_rel",
@@ -24171,7 +24171,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - "hundred years/century", modifies predicates directly (百年未见)
-百年_n_1 := n_-_tm_le &
+百年_n_1 := n_-_extent_le &
   [ STEM < "百年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_百年_n_1_rel",
@@ -28343,7 +28343,7 @@
     TRAITS native_token_list ].
 
 ; Classifier: 天 in 九天 is a time duration; 九天 means "nine days"
-九天_n_1 := n_-_tm_le &
+九天_n_1 := n_-_extent_le &
   [ STEM < "九天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "九", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_九天_n_1_rel",
@@ -29148,7 +29148,7 @@
     TRAITS native_token_list ].
 
 ; 半小时 means half an hour - time noun
-半小时_n_1 := n_-_tm_le &
+半小时_n_1 := n_-_extent_le &
   [ STEM < "半小时" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半小时_n_1_rel",
@@ -31256,7 +31256,7 @@
     TRAITS native_token_list ].
 
 ; 数月 means "several months", time noun that can modify predicates (拖延数月)
-数月_n_1 := n_-_tm_le &
+数月_n_1 := n_-_extent_le &
   [ STEM < "数月" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数月_n_1_rel",
@@ -31270,7 +31270,7 @@
     TRAITS native_token_list ].
 
 ; 整夜 means "the whole night", time noun modifying predicates directly (他整夜都在)
-整夜_n_1 := n_-_tm_le &
+整夜_n_1 := n_-_extent_le &
   [ STEM < "整夜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "整", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_整夜_n_1_rel",
@@ -40608,7 +40608,7 @@
     TRAITS native_token_list ].
 
 ; Classifier/measure word meaning "pint"
-品脱_cl := c_-_le &
+品脱_cl := c_-_measure_le &
   [ STEM < "品脱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "品", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_品脱_x_rel",
@@ -41245,7 +41245,7 @@
     TRAITS native_token_list ].
 
 ; Time duration expression "several years", functions as a time noun modifying predicates
-好几年_n_1 := n_-_tm_le &
+好几年_n_1 := n_-_extent_le &
   [ STEM < "好几年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "好", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_好几年_n_1_rel",
@@ -42589,7 +42589,7 @@
     TRAITS native_token_list ].
 
 ; Time noun meaning "several years"; modifies predicates directly
-数年_n_1 := n_-_tm_le &
+数年_n_1 := n_-_extent_le &
   [ STEM < "数年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数年_n_1_rel",
@@ -44542,7 +44542,7 @@
     TRAITS native_token_list ].
 
 ; 终生 means "lifelong/one's whole life" - time noun modifying predicates directly
-终生_n_1 := n_-_tm_le &
+终生_n_1 := n_-_extent_le &
   [ STEM < "终生" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "终", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_终生_n_1_rel",
@@ -46831,7 +46831,7 @@
     TRAITS native_token_list ].
 
 ; "all night" - time adverb modifying predicate directly (彻夜难眠)
-彻夜_n_1 := n_-_tm_le &
+彻夜_n_1 := n_-_extent_le &
   [ STEM < "彻夜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "彻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_彻夜_n_1_rel",
@@ -47888,7 +47888,7 @@
     TRAITS native_token_list ].
 
 ; 短时间 "short time" - time noun, used with 在...内 to modify predicates
-短时间_n_1 := n_-_tm_le &
+短时间_n_1 := n_-_extent_le &
   [ STEM < "短时间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_短时间_n_1_rel",
@@ -52092,14 +52092,14 @@
 
 ;;; The straight double quote opens and closes quotations ("盐" for “盐”). REPP rewrites
 ;;; it to the full-width ＂. 2026-12-04.
-ldquot-marker-ascii := lparen &
+ldquot-marker-ascii := lquote &
   [ STEM < "＂" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "“",
     TRAITS native_token_list ].
 
-rdquot-marker-ascii := rparen &
+rdquot-marker-ascii := rquote &
   [ STEM < "＂" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
@@ -53041,6 +53041,14 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搬", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_搬到_v_2_rel" ],
     TRAITS native_token_list ].
+
+; 2026-12-07 "many times" as a frequency complement after the verb (他 被 刺 多次, 去 过 多次);
+; the adverb 多次_r_1 covers the position before the verb (多次 质疑).
+多次_n_1 := n_-_extent_le &
+  [ STEM < "多次" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多次_n_1_rel",
+    TRAITS native_token_list ].
 ;;; Words that had an entry, but not for the category or frame they are used in (2026-12-08).
 ;;; Each was found in a chunk of the 50-sentence subset that parsed only wrongly or not at all.
 ;;; 发酵, 演变, 合作 are verbs (争议 持续 发酵, 逐渐 演变, 共同 合作); they had adjective entries only.
@@ -53511,6 +53519,7 @@ s_更多_d := d_-_nocls_le &
 和_c_2 := conj_-_e_le &
   [ STEM < "和" >,
     CFORM "1v",
+    NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_和_coord_rel",
     TRAITS native_token_list ].
@@ -53542,6 +53551,40 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "揭幕战" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "揭", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_揭幕战_n_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: verse forms and periods in the fields of a poem's header (体裁 ： 五 言 绝句 。
+;; 年代 ： 盛唐 ，). The segmenter writes 五言 and 七言 as two tokens, so those two entries
+;; have two-token stems. 五言 "five characters to the line" is a noun that modifies the
+;; name of the form (五言 绝句, 五言 古诗). 盛唐 and 初唐 are periods, typed like 唐代.
+五言_n_1 := n_-_le &
+  [ STEM < "五", "言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "五", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_五言_n_1_rel" ],
+    TRAITS native_token_list ].
+
+七言_n_1 := n_-_le &
+  [ STEM < "七", "言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "七", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_七言_n_1_rel" ],
+    TRAITS native_token_list ].
+
+五言律诗_n_1 := n_-_le &
+  [ STEM < "五言律诗" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "五", LENGTH more-than-two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_五言律诗_n_1_rel" ],
+    TRAITS native_token_list ].
+
+盛唐_n_1 := n_-_tm_le &
+  [ STEM < "盛唐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "盛", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_盛唐_n_1_rel" ],
+    TRAITS native_token_list ].
+
+初唐_n_1 := n_-_tm_le &
+  [ STEM < "初唐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "初", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_初唐_n_1_rel" ],
     TRAITS native_token_list ].
 
 ;; 2026-12-08: 由 before a verb, for the source (由 馄饨 演变 而 来, 由 北京 出发) and for the one
@@ -53604,4 +53647,15 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "共" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "共", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_共_a_num_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: the ASCII comma between noun phrases (A , B 和 C), beside comma_c (between
+;; clauses) and like ，_c_2 for the full-width comma. Until now the only reading of such a
+;; list had the comma inside a compound noun ((n-prp-compound (comp-marker A ,) …)); that
+;; reading is gone since a compound takes no comma after its first member.
+comma_c_2 := conj_-_x_le &
+  [ STEM < "," >,
+    CFORM "1c",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ",", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_，_coord_rel",
     TRAITS native_token_list ].

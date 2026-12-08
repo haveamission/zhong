@@ -265,10 +265,13 @@ The problem with the sentence above is that there will be some (few) nouns that 
 However this would also block certain nonsensical senteces such as:
 <nex> 她 在 上边 上边 学习 汉语 。
 [FIXME] This is, in principle, not a bit problem, but not necessarily impossible (???)
+
+2026-12-07: the complement is [SORT thing-or-extent-s], common-s or extent-s: 一 个 星期 里,
+两 个 小时 里, 三 年 中. Unit nouns of time are extent-s now, not common nouns.
 """
   [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
-					       CONT.HOOK.INDEX.SORT common-s ] ] > ] ] ].
+					       CONT.HOOK.INDEX.SORT thing-or-extent-s ] ] > ] ] ].
 
 
 
@@ -804,8 +807,9 @@ These are verbs that can take degree specifiers (mental activities and states).
 <ex>他 很 喜欢 狗 。
 FIXME: Why isn't this inheriting from verb-lex instead of lex-item?
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD adv,
-                                             VAL.SPEC < [ LOCAL.CAT.HEAD verb ] > ] ] > ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG -,
+		       VAL.SPR < [ LOCAL.CAT [ HEAD adv,
+					       VAL.SPEC < [ LOCAL.CAT.HEAD verb ] > ] ] > ] ].
 
 verb-no-spr-item := lex-item &
 """
@@ -813,7 +817,8 @@ These are verbs that can't take degree specifiers (i.e., most of the verbs).
 <nex>他 很 买 狗 。
 FIXME: Why isn't this inheriting from verb-lex instead of lex-item?
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR <  > ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG -,
+		       VAL.SPR <  > ] ].
 
 aux-lex := verb-lex &
   [ SYNSEM.LOCAL.CAT.HEAD.AUX + ].
@@ -1338,6 +1343,7 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
                           RELS <!!> ],
                    CAT [ MC +,
+                         HEAD.SPR-OBLIG -,
                          VAL [  SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR <>, 
 							    COMPS <> ] ],
@@ -1360,6 +1366,7 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 ;; (把 门 关 上 ; 却 被 挡 了 回去 。). It is an ordinary subject and drops like any other.
 v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD.SPR-OBLIG -,
 			 VAL [ COMPS <[ LOCAL [ CAT [ HEAD noun,
 						      VAL [ SPR <>, 
 							    COMPS <>]]],
@@ -1409,6 +1416,7 @@ subject is ARG1 of 被's own relation and the event is its ARG2; v_bei_type_lex 
 because its subject is an argument of the lower verb.
 """
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD.SPR-OBLIG -,
 			 VAL [ COMPS < [ OPT +,
 					 LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR < >,
@@ -1866,6 +1874,18 @@ Strictly post-sentence interjections.
 ;; Conjunctions
 conj-lex :+
   [ SYNSEM.PUNCTUATED - ].
+
+;;; NO-CONJ-FRAG (2026-12-08): + on a coordinator that does not open a conjunct standing
+;;; alone (rules conj-np-frag and conj-s-frag: 以及 他 的 朋友 。, 以及 从 中国 筹集 资金 。).
+;;; Two kinds:
+;;; - a coordinator that also has an entry as a clause connective (而_c / 而_sc, 并_c, 而且_c,
+;;;   但是_c). At the start of a chunk such a word is the connective (而且 很 便宜 。 is
+;;;   frag-vmod-scop over 而且_sc). The coordinator entry joins predicates inside a clause
+;;;   (高 而 瘦, 讨论 并 通过); none of the four joins noun phrases.
+;;; - 和_c_2, which joins verbs that share an object.
+;;; The rules ask for na-or--, so the feature is left open on every other conjunction.
+basic-conj-lex :+
+  [ NO-CONJ-FRAG luk ].
 
 conj-x-lex := conj-lex &
   [ SYNSEM.LKEYS.KEYREL [ L-INDEX ref-ind,
@@ -3827,8 +3847,12 @@ vp-aux-ellipsis-lex-rule := aux-lex & constant-lex-rule & c-cont-1 &
 ;; punctuations don't have QUE. "?" will introduce ques directly, so question-phrase is not necessary
 ;; 2026-12-04: [PUNCTUATED na-or--] on COMPS removed. comp-marker-phrase states it for the
 ;; ordinary case; punct-after-paren-phrase needs the mark to follow a closing quote.
+;; 2026-12-08: [PAREN -] here (it was only on punctuation-end). The comma is typed
+;; `punctuation' directly and had PAREN open, so it passed for a closing quote in
+;; paren-after-punct: 他 喜欢 “ 西甲 ” ， had a reading with that rule.
 punctuation := nonque-item &
-  [ SYNSEM [ PUNCTUATED +,
+  [ SYNSEM [ PUNCTUATED other+,
+	     PAREN -,
 	     LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>,
 				 SPR <>,
@@ -3856,7 +3880,14 @@ To block this, we created this type where we require that ques-mark's complement
 				 NON-LOCAL.QUE 0-dlist ]> ].
 
 
-symbol := single-rel-lex-item & basic-icons-lex-item & nonque-item &
+;;; 2026-12-08: a colon is told apart from every other mark. A phrase that ends in a colon
+;;; is [PUNCTUATED colon+]; one that ends in any other mark is [PUNCTUATED noncolon+]. Both
+;;; are subtypes of +, so every rule that asks for [PUNCTUATED +] behaves as before. The
+;;; rules for a speaker label and a field label (小迪 ： …, 体裁 ： …, `zhong.tdl') ask for
+;;; colon+. `symbol' and `punctuation' say other+ and the brackets and quotes say bracket+
+;;; or quote+ (all noncolon+), so every mark that is not typed `colon-mark' is closed
+;;; against those rules.
+symbol-super := single-rel-lex-item & basic-icons-lex-item & nonque-item &
   [ SYNSEM [ LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>, 
 				 SPR <>,
@@ -3871,20 +3902,52 @@ symbol := single-rel-lex-item & basic-icons-lex-item & nonque-item &
 	     LKEYS.KEYREL symbol-relation & #rel & [ LBL #lbl,
 						     ARG1 #index ] ] ].
 	     
+symbol := symbol-super &
+  [ SYNSEM.PUNCTUATED other+ ].
+
+colon-mark := symbol-super &
+"""
+The colon. As a mark it behaves like the comma-or-colon marks (it follows what it marks).
+<ex>他 说 ： 好 。
+<ex>小迪 ： 我 喜欢 恐龙 。
+<ex>体裁 ： 绝句 。
+"""
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED colon+,
+	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].
+
+;;; comma-or-colon: the ASCII comma, the semicolon and the dash. The name is kept because
+;;; other systems refer to it; the colon itself is `colon-mark' since 2026-12-08.
 comma-or-colon := symbol  &
   [ SYNSEM [ PAREN -,
 	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].
   
-paren := symbol & 
+;;; 2026-12-08: brackets told apart from quotes, in PAREN (and so LPAREN) and in
+;;; PUNCTUATED: bracket+ on a bracket, quote+ on a quotation mark or title mark
+;;; (`zhong.tdl'). A bracketed noun phrase after a noun glosses it (bracket-appos); a quoted
+;;; one does not. lparen and rparen keep their names and are the brackets
+;;; ( ) （ ） 【 】 〔 〕 [ ] ｛ ｝ { }; lquote and rquote are “ ” ‘ ’ 「 」 『 』 ＂ 《 》 ＜ ＞.
+paren := symbol-super & 
   [ SYNSEM.PAREN + ].
 
-lparen := paren &
+lparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ POSTHEAD - ] ] ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
-rparen := paren &
+rparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ VAL.COMPS < [ PAREN na-or-- ] >,
 			   POSTHEAD + ] ] ] ].
+
+lparen := lparen-super & [ SYNSEM [ PAREN bracket+, PUNCTUATED bracket+ ] ].
+;;; A closing bracket closes a complete phrase: not a noun that still lacks its determiner
+;;; ([朋友 ）] before bare-np). The noun phrase is built first, then closed. This leaves
+;;; one bracketing for （ 朋友 ） and lets bare-np take a noun that ends in a gloss.
+rparen := rparen-super &
+  [ SYNSEM [ PAREN bracket+,
+	     PUNCTUATED bracket+,
+	     LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SPR nondet-spr ] > ] ].
+lquote := lparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
+rquote := rparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 bullet := symbol &
   [ SYNSEM [ L-PERIPH +,
 	     R-PERIPH +,

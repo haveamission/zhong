@@ -720,10 +720,14 @@ n_num_minute_le := minute-noun-lex & nonque-item
 <nex>他 07 分 来 了
 """.
 
-n_-_tm_le := time-noun-lex & nonque-item
+n_-_tm_le := time-noun-lex & nonque-item &
 """
 These are nouns that can be transformed into time-adverbs
 (using np-time-adp) and used to modify predicates. 
+
+2026-12-07: [SORT timepoint-s]. These nouns say when, not how long, so they are not
+duration or frequency complements after the verb (*我 去 了 昨天). Nouns that name an amount
+of time are n_-_extent_le; unit nouns counted with 个 are n_-_tm-unit_le.
 
 <ex> 她 星期天 喜欢 看 书 。
 (She likes to read on Sundays)
@@ -748,7 +752,35 @@ This noun type is also being blocked from spurious ambiguity through Noun-Noun
 compounds. It was argued (to be confirmed) that these nouns cannot participate 
 in certain N-N compounds, so it is actually a useful type. This is being done 
 directly on the compound rules.
-""".
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT timepoint-s ] ].
+
+n_-_extent_le := time-noun-lex & nonque-item &
+"""
+Nouns that name an amount of time or a number of times (一会儿, 半天, 片刻, 多年, 不久, 一下,
+多次). Before the verb they are time adverbials like other time nouns (他 一会儿 就 来);
+after the verb they are duration or frequency complements (他 等 了 一会儿, 他 被 刺 多次).
+Includes single tokens of numeral + unit (三年, 一天), which can also name a point.
+<ex>它们 飞 了 一会儿
+<ex>他 等 了 半天
+<ex>他 一会儿 就 来
+<nex>他 来 了 昨天
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT extent-s ] ].
+
+n_-_tm-unit_le := time-noun-lex & nonque-item &
+"""
+Unit nouns of time that are counted with 个 (小时, 月, 星期). They name an amount of time
+([SORT extent-s]) and do not stand bare: the specifier is obligatory, so the noun needs a
+determiner (这 个 月, 每 小时) or a numeral and classifier (两 个 小时, through bare-np-unit).
+<ex>他 等 了 两 个 小时
+<ex>他 这 个 月 没 来
+<nex>他 等 了 小时
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT - ] >,
+		   CONT.HOOK.INDEX.SORT extent-s ] ].
 
 
 
@@ -798,40 +830,66 @@ This includes a list of a few of the common surnames.
 c_-_le := classifier-lex & nonque-item &
 """
 The default classifiers. They may classify any noun, time nouns included (两 个 月), but a
-bare numeral or determiner plus one of these (这 些, 一 份, 两 个) is [SORT nontime-s] and
+bare numeral or determiner plus one of these (这 些, 一 份, 两 个) is [SORT plain-s] and
 cannot be pumped into a time adverbial by np-time-adp. Until 2026-12-04 nothing closed
 this, so every such phrase could be a time adverbial.
 Units of time are c_-_time-unit_le.
 <ex>他 两 个 月 没 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT plain-s ].
+
+c_-_measure_le := nontime-classifier-lex & nonque-item &
+"""
+Units of measure: length, weight, area, volume, temperature, age, money, multiples (米,
+厘米, 公斤, 斤, 亩, 升, 度, 岁, 元, 块, 美元, 倍). With a noun they measure it (三 公斤 苹果, 十 块
+钱); with a numeral and no noun they are an amount ([BARE-SORT measure-s]) that measures an
+adjective (三 米 高, 高 三 厘米).
+<ex>三 米 高
+<ex>他 比 我 高 三 厘米
+<ex>他 买 了 三 公斤 苹果
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT measure-s ].
 
 c_-_time-unit_le := classifier-lex & nonque-item &
 """
+Classifiers that are units of time (年, 月, 周, 小时, 秒). With a noun they classify it (三 年
+时间); bare after a numeral or determiner they are a time expression ([BARE-SORT time-s],
+until 2026-12-07 left open): a time adverbial (他 三 年 没 回家, 他 每 年 都 来), a duration
+after the verb (他 等 了 三 年), a date (3 月 5 号), not a measure amount (*他 三 年 as "he is
+three years").
 2026-12-07: the noun it classifies is not a numbered unit of a date ([TUNIT nondate-u]):
 三 年 时间 is three years of time, but 2025 年 9 月 is not 2025 years of September.
-
-Classifiers that are units of time (年, 月, 周, 小时, 秒). BARE-SORT is left open: with a noun
-they classify it (三 年 时间, 两 年 中文); bare after a numeral or determiner they can be a time
-adverbial (他 三 年 没 回家, 他 每 年 都 来).
 <ex>他 三 年 没 回家
 <ex>他 每 年 都 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD.TUNIT nondate-u ] > ].
+  [ SYNSEM.LOCAL.CAT.HEAD [ BARE-SORT time-s,
+			     MOD < [ LOCAL.CAT.HEAD.TUNIT nondate-u ] > ] ].
 
-tm_cl_le := time-classifier-lex & nonque-item
+c_-_verbal_le := classifier-lex & nonque-item &
+"""
+Verbal classifiers (动量词: 遍, 趟, 回, 下, 顿, 番). With a numeral and no noun they count
+occurrences of the event and are frequency complements (我 看 了 一 遍, 他 去 了 两 趟); with a
+noun they classify it like any classifier (一 趟 车, 一 顿 饭).
+<ex>我 看 了 一 遍
+<ex>他 吃 了 一 顿 饭
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT extent-s ].
+
+tm_cl_le := time-classifier-lex & nonque-item &
 """
 Currently used only for ambiguous cases, where a classifier can be both time words and normal classifiers (to reduce ambiguity)
 these classifiers are allowed to be pumped into a time adverbial.
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT time-s ].
 
-ntm_cl_le := nontime-classifier-lex & nonque-item
+ntm_cl_le := nontime-classifier-lex & nonque-item &
 """
 Currently used only for ambiguous cases, where a classifier can be both time words and normal classifiers (to reduce ambiguity). 
 these classifiers are prevented from 
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT plain-s ].
 
 ;============================================================================
 ; ADJECTIVAL TYPES
@@ -1810,7 +1868,8 @@ x_-_fqpart_le := frag-qpart-lex-item.
 ;
 adv_-_scop_q_le := scop-adv-lex & question-item.
 adv_-_scop-post_q_le := scop-adv-posthd-lex & question-item.
-n_-_tm_q_le := time-noun-lex & question-item.
+n_-_tm_q_le := time-noun-lex & question-item &
+  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
 
 ; a_-_pred_q_le := pred-adj-lex & question-item
 a_-_pred_q_le := pred-adj-nospr-lex & question-item

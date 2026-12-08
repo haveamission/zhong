@@ -141,9 +141,13 @@ lex-rule :+
 basic-unary-phrase :+
   [ STYLE #style,
     SYNSEM [ PAREN #paren,
+             LPAREN #lparen,
+             OPEN #open,
              PUNCTUATED #punc ],
     ARGS < [ STYLE #style,
 	     SYNSEM [ PAREN #paren,
+                      LPAREN #lparen,
+                      OPEN #open,
                       PUNCTUATED #punc ] ] > ].
 
 phrase :+ [ SYNSEM.ASPECT-MARKING - ].
@@ -162,6 +166,8 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
   [ PUNCTUATED luk,
     INTERJECTED luk,
     PAREN luk,
+    LPAREN luk,
+    OPEN luk,
     ASPECTED luk,
     ASPECT-MARKING luk,
     POSTCOMP luk,
@@ -198,7 +204,17 @@ headed-phrase :+ [ HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; Rules that did not copy PUNCTUATED and PAREN left them open, so a clause headed by
 ;;; such a word (笑了々, a reduplicated verb) passed for one that already ends in a quote.
 lex-rule :+ [ SYNSEM [ PUNCTUATED -,
-		       PAREN - ] ].
+		       PAREN -,
+		       LPAREN - ] ].
+
+;;; LPAREN (2026-12-08): the bracket or quotation mark at the left edge of a sign, as PAREN
+;;; is the one at its right edge. A word is its own left and right edge, so the two are
+;;; one value on every lexical item: - on an ordinary word, bracket+ or quote+ on a mark.
+;;; A binary phrase takes LPAREN from its first daughter, a unary phrase from its only
+;;; daughter. With the kind of mark at the right edge (PUNCTUATED bracket+) this picks out
+;;; a phrase enclosed in brackets, （ LaLiga ）, from one that only ends in a bracket.
+lex-item :+ [ SYNSEM [ PAREN #paren,
+		       LPAREN #paren ] ].
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
@@ -508,9 +524,64 @@ bridge_x_rel := predsort.
 ;;for nouns being used as PP modifying verbs
 place_p_rel := predsort.
 time_p_rel := predsort.
+extent_p_rel := predsort.
+be_v_id_rel := predsort.
 addressee_p_rel := predsort.
+;;; 2026-12-08: the speaker of a labelled line (小迪 ： 我 喜欢 恐龙 。) and the relation
+;;; between a field label and its value (体裁 ： 绝句), cf. the ERG's _colon_v_id_rel.
+speaker_p_rel := predsort.
+colon_id_rel := predsort.
+;;; a noun and the bracketed noun phrase that glosses it (西甲 （ LaLiga ）), cf. the ERG's appos_rel
+appos_rel := predsort.
+
+;;; kinds of [PUNCTUATED +]: the mark at the right edge. See `symbol' in zhong-lextypes.tdl.
+;;;   colon+                    a colon
+;;;   other+                    comma, full stop, question mark, semicolon, dash ...
+;;;   bracket+, quote+          a bracket; a quotation mark or title mark
+;;; nocolon: no mark at all, or a mark that is not a colon.
+;;; plain+: a colon or an other+ mark, i.e. not a bracket or quote.
+;;; bracket+ and quote+ are also the values of PAREN and LPAREN on the marks themselves.
+;;; unmarked-or-bracket: no mark, or a closing bracket. unmarked-or-paren: no mark, or a
+;;; closing bracket or quote.
+;;; paren+: a bracket or a quote. nonparen: no mark, or a mark that is neither.
+nocolon := luk.
+unmarked-or-paren := luk.
+unmarked-or-bracket := unmarked-or-paren.
+nonparen := luk.
+na-or-- :+ nocolon.
+na-or-- :+ unmarked-or-bracket.
+na-or-- :+ nonparen.
+plain+ := + & nonparen.
+colon+ := plain+.
+noncolon+ := + & nocolon.
+other+ := noncolon+ & plain+.
+paren+ := noncolon+ & unmarked-or-paren.
+bracket+ := paren+ & unmarked-or-bracket.
+quote+ := paren+.
+
+;;; A specifier list that does not ask for a determiner: empty (a noun phrase, a clause) or
+;;; asking for a degree word (a verb or adjective). A noun that still wants its determiner
+;;; (SPR < det >) is excluded. Used by the closing brackets, see `rparen'.
+nondet-spr := list.
+nondet-spr-null := nondet-spr & onull.
+nondet-spr-cons := nondet-spr & cons &
+  [ FIRST.LOCAL.CAT.HEAD +nvjrpcmo ].
+;;; so that a list checked here can still be checked as an olist later (subj-head)
+nondet-spr-ocons := nondet-spr-cons & ocons.
 
 fragment_head := head.
+;;; 2026-12-08: a fragment built from one phrase (simple) and a line that opens with a
+;;; label and a colon (labelled). Both are utterances and satisfy the fragment roots. A
+;;; speaker label takes a simple fragment, never a labelled one.
+unlabelled_fragment_head := fragment_head.
+simple_fragment_head := unlabelled_fragment_head.
+labelled_fragment_head := fragment_head.
+;;; a noun phrase standing alone (frg-np) and an adverbial standing alone (frag-vmod-*)
+np_fragment_head := simple_fragment_head.
+mod_fragment_head := simple_fragment_head.
+;;; a chunk that opens with a connective and is not a clause (以及 他 的 朋友, 但 第 二 天 ，).
+;;; It takes a speaker label like any other fragment.
+connective_fragment_head := unlabelled_fragment_head.
 
 ;;; (DPF and FCB 2009-02) Allow saturated valences to include zero pronouns
 ;;; maybe SPR is also olist?
@@ -554,6 +625,17 @@ head :+
    MODIFIABLE bool,
    LOC luk,
    MEASURE luk ].
+
+;;; 2026-12-08: SPR-OBLIG closed. It is + on the one verb type with an obligatory degree
+;;; word (v_np-spr-oblig_le, 很 有 力量) and was open everywhere else, so every clause met
+;;; both `root' (na-or--) and `root-sprobl' (+). Harmless at the root, but a rule that
+;;; repeats the two conditions (speaker-s, speaker-s-spr) built every clause twice.
+;;; Every head that is not a verb is - here; the verb types say - in zhong-lextypes.tdl
+;;; (verb-spr-item, verb-no-spr-item).
++njrpcdmo :+ [ SPR-OBLIG - ].
+;;; The mother of a verb-phrase coordination has a head of its own (not a daughter's): - too.
+;;; Clause coordination says the same in s-coord-phrase.
+vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 
 
 lex-item :+ 
@@ -1037,13 +1119,24 @@ unary-phrase :+
 				      HEARER-KEY #hkey ] ] > ]. 
 
 
+;;; OPEN (2026-12-08): + on a phrase opened by a quote or bracket that is not closed in it
+;;; (punct-comp-open, “ 我 来 了 ，), and on every phrase that has such a phrase at its right
+;;; edge (the mother takes OPEN from its second daughter). The first daughter of a binary
+;;; phrase is never [OPEN +]: what an unclosed quote opens runs to the end, and nothing
+;;; attaches after it, neither a word nor a mark nor a particle. OPEN is left open on every
+;;; other sign; the only requirement anywhere is na-or--, which an open value meets.
 basic-binary-phrase :+
   [ SYNSEM [ PUNCTUATED #punc,
+             LPAREN #lparen,
+             OPEN #open,
              NON-LOCAL.QUE [ LIST #first,
 			   LAST #last ] ],
-    ARGS < sign & [ SYNSEM.NON-LOCAL.QUE [ LIST #first,
-				           LAST #middle ] ],
+    ARGS < sign & [ SYNSEM [ LPAREN #lparen,
+			     OPEN na-or--,
+			     NON-LOCAL.QUE [ LIST #first,
+					     LAST #middle ] ] ],
 	   sign & [ SYNSEM [ PUNCTUATED #punc,
+			     OPEN #open,
                              NON-LOCAL.QUE [ LIST #middle,
 				             LAST #last ] ] ] > ].
 
@@ -1146,7 +1239,8 @@ This restriction was removed for the time being.
 				  POSTHEAD + ],
                       SPART #spart,
 		      NON-LOCAL.SLASH 0-1-dlist ],
-    NON-HEAD-DTR.SYNSEM  [ R-PERIPH na-or--,
+    NON-HEAD-DTR.SYNSEM  [ PUNCTUATED nocolon,
+			   R-PERIPH na-or--,
 			   INTERJECTED na-or--,
 			   LOCAL [ CAT [ MC +,
                                          HEAD +nvjp,
@@ -1198,7 +1292,7 @@ s-coord-phrase := event-coord-phrase &
 ;;ZZF 2016-11-29 included adj and removed "RCOORD-DTR.SYNSEM.LOCAL.CAT.MC #mc", as right item usually has a conj leading the construction, which is MC -. And ROOT requires MC +.
 """
   [ SYNSEM.LOCAL.CAT [ MC #mc,
-                       HEAD verb,
+                       HEAD verb & [ SPR-OBLIG - ],
                        VAL.SUBJ < > ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
                                   MC #mc ],
@@ -1954,6 +2048,11 @@ basic-bare-np-phrase := head-only &
 FIXME LMC&FCB tried to made MC - to stop punctuation-end to join; but it is somehow breaking adjectives to pick up normal nouns... 
 
 Needs to pass some important features, for example, NONSUBJ (whether something was marked as impossible to become a subject) 
+
+2026-12-08: the daughter is [PUNCTUATED unmarked-or-bracket] (was na-or--). A noun with a
+bracketed gloss (协会 （ ISNA ）, bracket-appos) ends in a closing bracket and still has to
+become a noun phrase. A closing bracket of its own never attaches to a noun that lacks its
+determiner (`rparen'), so a noun that ends in a bracket here always ends in a gloss.
 """
   [ SYNSEM.LOCAL.CAT [ NONSUBJ #nonsubj,
 		       TLAST #tlast,
@@ -1962,12 +2061,11 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
-    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+    HEAD-DTR.SYNSEM [ PUNCTUATED unmarked-or-bracket,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
 				    TLAST #tlast,
 				    TNOTBEFORE #tnb,
-				    VAL [ SPR < [ LOCAL.CAT.HEAD det,
-						  OPT + ] >,
+				    VAL [ SPR < [ LOCAL.CAT.HEAD det ] >,
 					  SUBJ < >,
 					  COMPS olist ] ],
                               CONT.HOOK [ INDEX #index,
@@ -1983,7 +2081,7 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
              HOOK [ INDEX #index,
                     LTOP #ltop ] ] ].
 
-bare-np-phrase := basic-bare-np-phrase & c-cont-1 &
+bare-np-type := basic-bare-np-phrase & c-cont-1 &
 """
 This rule transforms a common noun without a determiner to be NP.
 This results on a NP marked as [BARE +].
@@ -2017,6 +2115,28 @@ Added [INTERJECTED #interjected] to copying. This helps block modification (with
                       NON-LOCAL.QUE #que ],
     C-CONT [ RELS <! [ PRED exist_q_rel ] !>,
              HCONS <! qeq !> ] ].
+
+;;; 2026-12-07: the [OPT +] on the head's specifier was in basic-bare-np-phrase; it is now
+;;; on the two rules that had it, so that bare-np-unit can take a noun whose specifier is
+;;; obligatory.
+bare-np-phrase := bare-np-type &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ].
+
+bare-np-unit-phrase := bare-np-type &
+"""
+A counted unit noun of time as a noun phrase: 两 个 小时, 三 个 月, 几 个 星期. These nouns
+(n_-_tm-unit_le) have an obligatory specifier, so bare-np does not take the bare noun
+(*他 等 了 小时); this rule takes the noun once a numeral and classifier have modified it
+([LIGHT -, MODIFIED lmod]: a modified phrase, not the word and not a compound).
+<ex>他 等 了 两 个 小时
+<ex>三 个 月 很 长
+<nex>他 等 了 小时
+"""
+  [ HEAD-DTR.SYNSEM [ LIGHT -,
+		      MODIFIED lmod,
+		      LOCAL [ CAT [ HEAD.EMPTY -,
+				    VAL.SPR < [ OPT - ] > ],
+			      CONT.HOOK.INDEX.SORT extent-s ] ] ].
 
 
 ;; CL-phrase => nominal phrase
@@ -2206,6 +2326,7 @@ The classifier's SPR is unsatisfied (still has one element).
 		  INDEX #index ] ].
 
 generic-np-phrase := basic-bare-np-phrase &
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ] &
   [ SYNSEM [ LOCAL.CAT [ HEAD noun & [ GENERIC + ],
 			 NONCOMP + ],
 	     NON-LOCAL.SLASH 0-dlist ],
@@ -2322,6 +2443,11 @@ basic-n-n-compound-phrase := head-final &
 <ex> 中国 学生 们 来 了 。
 The goal being (中国 (学生 们)) 来 了 。
 
+2026-12-08: the first member is [PUNCTUATED unmarked-or-paren]: it ends in no mark, or in
+a closing bracket or quote (辉瑞 （ Pfizer ） 疫苗, “ 毒丸 ” 计划). A comma, colon, dash or full
+stop does not stand inside a compound: 体裁 ： 绝句, A , B 和 C and 日子 — 圣诞节 all had a
+compound reading with the mark after the first member.
+
 2026-12-07: neither member is [INTERJECTED +]. An interjection attaches to a whole utterance,
 a clause or a noun phrase standing alone (外婆 ， 您好). With the interjection homographs of
 是, 对 and 不 it also attached to a bare noun inside a clause, and the result went on into a
@@ -2344,6 +2470,7 @@ My result is light -
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
 					VAL.COMPS < >,
 					POSTHEAD - ] ] ],
@@ -2365,6 +2492,74 @@ pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
                                            ARG1 #hind, 
 				           ARG2 #nhind ] !>,
              HCONS <! !> ] ].
+
+;;; 2026-12-08: a noun and a bracketed noun phrase that glosses it: another name, an
+;;; abbreviation, the name in another script.
+;;;   西甲 （ LaLiga ）   世界 卫生 组织 （ WHO ）   总统 乔·拜登 （ Joe Biden ）
+;;; Analysis after the ERG's appositions (hdn-np_app-*_c: head-initial, the first nominal is
+;;; the head, appos_rel(head, appositive)).
+;;; The gloss attaches to the noun itself (the head daughter is a word), before the noun
+;;; enters a compound or takes a specifier. A compound has the index of its last noun, so
+;;; 世界 卫生 [组织 （ WHO ）] says the same as a gloss on the whole compound would, and
+;;; there is one bracketing instead of one per level.
+;;; The second daughter is enclosed in brackets: an opening bracket at its left edge
+;;; (LPAREN) and a closing bracket at its right edge (PUNCTUATED). The mother is the noun
+;;; again; its left edge is the noun's, so it is not itself a gloss for a noun before it.
+basic-bracket-appos-phrase := head-initial & c-cont-1 &
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     INTERJECTED #interj ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ INTERJECTED #interj & na-or--,
+			LOCAL [ COORD -,
+				CAT #cat & [ HEAD noun & [ EMPTY - ],
+					     VAL.COMPS < > ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
+			  PUNCTUATED bracket+,
+			  PAREN #paren & +,
+			  BOUND -,
+			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+bracket-appos-phrase := basic-bracket-appos-phrase &
+"""
+The glossed noun is a word.
+<ex>西甲 （ LaLiga ） 很 好 。
+<ex>他 喜欢 西甲 （ LaLiga ） 。
+<nex>西甲 “ LaLiga ” 很 好 。
+"""
+  [ SYNSEM.LIGHT +,
+    HEAD-DTR.SYNSEM [ LIGHT +,
+		      BARE na-or--,
+		      PUNCTUATED na-or-- ] ].
+
+bracket-appos-quoted-phrase := basic-bracket-appos-phrase &
+"""
+The glossed name stands in quotes or title marks: the gloss follows the closing mark, so
+it attaches to the quoted phrase as a whole.
+<ex>“ 世界 新闻 摄影奖 ” （ World Press Photo of the Year ） 很 好 。
+<ex>《 海王 》 （ Aquaman ） 很 好 。
+<nex>“ 好 ” （ 张三 ）   (not a noun in the quotes)
+"""
+  [ HEAD-DTR.SYNSEM [ LPAREN quote+,
+		      PUNCTUATED quote+ ] ].
 
 ;; ZZF 2016-9-23: for pronoun+noun.
 pronoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
@@ -3255,6 +3450,298 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
     C-CONT.RELS <! [ PRED time_p_rel ] !> ].
 
 
+;;; Duration and frequency complements (时量补语, 动量补语), 2026-12-07.
+;;; An extent expression after the verb says how long the event lasted or how many times
+;;; it happened: 他 等 了 两 个 小时, 我 去 过 三 次, 我 看 了 一 遍, 它们 飞 了 一会儿.
+;;; It is a dependent of the verb, not its object: the verb keeps its valence, and the
+;;; extent's index is the ARG2 of extent_p_rel, whose ARG1 is the verb's event.
+;;; With an object there are three orders (Li & Thompson 1981 on quantity adverbial
+;;; phrases; Huang, Li & Li 2009 on duration and frequency phrases; both recalled):
+;;;   V Obj Ext   我 去 过 北京 三 次, 他 等 了 我 两 个 小时      (vp-extent)
+;;;   V Ext Obj   我 学 了 两 年 中文, 我 去 过 三 次 北京          (v-extent, then head-comp)
+;;;   V Obj V Ext 他 看 书 看 了 三 个 小时                       (verb copying)
+;;; The extent is a noun phrase of [SORT extent-s]; a time point is not one (*我 去 了 昨天).
+;;; The two rules take the noun phrase itself as daughter, so no unary edge is built for
+;;; every extent expression in a sentence.
+
+basic-head-extent-phrase := head-initial & head-nexus-phrase & phrasal &
+"""
+A predicate followed by a noun phrase that measures it. The head must be unmodified, so
+the measure attaches before any adverb and only one attaches. The measure is an ordinary
+noun phrase ([KEY norm_rel]: not the noun half of a separable verb).
+"""
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH #slash,
+	     INTERJECTED #interj,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ VAL #val & [ SUBJ < [ ] > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH #slash,
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      PUNCTUATED na-or--,
+		      R-PERIPH na-or--,
+		      BOUND na-or--,
+		      POSTCOMP na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD noun & [ KEYS.KEY norm_rel ],
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nind ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! arg12-ev-relation &
+		   [ PRED extent_p_rel,
+		     LBL #ltop,
+		     ARG1 #event,
+		     ARG2 #nind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+head-extent-phrase := basic-head-extent-phrase &
+"""
+Supertype of the two rules for duration and frequency. The head is a main verb, not an
+auxiliary and not the copula (*是 三 次); the extent is [SORT extent-s].
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD verb & [ AUX -,
+					    COP - ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT extent-s ].
+
+;;; The extent after the predicate and its object, or between them.
+vp-extent-type := head-extent-phrase &
+  [ SYNSEM.MODIFIED rmod,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+;;; Between verb and object: the mother still wants the object and only head-comp gives it
+;;; one (canonical-synsem: not dropped by opt-comp, not extracted; for those the extent
+;;; attaches after opt-comp or extracted-comp, through vp-extent). [MODIFIED lmod-nonaspect]
+;;; is the value head-comp accepts.
+v-extent-type := head-extent-phrase &
+  [ SYNSEM.MODIFIED lmod-nonaspect,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < canonical-synsem & [ LOCAL.CAT.HEAD noun ] > ].
+
+vp-extent-phrase := vp-extent-type
+"""
+<ex>他 等 了 两 个 小时
+<ex>我 去 过 三 次
+<ex>我 去 过 北京 三 次
+<ex>他 等 了 我 一会儿
+<ex>他 被 刺 了 三 次
+<nex>我 去 了 昨天
+<nex>他 等 了 两 本
+<nex>他 等 了 小时
+""".
+
+v-extent-phrase := v-extent-type
+"""
+<ex>我 学 了 两 年 中文
+<ex>我 去 过 三 次 北京
+<ex>我 每 天 看 两 个 小时 书
+<nex>我 学 了 昨天 中文
+""".
+
+;;; Measure phrases with adjectives (2026-12-07).
+;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
+;;; 厘米, 他 比 我 大 三 岁, 这 件 贵 十 块. Before a dimension adjective it is the amount
+;;; itself: 三 米 高, 5 英尺 长 的 眼镜蛇, 两 公斤 重. (Li & Thompson 1981 on comparison; Lü
+;;; Shuxiang 八百词 under 高, 长; both recalled.)
+;;; The measure is the numeral + unit phrase itself (a classifier phrase with its numeral,
+;;; [BARE-SORT measure-s]), not a noun phrase: a 的-nominal or a bare determiner is not a
+;;; measure, and their sort does not say so. The rule supplies what 0-nom-cls and bare-np
+;;; would (generic_n_rel and its quantifier) and extent_p_rel, whose ARG1 is the
+;;; adjective's state and ARG2 the amount.
+;;; The adjective is the bare word (*三 米 很 高 with 三 米 as its measure; not a compound).
+
+measure-adj-phrase := head-nexus-phrase & phrasal & binary-headed-phrase &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH #slash,
+	     INTERJECTED #interj,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM lex-synsem &
+		    [ LOCAL [ CAT [ HEAD adj,
+				    VAL #val & [ SUBJ < [ ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH #slash,
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL.CAT [ HEAD classifier &
+					   [ BARE-SORT measure-s,
+					     MOD < [ LOCAL.CONT.HOOK [ LTOP #nltop,
+								       INDEX #nind ] ] > ],
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! arg12-ev-relation &
+		   [ PRED extent_p_rel,
+		     LBL #ltop,
+		     ARG1 #event,
+		     ARG2 #nind ],
+		   noun-relation &
+		   [ PRED generic_n_rel,
+		     LBL #nltop,
+		     ARG0 #nind ],
+		   quant-relation &
+		   [ PRED exist_q_rel,
+		     ARG0 #nind,
+		     RSTR #harg ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #nltop ] !>,
+	     ICONS <! !> ] ].
+
+ap-extent-phrase := measure-adj-phrase & head-initial &
+"""
+The measure after the adjective: the amount of difference.
+<ex>他 比 我 高 三 厘米
+<ex>他 比 我 大 三 岁
+<ex>这 件 贵 十 块
+<nex>他 高 三 本
+<nex>他 高 红 的
+"""
+  [ SYNSEM.MODIFIED rmod,
+    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+		      R-PERIPH na-or-- ] ].
+
+measure-ap-phrase := measure-adj-phrase & head-final &
+"""
+The measure before the adjective.
+<ex>三 米 高
+<ex>这 张 桌子 三 米 长
+<ex>5 英尺 长 的 眼镜蛇
+<nex>三 本 高 (with 三 本 as a measure)
+"""
+  [ SYNSEM.MODIFIED lmod-nonaspect,
+    NON-HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
+
+;;; Nominal predicates without a copula (名词谓语句), 2026-12-07.
+;;; Mandarin lets a nominal be the predicate with no 是 only for a few kinds of content
+;;; (Chao 1968; Zhu Dexi 1982; Li & Thompson 1981; all recalled): the date, day or clock
+;;; time (今天 星期三, 现在 三 点), and an amount that describes the subject: age, price,
+;;; height, weight (娜娜 5 岁, 这 件 十 块, 他 一百 公斤). Native place (他 北京 人) and
+;;; attribute phrases (她 大 眼睛) also belong here and are not built yet.
+;;; The clause is affirmative and has no aspect: negation needs 是 (*今天 不 星期三), so the
+;;; predicate is [LZG no-lzg-asp], which 不, 没 and the aspect particles do not accept.
+;;; Adverbs and sentence-final 了 are fine (他 已经 三十 岁 了, 今天 才 星期二). The subject is
+;;; not dropped ([OPT -]): 三十 岁 alone is a noun phrase fragment, not a clause.
+;;; The rules are unary: the nominal becomes a predicate that wants a subject, with
+;;; be_v_id_rel (ARG1 the subject, ARG2 the nominal), the relation a copula would give.
+;;; The predicate is [HEAD adj]: a stative predicate that is not a verb, so it is not the
+;;; complement of an auxiliary and not a conjunct of verb phrases. Its subject is realized
+;;; in place (canonical-synsem): 三十 岁 的 人 is the amount with 的, not a relative clause
+;;; built on this predicate, and the predicate is not the second part of a compound.
+
+nominal-pred-phrase := unary-phrase &
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ LZG no-lzg-asp,
+					MOD < > ],
+			   VAL [ SUBJ < canonical-synsem &
+					[ LOCAL [ CAT [ HEAD noun,
+							VAL [ SPR < >,
+							      COMPS < > ] ],
+						  CONT.HOOK.INDEX #sind ],
+					  OPT - ] >,
+				 COMPS < >,
+				 SPR < >,
+				 SPEC < > ] ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !> ],
+	     MODIFIED notmod,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LIGHT - ],
+    ARGS < [ SYNSEM [ INTERJECTED na-or--,
+		      PUNCTUATED na-or--,
+		      BOUND na-or--,
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #event,
+		    XARG #sind ],
+	     RELS.LIST.FIRST arg12-ev-relation &
+			     [ PRED be_v_id_rel,
+			       LBL #ltop,
+			       ARG0 #event,
+			       ARG1 #sind ],
+	     ICONS <! !> ] ].
+
+time-pred-phrase := nominal-pred-phrase &
+"""
+A date, day or clock time as predicate. The subject is a time noun (今天, 现在, 明天), not
+a bare numeral + unit: in 2025 年 9 月 21 日 no part is the predicate of another.
+<ex>今天 星期三
+<ex>现在 三 点
+<ex>明天 中秋节
+<nex>今天 不 星期三
+<nex>他 星期三
+<nex>今天 书
+"""
+  [ SYNSEM [ LOCAL.CAT.VAL.SUBJ < [ LOCAL [ CAT.HEAD.EMPTY -,
+						     CONT.HOOK.INDEX.SORT timepoint-s ] ] > ],
+    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD noun,
+				  VAL [ SPR < >,
+					COMPS < > ] ],
+			    CONT.HOOK.INDEX #nind & [ SORT timepoint-s ] ] ] >,
+    C-CONT [ RELS <! [ ARG2 #nind ] !>,
+	     HCONS <! !> ] ].
+
+measure-pred-phrase := nominal-pred-phrase &
+"""
+An amount as predicate: age, price, height, weight. The daughter is the numeral + unit
+phrase itself, as in measure-ap.
+<ex>娜娜 今年 5 岁
+<ex>这 件 十 块
+<ex>他 一百 公斤
+<nex>他 不 5 岁
+<nex>他 三 本
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CAT [ HEAD classifier &
+				     [ BARE-SORT measure-s,
+				       MOD < [ LOCAL.CONT.HOOK [ LTOP #nltop,
+								 INDEX #nind ] ] > ],
+				VAL [ SPR < >,
+				      COMPS < > ] ] ] >,
+    C-CONT [ RELS <! [ ARG2 #nind ],
+		   noun-relation &
+		   [ PRED generic_n_rel,
+		     LBL #nltop,
+		     ARG0 #nind ],
+		   quant-relation &
+		   [ PRED exist_q_rel,
+		     ARG0 #nind,
+		     RSTR #harg ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #nltop ] !> ] ].
+
+
 
 
 
@@ -3319,8 +3806,33 @@ non-coord-ref-ind := non-coord-index & ref-ind.
 time-s := semsort.
 nontime-s := semsort.
 
+;;; 2026-12-07: two kinds of time expression.
+;;; timepoint-s: a point or named stretch on the time line (昨天, 星期三, 现在, 唐朝). It says
+;;; when. extent-s: an amount of time or a number of occurrences (三 年, 两 个 小时, 一会儿,
+;;; 三 次, 一 遍). It says how long or how often. Both stand before the verb as time
+;;; adverbials (np-time-adp takes time-s: 他 昨天 来 了, 他 三 年 没 回家, 他 三 次 去 北京).
+;;; Only an extent stands after the verb as a duration or frequency complement (他 等 了
+;;; 两 个 小时, 我 去 过 三 次, *我 去 了 昨天): the head-extent rules take extent-s.
+;;; An expression that can be either (2019 年 / 三 年, 三 月) is left as time-s.
+;;; Unit nouns counted with 个 (小时, 星期, 月) are extent-s too; they never stand bare
+;;; (see n_-_tm-unit_le and bare-np-unit).
+timepoint-s := time-s.
+;;; thing-or-extent-s: what a locative noun with an obligatory complement takes (里, 中, 上):
+;;; a common noun (房间 里) or an amount of time (一 个 星期 里, 三 年 中), not a pronoun, a
+;;; name or a time point.
+thing-or-extent-s := semsort.
+extent-s := time-s & thing-or-extent-s.
 
-common-s := nontime-s
+;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
+;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
+;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
+;;; plain-s: the other classifiers (三 本, 两 个): a thing.
+;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
+measure-s := nontime-s.
+plain-s := nontime-s.
+
+
+common-s := nontime-s & thing-or-extent-s
 """
 All common nouns should be nontime-s.
 """.
@@ -3407,10 +3919,17 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
 2026-12-04: split from basic-comp-marker-phrase. This type says nothing about L-PERIPH and
 R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase uses this
 type directly, so that a closing quote resets the periphery of a quoted sentence.
+
+2026-12-08: PUNCTUATED is no longer shared between the mother and the marker here. Every
+binary phrase takes PUNCTUATED from its second daughter (basic-binary-phrase). When the
+marker comes last that is the marker, as before. When it comes first (an opening quote or
+bracket) the mother has the mark at the right edge of what the marker opens: “ 好 。 ends
+in a full stop, （ LaLiga ） in a bracket. Both sharings together made the opening mark
+and the closing mark carry one value, which fails once the value says which mark it is.
+The rule instances marker-comp and punct-comp (rules.tdl) say what they need of the head.
 """
   [ STYLE #style,
-    SYNSEM phr-synsem & [ PUNCTUATED #punctuated,
-			  PAREN #paren,
+    SYNSEM phr-synsem & [ PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
 			  LOCAL.CAT [ VAL [ SUBJ #subj,
@@ -3427,8 +3946,7 @@ type directly, so that a closing quote resets the periphery of a quoted sentence
 						    SPEC #spec ],
 					      POSTHEAD #ph ] ] ],
     NON-HEAD-DTR [ STYLE #style,
-		   SYNSEM [ PUNCTUATED #punctuated,
-			    PAREN #paren,
+		   SYNSEM [ PAREN #paren,
 			    SPART #spart,
 			    LOCAL.CAT [ HEAD marker-or-punct,
                                         MC #mc,
@@ -3546,11 +4064,16 @@ np-voc-adp-phrase := np-adp-phrase &
 """
 push vocative noun to be prepositional phrase representing discoursal addressee
 <ex> 张三 ， 你 来 了 。
+
+2026-12-08: [PUNCTUATED plain+] on the daughter (was +). The mark after a vocative is a
+comma, a colon or an exclamation mark. A closing bracket or quote also makes a phrase
+[PUNCTUATED +], so 西甲 （ LaLiga ） 很 好 had the bracketed name as a vocative.
+<nex>西甲 （ 张三 ） 很 好 。  (as a vocative)
 """
   [ SYNSEM [ L-PERIPH +,
              R-PERIPH -,
              LOCAL.CAT.HEAD.PFORM voc ],
-    ARGS < [ SYNSEM [ PUNCTUATED +,
+    ARGS < [ SYNSEM [ PUNCTUATED plain+,
                       LOCAL [ COORD -,
                               CONT.HOOK.INDEX.PNG.ANIMACY human ] ] ] >,
     C-CONT.RELS <! [ PRED addressee_p_rel ] !> ].
@@ -3675,7 +4198,7 @@ bridge-unary-phrase := basic-unary-phrase &
 ;;;
 super-frag-rule := c-cont-1 &
   [ INFLECTED infl-satisfied,
-    SYNSEM [ LOCAL [ CAT [ HEAD fragment_head &
+    SYNSEM [ LOCAL [ CAT [ HEAD simple_fragment_head &
 				[ MOD < > ],
                            VAL super-saturated ] ],
 	     NON-LOCAL [REL <! !>,
@@ -3704,6 +4227,8 @@ unary-frag-rule := basic-frag-rule & unary-phrase &
 
 frag-np-rule := unary-frag-rule &
 """
+2026-12-08: the mother is HEAD np_fragment_head.
+
 We are requiring that NP frags not be bound. 
 The prevents things like the complements of separable verbs to go through this rule.
 
@@ -3713,7 +4238,8 @@ EMPTY + technically means I'm the output of a pumping rule (related to putting a
 Leaving [EMPTY -] actually prevents quite common sentences like '这 本 呢 ？' etc. 
 LMC: I have removed it and will check how bad the ambiguity gets. [FIXME] most Cls should be marked as nontime.
 """
- [ ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD  noun & 
+ [ SYNSEM.LOCAL.CAT.HEAD np_fragment_head,
+   ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD  noun & 
 					 [ ; EMPTY -,                ;TESTING
 ; 					 [ EMPTY bool,
 					   GENERIC - ],
@@ -3727,8 +4253,15 @@ LMC: I have removed it and will check how bad the ambiguity gets. [FIXME] most C
 frag-vmod-rule := unary-frag-rule &
 """
 Fragment stand alone intersective adverb or pp
+2026-12-08: the mother is HEAD mod_fragment_head.
+2026-12-08: not a vocative ([R-PERIPH na-or-+]; np-voc-adp is R-PERIPH -). A name and a
+comma standing alone (妈妈 ，) is a noun phrase fragment (frg-np). As an adverbial fragment
+it was a second reading of every such chunk, and after 但 or 而 any noun phrase with a
+comma passed for the adverbial that opens the clause (subconj-mod-frag).
 """
- [  ARGS < [ SYNSEM.LOCAL.CAT [ HEAD +rp &
+ [  SYNSEM.LOCAL.CAT.HEAD mod_fragment_head,
+    ARGS < [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL.CAT [ HEAD +rp &
 				     [ MOD < [ ] > ],
 				VAL saturated ] ] > ].
 
@@ -3745,3 +4278,221 @@ frag-vmod-int-rule := frag-vmod-rule &
     SYNSEM.LOCAL.CONT.HOOK [ LTOP #klbl,
 		       INDEX #arg ],
     C-CONT.HCONS <!  !> ].
+
+;;;
+;;; Lines that open with a label and a colon (2026-12-08)
+;;;
+;;; The colon is a pause mark on the label (comp-marker), as the comma is on a vocative.
+;;; The rules below give the labelled line its meaning. Two kinds:
+;;;   speaker label   小迪 ： 我 喜欢 恐龙 。    the line of a script or dialogue
+;;;   field label     体裁 ： 五言 绝句 。       a term and what explains or fills it
+;;; (GB/T 15834 on the colon: after a term that needs explaining. The ERG treats
+;;; |Owners: Abrams and Browne| as an identity predication, _colon_v_id_rel.)
+;;; The result is an utterance of its own kind (labelled_fragment_head): it takes no
+;;; further mark, is no complement of 说, and takes no second label.
+
+labelled-line-phrase := binary-phrase & c-cont-1 &
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD labelled_fragment_head & [ MOD < > ],
+			   VAL super-saturated ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < [ SYNSEM [ PUNCTUATED colon+,
+		      PAREN -,
+		      BOUND -,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD noun & [ GENERIC - ],
+				    VAL [ SPR < >,
+					  COMPS < > ] ],
+			      CONT.HOOK.INDEX ref-ind ],
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ],
+	   [ SYNSEM [ PAREN #paren,
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ] >,
+    C-CONT [ RELS <! arg12-ev-relation !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+speaker-label-phrase := labelled-line-phrase &
+"""
+A speaker label before an utterance. The utterance keeps its own meaning and sentence
+force; the label adds who says it, as np-voc-adp adds who is addressed.
+<ex>小迪 ： 我 喜欢 恐龙 。
+<ex>娜娜 ： 哇 ！
+<nex>小迪 ， 我 喜欢 恐龙 。   (a vocative, not a speaker)
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX #speaker & [ PNG.ANIMACY human ] ],
+	   [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+				      INDEX #index ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! [ PRED speaker_p_rel,
+		       LBL #ltop,
+		       ARG1 #index,
+		       ARG2 #speaker ] !> ] ].
+
+;;; The utterance is whatever can stand alone: the three subtypes repeat the conditions
+;;; of the roots `root', `root-sprobl' and `frag' (roots.tdl).
+speaker-label-s-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite,
+						 SPR-OBLIG na-or-- ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					COMPS < > ] ] ] ] > ].
+
+speaker-label-s-spr-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite,
+						 SPR-OBLIG + ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					SPR < >,
+					COMPS < > ] ] ] ] > ].
+
+speaker-label-frag-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL.CAT [ HEAD unlabelled_fragment_head,
+				VAL [ SUBJ < >,
+				      SPR < >,
+				      COMPS < > ] ] ] > ].
+
+;;;
+;;; A chunk that opens with a connective and is not a clause (2026-12-08)
+;;;
+;;; The sentence splitter cuts at the comma, so the last conjunct of a list and the
+;;; adverbial that opens a 但 clause stand alone:
+;;;   …… ， 以及 多 名 高级 核科学家 。         conjunction + noun phrase
+;;;   但 第 二 天 ， ……                        connective + adverbial
+;;; The ERG has the first as a fragment rule of its own (np_cnj-frg_c, |And the cat.|;
+;;; looked up in constructions.tdl and syntax.tdl): the conjunction keeps its relation, and
+;;; the conjunct that is not there stays unbound. Both rules here do the same. The result is
+;;; a fragment of its own kind (connective_fragment_head): root only, or under a speaker
+;;; label.
+
+connective-fragment-phrase := binary-phrase &
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD connective_fragment_head & [ MOD < > ],
+			   VAL super-saturated ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < word-or-lexrule &
+	   [ SYNSEM lex-synsem & [ PUNCTUATED -,
+				   NON-LOCAL [ REL <! !>,
+					       QUE <! !>,
+					       SLASH <! !> ] ] ],
+	   [ SYNSEM [ PAREN #paren,
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ] >,
+    C-CONT [ HCONS <! !>,
+	     ICONS <! !> ] ].
+
+conj-np-fragment-phrase := connective-fragment-phrase & c-cont-1 &
+"""
+A coordinating conjunction and a noun phrase: the last conjunct of a coordination whose
+other conjuncts are in an earlier chunk. The noun phrase is the right conjunct of the
+conjunction's relation; the left conjunct is unbound.
+<ex>以及 他 的 朋友 。
+<ex>或者 他 的 朋友 。
+<nex>以及 。
+"""
+  [ ARGS < [ NO-CONJ-FRAG na-or--,
+	     SYNSEM [ LOCAL [ CAT.HEAD conj,
+			      CONT.HOOK.INDEX #cind ],
+		      LKEYS.KEYREL.R-INDEX #nind ] ],
+	   [ SYNSEM [ BOUND -,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD noun & [ GENERIC - ],
+				    VAL saturated ],
+			      CONT.HOOK.INDEX #nind & [ SF #sf ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #lbl,
+		    INDEX #event & [ SF #sf ] ],
+	     RELS <! unknown-v-relation & [ LBL #lbl,
+					    ARG0 #event,
+					    ARG #cind ] !> ] ].
+
+conj-s-fragment-phrase := connective-fragment-phrase &
+"""
+A coordinating conjunction and a clause: the last conjunct of a coordination of clauses or
+verb phrases whose other conjuncts are in an earlier chunk. Not for a coordinator that
+is barred from it (NO-CONJ-FRAG +, see basic-conj-lex): 而且 很 便宜 。 is 而且_sc.
+<ex>以及 从 中国 筹集 资金 。
+<ex>或者 你 也 可以 来 。
+<nex>和 他 来 了 。
+"""
+  [ ARGS < [ NO-CONJ-FRAG na-or--,
+	     SYNSEM [ LOCAL [ CAT.HEAD conj,
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #cind ] ],
+		      LKEYS.KEYREL [ R-INDEX #sind,
+				     R-HNDL #sltop ] ] ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					COMPS < > ] ],
+			    CONT.HOOK [ LTOP #sltop,
+					INDEX #sind ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #cind ],
+	     RELS <! !> ] ].
+
+;;; the two root conditions for a clause, as for speaker-label-s-phrase
+conj-s-fragment-plain-phrase := conj-s-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG na-or-- ] > ].
+
+conj-s-fragment-spr-phrase := conj-s-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG +,
+				     VAL.SPR < > ] ] > ].
+
+subconj-mod-fragment-phrase := connective-fragment-phrase &
+"""
+A clause connective (但, 而, 然而, 可是 …) and an adverbial standing alone: the adverbial
+opens the clause the connective introduces, and the clause itself is in the next chunk.
+The adverbial stands in for that clause as the connective's argument.
+<ex>但 第 二 天 ，
+<ex>而 事实上 ，
+<nex>但 他 的 朋友 。   (by this rule)
+"""
+  [ ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD adv,
+				  VAL.COMPS < [ OPT -,
+						LOCAL [ CAT [ HEAD +vj,
+							      MC - ],
+							CONT.HOOK.LTOP #fltop ] ] > ],
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM.LOCAL [ CAT [ HEAD mod_fragment_head,
+				  VAL super-saturated ],
+			    CONT.HOOK [ LTOP #fltop,
+					INDEX #index ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! !> ] ].
+
+field-label-phrase := labelled-line-phrase &
+"""
+A term, a colon, and the noun phrase that fills it: an identity statement without a verb.
+<ex>体裁 ： 绝句 。
+<ex>作者 ： 李白
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX #label ],
+	   [ SYNSEM [ BOUND -,
+		      LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+				    VAL saturated ],
+			      CONT.HOOK.INDEX #value & [ SF #sf ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #lbl,
+		    INDEX #event & [ SF #sf ] ],
+	     RELS <! [ PRED colon_id_rel,
+		       LBL #lbl,
+		       ARG0 #event,
+		       ARG1 #label,
+		       ARG2 #value ] !> ] ].
