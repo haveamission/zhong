@@ -1204,6 +1204,7 @@ subject is ARG1 of 被's own relation and the event is its ARG2; v_bei_type_lex 
 because its subject is an argument of the lower verb.
 """
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD.SPR-OBLIG -,
 			 VAL [ COMPS < [ OPT +,
 					 LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR < >,
