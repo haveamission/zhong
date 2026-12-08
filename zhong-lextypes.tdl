@@ -3239,6 +3239,43 @@ the headless use (0-nom-p) works as for a relative clause.
 			 REL <! !>,
 			 QUE <! !> ] ] ].
 
+de-pp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item &
+"""
+2026-12-08. 的 after a preposition phrase that qualifies a noun.
+"Prepositional or coverbal phrases as attributives are always followed by 的": 对 北京 的
+访问, 在 英国 的 日子, 有关 水利 的 著作, 沿 路 的 商店 (Yip & Rimmington 2004, 5.1.4.1, looked
+up). The other 的 entries take a noun phrase, a clause or an attributive adjective, so
+对 自己 的 照顾, 关于 该 事件 的 讨论, 对 中国 商品 的 关税 had no analysis with the
+preposition phrase as a unit: the preposition took the whole of 自己 的 照顾, or 对 was read
+as a verb, a classifier or an interjection.
+
+As de-attr-lex: 的 adds nothing to the meaning and modifies the noun on the preposition
+phrase's behalf. The preposition's first argument (the INDEX of its MOD) is the noun's
+variable, and the two share a label, so 对 北京 的 访问 is visit(x), 对(e, x, 北京). The
+complement is a preposition with its own complement found ([HEAD prep, COMPS < >]); a 的
+phrase or a place word with 上 / 里 is [HEAD postp] and goes through the noun-phrase 的 as
+before.
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
+<nex>对 的 照顾
+"""
+  [ SYNSEM [ PAREN -,
+             LOCAL.CAT [ HEAD postp-comp &
+			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+							  LTOP #ltop ] ] > ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD prep &
+							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+						       VAL [ SUBJ < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.LTOP #ltop ],
+					 NON-LOCAL [ SLASH 0-dlist,
+						     REL 0-dlist ] ] > ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE <! !> ] ] ].
+
 ;;FB & ZZF 2015-10-28 nominalizing DE,
 ;; creating empty noun (NONCOMP +), in lexicon 的_nom_n gives "generic_n_rel".
 ;; ZZF 2016-3-16 (POSTCOMP +) as COMPS is before DE

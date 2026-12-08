@@ -53721,3 +53721,34 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "-", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "——",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 的 after a preposition phrase that qualifies a noun (对 北京 的 访问); see
+;; de-pp-lex. Tested on: 以及 她 这 段 时间 对 自己 的 照顾 。  关于 该 事件 的 讨论 很快 成为 …
+的_pp := x_-_pp-de_le &
+  [ STEM < "的" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: nouns that so far had only an adjective entry. Each heads a compound after a
+;; noun or stands before another noun, where the adjective-to-noun rule (a-nominalization)
+;; does not apply. Tested on: 称 此举 是 出于 国家 安全 考虑 。 / 法案 还 增加 了 国防 和 边境
+;; 安全 的 支出 ， (安全); Musk 紧张 的 工作 日程 和 心理 健康 问题 ， (健康); 她 为 确保 世界
+;; 的 和平 做出 了 巨大 的 努力 和 贡献 。 / 习近平 在 讲话 中 强调 和平 、 主权 和 中国 的 全球
+;; 愿景 ， (和平).
+安全_n_1 := n_-_le &
+  [ STEM < "安全" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安全_n_1_rel",
+    TRAITS native_token_list ].
+
+健康_n_1 := n_-_le &
+  [ STEM < "健康" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "健", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_健康_n_1_rel",
+    TRAITS native_token_list ].
+
+和平_n_1 := n_-_le &
+  [ STEM < "和平" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_和平_n_1_rel",
+    TRAITS native_token_list ].

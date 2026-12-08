@@ -1843,6 +1843,13 @@ x_-_att-de_le := de-attr-lex
 <ex>这 是 非法 的
 """.
 
+x_-_pp-de_le := de-pp-lex
+"""
+的 after a preposition phrase that qualifies a noun (2026-12-08).
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
+""".
+
 x_suo_le := v_suo_lex & nonque-item.
 
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
