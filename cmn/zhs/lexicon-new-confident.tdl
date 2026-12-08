@@ -53541,3 +53541,37 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "揭", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_揭幕战_n_1_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-08: verse forms and periods in the fields of a poem's header (体裁 ： 五 言 绝句 。
+;; 年代 ： 盛唐 ，). The segmenter writes 五言 and 七言 as two tokens, so those two entries
+;; have two-token stems. 五言 "five characters to the line" is a noun that modifies the
+;; name of the form (五言 绝句, 五言 古诗). 盛唐 and 初唐 are periods, typed like 唐代.
+五言_n_1 := n_-_le &
+  [ STEM < "五", "言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "五", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_五言_n_1_rel" ],
+    TRAITS native_token_list ].
+
+七言_n_1 := n_-_le &
+  [ STEM < "七", "言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "七", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_七言_n_1_rel" ],
+    TRAITS native_token_list ].
+
+五言律诗_n_1 := n_-_le &
+  [ STEM < "五言律诗" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "五", LENGTH more-than-two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_五言律诗_n_1_rel" ],
+    TRAITS native_token_list ].
+
+盛唐_n_1 := n_-_tm_le &
+  [ STEM < "盛唐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "盛", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_盛唐_n_1_rel" ],
+    TRAITS native_token_list ].
+
+初唐_n_1 := n_-_tm_le &
+  [ STEM < "初唐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "初", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_初唐_n_1_rel" ],
+    TRAITS native_token_list ].
