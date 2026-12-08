@@ -265,10 +265,13 @@ The problem with the sentence above is that there will be some (few) nouns that 
 However this would also block certain nonsensical senteces such as:
 <nex> 她 在 上边 上边 学习 汉语 。
 [FIXME] This is, in principle, not a bit problem, but not necessarily impossible (???)
+
+2026-12-07: the complement is [SORT thing-or-extent-s], common-s or extent-s: 一 个 星期 里,
+两 个 小时 里, 三 年 中. Unit nouns of time are extent-s now, not common nouns.
 """
   [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
-					       CONT.HOOK.INDEX.SORT common-s ] ] > ] ] ].
+					       CONT.HOOK.INDEX.SORT thing-or-extent-s ] ] > ] ] ].
 
 
 

@@ -105,7 +105,11 @@ generic_common-noun := count-noun-lex & nonque-item &
 			    < [ +POS.+TAGS < "NN" >,
 			        +PRED #pred ] > ].
 
+;;; 2026-12-07: the generic time entries say [SPR < [ OPT + ] >] like the lexical time-noun
+;;; types, so that bare-np-unit (obligatory specifier) does not take them; years, dates and
+;;; clock times are [SORT timepoint-s].
 generic_temp-noun := time-noun-lex & nonque-item &
+ [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT + ] > ] &
  [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_tn_" >,
    TOKENS.+LIST generic_token_list &
@@ -181,6 +185,8 @@ generic_num_ne := num-adj-lex & nonque-item &
 					  +CLASS card_ne ] > ]. 
 
 generic_year_ne := time-noun-lex & nonque-item &
+ [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		  CONT.HOOK.INDEX.SORT timepoint-s ] ] &
   [ SYNSEM.LKEYS.KEYREL.CARG #carg,
     STEM < "_generic_year_ne_" >,
     TOKENS.+LIST generic_token_list & < [ +POS.+TAGS null,
@@ -204,6 +210,8 @@ generic_year_ne := time-noun-lex & nonque-item &
 ; 					  +CLASS day_ne ] > ]. 
 
 generic_date_ne := time-noun-lex & nonque-item &
+ [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		  CONT.HOOK.INDEX.SORT timepoint-s ] ] &
   [ SYNSEM.LKEYS.KEYREL [ PRED date_n_rel,
                           CARG #carg ],
     STEM < "_generic_date_ne_" >,
@@ -214,6 +222,8 @@ generic_date_ne := time-noun-lex & nonque-item &
 
 
 generic_time_noun_ne := time-noun-lex & nonque-item &
+ [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		  CONT.HOOK.INDEX.SORT timepoint-s ] ] &
   [ SYNSEM.LKEYS.KEYREL [ PRED time_n_rel,
                           CARG #carg ],
     STEM < "_generic_time_ne_" >,

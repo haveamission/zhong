@@ -83,6 +83,8 @@ Both (猫) and (两 只 猫) are bare NPs.
  
 ;;assuming nominalization is done using adj+DE
 ;;0-nom-j := bare-nominal-adj-phrase.
+bare-np-unit := bare-np-unit-phrase.
+
 0-nom-p := bare-nominal-postp-phrase.
 0-nom-d := bare-nominal-det-cl-phrase.
 0-nom-d-nocl := bare-nominal-det-nocl-phrase.
@@ -347,6 +349,18 @@ Rule to pump numbers nouns.
 
 
 np-time-adp := np-time-adp-phrase.
+
+vp-extent := vp-extent-phrase.
+
+v-extent := v-extent-phrase.
+
+ap-extent := ap-extent-phrase.
+
+measure-ap := measure-ap-phrase.
+
+time-pred := time-pred-phrase.
+
+measure-pred := measure-pred-phrase.
 
 
 comp-marker := comp-marker-phrase.
