@@ -53010,3 +53010,10 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_得了_v_pot_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-07: 将 as the formal, written counterpart of 把 (将 它 带离 了 海滩, 将 抗议 描述 为 …).
+;; 将_p (a preposition phrase modifying the VP) leaves the verb's object unlinked.
+将_v_ba := x_ba_le &
+  [ STEM < "将" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
+    TRAITS native_token_list ].
