@@ -174,7 +174,13 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     RSLT-COMP luk,
     RSLT-TRANS-SBJ luk,
     DIR-COMP luk,
+    GOAL-COMP luk,
     COMP-MARKED luk ].
+
+;;; GOAL-COMP (2026-12-07). + on a verb marked as the second member of a compound whose
+;;; object is where, to whom or as what the first verb's object ends up: 到, 成, 为, 作,
+;;; 在, 给, 入 (开 到 停车场, 做 成 小吃, 命名 为 X, 塞 在 垫子 下面, 递 给 他). Every other
+;;; verb and adjective is GOAL-COMP -.
 
 ;;; COMP-MARKED (2026-12-04). The lexical rules that mark a verb as the second member of a
 ;;; resultative or directional compound (rslt-comp-懂, dir-comp-来 …) set COMP-MARKED +.
@@ -190,6 +196,10 @@ lex-rule :+ [ SYNSEM [ PUNCTUATED -,
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+;;; 2026-12-07: a coordination is not a directional or goal second verb. DIR-COMP was open
+;;; on coordinations, so 饰演 [亲切 又 犀利] passed as verb + directional complement.
+coord-phrase :+ [ SYNSEM [ DIR-COMP -,
+			   GOAL-COMP - ] ].
 
 
 
@@ -2389,8 +2399,14 @@ vv-compound-phrase := head-initial &
 Structural base for V1+V2 compound constructions (resultative, directional).
 No C-CONT, no V2 gate (RSLT-COMP/DIR-COMP), no V1 LENGTH constraint.
 Siblings add semantics and V2 gates.
+2026-12-07: a compound is not a marked second verb (COMP-MARKED na-or--) and not a goal
+second verb (GOAL-COMP -). RSLT-COMP and DIR-COMP are still open on the mother: 走 [进 来]
+with 进 and 来 as two tokens is analysed through that (and so is the wrong
+变化 [联系 起来]); a rule for two-token directional complements should replace it.
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD #head,
+  [ SYNSEM [ GOAL-COMP -,
+	     COMP-MARKED na-or--,
+	     LOCAL.CAT [ HEAD #head,
 			 VAL [ SPR #spr,
 			       SPEC #spec ],
 			 MC luk,
@@ -2447,6 +2463,7 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 	     ASPECTED #aspected,
 	     RSLT-COMP #rc,
 	     DIR-COMP #dc,
+	     GOAL-COMP #gc,
 	     RSLT-TRANS-SBJ #rts,
 	     COMP-MARKED +,
 	     LOCAL.CAT #cat,
@@ -2460,6 +2477,7 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 		      ASPECTED #aspected,
 		      RSLT-COMP #rc,
 		      DIR-COMP #dc,
+		      GOAL-COMP #gc,
 		      RSLT-TRANS-SBJ #rts,
 		      COMP-MARKED +,
 		      LOCAL [ CAT #cat & [ HEAD +vj ],
@@ -2762,6 +2780,99 @@ dir-1_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
 <ex>他 跑 回 家
 """
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; GOAL COMPOUNDS (2026-12-07)
+;;
+;; Transitive V1 + a second verb whose object is the place, recipient or product that
+;; V1's object ends up at, with or as: 开 到 停车场, 搬 到 英国, 塞 在 垫子 下面, 打 进 碗 里,
+;; 做 成 小吃, 分 成 两 半, 命名 为 X, 看 作 朋友, 递 给 他. The perfective 了 follows the
+;; second verb (开 到 了 停车场, 送 给 了 他), which shows the two verbs are one word-level
+;; unit and the second is not a preposition heading its own phrase. (Lü, 现代汉语八百词,
+;; entry 把: 把 + N1 + V + 成/为/作/到/在/给 + N2; Li & Thompson 1981 ch. 15 on what must
+;; follow the verb of a 把 sentence; both recalled, not looked up.)
+;;
+;; The compound has two complements, the second verb's object first: it directly follows
+;; the compound. V1's object cannot stand after it (*开 到 停车场 车): it is the 把 object,
+;; the passive subject, a topic or relativised (a gap), or left out, so it is
+;; non-canonical. The exception is 给, whose own second object is the thing given: there
+;; V1's object is identified with it and may follow (递 给 他 一 本 书).
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+vv-12_13-phrase := vv-compound-phrase &
+"""
+V1 transitive, V2 transitive. V1's object is what V2 is predicated of (the car gets to the
+car park; it becomes a snack). COMPS < V2's object, V1's object >, the latter never in situ.
+V2's object is always in situ (canonical): with both objects extracted, 他 把 书 放 在 passed
+as a 把 clause.
+<ex>爸爸 把 车 开 到 了 停车场
+<ex>它 被 做 成 小吃
+<ex>车 开 到 停车场 了
+<nex>爸爸 开 到 停车场 车
+"""
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #goal, #theme > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+				    COMPS < #theme & non-canonical &
+					    [ LOCAL.CONT.HOOK.INDEX #tind ] > ],
+    NON-HEAD-DTR.SYNSEM [ COMP-MARKED +,
+			  LOCAL.CAT.VAL [ SUBJ < expressed-synsem &
+						 [ LOCAL.CONT.HOOK.INDEX #tind ] >,
+					  COMPS < #goal & canonical-synsem &
+						  [ OPT -,
+						    LOCAL.CAT.HEAD noun ] > ] ] ].
+
+goal-compound-phrase := vv-compound-phrase &
+"""
+V2 gated by GOAL-COMP + (到, 成, 为, 作, 在, 给, 入).
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+				      INDEX #arg1 ],
+    NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
+			  LOCAL [ CAT.HEAD verb,
+				  CONT.HOOK.INDEX #arg2 ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #arg1 ],
+	     RELS <! !>,
+             HCONS <! !>,
+	     ICONS <! rslt & [ IARG1 #arg1,
+			       IARG2 #arg2 ] !> ] ].
+
+goal-12_13-phrase := goal-compound-phrase & vv-12_13-phrase.
+
+dir-12_13-phrase := dir-compound-phrase & vv-12_13-phrase
+"""
+The same with a directional second verb that takes the place as its object.
+<ex>他 把 鸡蛋 打 进 碗 里
+<ex>他 把 书 放 回 书架
+""".
+
+goal-12_123-phrase := goal-compound-phrase &
+"""
+V1 transitive + 给. 给 has two objects, recipient and thing given; V1's object is the thing
+given, and both verbs share the subject.
+<ex>他 递 给 我 一 本 书
+<ex>他 把 那 幅 画 捐 给 博物馆
+"""
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS < #rec, #theme > ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+				    COMPS < #theme > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+					COMPS < #rec, #theme > ] ].
+
+goal-123_123-phrase := goal-compound-phrase &
+"""
+V1 ditransitive + 给: the two verbs share subject and both objects.
+<ex>张三 送 给 李四 苹果
+"""
+  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+			   COMPS #comps ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+				    COMPS #comps & < [ LOCAL.CAT.HEAD noun ],
+						     [ LOCAL.CAT.HEAD noun ] > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+					COMPS #comps ] ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 

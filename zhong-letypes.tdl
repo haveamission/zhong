@@ -1311,6 +1311,15 @@ v_np-pp_le := trans-loc-verb-lex & nonque-item
 放
 """.
 
+v_np-np_goal_le := trans-goal-verb-lex & nonque-item
+"""
+A transitive verb + 到/成/为/作/于 written as one word. Complements: the place, product or
+name, then the thing affected, which is never in situ.
+<ex>她 把 天狗 带到 了 海湾
+<ex>它 常 被 称为 国饮
+<ex>雨点 把 阳光 分成 不同 的 颜色
+""".
+
 v_pp-s_le := pp-s-comp-verb-lex & nonque-item
 """
 
