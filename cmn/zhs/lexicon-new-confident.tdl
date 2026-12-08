@@ -53587,3 +53587,21 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "月份" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH two ],
     TRAITS native_token_list ].
+
+;; 2026-12-08: 世纪 and 年代 after a numeral (17 世纪, 20 世纪 90 年代, 公元前 7 世纪); 共 "in all"
+;; before a numeral (共 15 位 英国 首相).
+世纪_n_2 := n_num_century_le &
+  [ STEM < "世纪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH two ],
+    TRAITS native_token_list ].
+
+年代_n_2 := n_num_decade_le &
+  [ STEM < "年代" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH two ],
+    TRAITS native_token_list ].
+
+共_r_num := adv_-_num-pre_le &
+  [ STEM < "共" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "共", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_共_a_num_rel",
+    TRAITS native_token_list ].

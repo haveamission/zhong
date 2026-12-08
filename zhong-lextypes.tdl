@@ -375,7 +375,7 @@ Maybe only for: 'o'clock' and 'minute'
 ;;; - a unit phrase takes the next larger unit to its left (rule date-seq), so a date is
 ;;;   [[[2025 年] 9 月] 21 日] and nothing else.
 ;;;
-;;; TUNIT says what kind of time-unit word a noun is; TPREV what may stand to the left of
+;;; TUNIT says what kind of time-unit word a noun is; TLEFT what may stand to the left of
 ;;; a numbered unit in a date.
 ;;;   nounit-u     not a unit of time
 ;;;   free-unit-u  the free noun that names a unit (月 in 三 个 月, 年 in 大选 年, 天, 日, 号,
@@ -399,21 +399,23 @@ Maybe only for: 'o'clock' and 'minute'
 ;;; the day (上午, 下午, 晚上) [TLAST dayperiod-u, TNOTBEFORE not-day-u], in their entries:
 ;;; 今天 下午 3 点 is one expression too.
 ;;;
-;;; prev-year-u, prev-month-u, prev-day-u are the TPREV values: the named unit, or any noun
+;;; prev-century-u, prev-year-u, prev-month-u, prev-day-u are TUNIT values inside TLEFT: the named unit, or any noun
 ;;; that is not a unit word (去年 9 月, 9 月 21 日 上午 8 点, 北京 时间 8 点).
 tunit := *top*.
 not-year-u := tunit.
 not-month-u := tunit.
 not-day-u := tunit.
+prev-century-u := tunit.
 prev-year-u := tunit.
 prev-month-u := tunit.
 prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
-nounit-u := nondate-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+nounit-u := nondate-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
 free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
 dayperiod-u := nondate-u & not-year-u & not-month-u.
 date-u := unit-u.
+century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
 year-u := date-u & prev-year-u & not-month-u & not-day-u.
 month-u := date-u & prev-month-u & not-year-u & not-day-u.
 day-u := date-u & prev-day-u & not-year-u & not-month-u.
@@ -421,12 +423,15 @@ hour-u := date-u & not-year-u & not-month-u & not-day-u.
 minute-u := date-u & not-year-u & not-month-u & not-day-u.
 second-u := date-u & not-year-u & not-month-u & not-day-u.
 
-;;; TPSORT is the sort of what precedes a numbered unit in a date: a time expression before
-;;; a year, month or day (去年 9 月; not 猎鹰 9 号, where 号 is the number of a rocket), left
-;;; open by the hour, which also follows 北京 时间 and 当地 时间.
+;;; TLEFT describes what may stand to the left of a numbered unit in a date (date-seq
+;;; identifies it with the left daughter):
+;;; - its TUNIT: the next larger unit, or a noun that is not a unit word;
+;;; - a time expression before a century, year, month or day (去年 9 月; not 猎鹰 9 号, where
+;;;   号 is the number of a rocket); the hour also follows 北京 时间 and 当地 时间;
+;;; - before minutes, an hour and nothing else: a phrase (a noun of the lexicon is
+;;;   lex-synsem and leaves TUNIT open, so it would pass as anything).
 noun :+ [ TUNIT tunit,
-	  TPREV tunit,
-	  TPSORT semsort ].
+	  TLEFT synsem ].
 
 cat :+ [ TLAST tunit,
 	 TNOTBEFORE tunit ].
@@ -496,16 +501,38 @@ new one.
 
 year-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT year-u,
-				TPREV nounit-u,
-				TPSORT time-s ],
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT nounit-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
 			 TLAST year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "yofc_rel" ] ].
 
+century-noun-lex := free-date-unit-noun-lex &
+"""
+世纪 after its numeral: 17 世纪 "the 17th century", 公元前 7 世纪.
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT century-u,
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT nounit-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
+			 TLAST century-u,
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "century_rel" ] ].
+
+decade-noun-lex := free-date-unit-noun-lex &
+"""
+年代 after its numeral: 90 年代 "the nineties", 1990 年代, 20 世纪 90 年代. It follows a century.
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT year-u,
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT prev-century-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
+			 TLAST year-u,
+			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
+	     LKEYS.KEYREL.PRED "decade_rel" ] ].
+
 month-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT month-u,
-				TPREV prev-year-u,
-				TPSORT time-s ],
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT prev-year-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
 			 TLAST month-u,
 			 TNOTBEFORE not-year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
@@ -513,8 +540,8 @@ month-noun-lex := free-date-unit-noun-lex &
 
 day-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT day-u,
-				TPREV prev-month-u,
-				TPSORT time-s ],
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT prev-month-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
 			 TLAST day-u,
 			 TNOTBEFORE not-month-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
@@ -522,7 +549,7 @@ day-noun-lex := free-date-unit-noun-lex &
 
 hour-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT hour-u,
-				TPREV prev-day-u ],
+				TLEFT [ LOCAL [ CAT.HEAD.TUNIT prev-day-u ] ] ],
 			 TLAST hour-u,
 			 TNOTBEFORE not-day-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL na-or-+ ] > ],
@@ -530,7 +557,8 @@ hour-noun-lex := free-date-unit-noun-lex &
 
 minute-noun-lex := sub-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT minute-u,
-				TPREV hour-u ],
+				TLEFT phr-synsem-min & [ LOCAL [ CAT.HEAD.TUNIT hour-u,
+						CONT.HOOK.INDEX.SORT time-s ] ] ],
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "minute_rel" ] ].
 

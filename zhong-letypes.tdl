@@ -678,6 +678,18 @@ n_num_year_le := year-noun-lex & nonque-item
 <ex>于 2025 年 9 月 21 日 生效
 """.
 
+n_num_century_le := century-noun-lex & nonque-item
+"""
+世纪 after its numeral.
+<ex>17 世纪
+""".
+
+n_num_decade_le := decade-noun-lex & nonque-item
+"""
+年代 after its numeral.
+<ex>20 世纪 90 年代
+""".
+
 n_num_month_le := month-noun-lex & nonque-item
 """
 月 as the month of a date, after its numeral: 9 月 "September", 一 月 "January". One month
