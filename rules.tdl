@@ -5,7 +5,12 @@ head-comp := head-comp-phrase.
 ;; SSH 2015-04-21: The subject cannot be indefinite. 
 subj-head := subj-head-phrase & [ STYLE robust ].
 
-spr-head := spr-head-phrase & [ STYLE robust ]. 
+;;; 2026-12-08: [PAREN nonbracket] on the head of spr-head, mod-head-int and the noun
+;;; compounds: a noun phrase with a bracketed gloss (bracket-appos-np) is not specified,
+;;; modified or compounded further. The gloss attaches to the whole noun phrase, above
+;;; the specifier, the modifiers and the compound.
+spr-head := spr-head-phrase & [ STYLE robust,
+				HEAD-DTR.SYNSEM.PAREN nonbracket ]. 
 
 ;; SSH 2015-04-20: head-spec-hs is now divided into two rules.
 ;; head-spec-deg: [[有 多] 高兴] 
@@ -127,6 +132,7 @@ mod-head-int := adj-head-int-noncls &
 mod-head only for non classifiers.
 """
   [ STYLE #style,
+    HEAD-DTR.SYNSEM.PAREN nonbracket,
     NON-HEAD-DTR.STYLE #style ].
 
 mod-head-int-aspect := adj-head-int-aspect &
@@ -263,6 +269,7 @@ n-prp-compound := noun-proper-compound-phrase.
 
 ;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)
 bracket-appos := bracket-appos-phrase.
+bracket-appos-np := bracket-appos-np-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
