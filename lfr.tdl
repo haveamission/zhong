@@ -96,10 +96,14 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;;       (measured on the 500 without "noun": 270 sentences and 716,830 edges; with it
 ;;;       278 and 769,077)
 ;;;   C3  a transitive verb precedes it     进行 调查, 引发 争议
+;;; 2026-12-08: C2 also takes a coordinating conjunction (HEAD conj): 和, 与, 及, 或 and 、 join
+;;; nominals, so the verb after one is the last conjunct of a nominal coordination or its
+;;; first word: 尸检 和 医疗 记录 保存, 公众 参与 和 全球 努力, 评论 和 幽默. (Predicates
+;;; joined by 、 or 并 keep their verb edge; this only keeps the noun edge as well.)
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
-               [ SYNSEM.LOCAL.CAT.HEAD +njpd ],
+               [ SYNSEM.LOCAL.CAT.HEAD +njpdo ],
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ] >,
     +INPUT < [ NOMINALIZED +,
@@ -111,13 +115,14 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;; head of its noun phrase: it is kept only when something it can be the head for precedes
 ;;; it. A following noun is no licence (健康 问题 is adjective + noun), nor is a preceding
 ;;; adjective.
-;;;   C1  a noun, determiner or adposition precedes it   国家 安全, 他 的 聪明, 为了 安全
+;;;   C1  a noun, determiner, adposition or coordinating conjunction precedes it
+;;;                                                      国家 安全, 他 的 聪明, 为了 安全, 评论 和 幽默
 ;;;   C2  a transitive verb precedes it                  保持 健康, 保证 安全
 ;;;   C3  an adjective with an attributive entry precedes it     巨大 胜利
 ;;;       (not the attributive form made by a-attributive: with it every pair of
 ;;;       predicative adjectives, 聪明 勇敢, would also be a noun phrase)
 nominalized_a+unlicensed_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +npd ],
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +npdo ],
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
                [ ATTR-DERIVED -,
