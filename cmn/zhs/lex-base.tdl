@@ -552,7 +552,9 @@ shide_sbj := v_shide-sbj_le &
     SYNSEM.LKEYS.KEYREL.PRED some_q_rel,
     TRAITS native_token_list ].
 
-其_d := d_-_le &
+; 2026-12-04: was d_-_le, a determiner that needs a classifier. 其 "its, their" stands
+; directly before its noun (其 公民, 其 合同 义务).
+其_d := d_-_nocls_le &
   [ STEM < "其" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _其_q_rel,
