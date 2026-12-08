@@ -53030,3 +53030,12 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _刻钟_x_rel,
     TRAITS native_token_list ].
+
+;; 2026-12-07: self-motion 搬到 (他 搬到 了 北京, "he moved to Beijing"). 搬到_v_1 is now the goal
+;; verb (把 故事 搬到 了 英国), whose moved thing is a separate argument; with that entry alone
+;; 他 搬到 了 北京 could only mean that he moved something, or was moved.
+搬到_v_2 := v_np_le &
+  [ STEM < "搬到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搬", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_搬到_v_2_rel" ],
+    TRAITS native_token_list ].
