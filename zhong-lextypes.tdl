@@ -1185,6 +1185,57 @@ v_bei_type_lex := v_npvpslash_type_lex &
 				   NON-LOCAL.SLASH <! [CONT.HOOK.INDEX #ind2] !>]>,
 			 SUBJ < [ LOCAL [ CONT.HOOK.INDEX #ind2 ] ] > ] ].
 
+v_bei_retobj_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
+"""
+2026-12-08. 被 with a retained object: the verb keeps its object after it, and the subject of
+被 is not that object but the one affected, often the owner of the object.
+<ex>他 被 偷 了 钱包   (with ditransitive 偷 this is the ordinary passive; with 偷 + 钱包 it is this one)
+<ex>公司 被 泄露 了 用户 的 信息
+<ex>被 泄露 了 数百万 用户 的 个人 信息   (subject dropped)
+<nex>他 被 来 了
+Huang, Li and Li 2009 (ch. 4, indirect passives: 张三 被 土匪 打死 了 爸爸) and Li and Thompson
+1981 (ch. 16) describe it; both recalled, not looked up.
+
+被 takes the optional agent, then the verb with its object still on COMPS, then that object.
+Taking the object itself (OPT -) keeps this entry away from verbs with no object and from
+verbs whose object is dropped, where the ordinary passive already applies. The affected
+subject is ARG1 of 被's own relation and the event is its ARG2; v_bei_type_lex has no relation
+because its subject is an argument of the lower verb.
+"""
+[ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 VAL [ COMPS < [ OPT +,
+					 LOCAL [ CAT [ HEAD noun,
+						       VAL [ SPR < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.INDEX #agent ],
+					 NON-LOCAL.SLASH <! !> ],
+				       [ OPT -,
+					 LOCAL [ CAT [ HEAD verb,
+						       VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #agent,
+								      NON-LOCAL.SLASH <! !> ] >,
+							     COMPS < #obj > ] ],
+						 CONT.HOOK #hook & [ LTOP #ltop,
+								     INDEX #event ] ],
+					 NON-LOCAL.SLASH <! !> ],
+				       #obj & [ OPT -,
+						LOCAL.CAT [ HEAD noun,
+							    VAL [ SPR < >,
+								  COMPS < > ] ],
+						NON-LOCAL.SLASH <! !> ] >,
+			       SPR < >,
+			       SUBJ < [ LOCAL [ CAT [ HEAD noun,
+						      VAL [ SPR < >,
+							    COMPS < > ] ],
+						CONT.HOOK.INDEX #aff ],
+					NON-LOCAL.SLASH <! !> ] > ],
+			 HEAD [ AUX + ] ],
+		   CONT [ HOOK #hook,
+			  RELS <! #rel !> ] ],
+	   LKEYS.KEYREL #rel & arg12-ev-relation & [ LBL #ltop,
+						     ARG1 #aff,
+						     ARG2 #event ],
+	   NON-LOCAL.SLASH <! !> ] ].
+
 v_ba_type_lex := v_npvpslash_type_lex &
 [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL[ CONT.HOOK.INDEX #ind1,
 					  COORD #coord],
