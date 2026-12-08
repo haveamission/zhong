@@ -69,6 +69,7 @@ ellipsis-marker-alt := punctuation-end &
     TRAITS native_token_list ].
 
 comma-marker := punctuation &
+  [ SYNSEM.PUNCTUATED comma+ ] &
 """
 Comma-marker can be taken up by a phrase through the 'comp-marker' preventing it from having to behave like a coordination. 
 """
@@ -78,6 +79,7 @@ Comma-marker can be taken up by a phrase through the 'comp-marker' preventing it
 
 ; rbst-comma-marker := punctuation &
 rbst-comma-marker := comma-or-colon &
+  [ SYNSEM.PUNCTUATED comma+ ] &
 """
 Comma-marker can be taken up by a phrase through the 'comp-marker' preventing it from having to behave like a coordination. 
 """
@@ -112,6 +114,7 @@ Non-full-width character.
     TRAITS native_token_list ].
 
 semicolon-marker := comma-or-colon &
+  [ SYNSEM.PUNCTUATED noncomma+ ] &
   [ STEM < "；" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "；", LENGTH one ],
@@ -119,6 +122,7 @@ semicolon-marker := comma-or-colon &
     TRAITS native_token_list ].
 
 rbst-semicolon-marker := comma-or-colon &
+  [ SYNSEM.PUNCTUATED noncomma+ ] &
 """
 Non-full-width character.
 """

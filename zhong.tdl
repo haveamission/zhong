@@ -555,9 +555,15 @@ na-or-- :+ nocolon.
 na-or-- :+ unmarked-or-bracket.
 na-or-- :+ nonparen.
 plain+ := + & nonparen.
-colon+ := plain+.
+;;; vocmark+: the marks that follow a vocative, the colon and the comma.
+vocmark+ := plain+.
+colon+ := vocmark+.
 noncolon+ := + & nocolon.
 other+ := noncolon+ & plain+.
+comma+ := other+ & vocmark+.
+;;; every other+ mark that is not a comma says noncomma+ (punctuation-end, the semicolon,
+;;; the dash, bullets), so that it is closed against vocmark+.
+noncomma+ := other+.
 paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
 quote+ := paren+ & nonbracket.
@@ -4182,6 +4188,14 @@ np-voc-adp-phrase := np-adp-phrase &
 push vocative noun to be prepositional phrase representing discoursal addressee
 <ex> 张三 ， 你 来 了 。
 
+2026-12-08 (second change): the daughter is [PUNCTUATED vocmark+], a comma or a colon; a
+semicolon, dash or full stop does not mark a vocative (小迪 ； 我 喜欢 恐龙 。 had that
+reading). The roots ask for [R-PERIPH na-or-+] and a vocative is R-PERIPH -, so a
+vocative is not an utterance by itself: it needs the
+clause it addresses. A name and a comma standing alone (妈妈 ，) is a noun phrase fragment.
+<nex>小迪 ； 我 喜欢 恐龙 。
+<nex>妈妈 ，   (as a vocative)
+
 2026-12-08: [PUNCTUATED plain+] on the daughter (was +). The mark after a vocative is a
 comma, a colon or an exclamation mark. A closing bracket or quote also makes a phrase
 [PUNCTUATED +], so 西甲 （ LaLiga ） 很 好 had the bracketed name as a vocative.
@@ -4190,7 +4204,7 @@ comma, a colon or an exclamation mark. A closing bracket or quote also makes a p
   [ SYNSEM [ L-PERIPH +,
              R-PERIPH -,
              LOCAL.CAT.HEAD.PFORM voc ],
-    ARGS < [ SYNSEM [ PUNCTUATED plain+,
+    ARGS < [ SYNSEM [ PUNCTUATED vocmark+,
                       LOCAL [ COORD -,
                               CONT.HOOK.INDEX.PNG.ANIMACY human ] ] ] >,
     C-CONT.RELS <! [ PRED addressee_p_rel ] !> ].
@@ -4457,7 +4471,8 @@ force; the label adds who says it, as np-voc-adp adds who is addressed.
 ;;; of the roots `root', `root-sprobl' and `frag' (roots.tdl).
 speaker-label-s-phrase := speaker-label-phrase &
   [ ARGS < [ ],
-	   [ SYNSEM.LOCAL [ COORD -,
+	   [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL [ COORD -,
 			    CAT [ HEAD +vjpc & [ FORM finite,
 						 SPR-OBLIG na-or-- ],
 				  MC +,
@@ -4466,7 +4481,8 @@ speaker-label-s-phrase := speaker-label-phrase &
 
 speaker-label-s-spr-phrase := speaker-label-phrase &
   [ ARGS < [ ],
-	   [ SYNSEM.LOCAL [ COORD -,
+	   [ SYNSEM.R-PERIPH na-or-+,
+	     SYNSEM.LOCAL [ COORD -,
 			    CAT [ HEAD +vjpc & [ FORM finite,
 						 SPR-OBLIG + ],
 				  MC +,
