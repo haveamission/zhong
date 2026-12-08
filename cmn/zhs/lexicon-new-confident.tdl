@@ -53062,3 +53062,19 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
     TRAITS native_token_list ].
+
+;; 2026-12-07: 第 + numeral as the rank of an adjective (第 二 好 的, 第 三 大); see
+;; ord-deg-prefix-lex.
+第_ord_deg := a_-_ord-deg-prefix_le &
+  [ STEM < "第" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_第_a_ord_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-07: 揭幕战 "opening match" (圣诞节 揭幕战). Without it the lattice divides the token
+;; into 揭幕 + 战. Formed like 开幕战_n_1.
+揭幕战_n_1 := n_-_le &
+  [ STEM < "揭幕战" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "揭", LENGTH more-than-two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_揭幕战_n_1_rel" ],
+    TRAITS native_token_list ].

@@ -796,6 +796,12 @@ The ordinal prefix 第.
 <ex>第 二 个
 """.
 
+a_-_ord-deg-prefix_le := ord-deg-prefix-lex & nonque-item
+"""
+The ordinal prefix 第 with a numeral as the degree specifier of an adjective.
+<ex>第 二 好 的 比赛
+""".
+
 a_noncard-num_le := noncard-num-adj-lex & nonque-item
 """
 This type is strictly for non-cardinal numerals. Currently only 二 is considered non-cardinal.

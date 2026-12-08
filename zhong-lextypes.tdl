@@ -2627,6 +2627,46 @@ the numeral is, so 第 二 个 is fine although *二 个 is not.
 	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
 						   ARG1 #index ] ] ].
 
+ord-deg-prefix-lex := single-rel-lex-item & basic-icons-lex-item &
+"""
+2026-12-07. 第 + numeral before an adjective gives a rank on the adjective's scale: 第二 好 的
+比赛 "the second best match", 第三 大 城市 "the third largest city". The ordinal stands where
+最 does, as the adjective's degree specifier (spr-head-noncl), not as a second modifier of the
+noun: 第二 好 的 N is not an N that is second and good.
+第 takes the numeral and specifies the adjective. The numeral's index is the adjective's, so
+the numeral and 第 are both predicated of the adjective's state.
+<ex>这 是 第 二 好 的 比赛
+<ex>第 三 大 的 城市
+<nex>第 二 买 了 书
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ POSTHEAD -,
+			   VAL [ COMPS < [ OPT -,
+					   LOCAL [ CAT [ HEAD num,
+							 VAL.COMPS < > ],
+						   CONT.HOOK [ LTOP #lbl,
+							       INDEX #index ] ] ] >,
+				 SUBJ < >,
+				 SPR < >,
+				 SPEC < #mod & [ INTERJECTED - ] > ],
+			   HEAD adv & [ MOD < #mod &
+					      [ LOCAL intersective-mod &
+						      [ CAT [ HEAD adj & [ MODIFIABLE + ],
+							      VAL [ SUBJ < [ ] >,
+								    COMPS < > ] ],
+							CONT.HOOK [ LTOP #lbl,
+								    INDEX #index ] ] ] > ] ],
+		     CONT [ HOOK [ LTOP #lbl,
+				   INDEX #index,
+				   XARG #index ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL arg1-relation & #rel & [ LBL #lbl,
+						   ARG1 #index ] ] ].
+
 card-num-adj-lex:= num-adj-lex &
 """
 This is a subtype for numbers that distinguishes between cardinal and noncardinal.
