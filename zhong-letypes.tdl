@@ -291,7 +291,7 @@ There are only 11 of such nouns... which sounds slightly ridiculous.
 
 
 ; n-rel-loc_le := relational-obl-comp-noun-lex
-n-rel-loc_le := relational-obl-comp-loc-noun-lex
+n-rel-loc_le := relational-obl-comp-loc-noun-lex & nonque-item
 """
 This is a relational locative noun (that expects a noun complement). This includes nouns such as 里, 上, etc. The complement is non-optional, effectively barring these nouns to stand on their own.
 
@@ -301,7 +301,7 @@ This is a relational locative noun (that expects a noun complement). This includ
 
 
 ; n-opt-rel-loc_le := relational-opt-comp-noun-lex
-n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex
+n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex & nonque-item
 """
 This is a relational locative noun (that expects a noun complement). This includes nouns such as 里面, 里边, 上面, 上边, etc. The complement is optional. This allows these nouns to stand on their own.
 
@@ -1345,6 +1345,15 @@ v_np-pp_le := trans-loc-verb-lex & nonque-item
 """
 
 放
+""".
+
+v_np-np_goal_le := trans-goal-verb-lex & nonque-item
+"""
+A transitive verb + 到/成/为/作/于 written as one word. Complements: the place, product or
+name, then the thing affected, which is never in situ.
+<ex>她 把 天狗 带到 了 海湾
+<ex>它 常 被 称为 国饮
+<ex>雨点 把 阳光 分成 不同 的 颜色
 """.
 
 v_pp-s_le := pp-s-comp-verb-lex & nonque-item

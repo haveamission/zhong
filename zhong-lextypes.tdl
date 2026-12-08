@@ -576,6 +576,7 @@ VAL.SPR is not set to empty < > to allow some verbs to take degree specifiers
              PUNCTUATED -,
              RSLT-COMP -,
              DIR-COMP -,
+             GOAL-COMP -,
 	     LOCAL.CAT.HEAD verb & [ PRED-KEY #pred ],
 	     LKEYS.KEYREL.PRED #pred ] ].
 
@@ -930,6 +931,36 @@ The original name was 'trans-loc-verb-lex' but this seems a bit
 			CONT.HOOK.INDEX #arg3 ],
 		OPT -] > ].
 
+trans-goal-verb-lex := basic-three-arg-no-hcons & main-verb-lex & basic-icons-lex-item &
+		       aspect-rule-dtr & verb-no-spr-item &
+"""
+2026-12-07. A verb that is itself a transitive verb + 到/成/为/作/于 (带到, 分成, 称为, 看作,
+用于): the lexical counterpart of the goal compounds (vv-12_13-phrase in zhong.tdl). Its
+first complement is the place, product or name, directly after the verb; the second is
+what is taken, divided or named, which never follows (it is the 把 object, the passive
+subject, a topic, or left out), so it is non-canonical.
+<ex>她 把 天狗 带到 了 海湾
+<ex>它 被 称为 国饮
+<nex>她 带到 海湾 天狗
+"""
+  [ SYNSEM [ LOCAL.CAT.VAL.COMPS < #goal, #theme >,
+	     LKEYS.KEYREL [ ARG1 #arg1,
+			    ARG2 #arg2,
+			    ARG3 #arg3 ] ],
+    ARG-ST  < [ LOCAL [ CAT.HEAD noun,
+			CONT.HOOK.INDEX #arg1 ] ],
+	      #goal & canonical-synsem &
+	      [ LOCAL [ CAT [ VAL [ SPR < >,
+				    COMPS < > ],
+			      HEAD noun ],
+			CONT.HOOK.INDEX #arg3 ],
+		OPT - ],
+	      #theme & non-canonical &
+	      [ LOCAL [ CAT [ VAL [ SPR < >,
+				    COMPS < > ],
+			      HEAD noun ],
+			CONT.HOOK.INDEX #arg2 ] ] > ].
+
 v_intrans-verb-lex := intransitive-verb-lex & verb-no-spr-item
 """
 
@@ -1104,6 +1135,8 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 
 ;; SSH 2014-09-02: To block overgeneration (e.g. *李四 被 了 张三 追赶),
 ;; I added [POSTHEAD +].
+;; 2026-12-07: the subject was OPT -, so a 把 or 被 clause could never lack a subject
+;; (把 门 关 上 ; 却 被 挡 了 回去 。). It is an ordinary subject and drops like any other.
 v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
 			 VAL [ COMPS <[ LOCAL [ CAT [ HEAD noun,
@@ -1122,8 +1155,7 @@ v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item
 			       SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						      VAL [ SPR <>, 
 							    COMPS <>]]],
-					NON-LOCAL.SLASH #slash,
-					OPT -] > ],
+					NON-LOCAL.SLASH #slash ] > ],
 			 HEAD [ AUX +] ],
 		   CONT [ HOOK #hook,
 			  RELS <!!>]],
@@ -2168,7 +2200,8 @@ basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
              PUNCTUATED -,
              ASPECT-MARKING -,
              RSLT-COMP +,
-             DIR-COMP - ] ].
+             DIR-COMP -,
+             GOAL-COMP - ] ].
 
 basic-attr-adj-lex := basic-int-mod-adj-lex & 
   [ SYNSEM [ PUNCTUATED -,
@@ -2295,6 +2328,7 @@ adj-redup-lex := no-spr-no-spec-lex-item &
             PUNCTUATED -,
             RSLT-COMP +,
             DIR-COMP -,
+            GOAL-COMP -,
 	    LOCAL [ CAT [ HEAD adj & [ MOD <> ],
                           VAL [ SUBJ < [ LOCAL [ CAT [ HEAD +nv,
 			                               VAL.SPR < > ],
@@ -3043,6 +3077,7 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
     DTR verb-lex &
         [ SYNSEM [ RSLT-COMP -,
                    DIR-COMP -,
+                   GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
@@ -3053,13 +3088,51 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    BOUND #bound ] ] ].
 
 rslt-comp-sbj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ + ].
+  [ SYNSEM [ RSLT-TRANS-SBJ +,
+	     GOAL-COMP - ] ].
 
 rslt-comp-obj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ - ].
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP - ] ].
 
 rslt-comp-both-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ - ].
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP - ] ].
+
+;;; 2026-12-07: 到 and 成 are resultative second verbs and also take the place or the
+;;; product as their object (开 到 停车场, 做 成 小吃), so they are GOAL-COMP + as well.
+rslt-comp-goal-marking-rule := rslt-comp-marking-rule &
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP + ] ].
+
+;;; Lexical rule for the second verb of a goal compound that is not also a resultative or
+;;; directional second verb (为, 作, 在, 给, 入).
+goal-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ COMP-MARKED +,
+             GOAL-COMP +,
+             RSLT-COMP -,
+             DIR-COMP -,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR verb-lex &
+        [ SYNSEM [ GOAL-COMP -,
+                   RSLT-COMP -,
+                   DIR-COMP -,
+                   LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
 
 ;;; Lexical rule for directional complement V2 marking (closed set of 19)
 
@@ -3069,6 +3142,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
            [ COMP-MARKED +,
              DIR-COMP +,
              RSLT-COMP -,
+             GOAL-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,
              INTERJECTED #interj,
@@ -3079,6 +3153,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
     DTR verb-lex &
         [ SYNSEM [ DIR-COMP -,
                    RSLT-COMP -,
+                   GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
