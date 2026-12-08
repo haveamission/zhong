@@ -551,32 +551,7 @@ head :+
    SPR-OBLIG luk,
    MODIFIABLE bool,
    LOC luk,
-   MEASURE luk,
-   TOPIC-LINK topic-link ].
-
-topic-link := sort
-"""
-2026-12-07. Keeps a topic from binding the subject gap of a lower clause when the clause it
-attaches to has dropped its own subject. 他 表示 辞职 had, next to the reading with 他 as the
-subject of 表示, one with 他 as a topic bound to the subject of 辞职 and nobody as the subject
-of 表示. Every string NP V [V ...] with a clause-taking verb had that pair.
-
-- extracted-subj-phrase marks its gap [TOPIC-LINK subj-gap]. The filler shares the gap's
-  LOCAL, so a topic that binds a subject gap is a subj-gap noun.
-- A subject-dropped clause is [TOPIC-LINK subj-drop] (basic-head-opt-subj-phrase). The value
-  is a HEAD feature of the verb, so it stays with that clause and does not reach a higher or
-  lower one.
-- filler-head-phrase identifies the two values, and subj-gap and subj-drop do not unify.
-
-A subject gap and a dropped subject cannot belong to the same verb, so the pair that fails is
-always a gap in a lower clause under a subject-dropped higher one. Topics over an overt
-subject are untouched, and so are object topics over a dropped subject (鸡 吃 了).
-<ex>这 本 书 我 觉得 很 好
-<ex>那 个 人 我 知道 来 了
-<ex>鸡 吃 了
-""".
-subj-gap := topic-link.
-subj-drop := topic-link.
+   MEASURE luk ].
 
 
 lex-item :+ 
@@ -1558,7 +1533,7 @@ headed by one could be a root or take a subject but could not take a topic.
 			 MC + ] ],
     HEAD-DTR.SYNSEM [ L-PERIPH -,
 		      BOUND na-or--,
-		      LOCAL [ CAT [ HEAD verb & [ TOPIC-LINK #tlink ],
+		      LOCAL [ CAT [ HEAD verb,
 				    VAL [ SUBJ < >,
 					  COMPS < >,
 					  SPR olist,
@@ -1567,7 +1542,7 @@ headed by one could be a root or take a subject but could not take a topic.
 						  CLAUSE-KEY #clause ] ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED na-or--,
-			  LOCAL [ CAT.HEAD noun & [ TOPIC-LINK #tlink ],
+			  LOCAL [ CAT.HEAD noun,
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
     C-CONT [ HOOK #hook,
@@ -1615,8 +1590,7 @@ extracted-subj-phrase := basic-extracted-subj-phrase &
     HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD +vj,
-                                    VAL [ SUBJ < [ LOCAL.CAT [ NONSUBJ -,
-							       HEAD.TOPIC-LINK subj-gap ] ] >,
+                                    VAL [ SUBJ < [ LOCAL.CAT.NONSUBJ - ] >,
                                           COMPS < > ] ],
 			      CONT.HOOK #hook ] ],
     C-CONT [ HOOK #hook, RELS <! !>, HCONS <! !>, ICONS <! !> ] ].
@@ -3223,8 +3197,7 @@ hook := avm &
 
 
 basic-head-opt-subj-phrase :+ 
-  [ SYNSEM.LOCAL.CAT.HEAD.TOPIC-LINK subj-drop,
-    HEAD-DTR.SYNSEM.BOUND na-or-- ].
+  [ HEAD-DTR.SYNSEM.BOUND na-or-- ].
 
 basic-head-opt-comp-phrase := head-valence-phrase & head-only &
                               head-compositional &
