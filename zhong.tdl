@@ -168,6 +168,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     PAREN luk,
     LPAREN luk,
     OPEN luk,
+    ENCLOSED luk,
     ASPECTED luk,
     ASPECT-MARKING luk,
     POSTCOMP luk,
@@ -213,8 +214,29 @@ lex-rule :+ [ SYNSEM [ PUNCTUATED -,
 ;;; A binary phrase takes LPAREN from its first daughter, a unary phrase from its only
 ;;; daughter. With the kind of mark at the right edge (PUNCTUATED bracket+) this picks out
 ;;; a phrase enclosed in brackets, （ LaLiga ）, from one that only ends in a bracket.
+;;; An opening mark and the phrase it opens are lbracket+ or lquote+ until the closing mark
+;;; comes; the closed phrase is bracket+ or quote+ (see the luk types below).
 lex-item :+ [ SYNSEM [ PAREN #paren,
 		       LPAREN #paren ] ].
+
+;;; ENCLOSED (2026-12-08): + on what an opening quote or bracket has taken, closed or not
+;;; (“ 好, “ 好 ”), and on what an unmatched closing mark has closed (好 ”); - on every
+;;; other sign: words, the mothers of all other rules. A unary rule does not apply to an
+;;; [ENCLOSED +] daughter. Without this the rules that drop a subject or object, extract a
+;;; complement or make a noun phrase applied inside the quotes, between the two marks and
+;;; outside: “ 坏 ” had (extracted-comp 坏) quoted, the quoted 坏 extracted, and the
+;;; half-quoted “ 坏 extracted and then closed. They apply inside: what is quoted is
+;;; complete before the marks enclose it.
+;;; The fragment rules (unary-frag-rule: frg-np, frag-vmod-int, frag-vmod-scop) are the
+;;; exception. They make an utterance of a phrase that is not a clause, at the top, over
+;;; its marks (张三 。 is (frg-np (comp-marker 张三 。))), and so over its quotes: “ 好 。 ”.
+;;; An opening mark does not take a fragment, so there too the order is fixed.
+lex-item :+ [ SYNSEM.ENCLOSED - ].
+lex-rule :+ [ SYNSEM.ENCLOSED - ].
+basic-unary-phrase :+ [ SYNSEM.ENCLOSED - ].
+inner-unary-phrase := basic-unary-phrase &
+  [ ARGS < [ SYNSEM.ENCLOSED na-or-- ] > ].
+;;; (the unary phrase types that inherit it are listed at the end of this file)
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
@@ -561,7 +583,28 @@ sub-mc := luk.
 - :+ sub-mc.
 topic+ := + & sub-mc.
 nocolon := luk.
-unmarked-or-paren := luk.
+;;; For LPAREN (2026-12-08, with the rules that open and close a quote or bracket):
+;;;   lbracket+, lquote+   an opening bracket or quote that is not closed yet: the mark
+;;;                        itself, and the phrase it opens (punct-comp)
+;;;   bracket+, quote+     a closed pair at the left edge: （ LaLiga ） …, “ 好 ” …
+;;;   unmatched+           a stretch that a closing mark without a partner ends
+;;;                        (我 来 了 ！ ”: the quote was opened in an earlier chunk)
+;;; not-lparen: not an unclosed opening mark. nonclosed: not unmatched+.
+not-lparen := luk.
+nonclosed := luk.
+na-or-- :+ not-lparen.
+na-or-- :+ nonclosed.
+unmarked-or-paren := not-lparen & nonclosed.
+unmatched+ := + & not-lparen.
+lparen+ := + & nonclosed.
+;;; For PUNCTUATED: what an opening mark has taken, with no mark at the end of it (“ 好).
+unclosed+ := +.
+lbracket+ := lparen+.
+;;; the pairs of brackets: （ ）, 【 】, 〔 〕 and [ ], ｛ ｝
+lb-round+ := lbracket+.
+lb-black+ := lbracket+.
+lb-square+ := lbracket+.
+lb-brace+ := lbracket+.
 unmarked-or-bracket := unmarked-or-paren.
 nonparen := luk.
 nonbracket := luk.
@@ -584,6 +627,15 @@ dash+ := noncomma+.
 paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
 quote+ := paren+ & nonbracket.
+lquote+ := lparen+ & nonbracket.
+;;; the pairs of quotation and title marks: “ ” (and the straight "), ‘ ’, 『 』, 「 」,
+;;; 《 》, ＜ ＞
+lq-double+ := lquote+.
+lq-single+ := lquote+.
+lq-dcorner+ := lquote+.
+lq-scorner+ := lquote+.
+lq-dangle+ := lquote+.
+lq-sangle+ := lquote+.
 
 ;;; A specifier list that does not ask for a determiner: empty (a noun phrase, a clause) or
 ;;; asking for a degree word (a verb or adjective). A noun that still wants its determiner
@@ -728,7 +780,12 @@ pot-marker := marker.
 ;;; sentence-final particles). They said only HEAD marker, which unifies with pot-marker,
 ;;; so 了, 着 and 的 passed as the infix of potential-compl-phrase (走 了 出去 as "can go out").
 nonpot-marker := marker.
-punct := marker-or-punct.
+;;; PARTNER (2026-12-08): on a closing quote or bracket, the opening mark it closes
+;;; (lq-double+ on ”, lb-round+ on ）: the values of PAREN on the opening marks). The rule
+;;; that closes a quote or bracket identifies it with the unclosed mark at the left edge of
+;;; what is closed, so ” closes “ and not ‘ or （.
+punct := marker-or-punct &
+ [ PARTNER luk ].
 
 
 ;============================================================================
@@ -1197,24 +1254,27 @@ unary-phrase :+
 				      HEARER-KEY #hkey ] ] > ]. 
 
 
+basic-binary-phrase :+
+  [ SYNSEM.NON-LOCAL.QUE [ LIST #first,
+			   LAST #last ],
+    ARGS < sign & [ SYNSEM.NON-LOCAL.QUE [ LIST #first,
+					   LAST #middle ] ],
+	   sign & [ SYNSEM.NON-LOCAL.QUE [ LIST #middle,
+				           LAST #last ] ] > ].
+
 ;;; OPEN (2026-12-08): + on a phrase opened by a quote or bracket that is not closed in it
-;;; (punct-comp-open, “ 我 来 了 ，), and on every phrase that has such a phrase at its right
+;;; (punct-comp, “ 我 来 了 ，), and on every phrase that has such a phrase at its right
 ;;; edge (the mother takes OPEN from its second daughter). The first daughter of a binary
 ;;; phrase is never [OPEN +]: what an unclosed quote opens runs to the end, and nothing
-;;; attaches after it, neither a word nor a mark nor a particle. OPEN is left open on every
-;;; other sign; the only requirement anywhere is na-or--, which an open value meets.
-basic-binary-phrase :+
-  [ SYNSEM [ LPAREN #lparen,
-             OPEN #open,
-             NON-LOCAL.QUE [ LIST #first,
-			   LAST #last ] ],
-    ARGS < sign & [ SYNSEM [ LPAREN #lparen,
-			     OPEN na-or--,
-			     NON-LOCAL.QUE [ LIST #first,
-					     LAST #middle ] ] ],
-	   sign & [ SYNSEM [ OPEN #open,
-                             NON-LOCAL.QUE [ LIST #middle,
-				             LAST #last ] ] ] > ].
+;;; attaches after it, neither a word nor a mark nor a particle; the one exception is the
+;;; closing mark itself (paren-close-phrase). OPEN is left open on every other sign; the
+;;; only requirement anywhere is na-or--, which an open value meets.
+;;;
+;;; The edge features PUNCTUATED, LPAREN and OPEN were shared in the addendum above until
+;;; 2026-12-08. An addendum holds for every binary rule, so no rule could do otherwise: the
+;;; closing quote could not take an [OPEN +] first daughter, and a closed phrase could not
+;;; say that its left edge is now closed. They are stated on the types below, and the rules
+;;; that open and close a quote or bracket state their own.
 
 ;;; One attachment site for each punctuation mark (2026-12-08).
 ;;;
@@ -1235,14 +1295,28 @@ basic-binary-phrase :+
 ;;; (base-comp-marker-phrase), the labelled line (labelled-line-phrase: 小迪 ： 我 喜欢 恐龙 。)
 ;;; and the connective fragment (connective-fragment-phrase: 以及 他 的 朋友 。). In the last
 ;;; two the mark ends the utterance inside; the result takes no mark of its own, so there
-;;; is one site there too. The marker rules no longer inherit head-initial and head-final,
+;;; is one site there too (they are binary-edges-phrase, below). The marker rules no longer
+;;; inherit head-initial and head-final,
 ;;; which carry the restriction; marker-head-initial and basic-head-final give the order
 ;;; of their daughters.
 punct-from-second-phrase := basic-binary-phrase &
   [ SYNSEM.PUNCTUATED #punc,
     ARGS < sign, sign & [ SYNSEM.PUNCTUATED #punc ] > ].
 
-plain-binary-phrase := punct-from-second-phrase &
+;;; binary-edges-phrase: the ordinary passing of all three edge features. LPAREN from the
+;;; first daughter, PUNCTUATED and OPEN from the second; the first daughter is not
+;;; [OPEN +]; the second does not begin with a stretch that an unmatched closing quote
+;;; ends ([LPAREN nonclosed], see paren-unmatched-phrase).
+binary-edges-phrase := punct-from-second-phrase &
+  [ SYNSEM [ LPAREN #lparen,
+             OPEN #open,
+             ENCLOSED - ],
+    ARGS < sign & [ SYNSEM [ LPAREN #lparen,
+			     OPEN na-or-- ] ],
+	   sign & [ SYNSEM [ LPAREN nonclosed,
+			     OPEN #open ] ] > ].
+
+plain-binary-phrase := binary-edges-phrase &
   [ ARGS < sign, sign & [ SYNSEM.PUNCTUATED unmarked-or-paren ] > ].
 
 binary-headed-phrase :+ plain-binary-phrase.
@@ -4282,7 +4356,6 @@ to discharge optional complements.
 base-comp-marker-phrase := head-valence-phrase &
 			    head-compositional &
 			    basic-binary-headed-phrase &
-			    punct-from-second-phrase &
 """
 The comp-marker is technically a HEAD-marker phrase. The head is the marker's COMP.
 ;;ZZF 2016-12-06 Markers are defined to take COMPS, but the head is still the non-marker node, non-head is the marker
@@ -4336,36 +4409,108 @@ basic-comp-marker-phrase := base-comp-marker-phrase &
 			  R-PERIPH #rperiph ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
+;;; 2026-12-08: not a closing quote or bracket ([PAREN na-or--] on the marker). Those have
+;;; their own rules below, so that they attach in one place.
 comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.POSTHEAD na-or-+,
+			binary-edges-phrase &
+  [ NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
+			  LOCAL.CAT.POSTHEAD na-or-+ ],
     HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
 marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & basic-head-final &
+			binary-edges-phrase &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
+
+;;; Quotes and brackets (2026-12-08): the opening mark first.
+;;;
+;;; Until now the closing mark attached to any phrase that ends before it (comp-marker) and
+;;; the opening mark then took any phrase that ends in a closing mark (punct-comp), so
+;;; （ 他 喜欢 你 ） had the closing bracket on 你, on 喜欢 你 and on the clause: three
+;;; readings with one meaning, and as many again for every further level.
+;;;
+;;; Now the opening mark takes what follows it (punct-comp, punct-comp-open), up to any
+;;; point. The result is [OPEN +], so nothing attaches after it, and its left edge is the
+;;; unclosed mark ([LPAREN lquote+] or lbracket+). The closing mark attaches to exactly
+;;; such a phrase (paren-close-phrase): what stands between the two marks is one
+;;; constituent, and there is one bracketing. The closed phrase is [OPEN -] with a closed
+;;; pair at its left edge ([LPAREN quote+] or bracket+) and combines like any phrase that
+;;; ends in a closing mark. An opening mark with no partner in the chunk simply stays
+;;; [OPEN +]: it has everything up to the end of the chunk.
+;;;
+;;; A closing mark with no partner in the chunk (我 来 了 ！ ”) closes what was opened in
+;;; an earlier chunk: everything from the start of the chunk (paren-unmatched-phrase).
+
+opener-comp-phrase := base-comp-marker-phrase & marker-initial-phrase & basic-head-final &
+"""
+An opening quote or bracket and what it opens. PUNCTUATED and LPAREN are the opening
+mark's (quote+ and lquote+, bracket+ and lbracket+): the phrase counts as ending inside a
+quotation, whatever mark stands at the end of what is quoted, and as beginning with a
+mark that is not closed yet. What it opens does not begin with a stretch that an unmatched
+closing mark ends (“ 好 ” 的 ”: the first closing mark is the partner).
+"""
+  [ SYNSEM [ OPEN +,
+	     ENCLOSED +,
+	     LPAREN #lparen ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN #lparen & lparen+,
+			  LOCAL.CAT [ HEAD punct,
+				      POSTHEAD na-or-- ] ],
+    HEAD-DTR.SYNSEM.LPAREN nonclosed ].
+
+paren-close-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
+			punct-from-second-phrase &
+"""
+The closing quote or bracket. It attaches to the phrase that the opening mark built and
+to nothing else: the head daughter is [ENCLOSED +, OPEN +] and has the unclosed mark at
+its left edge. The closing mark names its partner (PARTNER): ” closes what “ opened.
+<ex>“ 好 ”
+<ex>他 说 ： “ 好 。 ”
+<ex>（ 他 喜欢 你 ） 。
+<nex>（ 他 喜欢 你 ） 。   (with the bracket closing 你 or 喜欢 你)
+"""
+  [ SYNSEM [ OPEN -,
+	     ENCLOSED +,
+	     LPAREN #paren ],
+    NON-HEAD-DTR.SYNSEM [ PAREN #paren & paren+,
+			  LOCAL.CAT [ HEAD.PARTNER #partner,
+				      POSTHEAD + ] ],
+    HEAD-DTR.SYNSEM [ LPAREN #partner & lparen+,
+		      OPEN +,
+		      ENCLOSED + ] ].
+
+paren-unmatched-phrase := base-comp-marker-phrase & marker-final-phrase & marker-head-initial &
+			punct-from-second-phrase &
+"""
+A closing quote or bracket whose opening mark is not in the chunk: the quotation began in
+an earlier chunk, so the mark closes everything from the start of this one. The result
+is [LPAREN unmatched+], and a phrase that begins with it is too (LPAREN comes from the
+first daughter). Such a phrase is no second daughter and is not what an opening mark
+opens, so nothing stands before it: the closing mark has one site.
+The head daughter has no unclosed opening mark at its left edge (that is paren-close) and
+none inside it at its right edge ([OPEN na-or--]: in 他 说 “ 好 ” the mark closes “ 好).
+L-PERIPH and R-PERIPH are not passed up: a full stop before the closing quote ends the
+quoted sentence.
+<ex>我 来 了 ！ ”
+<ex>我 来 了 ” ，
+<nex>“ 我 来 了 ”   (by this rule)
+"""
+  [ SYNSEM [ OPEN -,
+	     ENCLOSED +,
+	     LPAREN unmatched+ ],
+    NON-HEAD-DTR.SYNSEM [ PAREN paren+,
+			  LOCAL.CAT.POSTHEAD + ],
+    HEAD-DTR.SYNSEM [ LPAREN not-lparen,
+		      OPEN na-or-- ] ].
 
 ;;; Stacked marks at the right edge (2026-12-04). comp-marker-phrase takes one mark and
 ;;; then stops, because its head daughter must be [PUNCTUATED na-or--]. Chinese writing
 ;;; stacks a closing quote or bracket with a full stop, comma, question or exclamation
-;;; mark, in either order: 好 。 ”  and  “ 好 ” 。  The two types below add exactly those
-;;; two orders. PAREN tells the kinds of mark apart: + on quotes and brackets, - on the
-;;; rest (set on the lexical types).
-
-paren-after-punct-phrase := base-comp-marker-phrase & marker-final-phrase & marker-head-initial &
-"""
-A closing quote or bracket after a phrase that already ends in a punctuation mark.
-L-PERIPH and R-PERIPH are not passed up: the full stop inside the quotes ends the quoted
-sentence, not the sentence that contains it, so the quotation can be a complement.
-<ex>他 说 ： “ 好 。 ”
-<ex>“ 好 。 ”
-<ex>我 来 了 ！ ”
-<nex>我 来 了 。 。
-"""
-  [ NON-HEAD-DTR.SYNSEM [ PAREN +,
-			  LOCAL.CAT.POSTHEAD + ],
-    HEAD-DTR.SYNSEM [ PUNCTUATED +,
-		      PAREN - ] ].
+;;; mark, in either order: 好 。 ”  and  “ 好 ” 。  In the first the full stop is inside what
+;;; the opening mark takes (punct-comp-open); the type below is the second order.
+;;; PAREN tells the kinds of mark apart: + on quotes and brackets, - on the rest (set on
+;;; the lexical types).
 
 punct-after-paren-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
+			binary-edges-phrase &
 """
 A full stop, comma, question or exclamation mark after a phrase that ends in (or opens
 with) a quote or bracket.
@@ -4671,7 +4816,7 @@ frag-vmod-int-rule := frag-vmod-rule &
 ;;; The result is an utterance of its own kind (labelled_fragment_head): it takes no
 ;;; further mark, is no complement of 说, and takes no second label.
 
-labelled-line-phrase := binary-phrase & punct-from-second-phrase & c-cont-1 &
+labelled-line-phrase := binary-phrase & binary-edges-phrase & c-cont-1 &
   [ SYNSEM [ PAREN #paren,
 	     LOCAL [ COORD -,
 		     CAT [ HEAD labelled_fragment_head & [ MOD < > ],
@@ -4759,7 +4904,7 @@ speaker-label-frag-phrase := speaker-label-phrase &
 ;;; a fragment of its own kind (connective_fragment_head): root only, or under a speaker
 ;;; label.
 
-connective-fragment-phrase := binary-phrase & punct-from-second-phrase &
+connective-fragment-phrase := binary-phrase & binary-edges-phrase &
   [ SYNSEM [ PAREN #paren,
 	     LOCAL [ COORD -,
 		     CAT [ HEAD connective_fragment_head & [ MOD < > ],
@@ -4878,3 +5023,13 @@ A term, a colon, and the noun phrase that fills it: an identity statement withou
 		       ARG0 #event,
 		       ARG1 #label,
 		       ARG2 #value ] !> ] ].
+
+;;; Unary rules that do not apply to an [ENCLOSED +] daughter (see ENCLOSED): all but the
+;;; fragment rules.
+head-only :+ inner-unary-phrase.
+question-phrase :+ inner-unary-phrase.
+basic-bare-nominal-phrase :+ inner-unary-phrase.
+nominal-pred-phrase :+ inner-unary-phrase.
+np-adp-phrase :+ inner-unary-phrase.
+np-num-phrase :+ inner-unary-phrase.
+unary-bottom-coord-rule :+ inner-unary-phrase.

@@ -52095,6 +52095,7 @@
 ;;; it to the full-width ＂. 2026-12-04.
 ldquot-marker-ascii := lquote &
   [ STEM < "＂" >,
+    SYNSEM.PAREN lq-double+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "“",
@@ -52102,6 +52103,7 @@ ldquot-marker-ascii := lquote &
 
 rdquot-marker-ascii := rquote &
   [ STEM < "＂" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-double+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "”",

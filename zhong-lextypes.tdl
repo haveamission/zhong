@@ -4061,11 +4061,14 @@ lparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ POSTHEAD - ] ] ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
+;; 2026-12-08: the opening mark first (zhong.tdl, `Quotes and brackets'). The closing mark
+;; attaches to the phrase the opening mark built, whose PAREN is the opening mark's, so the
+;; closing marks no longer ask for [PAREN na-or--] of what they close.
+;; PAREN (and with it LPAREN) on an opening mark is lbracket+ or lquote+: not closed yet.
 rparen-super := paren &
-  [ SYNSEM [ LOCAL [ CAT [ VAL.COMPS < [ PAREN na-or-- ] >,
-			   POSTHEAD + ] ] ] ].
+  [ SYNSEM [ LOCAL [ CAT [ POSTHEAD + ] ] ] ].
 
-lparen := lparen-super & [ SYNSEM [ PAREN bracket+, PUNCTUATED bracket+ ] ].
+lparen := lparen-super & [ SYNSEM [ PAREN lbracket+, PUNCTUATED bracket+ ] ].
 ;;; A closing bracket closes a complete phrase: not a noun that still lacks its determiner
 ;;; ([朋友 ）] before bare-np). The noun phrase is built first, then closed. This leaves
 ;;; one bracketing for （ 朋友 ） and lets bare-np take a noun that ends in a gloss.
@@ -4073,7 +4076,7 @@ rparen := rparen-super &
   [ SYNSEM [ PAREN bracket+,
 	     PUNCTUATED bracket+,
 	     LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SPR nondet-spr ] > ] ].
-lquote := lparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
+lquote := lparen-super & [ SYNSEM [ PAREN lquote+, PUNCTUATED quote+ ] ].
 rquote := rparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 bullet := symbol &
   [ SYNSEM [ PUNCTUATED noncomma+,
@@ -4086,3 +4089,22 @@ bullet := symbol &
 appositive-dash := comma-or-colon &
   [ SYNSEM.PUNCTUATED dash+ ].
 
+
+;;; 2026-12-08: PAREN closed on the lexical types that left it open. PAREN and LPAREN are one
+;;; value on a word (lex-item in zhong.tdl), and the rules that close a quote or bracket ask
+;;; for an unclosed opening mark at the left edge of what they close ([LPAREN lquote+]). A
+;;; word with PAREN open passed for one: 那 一定 很 好玩 ！ ” had the closing quote
+;;; attached as if 那 were an opening quote. Only the marks are not [PAREN -].
+int-adv-vp-pre-no-rel :+ [ SYNSEM.PAREN - ].
+int-adv-s-pre-no-rel :+ [ SYNSEM.PAREN - ].
+int-adv-s-pre-rel :+ [ SYNSEM.PAREN - ].
+scop-adv-posthd-lex :+ [ SYNSEM.PAREN - ].
+conj-lex :+ [ SYNSEM.PAREN - ].
+subord-conj-lex :+ [ SYNSEM.PAREN - ].
+shi-mod-int-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-mod-scop-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-aux-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-subj-dep-lex :+ [ SYNSEM.PAREN - ].
+de-4shi-lex :+ [ SYNSEM.PAREN - ].
+adv_suffix_form_lex :+ [ SYNSEM.PAREN - ].
+symbol :+ [ SYNSEM.PAREN - ].

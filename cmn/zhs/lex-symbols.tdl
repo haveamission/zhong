@@ -134,6 +134,7 @@ Non-full-width character.
 
 ldquot-marker := lquote &
   [ STEM < "“" >,
+    SYNSEM.PAREN lq-double+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "“",
@@ -141,6 +142,7 @@ ldquot-marker := lquote &
 
 rdquot-marker := rquote &
   [ STEM < "”" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-double+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "”",
@@ -148,6 +150,7 @@ rdquot-marker := rquote &
 
 lsquot-marker := lquote &
   [ STEM < "‘" >,
+    SYNSEM.PAREN lq-single+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "‘", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "‘",
@@ -155,6 +158,7 @@ lsquot-marker := lquote &
 
 rsquot-marker := rquote &
   [ STEM < "’" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-single+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "’", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "’",
@@ -162,6 +166,7 @@ rsquot-marker := rquote &
 
 lparen-marker := lparen &
   [ STEM < "（" >,
+    SYNSEM.PAREN lb-round+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "（", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "（",
@@ -169,6 +174,7 @@ lparen-marker := lparen &
 
 lparen-marker-robust := lparen &
   [ STEM < "(" >,
+    SYNSEM.PAREN lb-round+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "(", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "（",
@@ -176,6 +182,7 @@ lparen-marker-robust := lparen &
 
 rparen-marker := rparen &
   [ STEM < "）" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-round+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "）", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "）",
@@ -183,6 +190,7 @@ rparen-marker := rparen &
 
 rparen-marker-robust := rparen &
   [ STEM < ")" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-round+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ")", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "）",
@@ -190,6 +198,7 @@ rparen-marker-robust := rparen &
 
 ldcorner-marker := lquote &
   [ STEM < "『" >,
+    SYNSEM.PAREN lq-dcorner+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "『", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "『",
@@ -197,6 +206,7 @@ ldcorner-marker := lquote &
 
 rdcorner-marker := rquote &
   [ STEM < "』" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-dcorner+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "』", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "』",
@@ -204,6 +214,7 @@ rdcorner-marker := rquote &
 
 lscorner-marker := lquote &
   [ STEM < "「" >,
+    SYNSEM.PAREN lq-scorner+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "「", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "「",
@@ -211,6 +222,7 @@ lscorner-marker := lquote &
 
 rscorner-marker := rquote &
   [ STEM < "」" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-scorner+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "」", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "」",
@@ -218,6 +230,7 @@ rscorner-marker := rquote &
 
 ldangle-marker := lquote &
   [ STEM < "《" >,
+    SYNSEM.PAREN lq-dangle+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "《", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "《",
@@ -225,6 +238,7 @@ ldangle-marker := lquote &
 
 rdangle-marker := rquote &
   [ STEM < "》" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-dangle+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "》", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "》",
@@ -232,6 +246,7 @@ rdangle-marker := rquote &
 
 lsangle-marker := lquote &
   [ STEM < "＜" >,
+    SYNSEM.PAREN lq-sangle+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "＜", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＜",
@@ -239,6 +254,7 @@ lsangle-marker := lquote &
 
 lsangle-marker-robust := lquote &
   [ STEM < "<" >,
+    SYNSEM.PAREN lq-sangle+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "<", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＜",
@@ -246,6 +262,7 @@ lsangle-marker-robust := lquote &
 
 rsangle-marker := rquote &
   [ STEM < "＞" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-sangle+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "＞", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＞",
@@ -253,6 +270,7 @@ rsangle-marker := rquote &
 
 rsangle-marker-robust := rquote &
   [ STEM < ">" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lq-sangle+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ">", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "＞",
@@ -260,6 +278,7 @@ rsangle-marker-robust := rquote &
 
 lbbracket-marker := lparen &
   [ STEM < "【" >,
+    SYNSEM.PAREN lb-black+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "【", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "【",
@@ -267,6 +286,7 @@ lbbracket-marker := lparen &
 
 rbbracket-marker := rparen &
   [ STEM < "】" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-black+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "】", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "】",
@@ -274,6 +294,7 @@ rbbracket-marker := rparen &
 
 lbracket-marker := lparen &
   [ STEM < "〔" >,
+    SYNSEM.PAREN lb-square+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "〔", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "〔",
@@ -281,6 +302,7 @@ lbracket-marker := lparen &
 
 lbracket-marker-robust := lparen &
   [ STEM < "[" >,
+    SYNSEM.PAREN lb-square+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "[", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "〔",
@@ -288,6 +310,7 @@ lbracket-marker-robust := lparen &
 
 rbracket-marker := rparen &
   [ STEM < "〕" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-square+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "〕", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "〕",
@@ -295,6 +318,7 @@ rbracket-marker := rparen &
 
 rbracket-marker-robust := rparen &
   [ STEM < "]" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-square+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "]", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "〕",
@@ -302,6 +326,7 @@ rbracket-marker-robust := rparen &
 
 lbrace-marker := lparen &
   [ STEM < "｛" >,
+    SYNSEM.PAREN lb-brace+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "｛", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "｛",
@@ -309,6 +334,7 @@ lbrace-marker := lparen &
 
 lbrace-marker-robust := lparen &
   [ STEM < "{" >,
+    SYNSEM.PAREN lb-brace+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "{", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "｛",
@@ -316,6 +342,7 @@ lbrace-marker-robust := lparen &
 
 rbrace-marker := rparen &
   [ STEM < "｝" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-brace+,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "｝", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "｝",
@@ -323,6 +350,7 @@ rbrace-marker := rparen &
 
 rbrace-marker-robust := rparen &
   [ STEM < "}" >,
+    SYNSEM.LOCAL.CAT.HEAD.PARTNER lb-brace+,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "}", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "｝",
