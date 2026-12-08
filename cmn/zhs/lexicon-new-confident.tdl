@@ -53039,3 +53039,26 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搬", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_搬到_v_2_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-07: 和 between verbs that share an object (创建 和 交易 数字 货币). CFORM "1v" is used
+;; only by v1v-top-coord, which wants unsaturated COMPS on both verbs. 和_c stays the nominal
+;; conjunction.
+和_c_2 := conj_-_e_le &
+  [ STEM < "和" >,
+    CFORM "1v",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_和_coord_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-07: transitive 交易 (交易 数字 货币, 交易 股票). 交易_v_1 is intransitive.
+交易_v_2 := v_np_le &
+  [ STEM < "交易" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_交易_v_2_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-07: 的 after an attributive-only adjective (非法 的, 主要 的); see de-attr-lex.
+的_att := x_-_att-de_le &
+  [ STEM < "的" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
+    TRAITS native_token_list ].

@@ -2772,6 +2772,39 @@ on the slash. So it's not clear why it allows opt-subj-decl  in relative clauses
                           QUE <! !> ] ] ].
 
 
+de-attr-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item &
+"""
+2026-12-07. 的 after an attributive-only adjective (区别词): 非法 的 活动, 主要 的 问题, and,
+with no noun, 这 是 非法 的. These adjectives cannot be predicates; they stand before a noun
+or before 的 (Zhu Dexi, 语法讲义, 区别词; Lü and Rao 1981, 试论非谓形容词; both recalled, not
+looked up). The relative-clause 的 (de-comp-lex) needs a clause with a gap, and such an
+adjective has no subject to extract. While its SLASH was unconstrained it passed as that
+clause, with its ARG1 bound to nothing.
+
+Here 的 takes the adjective and modifies what the adjective would modify: the two MOD values
+share INDEX, which is the adjective's ARG1, and the label. The head type is postp-comp, so
+the headless use (0-nom-p) works as for a relative clause.
+<ex>非法 的 活动
+<ex>这 是 非法 的
+<nex>很 红 的 书   (a predicative adjective goes through 的_comp)
+"""
+  [ SYNSEM [ PAREN -,
+             LOCAL.CAT [ HEAD postp-comp &
+			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+							  LTOP #ltop ] ] > ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD adj &
+							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+						       VAL [ SUBJ < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.LTOP #ltop ],
+					 NON-LOCAL [ SLASH 0-dlist,
+						     REL 0-dlist ] ] > ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE <! !> ] ] ].
+
 ;;FB & ZZF 2015-10-28 nominalizing DE,
 ;; creating empty noun (NONCOMP +), in lexicon 的_nom_n gives "generic_n_rel".
 ;; ZZF 2016-3-16 (POSTCOMP +) as COMPS is before DE

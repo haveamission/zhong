@@ -1297,6 +1297,20 @@ s1-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
 ;                    COORD-REL.PRED "_and_coord_rel" ] ].
 ; |#
 
+;;; Coordination Strategy 1v (和 between verbs that share a complement), 2026-12-07.
+;;; 和 joins nominals (和_c, strategy 1). Between verbs it is possible only when the verbs have
+;;; a complement or adverbial in common: 讨论 和 通过 了 预算, 调查 和 了解 情况 (Lü Shuxiang,
+;;; 现代汉语八百词, 和; recalled, not looked up). This rule covers the shared complement: the
+;;; conjuncts' VAL is one (coord-phrase), and COMPS is not empty, so the verbs take the same
+;;; object, which follows the coordination. Two full predicates joined by 和 stay out.
+;;; <ex>他 买 和 卖 书
+;;; <ex>在 中国 创建 和 交易 数字 货币 一直 是 非法 的
+;;; <nex>他 唱歌 和 跳舞
+;;; <nex>他 来 和 买 书   (来 has no object to share)
+v1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT.VAL.COMPS < [ ], ... > ] ].
+
 ;;; Coordination Strategy 1c (clause-boundary commas)
 
 vp1c-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
