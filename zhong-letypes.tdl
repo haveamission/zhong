@@ -796,6 +796,12 @@ The ordinal prefix 第.
 <ex>第 二 个
 """.
 
+a_-_ord-deg-prefix_le := ord-deg-prefix-lex & nonque-item
+"""
+The ordinal prefix 第 with a numeral as the degree specifier of an adjective.
+<ex>第 二 好 的 比赛
+""".
+
 a_noncard-num_le := noncard-num-adj-lex & nonque-item
 """
 This type is strictly for non-cardinal numerals. Currently only 二 is considered non-cardinal.
@@ -1311,6 +1317,15 @@ v_np-pp_le := trans-loc-verb-lex & nonque-item
 放
 """.
 
+v_np-np_goal_le := trans-goal-verb-lex & nonque-item
+"""
+A transitive verb + 到/成/为/作/于 written as one word. Complements: the place, product or
+name, then the thing affected, which is never in situ.
+<ex>她 把 天狗 带到 了 海湾
+<ex>它 常 被 称为 国饮
+<ex>雨点 把 阳光 分成 不同 的 颜色
+""".
+
 v_pp-s_le := pp-s-comp-verb-lex & nonque-item
 """
 
@@ -1680,6 +1695,13 @@ x_-_altobj-de_le := de-4shi-lex & nonque-item.
 
 x_bei_le := v_bei_type_lex & nonque-item.
 x_ba_le := v_ba_type_lex & nonque-item.
+x_-_att-de_le := de-attr-lex
+"""
+的 after an attributive-only adjective.
+<ex>非法 的 活动
+<ex>这 是 非法 的
+""".
+
 x_suo_le := v_suo_lex & nonque-item.
 
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.

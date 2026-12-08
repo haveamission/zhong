@@ -65,6 +65,7 @@ _半截_q_rel := q_rel.
 _该_q_rel := q_rel.
 _各_q_rel := q_rel.
 _这次_q_rel := q_rel.
+_本_q_rel := q_rel.
 
 
 

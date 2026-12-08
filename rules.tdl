@@ -164,6 +164,8 @@ s1-top-coord := s1-top-coord-rule & [ STYLE robust ].
 
 vp1c-top-coord := vp1c-top-coord-rule & [ STYLE robust ].
 
+v1v-top-coord := v1v-top-coord-rule.
+
 s1c-top-coord := s1c-top-coord-rule & [ STYLE robust ].
 
 n1c-top-coord := n1c-top-coord-rule & [ STYLE robust ].
@@ -311,24 +313,21 @@ dir-1_12 := dir-1_12-phrase.
 
 ;; li:90 (p. 200)
 ;;张三 带 给 李四 苹果
-rslt-12_123 := rslt-compound-phrase & 
-  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
-			   COMPS < #comp1, #comp2 > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
-				    COMPS < #comp1 > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.CHAR.WCHAR "给",
-				    VAL [ SUBJ.FIRST #subj,
-					  COMPS < #comp1, #comp2 >  ] ] ].
+;; 2026-12-07: rslt-12_123 and rslt-123_123 were subtypes of rslt-compound-phrase, which
+;; takes only an adjective as second member, so with 给 they never applied; and
+;; rslt-12_123 identified V1's object with 给's first object, the recipient. They are now
+;; the two 给 members of the goal-compound family (zhong.tdl); the names are kept.
+rslt-12_123 := goal-12_123-phrase.
 ;; li:90 (p. 200)
 ;;张三 送 给 李四 苹果
-rslt-123_123 := rslt-compound-phrase & 
-  [ SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
-			   COMPS < #comp1, #comp2 > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
-				    COMPS < #comp1, #comp2 > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.CHAR.WCHAR "给",
-				    VAL [ SUBJ.FIRST #subj,
-					  COMPS < #comp1, #comp2 >  ] ] ].
+rslt-123_123 := goal-123_123-phrase.
+
+;; 2026-12-07: perfective 了 before a directional complement (走 了 出去), see zhong.tdl.
+pfv-dir := pfv-dir-compl-phrase.
+
+;; 2026-12-07: goal compounds, see zhong.tdl.
+goal-12_13 := goal-12_13-phrase.
+dir-12_13 := dir-12_13-phrase.
 
 ;============================================================================
 

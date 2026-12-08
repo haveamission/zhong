@@ -109,8 +109,8 @@
 ;;; SPLIT CL+NOUN
 ! (国)人 							 \1 人 
 ! (封)信 							 \1 信 
-! (分)钟 							 \1 钟 
-! (刻)钟 							 \1 钟 
+;; 2026-12-07: 分钟 and 刻钟 are no longer divided. Divided, 分 + 钟 had no measure analysis
+;; (我 等 了 五 分钟 failed); whole, they are time-unit classifiers like 小时.
 
 
 ;===============================================================================
