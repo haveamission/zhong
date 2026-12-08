@@ -106,6 +106,43 @@ proper_ne_slash_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[0-9]*[A-Za-z][0-9A-Za-z.&'-]*(/[0-9]*[A-Za-z][0-9A-Za-z.&'-]*)+$ ] >,
   +OUTPUT < [ +CLASS proper_ne ] > ].
 
+;;
+;; 2026-12-08: a title in title marks is one name, whatever stands in it: a phrase of
+;; classical Chinese (《 静夜 思 》), a clause (《 我 和 我 的 祖国 》), a name with a colon
+;; or dash inside (《 海王 2 ： 失落 的 王国 》).  the words of a title are mentioned, not
+;; used: they are not arguments or modifiers of anything in the sentence, and many are not
+;; words of the lexicon.  the ERG does the same for sequences of italic or quoted foreign
+;; words (w-w_fw-seq-*_c over tokens that bypass the native lexicon).
+;; here the opening mark, the tokens after it and the closing mark are joined into one
+;; token of class title_ne (a proper_ne, so generic_proper_ne takes it).  the marks belong
+;; to the token: the title then behaves as a word (a compound member in 《 静夜 思 》 作者, a
+;; conjunct, a topic, the noun a bracketed gloss attaches to), and no mark is left to
+;; attach at different heights.  +CARG is the title without the marks.
+;; a title that is not closed in its chunk stays a title_part, which no entry takes.
+title_start_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^([《〈])$ ],
+           [ +FORM ^([^《》〈〉]+)$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG "${I2:+FORM:1}",
+              +PRED anti_string,
+              +TRAIT generic_trait, +CLASS title_part, +POS null_pos ] > ].
+
+title_join_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^(.+)$, +CARG ^(.+)$, +CLASS title_part ],
+           [ +FORM ^([^《》〈〉]+)$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG "${I1:+CARG:1}${I2:+FORM:1}",
+              +PRED anti_string,
+              +TRAIT generic_trait, +CLASS title_part, +POS null_pos ] > ].
+
+title_end_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^(.+)$, +CARG #carg, +CLASS title_part ],
+           [ +FORM ^([》〉])$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG #carg,
+              +PRED anti_string,
+              +TRAIT generic_trait, +CLASS title_ne, +POS null_pos ] > ].
+
 ;;for numeral phrases (number+cls), which can be noun itself
 num_ne_8_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[零〇０一壹二贰三叁四五六七八九十百千万亿兆][零〇０一壹二贰三叁四五六七八九十百千万亿兆]*号$ ] >,

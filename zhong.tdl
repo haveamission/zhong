@@ -1322,6 +1322,10 @@ This rule joins a conjunction with a head 'non-conjunction' phrase (e.g. a comma
 absent is complete: an adjective or verb without a degree word (聪明 、 勇敢, 又 高 又 帅,
 再 坚强 、 再 独立).
 
+2026-12-08: the nonconj-dtr is [PUNCTUATED unmarked-or-paren] (was na-or--): a conjunct may
+end in a closing quote or bracket (“ 抓举 ” 和 “ 挺举 ”, 方块 ( Cube ) 和 小球 ( Sphere )).
+The same on the topic of filler-head-phrase (上映 的 X （ gloss ） 三 天 内 ……).
+
 2026-12-08: the nonconj-dtr is [INTERJECTED na-or--]. An interjection opens an utterance; it
 does not open a conjunct after 、, 和 or 并. 不 after 、 was read as the interjection 不_ij
 on the following clause (、 不 改变 中国 体制).
@@ -1336,7 +1340,7 @@ on the following clause (、 不 改变 中国 体制).
 			 LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
                                      VAL.SPR olist ],
                          NON-LOCAL #nonloc,
-                         PUNCTUATED na-or-- ] ].
+                         PUNCTUATED unmarked-or-paren ] ].
 ; #|
 ; bottom-coord-rule := conj-first-bottom-coord-rule &
 ;   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
@@ -1654,7 +1658,7 @@ headed by one could be a root or take a subject but could not take a topic.
 			      CONT.HOOK #hook & [ INDEX #clause,
 						  CLAUSE-KEY #clause ] ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
-			  PUNCTUATED na-or--,
+			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT.HEAD noun,
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],

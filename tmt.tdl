@@ -146,6 +146,10 @@ latin_ne := named_entity.
 ;; a transliterated foreign name with a middle dot (乔·拜登).
 han_name_ne := named_entity.
 dot_name_ne := han_name_ne.
+;; a title with its title marks (《 静夜 思 》), joined into one name (tmr/ne2.tdl).
+;; title_part is the unfinished join; no entry takes it.
+title_ne := proper_ne.
+title_part := token_class.
 file_ne := proper_ne.
 url_ne := proper_ne.
 email_ne := proper_ne.
