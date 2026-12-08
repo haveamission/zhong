@@ -2694,6 +2694,11 @@ compound: (n-n-compound (mod-head-scop (是_ij) (由_n_1)) (馄饨_n_1)).
 2026-12-07: the head is not a numbered unit of a date or clock time (9 月, 21 日, 4 点):
 what stands to the left of one is taken by date-seq, which checks the order of the units.
 
+2026-12-08: the head does not begin with a bracket ([LPAREN nonbracket]). A bracketed
+phrase after a noun glosses it (bracket-appos-np); with a coordination after the bracket,
+阿里巴巴 (Alibaba) 、 百度 also had 阿里巴巴 as the first member of a compound headed by
+[(Alibaba) 、 百度].
+
 My result is light - 
 """
   [ SYNSEM [ LOCAL.CAT #cat,
@@ -2701,6 +2706,7 @@ My result is light -
 	     LIGHT -  ],
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 		      PAREN nonbracket,
+		      LPAREN nonbracket,
 		      LOCAL [ CAT #cat & 
 				  [ HEAD noun & [ EMPTY -,
 						  TUNIT nondate-u ],
@@ -2757,6 +2763,14 @@ pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
 ;;; The second daughter is enclosed in brackets: an opening bracket at its left edge
 ;;; (LPAREN) and a closing bracket at its right edge (PUNCTUATED). The mother is the noun
 ;;; again; its left edge is the noun's, so it is not itself a gloss for a noun before it.
+;;; 2026-12-08 (third change): the second daughter is [ENCLOSED +], exactly what one pair
+;;; of brackets encloses. A phrase that begins with one bracketed phrase and ends with
+;;; another, (Cube) 和 小球 (Sphere), met the two edge conditions and was a gloss.
+;;; The glossed head is not a coordination ([INDEX non-coord-ref-ind]): after A 和 B (X)
+;;; the gloss belongs to B, the noun phrase it follows directly (GB/T 15834 on brackets
+;;; inside a sentence: the note stands directly after the words it annotates; recalled,
+;;; not looked up). A gloss on the whole coordination gave a second reading for every
+;;; gloss after a last conjunct.
 basic-bracket-appos-phrase := head-initial & c-cont-1 &
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
@@ -2768,11 +2782,12 @@ basic-bracket-appos-phrase := head-initial & c-cont-1 &
 				CAT #cat & [ HEAD noun & [ EMPTY - ],
 					     VAL.COMPS < > ],
 				CONT.HOOK [ LTOP #ltop,
-					    INDEX #hind ] ],
+					    INDEX #hind & non-coord-ref-ind ] ],
 			NON-LOCAL #nonloc ] ],
     NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
 			  PUNCTUATED bracket+,
 			  PAREN #paren & +,
+			  ENCLOSED +,
 			  BOUND -,
 			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
 					VAL [ SPR < >,
