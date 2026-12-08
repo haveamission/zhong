@@ -2148,6 +2148,7 @@ e.g. in between MARY and JOHN.
 [hòu nián] the year after next
 """
   [ STEM < "后年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_后年_n_1_rel",
     TRAITS native_token_list ].
@@ -2185,6 +2186,7 @@ e.g. in between MARY and JOHN.
 [tóng yuè] the same month;
 """
   [ STEM < "同月" >,
+    SYNSEM.LOCAL.CAT.TLAST month-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同月_n_1_rel",
     TRAITS native_token_list ].
@@ -2194,6 +2196,7 @@ e.g. in between MARY and JOHN.
 [tóng nián] the same year;
 """
   [ STEM < "同年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同年_n_1_rel",
     TRAITS native_token_list ].

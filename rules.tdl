@@ -153,6 +153,9 @@ mod-head-scop := adj-head-scop-phrase & [ STYLE robust ].
 
 n1-top-coord := n1-top-coord-rule & [ STYLE robust ].
 
+;; 2026-12-08: coordinated numerals before a shared classifier or unit, see zhong.tdl.
+num1-top-coord := num1-top-coord-rule.
+
 n1-mid-coord := n1-mid-coord-rule & [ STYLE robust ].
 
 conj-coord := bottom-coord-rule & [ STYLE robust ].

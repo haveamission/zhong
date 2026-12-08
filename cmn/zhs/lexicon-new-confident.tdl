@@ -3331,6 +3331,7 @@
 ; 本月 "this month" - time noun, modifies predicates directly (本月排成一列, 于本月)
 本月_n_1 := n_-_tm_le &
   [ STEM < "本月" >,
+    SYNSEM.LOCAL.CAT.TLAST month-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_本月_n_1_rel",
     TRAITS native_token_list ].
@@ -53674,8 +53675,8 @@ comma_c_2 := conj_-_x_le &
     TRAITS native_token_list ].
 
 ;; 2026-12-08: 于 and its noun phrase after the verb: 建 于 公元前 7 世纪, 成立 于 2010 年, 生 于
-;; 北京. Same type as 到_loc.
-于_loc := p_-_v_le &
+;; 北京. Like 到_loc, with a complement that may be a single word or a date (p_-_v-np_le).
+于_loc := p_-_v-np_le &
   [ STEM < "于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_于_p_rel",

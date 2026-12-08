@@ -1370,6 +1370,22 @@ on the following clause (、 不 改变 中国 体制).
 vp1-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 
+;; 2026-12-08: numerals coordinated before a classifier or unit, which they share: 999 和
+;; 1,099 美元, 三 或 四 个. The coordinated numeral stands where a numeral does (HEAD num, a
+;; cardinal); its index is the coordination's, of which the classifier is then predicated,
+;; and each numeral is predicated of its own conjunct. Until 2026-12-07 the only reading
+;; with [999 和 1,099] as a unit took the two numbers as a proper name compounded with 美元.
+num-coord-phrase := coord-phrase &
+  [ SYNSEM.LOCAL.CAT.HEAD num & [ CARDINAL +,
+				  SERIAL na-or-+ ],
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD num,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD num ].
+
+num1-top-coord-rule := num-coord-phrase & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "1",
+    C-CONT [ RELS <! !>,
+	     HCONS <! !> ] ].
+
 ;; 2026-12-08: two predicates side by side are not the parts of one date (今天 3 月 5 号 is not
 ;; "today is March and is the 5th"): TLAST of the first against TNOTBEFORE of the second.
 j1-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
