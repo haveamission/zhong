@@ -863,11 +863,15 @@ Using OPT on non-head-dtr to prevent a special DeP from being taken as a normal 
 
 ;; WWJ (2015-03-28): NHD's SPART and Phrase's NHD are identified... is this ok?
 ;; 2026-12-07: the head is a clause (SUBJ < >). A scopal modifier after its head is a
-;; subordinate clause that follows the main clause (他 没 来 因为 下雨 了, 演变 而 来). It
-;; could attach to the bare verb, to the VP and to the clause, and all three give the same
-;; MRS: the modifier takes the label of the same verb each time. It now attaches once the
-;; subject is realised, dropped or extracted. The position between subject and verb
-;; (他 因为 下雨 没 来) is mod-head-scop and is not affected.
+;; subordinate clause that follows the main clause (他 来 了 因为 下雨, 演变 而 来). It
+;; could attach to the bare verb, to the VP and to the clause. With nothing scopal before
+;; the verb the three give the same predications and handle constraints. It now attaches
+;; once the subject is realised, dropped or extracted.
+;; One reading goes with this: a scopal adverb before the verb no longer takes the following
+;; clause in its scope. 他 没 来 因为 下雨 keeps "because it rained, he did not come" and
+;; loses "it is not because it rained that he came" (没 over [来 因为 下雨]).
+;; The position between subject and verb (他 因为 下雨 没 来) is mod-head-scop and is not
+;; affected.
 head-adj-scop-phrase :+
   [ SYNSEM.SPART #spart,
     HEAD-DTR.SYNSEM [ ASPECTED +-or--,
