@@ -52558,3 +52558,104 @@ rdquot-marker-ascii := rparen &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_首日_n_1_rel",
     TRAITS native_token_list ].
+
+;;; Pivot verbs (2026-12-04): verb + object + verb phrase, the object being the subject of
+;;; the second verb (带 Marla 去 医院, 促使 当局 疏散 居民, 导致 电网 出现 问题, 听 它们 唱歌).
+;;; Same type as 请_v_1 and 让_v_1. Each entry below made a failing corpus chunk parse with
+;;; that structure; candidates whose only gains were other structures were dropped.
+带_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "带" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "带", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_带_v_1_rel" ],
+    TRAITS native_token_list ].
+
+阻止_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "阻止" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阻", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_阻止_v_1_rel" ],
+    TRAITS native_token_list ].
+
+促使_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "促使" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "促", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_促使_v_1_rel",
+    TRAITS native_token_list ].
+
+迫使_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "迫使" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迫", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_迫使_v_1_rel",
+    TRAITS native_token_list ].
+
+导致_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "导致" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_1_rel",
+    TRAITS native_token_list ].
+
+呼吁_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "呼吁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呼", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_呼吁_v_1_rel" ],
+    TRAITS native_token_list ].
+
+引导_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "引导" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_引导_v_1_rel" ],
+    TRAITS native_token_list ].
+
+使得_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "使得" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_使得_v_1_rel",
+    SYNSEM.LOCAL.CAT.HEAD.LZG bu-asp,
+    TRAITS native_token_list ].
+
+吸引_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "吸引" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吸", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_吸引_v_1_rel",
+    TRAITS native_token_list ].
+
+推动_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "推动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "推", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_推动_v_1_rel" ],
+    TRAITS native_token_list ].
+
+警告_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "警告" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_警告_v_1_rel" ],
+    TRAITS native_token_list ].
+
+谢谢_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "谢谢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "谢", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_谢谢_v_1_rel",
+    TRAITS native_token_list ].
+
+批评_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "批评" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "批", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_批评_v_1_rel" ],
+    TRAITS native_token_list ].
+
+任命_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "任命" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "任", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_任命_v_1_rel" ],
+    TRAITS native_token_list ].
+
+找_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "找" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "找", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_找_v_1_rel" ],
+    TRAITS native_token_list ].
+
+听_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "听" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_听_v_1_rel" ],
+    TRAITS native_token_list ].
