@@ -78,6 +78,27 @@ card_ne_7_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[０-９]+[．\.][０-９]+$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
+;;
+;; 2026-12-07: number forms the patterns above leave out.  REPP puts |30 - 60|, |25 %|,
+;; |3 , 000| back together (see `vanilla.rpp'); these rules classify the results.
+;;
+;; digits with leading zeros, as in the minutes of a clock time: |07| (4 点 07 分)
+card_ne_11_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^0[0-9]+$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; a range or a score: |30-60| |2,500-4,000| |1.5-1.75%| |228-206|.  one numeral
+;; expression, like a ratio (|1:1000| above); the grammar has no analysis of the hyphen.
+card_ne_12_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^[0-9][0-9,]*(\.[0-9]+)?%?-[0-9][0-9,]*(\.[0-9]+)?%?$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; percentages the lexicon does not list (it lists |0%| to |99%|): decimals, three or
+;; more digits, thousands separators: |1.2%| |1030%| |1,000%|
+percent_ne_3_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^([0-9]+\.[0-9]+|[0-9]{3,}|[1-9][0-9]{0,2}(,[0-9]{3})+)%$ ] >,
+  +OUTPUT < [ +CLASS percent_ne ] > ].
+
 ;;for numeral phrases (number+cls), which can be noun itself
 num_ne_8_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[零〇０一壹二贰三叁四五六七八九十百千万亿兆][零〇０一壹二贰三叁四五六七八九十百千万亿兆]*号$ ] >,

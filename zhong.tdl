@@ -424,7 +424,9 @@ selected_comp_rel := selected_rel
 
 """.
 
-n_nosem_selected := selected-lex & no-rels-hcons-icons-lex-item &
+;; 2026-12-07: nonque-item added. With QUE open, the noun half of a separable verb (饭 in
+;; 吃 了 饭) let the question rule apply to a plain statement.
+n_nosem_selected := selected-lex & no-rels-hcons-icons-lex-item & nonque-item &
 """
 This type is for nominal complements of separable verbs (verbs that have non-compositional semantics with special complements). These are selected by the verb, introduce no semantics on their own, but can be separated from the verb by things like aspect markers and certain modifiers.
 

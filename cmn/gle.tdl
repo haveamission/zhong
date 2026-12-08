@@ -251,6 +251,15 @@ generic_latin_name_ne := proper-name-lex & nonque-item &
     TOKENS.+LIST generic_token_list & < [ +CARG #carg,
 					  +CLASS latin_ne ] > ].
 
+;;; Names of people written in Chinese characters that the lexicon does not list, recognised
+;;; by form (tmr/ne1.tdl): 乔·拜登.  The same lexical type as the listed names of people.
+generic_han_name_ne := n_-_h_pn_le &
+  [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
+                          CARG #carg ],
+    STEM < "_generic_han_name_ne_" >,
+    TOKENS.+LIST generic_token_list & < [ +CARG #carg,
+					  +CLASS han_name_ne ] > ].
+
 generic_proper_ne := proper-name-lex & nonque-item &
   [ SYNSEM.LKEYS.KEYREL [ PRED named_rel,
                           CARG #carg ],

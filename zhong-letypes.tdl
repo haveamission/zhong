@@ -291,7 +291,7 @@ There are only 11 of such nouns... which sounds slightly ridiculous.
 
 
 ; n-rel-loc_le := relational-obl-comp-noun-lex
-n-rel-loc_le := relational-obl-comp-loc-noun-lex
+n-rel-loc_le := relational-obl-comp-loc-noun-lex & nonque-item
 """
 This is a relational locative noun (that expects a noun complement). This includes nouns such as 里, 上, etc. The complement is non-optional, effectively barring these nouns to stand on their own.
 
@@ -301,7 +301,7 @@ This is a relational locative noun (that expects a noun complement). This includ
 
 
 ; n-opt-rel-loc_le := relational-opt-comp-noun-lex
-n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex
+n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex & nonque-item
 """
 This is a relational locative noun (that expects a noun complement). This includes nouns such as 里面, 里边, 上面, 上边, etc. The complement is optional. This allows these nouns to stand on their own.
 
