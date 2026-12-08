@@ -677,7 +677,9 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 ;;;   nk-nomz      a verb or adjective made into a noun by a lexical rule
 ;;;     nk-nomz-v    from a verb (合作, 调查)
 ;;;     nk-nomz-a    from an adjective (聪明, 幽默); not a member of a compound with a
-;;;                  nominalized verb (nom-n-compound: not 恢复 正常 as "recovery normality")
+;;;                  nominalized verb (nom-n-compound: not 恢复 正常 as "recovery normality"),
+;;;                  not the head of the first member of n-n-compound (nk-not-nomz-a is
+;;;                  every kind but this one)
 ;;;   nk-de        the nominalizer 的
 ;;;   nk-part      partitives (所有_partitive_d)
 ;;;   nk-headless  a nominal built by a rule on something that is not a noun (EMPTY +)
@@ -689,7 +691,8 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 ;;; say its NKIND leaves it open, and an open value passes every test. Every new one must
 ;;; set it.
 nkind := sort.
-nk-nominal-or-empty := nkind.
+nk-not-nomz-a := nkind.
+nk-nominal-or-empty := nk-not-nomz-a.
 nk-nominal-or-nomz := nkind.
 nk-nominal-or-nomz-v := nk-nominal-or-nomz.
 nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
@@ -703,11 +706,11 @@ nk-loc := nk-nominal.
 nk-wh := nk-nominal.
 nk-indef := nk-name-or-indef.
 nk-nomz := nk-nominal-or-nomz.
-nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v.
+nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v & nk-not-nomz-a.
 nk-nomz-a := nk-nomz.
-nk-de := nkind.
-nk-part := nkind.
-nk-headless := nkind.
+nk-de := nk-not-nomz-a.
+nk-part := nk-not-nomz-a.
+nk-headless := nk-not-nomz-a.
 
 noun :+ [ NKIND nkind ].
 
@@ -2951,9 +2954,15 @@ noun-noun-compound-phrase := basic-n-n-compound-phrase &
 <nex>他 解决 了 张三 问题
 <nex>他 解决 了 我 问题
 For compounds with >2 nouns, we have bracketting ambiguity, e.g. [产品 [质量 问题]] or [[产品 质量] 问题]. 
-The rule allows both interpretations, leaving the ambiguity for statistical ranking model to determine later."""
+The rule allows both interpretations, leaving the ambiguity for statistical ranking model to determine later.
+
+2026-12-08: the first member is not headed by an adjective made into a noun ([NKIND
+nk-not-nomz-a]): such a nominal is the last word of its noun phrase (他 的 聪明), and in
+他 的 重要 发现 the adjective qualifies 发现, and [[他 的 重要] 发现] is no compound.
+"""
   [ NON-HEAD-DTR [ NOMINALIZED -,
-                   SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
+                   SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-not-nomz-a,
+					VAL.SPR < synsem > ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < synsem >,

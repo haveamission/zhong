@@ -119,12 +119,16 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;;   C3  an adjective with an attributive entry precedes it     巨大 胜利
 ;;;       (not the attributive form made by a-attributive: with it every pair of
 ;;;       predicative adjectives, 聪明 勇敢, would also be a noun phrase)
-;;; It is removed otherwise (first rule), and whenever a noun follows it (second rule):
-;;; before a noun the adjective qualifies that noun (他 的 重要 发现, 健康 问题).
+;;; It is removed otherwise.
 ;;; A preceding noun is no licence: noun + adjective is subject and predicate (气氛 紧张,
-;;; 天气 冷). Measured on the 50 with a noun as licence and no second rule: 24.7% of all
-;;; edges came from this one lexical rule. The adjectives that do head a compound after a
-;;; noun or stand before another noun (国家 安全, 心理 健康 问题, 世界 和平) have noun entries.
+;;; 天气 冷). Measured on the 50 with a noun as licence: 24.7% of all edges came from this
+;;; one lexical rule. The adjectives that do head a compound after a noun or stand before
+;;; another noun (国家 安全, 心理 健康 问题, 世界 和平) have noun entries.
+;;; A following noun does not remove it here: the next word may only have a noun homograph
+;;; (他 的 聪明 帮助 了 我; a rule that removed the adjective nominal before any noun edge
+;;; left that sentence with no parse). That the nominal is the last word of its noun phrase
+;;; is said in the grammar: n-n-compound does not take a phrase headed by it as its first
+;;; member (zhong.tdl).
 nominalized_a+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +pdo ],
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
@@ -151,13 +155,6 @@ nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
     +OUTPUT < >,
     +POSITION "C1<I1, C2>I1, !C3<I1" ].
-
-nominalized_a+before_noun_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-nomz ] ] >,
-    +INPUT < [ NOMINALIZED +,
-               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
 
 ;;; 2026-12-08: the attributive form of a predicative adjective (a-attributive, see cmn.tdl)
 ;;; stands directly before the noun it qualifies. It is removed when no noun follows it,
