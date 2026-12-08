@@ -2175,6 +2175,7 @@ e.g. in between MARY and JOHN.
 [tóng rì] the same day;
 """
   [ STEM < "同日" >,
+    SYNSEM.LOCAL.CAT.TLAST day-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同日_n_1_rel",
     TRAITS native_token_list ].

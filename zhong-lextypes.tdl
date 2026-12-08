@@ -384,21 +384,48 @@ Maybe only for: 'o'clock' and 'minute'
 ;;;   date-u       a numbered unit of the calendar or the clock
 ;;; Nouns leave TUNIT open unless they are unit words, so the rules below that ask for
 ;;; nondate-u or nounit-u still take every other noun.
+;;;
+;;; Adjacent parts of one date are one time expression, not two time adverbials: 于 2025 年
+;;; 9 月 21 日 生效 has the date as one phrase and no reading with 2025 年 and 9 月 21 日 as
+;;; separate modifiers of the verb (the two mean the same; Yip & Rimmington give one
+;;; expression in the order of the units).  Two features on CAT carry what the modifier
+;;; rule needs (adj-head-phrase in zhong.tdl):
+;;;   TLAST       the unit at the right edge of a time expression (日 in 9 月 21 日)
+;;;   TNOTBEFORE  what a time expression directly before this one must be: not the unit
+;;;               that forms a date with its first part (not-year-u for 9 月 21 日)
+;;; A phrase modified by a time expression takes that expression's TNOTBEFORE, and the
+;;; next modifier's TLAST must unify with it.  Everything else leaves both open.
+;;; The words for a day (今天, 昨天, 星期三, 周二) are [TLAST day-u] and the words for a part of
+;;; the day (上午, 下午, 晚上) [TLAST dayperiod-u, TNOTBEFORE not-day-u], in their entries:
+;;; 今天 下午 3 点 is one expression too.
+;;;
+;;; prev-year-u, prev-month-u, prev-day-u are the TPREV values: the named unit, or any noun
+;;; that is not a unit word (去年 9 月, 9 月 21 日 上午 8 点, 北京 时间 8 点).
 tunit := *top*.
+not-year-u := tunit.
+not-month-u := tunit.
+not-day-u := tunit.
+prev-year-u := tunit.
+prev-month-u := tunit.
+prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
-nounit-u := nondate-u.
-free-unit-u := nondate-u & unit-u.
+nounit-u := nondate-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
+dayperiod-u := nondate-u & not-year-u & not-month-u.
 date-u := unit-u.
-year-u := date-u.
-month-u := date-u.
-day-u := date-u.
-hour-u := date-u.
-minute-u := date-u.
-second-u := date-u.
+year-u := date-u & prev-year-u & not-month-u & not-day-u.
+month-u := date-u & prev-month-u & not-year-u & not-day-u.
+day-u := date-u & prev-day-u & not-year-u & not-month-u.
+hour-u := date-u & not-year-u & not-month-u & not-day-u.
+minute-u := date-u & not-year-u & not-month-u & not-day-u.
+second-u := date-u & not-year-u & not-month-u & not-day-u.
 
 noun :+ [ TUNIT tunit,
 	  TPREV tunit ].
+
+cat :+ [ TLAST tunit,
+	 TNOTBEFORE tunit ].
 
 basic-date-unit-noun-lex := single-rel-lex-item & basic-icons-lex-item & non-loc-lex-item &
 """
@@ -465,25 +492,32 @@ new one.
 
 year-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT year-u,
-				TPREV nondate-u ],
+				TPREV nounit-u ],
+			 TLAST year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "yofc_rel" ] ].
 
 month-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT month-u,
-				TPREV year-u ],
+				TPREV prev-year-u ],
+			 TLAST month-u,
+			 TNOTBEFORE not-year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "mofy_rel" ] ].
 
 day-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT day-u,
-				TPREV month-u ],
+				TPREV prev-month-u ],
+			 TLAST day-u,
+			 TNOTBEFORE not-month-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "dofm_rel" ] ].
 
 hour-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT hour-u,
-				TPREV day-u ],
+				TPREV prev-day-u ],
+			 TLAST hour-u,
+			 TNOTBEFORE not-day-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL na-or-+ ] > ],
 	     LKEYS.KEYREL.PRED "numbered_hour_rel" ] ].
 
@@ -3082,14 +3116,19 @@ prep-lex := adposition-lex &
 
 But why does it look like it has 2 things in the ARG-ST?
 It should only have 1 think (NOUN) in COMPs, right? What is the first NOUN then?
+
+2026-12-07: TLAST is the complement's: 于 2025 年 ends in a year, so 9 月 21 日 after it is
+part of the same date and inside the complement (see TLAST in the date section above).
 """
   [ SYNSEM [ POSTCOMP -,
 	     LOCAL.CAT [ HEAD prep,
+			 TLAST #tlast,
 			 VAL [ SPR < >,
 			       COMPS < #comps > ] ] ],
     ARG-ST < [ LOCAL.CAT.HEAD noun ],
 	     #comps &
-	     [ LOCAL.CAT [ VAL [ SPR < >,
+	     [ LOCAL.CAT [ TLAST #tlast,
+			   VAL [ SPR < >,
 				 COMPS < > ] ],
                OPT - ] > ].
 

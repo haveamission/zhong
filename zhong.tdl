@@ -833,12 +833,17 @@ head-only :+
 				NONCOMP #nc ] ]. 
 
 ;;ZZF 2016-11-29 removed "BOUND na-or--," from head-dtr, to allow adv suffix (bound) to take comp.
+;; 2026-12-07: TLAST and TNOTBEFORE go up from the head (zhong-lextypes.tdl, dates).
 basic-head-comp-phrase :+ 
   [ SYNSEM.LOCAL.CAT [ MC #mc,
                        NONCOMP #nc,
+		       TLAST #tlast,
+		       TNOTBEFORE #tnb,
 		       VAL.SPEC #spec ],
     HEAD-DTR.SYNSEM [ LOCAL.CAT [ MC #mc,
                                   NONCOMP #nc,
+				  TLAST #tlast,
+				  TNOTBEFORE #tnb,
 				  VAL.SPEC #spec ] ] ].
 
 
@@ -1423,13 +1428,20 @@ s7-bottom-coord-rule := conj-first-bottom-coord-rule & s-bottom-coord-phrase &
 ;; We treat question particles as complementizers.
 ;; Here is the lexical type for complementizers.
 
+;; 2026-12-07: TLAST and TNOTBEFORE (zhong-lextypes.tdl, dates): the modifier's last unit
+;; must be allowed before what the head starts with, and the phrase then starts with the
+;; modifier.  This keeps the parts of one date from standing as two modifiers.
 adj-head-phrase :+ 
-  [ SYNSEM [ LOCAL.CAT.MC #mc,
+  [ SYNSEM [ LOCAL.CAT [ MC #mc,
+			 TNOTBEFORE #tnb ],
              BARE #bare],	
     HEAD-DTR.SYNSEM [ L-PERIPH na-or--,
-                      LOCAL.CAT.MC #mc,
+                      LOCAL.CAT [ MC #mc,
+				  TNOTBEFORE #tlast ],
                       BARE #bare ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ BARE #bare ] > ].
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.MOD < [ BARE #bare ] >,
+				    TLAST #tlast,
+				    TNOTBEFORE #tnb ] ].
 
 ;; SSH 2015-03-17: *张三 哦 哭 了 。
 scopal-mod-phrase :+
@@ -1944,12 +1956,16 @@ FIXME LMC&FCB tried to made MC - to stop punctuation-end to join; but it is some
 Needs to pass some important features, for example, NONSUBJ (whether something was marked as impossible to become a subject) 
 """
   [ SYNSEM.LOCAL.CAT [ NONSUBJ #nonsubj,
+		       TLAST #tlast,
+		       TNOTBEFORE #tnb,
 		       VAL [ SPR < >,
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
     HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
+				    TLAST #tlast,
+				    TNOTBEFORE #tnb,
 				    VAL [ SPR < [ LOCAL.CAT.HEAD det,
 						  OPT + ] >,
 					  SUBJ < >,
@@ -2474,6 +2490,8 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
   [ SYNSEM [ LIGHT -,
 	     PUNCTUATED #punct,
 	     LOCAL.CAT [ POSTHEAD #ph,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
 			 VAL [ SUBJ < >,
 			       COMPS < >,
 			       SPR < [ LOCAL.CAT [ HEAD det,
@@ -2488,6 +2506,7 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 						  TUNIT date-u,
 						  TPREV #prev ],
 				    POSTHEAD #ph,
+				    TLAST #tlast,
 				    VAL [ SUBJ < >,
 					  COMPS < >,
 					  SPR < [ ] > ] ],
@@ -2499,6 +2518,7 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 			    PUNCTUATED na-or--,
 			    LOCAL [ CAT [ HEAD noun & [ EMPTY -,
 							TUNIT #prev ],
+					  TNOTBEFORE #tnb,
 					  VAL [ SUBJ < >,
 						COMPS < >,
 						SPR < synsem > ],
@@ -3140,12 +3160,16 @@ We've also added [COMPS < >] to the only daughter since we want to force optiona
 						CONT.HOOK [ LTOP #ltop,
 							    INDEX #modind ] ] ] > ],
 			 POSTHEAD -,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
 			 VAL [ SPR < >,
                                SUBJ < >,
                                COMPS < > ] ],
              NON-LOCAL [ SLASH <! !>,
                          REL <! !> ] ],
     ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD noun,
+				  TLAST #tlast,
+				  TNOTBEFORE #tnb,
                                   VAL [ SPR < >,
 					COMPS < > ] ],
                             CONT.HOOK.INDEX #nind ] ] >,
@@ -3326,7 +3350,9 @@ hook := avm &
 
 
 basic-head-opt-subj-phrase :+ 
-  [ HEAD-DTR.SYNSEM.BOUND na-or-- ].
+  [ SYNSEM.LOCAL.CAT.TNOTBEFORE #tnb,
+    HEAD-DTR.SYNSEM [ BOUND na-or--,
+		      LOCAL.CAT.TNOTBEFORE #tnb ] ].
 
 basic-head-opt-comp-phrase := head-valence-phrase & head-only &
                               head-compositional &

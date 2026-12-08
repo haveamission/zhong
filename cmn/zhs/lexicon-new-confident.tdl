@@ -30571,6 +30571,7 @@
 ; that day / the same day - time noun modifying predicates directly
 当日_n_1 := n_-_tm_le &
   [ STEM < "当日" >,
+    SYNSEM.LOCAL.CAT.TLAST day-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_当日_n_1_rel",
     TRAITS native_token_list ].
