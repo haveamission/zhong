@@ -358,12 +358,17 @@ general this should be changed eventually. E.g. 吧_crs, 啊_crs, 啦_crs, etc.
 crs_le is possibly not the right type for all these. 
 We should probably create more subtypes of spart-lex-item, and make sure
 we can encode the possible combinations of sent-final-particles.
+
+2026-12-08: the host is a predicate ([MOD < >]). An attributive-only adjective (新_j_2,
+紧张_j_2, 非法) has no subject, so it met [SUBJ < >] and took 的_crs or 了_crs as if it were
+a clause, and then still modified the next noun: every attributive adjective + 的 + noun
+had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作_n_1)).
 """
   [ STYLE robust,
     SYNSEM [ R-PERIPH +,
 	     SPART crs,
 	     LOCAL.CAT [ VAL [ COMPS < [ SPART not-crs-not-ma,
-					 LOCAL.CAT [ HEAD +vj,
+					 LOCAL.CAT [ HEAD +vj & [ MOD < > ],
 						     VAL [ SUBJ < >,
 							   COMPS < > ],
 						     MC #mc ],
