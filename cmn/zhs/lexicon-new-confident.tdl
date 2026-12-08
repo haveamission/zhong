@@ -52091,14 +52091,14 @@
 
 ;;; The straight double quote opens and closes quotations ("盐" for “盐”). REPP rewrites
 ;;; it to the full-width ＂. 2026-12-04.
-ldquot-marker-ascii := lparen &
+ldquot-marker-ascii := lquote &
   [ STEM < "＂" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "“", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "“",
     TRAITS native_token_list ].
 
-rdquot-marker-ascii := rparen &
+rdquot-marker-ascii := rquote &
   [ STEM < "＂" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "”", LENGTH one ],

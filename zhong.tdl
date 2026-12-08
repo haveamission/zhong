@@ -141,9 +141,11 @@ lex-rule :+
 basic-unary-phrase :+
   [ STYLE #style,
     SYNSEM [ PAREN #paren,
+             LPAREN #lparen,
              PUNCTUATED #punc ],
     ARGS < [ STYLE #style,
 	     SYNSEM [ PAREN #paren,
+                      LPAREN #lparen,
                       PUNCTUATED #punc ] ] > ].
 
 phrase :+ [ SYNSEM.ASPECT-MARKING - ].
@@ -162,6 +164,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
   [ PUNCTUATED luk,
     INTERJECTED luk,
     PAREN luk,
+    LPAREN luk,
     ASPECTED luk,
     ASPECT-MARKING luk,
     POSTCOMP luk,
@@ -198,7 +201,17 @@ headed-phrase :+ [ HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; Rules that did not copy PUNCTUATED and PAREN left them open, so a clause headed by
 ;;; such a word (笑了々, a reduplicated verb) passed for one that already ends in a quote.
 lex-rule :+ [ SYNSEM [ PUNCTUATED -,
-		       PAREN - ] ].
+		       PAREN -,
+		       LPAREN - ] ].
+
+;;; LPAREN (2026-12-08): the bracket or quotation mark at the left edge of a sign, as PAREN
+;;; is the one at its right edge. A word is its own left and right edge, so the two are
+;;; one value on every lexical item: - on an ordinary word, bracket+ or quote+ on a mark.
+;;; A binary phrase takes LPAREN from its first daughter, a unary phrase from its only
+;;; daughter. With the kind of mark at the right edge (PUNCTUATED bracket+) this picks out
+;;; a phrase enclosed in brackets, （ LaLiga ）, from one that only ends in a bracket.
+lex-item :+ [ SYNSEM [ PAREN #paren,
+		       LPAREN #paren ] ].
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
@@ -511,13 +524,37 @@ addressee_p_rel := predsort.
 ;;; between a field label and its value (体裁 ： 绝句), cf. the ERG's _colon_v_id_rel.
 speaker_p_rel := predsort.
 colon_id_rel := predsort.
+;;; a noun and the bracketed noun phrase that glosses it (西甲 （ LaLiga ）), cf. the ERG's appos_rel
+appos_rel := predsort.
 
-;;; kinds of [PUNCTUATED +]; see `symbol' in zhong-lextypes.tdl.
+;;; kinds of [PUNCTUATED +]: the mark at the right edge. See `symbol' in zhong-lextypes.tdl.
+;;;   colon+                    a colon
+;;;   other+                    comma, full stop, question mark, semicolon, dash ...
+;;;   bracket+, quote+          a bracket; a quotation mark or title mark
 ;;; nocolon: no mark at all, or a mark that is not a colon.
+;;; plain+: a colon or an other+ mark, i.e. not a bracket or quote.
+;;; bracket+ and quote+ are also the values of PAREN and LPAREN on the marks themselves.
+;;; unmarked-or-bracket: no mark, or a closing bracket.
 nocolon := luk.
+unmarked-or-bracket := luk.
 na-or-- :+ nocolon.
-colon+ := +.
+na-or-- :+ unmarked-or-bracket.
+plain+ := +.
+colon+ := plain+.
 noncolon+ := + & nocolon.
+other+ := noncolon+ & plain+.
+bracket+ := noncolon+ & unmarked-or-bracket.
+quote+ := noncolon+.
+
+;;; A specifier list that does not ask for a determiner: empty (a noun phrase, a clause) or
+;;; asking for a degree word (a verb or adjective). A noun that still wants its determiner
+;;; (SPR < det >) is excluded. Used by the closing brackets, see `rparen'.
+nondet-spr := list.
+nondet-spr-null := nondet-spr & onull.
+nondet-spr-cons := nondet-spr & cons &
+  [ FIRST.LOCAL.CAT.HEAD +nvjrpcmo ].
+;;; so that a list checked here can still be checked as an olist later (subj-head)
+nondet-spr-ocons := nondet-spr-cons & ocons.
 
 fragment_head := head.
 ;;; 2026-12-08: a fragment built from one phrase (simple) and a line that opens with a
@@ -1049,10 +1086,12 @@ unary-phrase :+
 
 basic-binary-phrase :+
   [ SYNSEM [ PUNCTUATED #punc,
+             LPAREN #lparen,
              NON-LOCAL.QUE [ LIST #first,
 			   LAST #last ] ],
-    ARGS < sign & [ SYNSEM.NON-LOCAL.QUE [ LIST #first,
-				           LAST #middle ] ],
+    ARGS < sign & [ SYNSEM [ LPAREN #lparen,
+			     NON-LOCAL.QUE [ LIST #first,
+					     LAST #middle ] ] ],
 	   sign & [ SYNSEM [ PUNCTUATED #punc,
                              NON-LOCAL.QUE [ LIST #middle,
 				             LAST #last ] ] ] > ].
@@ -1953,13 +1992,18 @@ basic-bare-np-phrase := head-only &
 FIXME LMC&FCB tried to made MC - to stop punctuation-end to join; but it is somehow breaking adjectives to pick up normal nouns... 
 
 Needs to pass some important features, for example, NONSUBJ (whether something was marked as impossible to become a subject) 
+
+2026-12-08: the daughter is [PUNCTUATED unmarked-or-bracket] (was na-or--). A noun with a
+bracketed gloss (协会 （ ISNA ）, bracket-appos) ends in a closing bracket and still has to
+become a noun phrase. A closing bracket of its own never attaches to a noun that lacks its
+determiner (`rparen'), so a noun that ends in a bracket here always ends in a gloss.
 """
   [ SYNSEM.LOCAL.CAT [ NONSUBJ #nonsubj,
 		       VAL [ SPR < >,
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
-    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+    HEAD-DTR.SYNSEM [ PUNCTUATED unmarked-or-bracket,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
 				    VAL [ SPR < [ LOCAL.CAT.HEAD det,
 						  OPT + ] >,
@@ -2352,6 +2396,60 @@ pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
                                            ARG1 #hind, 
 				           ARG2 #nhind ] !>,
              HCONS <! !> ] ].
+
+;;; 2026-12-08: a noun and a bracketed noun phrase that glosses it: another name, an
+;;; abbreviation, the name in another script.
+;;;   西甲 （ LaLiga ）   世界 卫生 组织 （ WHO ）   总统 乔·拜登 （ Joe Biden ）
+;;; Analysis after the ERG's appositions (hdn-np_app-*_c: head-initial, the first nominal is
+;;; the head, appos_rel(head, appositive)).
+;;; The gloss attaches to the noun itself (the head daughter is a word), before the noun
+;;; enters a compound or takes a specifier. A compound has the index of its last noun, so
+;;; 世界 卫生 [组织 （ WHO ）] says the same as a gloss on the whole compound would, and
+;;; there is one bracketing instead of one per level.
+;;; The second daughter is enclosed in brackets: an opening bracket at its left edge
+;;; (LPAREN) and a closing bracket at its right edge (PUNCTUATED). The mother is the noun
+;;; again; its left edge is the noun's, so it is not itself a gloss for a noun before it.
+bracket-appos-phrase := head-initial & c-cont-1 &
+"""
+<ex>西甲 （ LaLiga ） 很 好 。
+<ex>他 喜欢 西甲 （ LaLiga ） 。
+<nex>西甲 “ LaLiga ” 很 好 。
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     LIGHT +,
+	     PAREN #paren,
+	     INTERJECTED #interj ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ LIGHT +,
+			BARE na-or--,
+			PUNCTUATED na-or--,
+			INTERJECTED #interj & na-or--,
+			LOCAL [ COORD -,
+				CAT #cat & [ HEAD noun & [ EMPTY - ],
+					     VAL.COMPS < > ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
+			  PUNCTUATED bracket+,
+			  PAREN #paren & +,
+			  BOUND -,
+			  LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+					VAL [ SPR < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
 
 ;; ZZF 2016-9-23: for pronoun+noun.
 pronoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
@@ -3299,10 +3397,17 @@ The comp-marker is technically a HEAD-marker phrase. The head is the marker's CO
 2026-12-04: split from basic-comp-marker-phrase. This type says nothing about L-PERIPH and
 R-PERIPH; basic-comp-marker-phrase adds the sharing. paren-after-punct-phrase uses this
 type directly, so that a closing quote resets the periphery of a quoted sentence.
+
+2026-12-08: PUNCTUATED is no longer shared between the mother and the marker here. Every
+binary phrase takes PUNCTUATED from its second daughter (basic-binary-phrase). When the
+marker comes last that is the marker, as before. When it comes first (an opening quote or
+bracket) the mother has the mark at the right edge of what the marker opens: “ 好 。 ends
+in a full stop, （ LaLiga ） in a bracket. Both sharings together made the opening mark
+and the closing mark carry one value, which fails once the value says which mark it is.
+The rule instances marker-comp and punct-comp (rules.tdl) say what they need of the head.
 """
   [ STYLE #style,
-    SYNSEM phr-synsem & [ PUNCTUATED #punctuated,
-			  PAREN #paren,
+    SYNSEM phr-synsem & [ PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
 			  LOCAL.CAT [ VAL [ SUBJ #subj,
@@ -3319,8 +3424,7 @@ type directly, so that a closing quote resets the periphery of a quoted sentence
 						    SPEC #spec ],
 					      POSTHEAD #ph ] ] ],
     NON-HEAD-DTR [ STYLE #style,
-		   SYNSEM [ PUNCTUATED #punctuated,
-			    PAREN #paren,
+		   SYNSEM [ PAREN #paren,
 			    SPART #spart,
 			    LOCAL.CAT [ HEAD marker-or-punct,
                                         MC #mc,
@@ -3438,11 +3542,16 @@ np-voc-adp-phrase := np-adp-phrase &
 """
 push vocative noun to be prepositional phrase representing discoursal addressee
 <ex> 张三 ， 你 来 了 。
+
+2026-12-08: [PUNCTUATED plain+] on the daughter (was +). The mark after a vocative is a
+comma, a colon or an exclamation mark. A closing bracket or quote also makes a phrase
+[PUNCTUATED +], so 西甲 （ LaLiga ） 很 好 had the bracketed name as a vocative.
+<nex>西甲 （ 张三 ） 很 好 。  (as a vocative)
 """
   [ SYNSEM [ L-PERIPH +,
              R-PERIPH -,
              LOCAL.CAT.HEAD.PFORM voc ],
-    ARGS < [ SYNSEM [ PUNCTUATED +,
+    ARGS < [ SYNSEM [ PUNCTUATED plain+,
                       LOCAL [ COORD -,
                               CONT.HOOK.INDEX.PNG.ANIMACY human ] ] ] >,
     C-CONT.RELS <! [ PRED addressee_p_rel ] !> ].

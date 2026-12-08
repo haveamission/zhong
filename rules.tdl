@@ -258,6 +258,9 @@ nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
+
+;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)
+bracket-appos := bracket-appos-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
@@ -352,13 +355,20 @@ paren-after-punct := paren-after-punct-phrase.
 
 punct-after-paren := punct-after-paren-phrase.
 
+;;; 2026-12-08: PUNCTUATED of the marker and of the head stated here (it came from
+;;; base-comp-marker-phrase). A marker that is not a mark shares it with what it marks, as
+;;; before. An opening quote or bracket takes a phrase that has a mark at its right edge
+;;; (“ 好 。  “ 好 ”  （ LaLiga ）), also as before.
 marker-comp := marker-comp-phrase &
-  [ NON-HEAD-DTR.SYNSEM [ L-PERIPH na-or--,
+  [ SYNSEM.PUNCTUATED #punc,
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED #punc,
+			  L-PERIPH na-or--,
 			  R-PERIPH na-or--,
 			  LOCAL.CAT [ HEAD marker ] ] ].
 
 punct-comp := marker-comp-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
+  [ HEAD-DTR.SYNSEM.PUNCTUATED +,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
 
 
 head-2nd-comp := head-2nd-comp-phrase

@@ -3566,8 +3566,12 @@ vp-aux-ellipsis-lex-rule := aux-lex & constant-lex-rule & c-cont-1 &
 ;; punctuations don't have QUE. "?" will introduce ques directly, so question-phrase is not necessary
 ;; 2026-12-04: [PUNCTUATED na-or--] on COMPS removed. comp-marker-phrase states it for the
 ;; ordinary case; punct-after-paren-phrase needs the mark to follow a closing quote.
+;; 2026-12-08: [PAREN -] here (it was only on punctuation-end). The comma is typed
+;; `punctuation' directly and had PAREN open, so it passed for a closing quote in
+;; paren-after-punct: 他 喜欢 “ 西甲 ” ， had a reading with that rule.
 punctuation := nonque-item &
-  [ SYNSEM [ PUNCTUATED noncolon+,
+  [ SYNSEM [ PUNCTUATED other+,
+	     PAREN -,
 	     LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>,
 				 SPR <>,
@@ -3599,8 +3603,9 @@ To block this, we created this type where we require that ques-mark's complement
 ;;; is [PUNCTUATED colon+]; one that ends in any other mark is [PUNCTUATED noncolon+]. Both
 ;;; are subtypes of +, so every rule that asks for [PUNCTUATED +] behaves as before. The
 ;;; rules for a speaker label and a field label (小迪 ： …, 体裁 ： …, `zhong.tdl') ask for
-;;; colon+. `symbol' and `punctuation' say noncolon+, so every mark that is not typed
-;;; `colon-mark' is closed against those rules.
+;;; colon+. `symbol' and `punctuation' say other+ and the brackets and quotes say bracket+
+;;; or quote+ (all noncolon+), so every mark that is not typed `colon-mark' is closed
+;;; against those rules.
 symbol-super := single-rel-lex-item & basic-icons-lex-item & nonque-item &
   [ SYNSEM [ LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>, 
@@ -3617,7 +3622,7 @@ symbol-super := single-rel-lex-item & basic-icons-lex-item & nonque-item &
 						     ARG1 #index ] ] ].
 	     
 symbol := symbol-super &
-  [ SYNSEM.PUNCTUATED noncolon+ ].
+  [ SYNSEM.PUNCTUATED other+ ].
 
 colon-mark := symbol-super &
 """
@@ -3636,16 +3641,32 @@ comma-or-colon := symbol  &
   [ SYNSEM [ PAREN -,
 	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].
   
-paren := symbol & 
+;;; 2026-12-08: brackets told apart from quotes, in PAREN (and so LPAREN) and in
+;;; PUNCTUATED: bracket+ on a bracket, quote+ on a quotation mark or title mark
+;;; (`zhong.tdl'). A bracketed noun phrase after a noun glosses it (bracket-appos); a quoted
+;;; one does not. lparen and rparen keep their names and are the brackets
+;;; ( ) （ ） 【 】 〔 〕 [ ] ｛ ｝ { }; lquote and rquote are “ ” ‘ ’ 「 」 『 』 ＂ 《 》 ＜ ＞.
+paren := symbol-super & 
   [ SYNSEM.PAREN + ].
 
-lparen := paren &
+lparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ POSTHEAD - ] ] ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
-rparen := paren &
+rparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ VAL.COMPS < [ PAREN na-or-- ] >,
 			   POSTHEAD + ] ] ] ].
+
+lparen := lparen-super & [ SYNSEM [ PAREN bracket+, PUNCTUATED bracket+ ] ].
+;;; A closing bracket closes a complete phrase: not a noun that still lacks its determiner
+;;; ([朋友 ）] before bare-np). The noun phrase is built first, then closed. This leaves
+;;; one bracketing for （ 朋友 ） and lets bare-np take a noun that ends in a gloss.
+rparen := rparen-super &
+  [ SYNSEM [ PAREN bracket+,
+	     PUNCTUATED bracket+,
+	     LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SPR nondet-spr ] > ] ].
+lquote := lparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
+rquote := rparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 bullet := symbol &
   [ SYNSEM [ L-PERIPH +,
 	     R-PERIPH +,
