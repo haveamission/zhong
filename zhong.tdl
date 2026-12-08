@@ -476,6 +476,7 @@ The reason for this was that the lexical entries were specifying inanimate in th
 	   BOUND +,
 	   PUNCTUATED -,
 	   LOCAL [CAT [HEAD noun & [ LOC -,
+				     NKIND nk-empty,
 				     MODIFIABLE - ],
 		       NONSUBJ +,
 		       VAL [ COMPS < >,
@@ -639,6 +640,58 @@ head :+
 ;;; The mother of a verb-phrase coordination has a head of its own (not a daughter's): - too.
 ;;; Clause coordination says the same in s-coord-phrase.
 vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
+
+;;; 2026-12-08: NKIND, the kind of noun the head word of a nominal is.
+;;; The compound rules that take a pronoun, a name or "a real noun" as a member used to
+;;; look at the first relation of the daughter (RELS.LIST.FIRST). RELS is left out when
+;;; edges are packed (parsing-packing-restrictor), so the parser packed a pronoun, a name,
+;;; a common noun and a nominalized verb over the same words into one edge, and the rule
+;;; built on one of them failed on each of the others only when a reading was taken out of
+;;; the forest: thousands of failed unifications for one reading, chunks that ran out of
+;;; time or memory with a chart of two thousand edges. A head feature is kept when edges
+;;; are packed, so the same choice is now made in the chart (as the ERG does with
+;;; HEAD.MINORS.MIN). It is set by every lexical type and rule that makes a noun head and
+;;; goes up to the phrase with the other head features. A coordination has the kind of its
+;;; first conjunct.
+;;;   nk-nominal   the head word has a noun relation of its own
+;;;     nk-pron      personal and place pronouns            我, 他们, 这里
+;;;     nk-name      names (named_rel)                       张三, 北京; a number as a noun
+;;;     nk-indef     indefinite and quantifying nominals     大家, 所有, 大部分, 许多
+;;;     nk-common    common nouns                            朋友, 问题
+;;;     nk-time      time nouns                              今天, 星期三
+;;;     nk-loc       relational place nouns                  上, 里面, 周边
+;;;     nk-wh        interrogative pronouns                  谁, 什么, 哪里
+;;;   nk-empty     the noun half of a separable verb, which has no relation (饭 in 吃 饭)
+;;;   nk-nomz      a verb made into a noun by a lexical rule (合作, 调查)
+;;;   nk-de        the nominalizer 的
+;;;   nk-part      partitives (所有_partitive_d)
+;;;   nk-headless  a nominal built by a rule on something that is not a noun (EMPTY +)
+;;; Classes the rules ask for: nk-name-or-indef (first member of prp-n-compound, head of
+;;; n-prp-compound), nk-nominal-or-nomz (head of prp-n-compound), nk-nominal-or-empty (a
+;;; native noun for the lexical filtering rule nominalized_v+native_noun_lfr, which matched
+;;; the relation-less nouns too).
+;;; TDL is monotonic: a noun type or a rule that builds a noun head of its own and does not
+;;; say its NKIND leaves it open, and an open value passes every test. Every new one must
+;;; set it.
+nkind := sort.
+nk-nominal-or-empty := nkind.
+nk-nominal-or-nomz := nkind.
+nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz.
+nk-empty := nk-nominal-or-empty.
+nk-name-or-indef := nk-nominal.
+nk-pron := nk-nominal.
+nk-name := nk-name-or-indef.
+nk-common := nk-nominal.
+nk-time := nk-nominal.
+nk-loc := nk-nominal.
+nk-wh := nk-nominal.
+nk-indef := nk-name-or-indef.
+nk-nomz := nk-nominal-or-nomz.
+nk-de := nkind.
+nk-part := nkind.
+nk-headless := nkind.
+
+noun :+ [ NKIND nkind ].
 
 
 lex-item :+ 
@@ -1269,13 +1322,20 @@ comp-head-phrase := basic-head-1st-comp-phrase & head-final &
 
 ;; MATRIX REDEFINITION
 ;; SSH 2015-05-07: x_rel and q_rel are defined as types.
+;; 2026-12-08: the coordination is of the kind of its first conjunct (NKIND), as it has the
+;; SORT of its first conjunct: 刘德华 、 李雪健 is a name (刘德华 、 李雪健 等, 子女 Mercedes
+;; 和 Jack), 老师 和 学生 a common noun.
 n-coord-phrase :+
-[ SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
-  LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort ].
+[ SYNSEM.LOCAL.CAT.HEAD.NKIND #nkind,
+  SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
+  LCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.NKIND #nkind,
+			    CONT.HOOk.INDEX.SORT #sort ] ].
 
 np-coord-phrase :+
-[ SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
-  LCOORD-DTR.SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort ].
+[ SYNSEM.LOCAL.CAT.HEAD.NKIND #nkind,
+  SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
+  LCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.NKIND #nkind,
+			    CONT.HOOk.INDEX.SORT #sort ] ].
 
 basic-np-top-coord-rule := np-coord-phrase & c-cont-1 &
 """
@@ -2155,7 +2215,8 @@ And [ EMPTY + ] on parent node to signal this NP has no head noun.
 
 LMC: Why was this forced as [INDEX.SORT nontime-s] ?
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ EMPTY +],
+  [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ EMPTY +,
+                                         NKIND nk-headless ],
                            VAL [ SUBJ < >,
                                  COMPS < > ],
                            POSTHEAD +,
@@ -2487,10 +2548,23 @@ My result is light -
 	     ICONS <! !> ] ].
 
 ;; ZZF 2016-11-30 a super type for pronoun-noun and propernoun-noun compounds
+;; 2026-12-08: the members are chosen by the kind of their head word (HEAD.NKIND, see the
+;; note at `nkind'), no longer by their first relation (RELS.LIST.FIRST), which the parser
+;; does not see when it packs edges. What that changes:
+;; - the head may begin with a modifier: 我 好 朋友, 我 三 个 朋友, 他 那 个 朋友, 我 学习 方法.
+;;   The old test asked for a noun relation first on the list, i.e. for the head phrase to
+;;   begin with a noun, which is not a condition of the language (the omission of 的 depends
+;;   on how close the association is and on rhythm: Yip & Rimmington 2004, 5.1.6.1).
+;; - a word with no relation of its own (the noun half of a separable verb: 饭, 班, 的_sep)
+;;   is no member. Its "first relation" was the next word's, so it passed as a pronoun or a
+;;   name whenever its neighbour did.
+;; - place nouns entered with a CARG and no PRED (世界, 法院, 加油站: 431 entries) and digit
+;;   strings read as years or times are common nouns and time nouns. With no PRED of their
+;;   own they passed as pronouns and as names at once.
 pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
-                            CONT [ RELS.LIST.FIRST noun-relation,
-                                   HOOK.INDEX.SORT nontime-s] ],
+                            CAT.HEAD.NKIND nk-nominal-or-nomz,
+                            CONT.HOOK.INDEX.SORT nontime-s ],
     NON-HEAD-DTR.SYNSEM [ LIGHT +,
                           LOCAL [ CAT.VAL.SPR < >,                                       
                                   CONT.HOOK.INDEX #nhind ] ], 
@@ -2605,15 +2679,21 @@ Head noun can't be temporal noun, using nontime-s.
 Strictly the head noun should refers to human only, which is to be treated later, 
 e.g. adding a HUMAN +/- feature for all nouns
 """
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST [ PRED pron_rel ], 
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-pron,
+    ;; not a nominalized verb: 他 游泳 is a clause, and "his swimming" needs 的
+    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-nominal,
     C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
 
 ;; for propernoun+noun, "中国 老师"
-;; 2026-12-07: the first relation is a named-relation, was [ PRED named_rel ], which also
-;; unified with relations whose PRED is a string (the numbered units of a date: 两 点 钟 had
-;; 两 点 as the name).  The same correction as in noun-proper-compound-phrase below.
+;; 2026-12-08:
+;; - the head may be a nominalized verb: 中非 合作, 中国 经济 合作, 中非 合作 峰会. (By first
+;;   relation, 中国 [经济 合作] was built and 中非 合作 was not.)
+;; - the first member is a name or a quantifying nominal (nk-indef): 所有 线路, 大部分 地区,
+;;   as before. (Before, because the relation of these words has no fixed PRED and so was
+;;   also a named_rel.)
+;; - a place phrase as first member (世界 上 所有 的 孩子) is now loc-n-compound, below.
 propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST named-relation & [ PRED named_rel ], 
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-name-or-indef, 
     C-CONT.RELS <! [ PRED compound_p_rel ] !> ].
 
 ;; 2026-12-08: a name and its number in a series: 阿波罗 11 号, 神舟 五 号, Kazu 1 号. Like
@@ -2626,9 +2706,9 @@ name-desig-phrase := basic-n-n-compound-phrase & c-cont-1 &
 		      LOCAL [ CAT [ HEAD.TUNIT desig-u,
 				    VAL.SPR < synsem > ] ] ],
     NON-HEAD-DTR.SYNSEM [ LIGHT +,
-                          LOCAL [ CAT.VAL.SPR < >,
-                                  CONT [ HOOK.INDEX #nhind,
-					 RELS.LIST.FIRST named-relation ] ] ],
+                          LOCAL [ CAT [ HEAD.NKIND nk-name,
+					VAL.SPR < > ],
+                                  CONT.HOOK.INDEX #nhind ] ],
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ LBL #ltop,
@@ -2649,16 +2729,52 @@ A title or description followed by a name: 州长 张三, 他 父亲 张三, 日
 - The head's first relation is a named-relation, was [ PRED named_rel ]. A PRED value alone
   also unified with words whose first relation has no fixed PRED (大部分), which then stood
   as the name.
+
+2026-12-08: both members are chosen by HEAD.NKIND (the head is a name, the first member a
+nominal), no longer by RELS.LIST.FIRST; see pronproper-noun-compound-phrase. The head may
+also be a quantifying nominal in apposition to the first member, as before: 其中 许多,
+他们 大部分. The first
+member may now begin with a determiner or a modifier (这 个 学生 张三, 著名 作家 莫言 once
+著名 作家 parses as a noun phrase there).
 <ex>州长 张三 来 了
 <ex>日本 央行 停止 了 政策
 """
-  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < >,
-				CONT [ RELS.LIST.FIRST noun-relation,
-				       HOOK.INDEX.SORT nontime-s ] ],
+  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-nominal,
+				      VAL.SPR < > ],
+				CONT.HOOK.INDEX.SORT nontime-s ],
     HEAD-DTR.SYNSEM [ LIGHT +,
-                      LOCAL [ CAT.VAL.SPR < >,                                       
-                              CONT [ HOOK.INDEX #nhind,
-                                     RELS.LIST.FIRST named-relation ] ] ], 
+                      LOCAL [ CAT [ HEAD.NKIND nk-name-or-indef,
+				    VAL.SPR < > ],
+                              CONT.HOOK.INDEX #nhind ] ], 
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+                                           PRED compound_p_rel,
+                                           ARG1 #hind, 
+				           ARG2 #nhind ] !>,
+             HCONS <! !> ] ].
+
+
+;;; 2026-12-08: a place expression and the noun it locates, without 的.
+;;;   世界 上 所有 的 孩子   周边 地区   唐山 及 周边 地区
+;;; The first member is headed by a relational place noun (nk-loc: 上, 里, 周边, 附近), with
+;;; its complement if it has one. These were built before by prp-n-compound and
+;;; n-prp-compound, and only when a noun with no PRED of its own stood in the right place
+;;; (世界 and 地区 are entered with a CARG, so their relation passed for a named_rel):
+;;; 世界 上 孩子 had the analysis and 桌子 上 书 did not. The relation is the compound
+;;; relation those rules gave.
+loc-noun-compound-phrase := basic-n-n-compound-phrase & c-cont-1 &
+"""
+<ex>世界 上 所有 的 孩子 来 了
+<ex>周边 地区 很 好
+<nex>今天 会议 很 重要   (a time noun is not a place noun)
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-loc,
+				      VAL.SPR < > ],
+				CONT.HOOK.INDEX #nhind ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-nominal,
+				  VAL.SPR < synsem > ],
+			    CONT.HOOK.INDEX.SORT nontime-s ],
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ LBL #ltop,
@@ -3507,11 +3623,23 @@ In pumping rules we need to pass CONT if we want the labels and indexes (etc.) t
 [LOC -] because these shouldn't be able to be pumped into location-adverbs. 
 [SORT nontime-s] to block pumped numbers from become time adverbials by themselves;
 
+2026-12-08: the number is a word, and the noun's index is the ARG0 of its key relation
+(LKEYS.KEYREL). This was written as a condition on the daughter's RELS list (exactly one
+relation, whose ARG0 is the index). RELS is not looked at when edges are packed, so a
+condition on a daughter's RELS is checked only when a reading is taken out of the forest.
+Numerals are words with one relation, and a phrase with a numeral head (第 二) has two, so
+the two conditions pick out the same daughters.
+
+[NKIND nk-name]: a number standing as a noun names that number (its relation, card_rel, is
+a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, as before:
+999 和 1,099 美元.
+
 
 2021.08.02 LKB-FOS was complaining about ARG-ST being redefined here. Commented it out for now. It feels it would be redundant.
 """
   [ ; ARG-ST < #spr >,
     SYNSEM [ LOCAL [ CAT [ HEAD noun & [EMPTY +,
+					NKIND nk-name,
 					LOC -],
 ;			   VAL [ SPR < #spr & synsem &
 			   VAL [ SPR < synsem &
@@ -3522,9 +3650,10 @@ In pumping rules we need to pass CONT if we want the labels and indexes (etc.) t
 		     CONT.HOOK [ INDEX #index & [SORT nontime-s],
 				 LTOP #ltop ] ],
 	     NON-LOCAL [ SLASH <! !> ] ],
-    ARGS < [ SYNSEM [ LOCAL [ CAT [ HEAD num ],
-			      CONT [ HOOK.LTOP #ltop,
-				     RELS <! [ARG0 #index ] !>] ] ] ] >,
+    ARGS < [ SYNSEM lex-synsem &
+		    [ LOCAL [ CAT [ HEAD num ],
+			      CONT.HOOK.LTOP #ltop ],
+		      LKEYS.KEYREL.ARG0 #index ] ] >,
     C-CONT [ RELS <! !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].

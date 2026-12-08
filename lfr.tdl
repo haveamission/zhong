@@ -78,8 +78,7 @@ bare_cls+preceding_cls_lfr := lexical_filtering_rule &
 ;;; Position operator > (lookahead) confirmed functional in ACE source.
 
 nominalized_v+native_noun_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL [ CAT.HEAD noun,
-                                CONT.RELS.LIST.FIRST noun-relation ],
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-empty ],
                 TRAITS native_token_list ] >,
     +INPUT < [ NOMINALIZED +,
               SYNSEM.LOCAL.CAT.HEAD noun ] >,
