@@ -53374,3 +53374,76 @@ s_更多_d := d_-_nocls_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_遗忘_v_1_rel" ],
     TRAITS native_token_list ].
 
+
+;;; Verbs that take a degree word (2026-12-08): 很 难 破解, 很 容易 受到 影响, 非常 受 欢迎, 极 具
+;;; 波动性, 很 感 兴趣, 很 感激 他, 非常 感谢 你, 更加 关心 环境, 很 害怕, 越来越 担心, 太 理解 了.
+;;; Each is a second entry beside the verb's plain one, with the same predicate. The plain
+;;; entries could not simply be retyped: the topic rule (filler-head) rejects a
+;;; degree-taking verb that has no degree word (这 本 书 我 喜欢 fails), so retyping would lose
+;;; 狗 他 害怕.
+难_v_spr := v_vp_sequi-spr_le &
+  [ STEM < "难" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_难_v_1_rel" ],
+    TRAITS native_token_list ].
+
+容易_v_spr := v_vp_sequi-spr_le &
+  [ STEM < "容易" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_容易_v_1_rel" ],
+    TRAITS native_token_list ].
+
+受_v_spr := v_np-spr_le &
+  [ STEM < "受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_受_v_1_rel" ],
+    TRAITS native_token_list ].
+
+具_v_spr := v_np-spr_le &
+  [ STEM < "具" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "具", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_具_v_1_rel" ],
+    TRAITS native_token_list ].
+
+感_v_spr := v_np-spr_le &
+  [ STEM < "感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_感_v_1_rel" ],
+    TRAITS native_token_list ].
+
+感激_v_spr := v_np-spr_le &
+  [ STEM < "感激" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_感激_v_1_rel" ],
+    TRAITS native_token_list ].
+
+感谢_v_spr := v_np-spr_le &
+  [ STEM < "感谢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_感谢_v_2_rel" ],
+    TRAITS native_token_list ].
+
+关心_v_spr := v_np-spr_le &
+  [ STEM < "关心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_关心_v_2_rel" ],
+    TRAITS native_token_list ].
+
+害怕_v_spr := v_np-spr_le &
+  [ STEM < "害怕" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "害", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_害怕_v_2_rel" ],
+    TRAITS native_token_list ].
+
+担心_v_spr := v_np-spr_le &
+  [ STEM < "担心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "担", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_担心_v_2_rel" ],
+    TRAITS native_token_list ].
+
+理解_v_spr := v_np-spr_le &
+  [ STEM < "理解" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "理", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_理解_v_2_rel" ],
+    TRAITS native_token_list ].
+
