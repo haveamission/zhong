@@ -595,8 +595,9 @@ These are verbs that can take degree specifiers (mental activities and states).
 <ex>他 很 喜欢 狗 。
 FIXME: Why isn't this inheriting from verb-lex instead of lex-item?
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT [ HEAD adv,
-                                             VAL.SPEC < [ LOCAL.CAT.HEAD verb ] > ] ] > ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG -,
+		       VAL.SPR < [ LOCAL.CAT [ HEAD adv,
+					       VAL.SPEC < [ LOCAL.CAT.HEAD verb ] > ] ] > ] ].
 
 verb-no-spr-item := lex-item &
 """
@@ -604,7 +605,8 @@ These are verbs that can't take degree specifiers (i.e., most of the verbs).
 <nex>他 很 买 狗 。
 FIXME: Why isn't this inheriting from verb-lex instead of lex-item?
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR <  > ].
+  [ SYNSEM.LOCAL.CAT [ HEAD.SPR-OBLIG -,
+		       VAL.SPR <  > ] ].
 
 aux-lex := verb-lex &
   [ SYNSEM.LOCAL.CAT.HEAD.AUX + ].
@@ -1129,6 +1131,7 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
                           RELS <!!> ],
                    CAT [ MC +,
+                         HEAD.SPR-OBLIG -,
                          VAL [  SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR <>, 
 							    COMPS <> ] ],
@@ -1151,6 +1154,7 @@ v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 ;; (把 门 关 上 ; 却 被 挡 了 回去 。). It is an ordinary subject and drops like any other.
 v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD.SPR-OBLIG -,
 			 VAL [ COMPS <[ LOCAL [ CAT [ HEAD noun,
 						      VAL [ SPR <>, 
 							    COMPS <>]]],
@@ -3563,7 +3567,7 @@ vp-aux-ellipsis-lex-rule := aux-lex & constant-lex-rule & c-cont-1 &
 ;; 2026-12-04: [PUNCTUATED na-or--] on COMPS removed. comp-marker-phrase states it for the
 ;; ordinary case; punct-after-paren-phrase needs the mark to follow a closing quote.
 punctuation := nonque-item &
-  [ SYNSEM [ PUNCTUATED +,
+  [ SYNSEM [ PUNCTUATED noncolon+,
 	     LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>,
 				 SPR <>,
@@ -3591,7 +3595,13 @@ To block this, we created this type where we require that ques-mark's complement
 				 NON-LOCAL.QUE 0-dlist ]> ].
 
 
-symbol := single-rel-lex-item & basic-icons-lex-item & nonque-item &
+;;; 2026-12-08: a colon is told apart from every other mark. A phrase that ends in a colon
+;;; is [PUNCTUATED colon+]; one that ends in any other mark is [PUNCTUATED noncolon+]. Both
+;;; are subtypes of +, so every rule that asks for [PUNCTUATED +] behaves as before. The
+;;; rules for a speaker label and a field label (小迪 ： …, 体裁 ： …, `zhong.tdl') ask for
+;;; colon+. `symbol' and `punctuation' say noncolon+, so every mark that is not typed
+;;; `colon-mark' is closed against those rules.
+symbol-super := single-rel-lex-item & basic-icons-lex-item & nonque-item &
   [ SYNSEM [ LOCAL [ CAT [ HEAD punct,
 			   VAL [ SUBJ <>, 
 				 SPR <>,
@@ -3606,6 +3616,22 @@ symbol := single-rel-lex-item & basic-icons-lex-item & nonque-item &
 	     LKEYS.KEYREL symbol-relation & #rel & [ LBL #lbl,
 						     ARG1 #index ] ] ].
 	     
+symbol := symbol-super &
+  [ SYNSEM.PUNCTUATED noncolon+ ].
+
+colon-mark := symbol-super &
+"""
+The colon. As a mark it behaves like the comma-or-colon marks (it follows what it marks).
+<ex>他 说 ： 好 。
+<ex>小迪 ： 我 喜欢 恐龙 。
+<ex>体裁 ： 绝句 。
+"""
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED colon+,
+	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].
+
+;;; comma-or-colon: the ASCII comma, the semicolon and the dash. The name is kept because
+;;; other systems refer to it; the colon itself is `colon-mark' since 2026-12-08.
 comma-or-colon := symbol  &
   [ SYNSEM [ PAREN -,
 	     LOCAL [ CAT [ POSTHEAD + ] ] ] ].

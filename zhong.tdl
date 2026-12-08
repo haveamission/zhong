@@ -507,8 +507,24 @@ bridge_x_rel := predsort.
 place_p_rel := predsort.
 time_p_rel := predsort.
 addressee_p_rel := predsort.
+;;; 2026-12-08: the speaker of a labelled line (小迪 ： 我 喜欢 恐龙 。) and the relation
+;;; between a field label and its value (体裁 ： 绝句), cf. the ERG's _colon_v_id_rel.
+speaker_p_rel := predsort.
+colon_id_rel := predsort.
+
+;;; kinds of [PUNCTUATED +]; see `symbol' in zhong-lextypes.tdl.
+;;; nocolon: no mark at all, or a mark that is not a colon.
+nocolon := luk.
+na-or-- :+ nocolon.
+colon+ := +.
+noncolon+ := + & nocolon.
 
 fragment_head := head.
+;;; 2026-12-08: a fragment built from one phrase (simple) and a line that opens with a
+;;; label and a colon (labelled). Both are utterances and satisfy the fragment roots. A
+;;; speaker label takes a simple fragment, never a labelled one.
+simple_fragment_head := fragment_head.
+labelled_fragment_head := fragment_head.
 
 ;;; (DPF and FCB 2009-02) Allow saturated valences to include zero pronouns
 ;;; maybe SPR is also olist?
@@ -552,6 +568,14 @@ head :+
    MODIFIABLE bool,
    LOC luk,
    MEASURE luk ].
+
+;;; 2026-12-08: SPR-OBLIG closed. It is + on the one verb type with an obligatory degree
+;;; word (v_np-spr-oblig_le, 很 有 力量) and was open everywhere else, so every clause met
+;;; both `root' (na-or--) and `root-sprobl' (+). Harmless at the root, but a rule that
+;;; repeats the two conditions (speaker-s, speaker-s-spr) built every clause twice.
+;;; Every head that is not a verb is - here; the verb types say - in zhong-lextypes.tdl
+;;; (verb-spr-item, verb-no-spr-item).
++njrpcdmo :+ [ SPR-OBLIG - ].
 
 
 lex-item :+ 
@@ -1132,7 +1156,8 @@ This restriction was removed for the time being.
 				  POSTHEAD + ],
                       SPART #spart,
 		      NON-LOCAL.SLASH 0-1-dlist ],
-    NON-HEAD-DTR.SYNSEM  [ R-PERIPH na-or--,
+    NON-HEAD-DTR.SYNSEM  [ PUNCTUATED nocolon,
+			   R-PERIPH na-or--,
 			   INTERJECTED na-or--,
 			   LOCAL [ CAT [ MC +,
                                          HEAD +nvjp,
@@ -1184,7 +1209,7 @@ s-coord-phrase := event-coord-phrase &
 ;;ZZF 2016-11-29 included adj and removed "RCOORD-DTR.SYNSEM.LOCAL.CAT.MC #mc", as right item usually has a conj leading the construction, which is MC -. And ROOT requires MC +.
 """
   [ SYNSEM.LOCAL.CAT [ MC #mc,
-                       HEAD verb,
+                       HEAD verb & [ SPR-OBLIG - ],
                        VAL.SUBJ < > ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
                                   MC #mc ],
@@ -2305,6 +2330,7 @@ My result is light -
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+			  PUNCTUATED nocolon,
 			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
 					VAL.COMPS < >,
 					POSTHEAD - ] ] ],
@@ -3541,7 +3567,7 @@ bridge-unary-phrase := basic-unary-phrase &
 ;;;
 super-frag-rule := c-cont-1 &
   [ INFLECTED infl-satisfied,
-    SYNSEM [ LOCAL [ CAT [ HEAD fragment_head &
+    SYNSEM [ LOCAL [ CAT [ HEAD simple_fragment_head &
 				[ MOD < > ],
                            VAL super-saturated ] ],
 	     NON-LOCAL [REL <! !>,
@@ -3611,3 +3637,107 @@ frag-vmod-int-rule := frag-vmod-rule &
     SYNSEM.LOCAL.CONT.HOOK [ LTOP #klbl,
 		       INDEX #arg ],
     C-CONT.HCONS <!  !> ].
+
+;;;
+;;; Lines that open with a label and a colon (2026-12-08)
+;;;
+;;; The colon is a pause mark on the label (comp-marker), as the comma is on a vocative.
+;;; The rules below give the labelled line its meaning. Two kinds:
+;;;   speaker label   小迪 ： 我 喜欢 恐龙 。    the line of a script or dialogue
+;;;   field label     体裁 ： 五言 绝句 。       a term and what explains or fills it
+;;; (GB/T 15834 on the colon: after a term that needs explaining. The ERG treats
+;;; |Owners: Abrams and Browne| as an identity predication, _colon_v_id_rel.)
+;;; The result is an utterance of its own kind (labelled_fragment_head): it takes no
+;;; further mark, is no complement of 说, and takes no second label.
+
+labelled-line-phrase := binary-phrase & c-cont-1 &
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD labelled_fragment_head & [ MOD < > ],
+			   VAL super-saturated ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < [ SYNSEM [ PUNCTUATED colon+,
+		      PAREN -,
+		      BOUND -,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD noun & [ GENERIC - ],
+				    VAL [ SPR < >,
+					  COMPS < > ] ],
+			      CONT.HOOK.INDEX ref-ind ],
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ],
+	   [ SYNSEM [ PAREN #paren,
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ] >,
+    C-CONT [ RELS <! arg12-ev-relation !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+speaker-label-phrase := labelled-line-phrase &
+"""
+A speaker label before an utterance. The utterance keeps its own meaning and sentence
+force; the label adds who says it, as np-voc-adp adds who is addressed.
+<ex>小迪 ： 我 喜欢 恐龙 。
+<ex>娜娜 ： 哇 ！
+<nex>小迪 ， 我 喜欢 恐龙 。   (a vocative, not a speaker)
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX #speaker & [ PNG.ANIMACY human ] ],
+	   [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+				      INDEX #index ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! [ PRED speaker_p_rel,
+		       LBL #ltop,
+		       ARG1 #index,
+		       ARG2 #speaker ] !> ] ].
+
+;;; The utterance is whatever can stand alone: the three subtypes repeat the conditions
+;;; of the roots `root', `root-sprobl' and `frag' (roots.tdl).
+speaker-label-s-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite,
+						 SPR-OBLIG na-or-- ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					COMPS < > ] ] ] ] > ].
+
+speaker-label-s-spr-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD +vjpc & [ FORM finite,
+						 SPR-OBLIG + ],
+				  MC +,
+				  VAL [ SUBJ < >,
+					SPR < >,
+					COMPS < > ] ] ] ] > ].
+
+speaker-label-frag-phrase := speaker-label-phrase &
+  [ ARGS < [ ],
+	   [ SYNSEM.LOCAL.CAT [ HEAD simple_fragment_head,
+				VAL [ SUBJ < >,
+				      SPR < >,
+				      COMPS < > ] ] ] > ].
+
+field-label-phrase := labelled-line-phrase &
+"""
+A term, a colon, and the noun phrase that fills it: an identity statement without a verb.
+<ex>体裁 ： 绝句 。
+<ex>作者 ： 李白
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX #label ],
+	   [ SYNSEM [ BOUND -,
+		      LOCAL [ CAT [ HEAD noun & [ GENERIC - ],
+				    VAL saturated ],
+			      CONT.HOOK.INDEX #value & [ SF #sf ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #lbl,
+		    INDEX #event & [ SF #sf ] ],
+	     RELS <! [ PRED colon_id_rel,
+		       LBL #lbl,
+		       ARG0 #event,
+		       ARG1 #label,
+		       ARG2 #value ] !> ] ].

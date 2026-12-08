@@ -94,14 +94,14 @@ Comma-marker can be taken up by a phrase through the 'comp-marker' preventing it
 
 
 
-colon-marker := comma-or-colon &
+colon-marker := colon-mark &
   [ STEM < "：" >,
     STYLE strict,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "：", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "：",
     TRAITS native_token_list ].
 
-rbst-colon-marker := comma-or-colon &
+rbst-colon-marker := colon-mark &
 """
 Non-full-width character.
 """

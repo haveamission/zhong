@@ -392,6 +392,12 @@ frg-np := frag-np-rule.
 frag-vmod-int := frag-vmod-int-rule.
 frag-vmod-scop := frag-vmod-scop-rule.
 
+;;; lines that open with a label and a colon (2026-12-08)
+speaker-s := speaker-label-s-phrase.
+speaker-s-spr := speaker-label-s-spr-phrase.
+speaker-frag := speaker-label-frag-phrase.
+field-label := field-label-phrase.
+
 
 
 
