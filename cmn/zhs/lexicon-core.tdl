@@ -31,7 +31,7 @@ See below.
     SYNSEM.LKEYS.KEYREL.PRED "_自己_x_refl_rel",
     TRAITS native_token_list ].
 
-自己_n_1 := n_-_rel_le &
+自己_n_1 := n_-_le &
 """
 This should also be a pronoun.
 <ex> 每 个 国家 都 有 自己 的 风俗 。
@@ -59,7 +59,7 @@ This should also be a pronoun.
     TRAITS native_token_list ].
 
 
-公司_n_1 := n_-_rel_le &
+公司_n_1 := n_-_le &
   [ STEM < "公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_公司_n_1_rel",
@@ -2245,19 +2245,19 @@ side of a 的 phrase).
 ; Basic Nouns (Human)
 ;============================================================================
 
-室友_n_1 := n_-_h-rel_le &
+室友_n_1 := n_-_h_le &
   [ STEM < "室友" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "室", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_室友_n_1_rel",
     TRAITS native_token_list ].
 
-老师_n_1 := n_-_h-rel_le &
+老师_n_1 := n_-_h_le &
   [ STEM < "老师" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_老师_n_1_rel",
     TRAITS native_token_list ].
 
-女友_n_1 := n_-_h-rel_le &
+女友_n_1 := n_-_h_le &
 """
 [nǚ yǒu] girlfriend
 """
@@ -2266,7 +2266,7 @@ side of a 的 phrase).
     SYNSEM.LKEYS.KEYREL.PRED "_女友_n_1_rel",
     TRAITS native_token_list ].
 
-男友_n_1 := n_-_h-rel_le &
+男友_n_1 := n_-_h_le &
 """
 [nán yǒu] boyfriend
 """
@@ -2275,7 +2275,7 @@ side of a 的 phrase).
     SYNSEM.LKEYS.KEYREL.PRED "_男友_n_1_rel",
     TRAITS native_token_list ].
 
-前男友_n_1 := n_-_h-rel_le &
+前男友_n_1 := n_-_h_le &
 """
 [qián nán yǒu] ex-boyfriend
 """
@@ -2284,7 +2284,7 @@ side of a 的 phrase).
     SYNSEM.LKEYS.KEYREL.PRED "_前男友_n_1_rel",
     TRAITS native_token_list ].
 
-前女友_n_1 := n_-_h-rel_le &
+前女友_n_1 := n_-_h_le &
 """
 [qián nǚ yǒu] girlfriend
 """
@@ -2407,7 +2407,7 @@ zoo 动物园 or a cemetery 陵园 (etc.);
     SYNSEM.LKEYS.KEYREL.PRED "_学长_n_1_rel",
     TRAITS native_token_list ].
 
-姑夫_n_1 := n_-_h-rel_le &
+姑夫_n_1 := n_-_h_le &
 """ 
 uncle-in-law (on father's side)
 """
@@ -2416,7 +2416,7 @@ uncle-in-law (on father's side)
     SYNSEM.LKEYS.KEYREL.PRED "_姑夫_n_1_rel",
     TRAITS native_token_list ].
 
-舅父_n_1 := n_-_h-rel_le &
+舅父_n_1 := n_-_h_le &
 """ 
 uncle on mother's side, mother's brother
 """
@@ -2425,7 +2425,7 @@ uncle on mother's side, mother's brother
     SYNSEM.LKEYS.KEYREL.PRED "_舅父_n_1_rel",
     TRAITS native_token_list ].
 
-姨夫_n_1 := n_-_h-rel_le &
+姨夫_n_1 := n_-_h_le &
 """ 
 the husband of one's maternal aunt (i.e. uncle-in-law)
 """
@@ -2434,7 +2434,7 @@ the husband of one's maternal aunt (i.e. uncle-in-law)
     SYNSEM.LKEYS.KEYREL.PRED "_姨夫_n_1_rel",
     TRAITS native_token_list ].
 
-表妹_n_1 := n_-_h-rel_le &
+表妹_n_1 := n_-_h_le &
 """ 
 younger female cousin from the female line
 """
@@ -2443,7 +2443,7 @@ younger female cousin from the female line
     SYNSEM.LKEYS.KEYREL.PRED "_表妹_n_1_rel",
     TRAITS native_token_list ].
 
-婶母_n_1 := n_-_h-rel_le &
+婶母_n_1 := n_-_h_le &
 """ 
 wife of father's younger brother (aunt)
 """
@@ -2452,7 +2452,7 @@ wife of father's younger brother (aunt)
     SYNSEM.LKEYS.KEYREL.PRED "_婶母_n_1_rel",
     TRAITS native_token_list ].
 
-姨母_n_1 := n_-_h-rel_le &
+姨母_n_1 := n_-_h_le &
 """
 mother's sister, maternal aunt
 """
@@ -2479,7 +2479,7 @@ actor or actress, performer
     SYNSEM.LKEYS.KEYREL.PRED "_演员_n_1_rel",
     TRAITS native_token_list ].
 
-姥姥_n_1 := n_-_h-rel_le &
+姥姥_n_1 := n_-_h_le &
 """
 grandmother on mother's side
 """
@@ -2488,7 +2488,7 @@ grandmother on mother's side
     SYNSEM.LKEYS.KEYREL.PRED "_姥姥_n_1_rel",
     TRAITS native_token_list ].
 
-伯父_n_1 := n_-_h-rel_le &
+伯父_n_1 := n_-_h_le &
 """
 father's older brother, elder uncle
 """
@@ -2515,7 +2515,7 @@ thief
     SYNSEM.LKEYS.KEYREL.PRED "_小偷_n_1_rel",
     TRAITS native_token_list ].
 
-妈_n_1 := n_-_h-rel_le &
+妈_n_1 := n_-_h_le &
 """
 [mā] short handle for 妈妈; 
 Common enough (e.g. 我 妈) that it needs its own entry.
@@ -2576,7 +2576,7 @@ Common enough (e.g. 我 妈) that it needs its own entry.
     SYNSEM.LKEYS.KEYREL.PRED "_马来西亚人_n_1_rel",
     TRAITS native_token_list ].
 
-朋友_n_1 := n_-_h-rel_le &
+朋友_n_1 := n_-_h_le &
 """
 []
 """
@@ -2585,7 +2585,7 @@ Common enough (e.g. 我 妈) that it needs its own entry.
     SYNSEM.LKEYS.KEYREL.PRED "_朋友_n_1_rel",
     TRAITS native_token_list ].
 
-男朋友_n_1 := n_-_h-rel_le &
+男朋友_n_1 := n_-_h_le &
 """
 []
 """
@@ -2594,7 +2594,7 @@ Common enough (e.g. 我 妈) that it needs its own entry.
     SYNSEM.LKEYS.KEYREL.PRED "_男朋友_n_1_rel",
     TRAITS native_token_list ].
 
-女朋友_n_1 := n_-_h-rel_le &
+女朋友_n_1 := n_-_h_le &
 """
 []
 """

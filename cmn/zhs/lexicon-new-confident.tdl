@@ -8045,7 +8045,7 @@
     TRAITS native_token_list ].
 
 ; Human noun - "colleague", person by role (共和党同僚, 民主党同僚)
-同僚_n_1 := n_-_h-rel_le &
+同僚_n_1 := n_-_h_le &
   [ STEM < "同僚" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_同僚_n_1_rel",
@@ -9403,7 +9403,7 @@
     TRAITS native_token_list ].
 
 ; 本人 "oneself/the person himself" - general common noun (本人也在, 本人表示)
-本人_n_1 := n_-_rel_le &
+本人_n_1 := n_-_le &
   [ STEM < "本人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_本人_n_1_rel",
@@ -10572,7 +10572,7 @@
     TRAITS native_token_list ].
 
 ; Human noun "ex-wife" — person by relationship role
-前妻_n_1 := n_-_h-rel_le &
+前妻_n_1 := n_-_h_le &
   [ STEM < "前妻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_前妻_n_1_rel",
@@ -12280,7 +12280,7 @@
     TRAITS native_token_list ].
 
 ; 外公 (maternal grandfather) - human noun, family role
-外公_n_1 := n_-_h-rel_le &
+外公_n_1 := n_-_h_le &
   [ STEM < "外公" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_外公_n_1_rel",
@@ -13358,7 +13358,7 @@
     TRAITS native_token_list ].
 
 ; Human noun meaning "partner/companion"; refers to people by role
-搭档_n_1 := n_-_h-rel_le &
+搭档_n_1 := n_-_h_le &
   [ STEM < "搭档" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_搭档_n_1_rel",
@@ -16655,7 +16655,7 @@
     TRAITS native_token_list ].
 
 ; "队友" means "teammate", human noun (person by role)
-队友_n_1 := n_-_h-rel_le &
+队友_n_1 := n_-_h_le &
   [ STEM < "队友" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "队", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_队友_n_1_rel",
@@ -17194,7 +17194,7 @@
     TRAITS native_token_list ].
 
 ; 伴侣 - partner/companion, human noun
-伴侣_n_1 := n_-_h-rel_le &
+伴侣_n_1 := n_-_h_le &
   [ STEM < "伴侣" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_伴侣_n_1_rel",
@@ -19336,7 +19336,7 @@
     TRAITS native_token_list ].
 
 ; 老友 "old friend" - human noun (老友记 "Friends")
-老友_n_1 := n_-_h-rel_le &
+老友_n_1 := n_-_h_le &
   [ STEM < "老友" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "老", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_老友_n_1_rel",
@@ -49815,7 +49815,7 @@
 ;;; alone after determiners like 各 ("各国" = each country).
 ;;; ====================================================================
 
-国_n_1 := n_-_rel_le &
+国_n_1 := n_-_le &
   [ STEM < "国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_国_n_1_rel",
@@ -51306,7 +51306,7 @@
     TRAITS native_token_list ].
 
 ;; 家中 - merge of 家+中 "at home" (2 sentences)
-家中_n := n_-_rel_le &
+家中_n := n_-_le &
   [ STEM < "家中" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_家中_n_1_rel",
@@ -51942,7 +51942,7 @@
 ;;; Dual-category entries: (a) POS-mismatch fixes from causal validation
 ;;; Words that have explicit entries but need additional POS category
 
-身后_n_1 := n_-_rel_le &
+身后_n_1 := n_-_le &
   [ STEM < "身后" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_身后_n_1_rel",

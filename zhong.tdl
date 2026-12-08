@@ -593,11 +593,6 @@ voc := pform.
    GENERIC luk,
    CLASSIFIED luk ].
 
-;; 2026-12-08: nouns that a personal pronoun stands before with no 的 (see
-;; pronoun-noun-compound-phrase, and close-assoc-item in zhong-lextypes.tdl).
-noun :+
- [ CLOSE-ASSOC bool ].
-
 ;; SSH 2014-10-10 nominalizer 的 'de'
 nm := noun.
 
@@ -2341,23 +2336,11 @@ Forms a pronoun-noun compound phrase. The head has to be a noun with noun-relati
 <nex>苹果 朋友 哭 了
 <nex>他 解决 了 产品 的 质量 问题
 
-2026-12-08: the head is [CLOSE-ASSOC +]. A pronoun stands before a noun with no 的 when the
-two are closely associated. Yip and Rimmington 5.1.6.1 (looked up): "The presence of de
-usually depends on the intimacy of the association ... If the association is close, de is
-more likely to be omitted", with 你 妈妈 against 他 的 脾气. Li and Thompson 1981 name kin
-terms and, with plural pronouns, one's institutions (我们 学校); recalled, not looked up.
-The class is lexical: kin terms, personal relations (朋友, 老师, 同事), one's home and
-institutions (家, 学校, 公司, 国家) and the emphatic 自己, 本人, 本身. Location nouns (身上,
-这里) are left open. Every other common noun type is [CLOSE-ASSOC -], so the pronoun no longer
-compounds with any following noun homograph (他 被, 他 将, 他 会, 我 都).
-<nex>他 被 老师 批评 了   with 他 + 被 "quilt" as a compound
-
 Head noun can't be temporal noun, using nontime-s.
 Strictly the head noun should refers to human only, which is to be treated later, 
 e.g. adding a HUMAN +/- feature for all nouns
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.CLOSE-ASSOC +,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST [ PRED pron_rel ],
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST [ PRED pron_rel ], 
     C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
 
 ;; for propernoun+noun, "中国 老师"
