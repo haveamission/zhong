@@ -48,8 +48,13 @@ bare_cls+preceding_det_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1<I1" ].
 
+;;; 2026-12-08: the noun before the classifier must be a noun entry (NOMINALIZED -), not the
+;;; noun copy a verb gets from the nominalization rules. Since transitive verbs nominalize,
+;;; that copy of 认识, 看见, 算是 … stood before the classifier and deleted it, so a bare
+;;; classifier parsed only after a one-syllable verb (买 个 …, 是 个 …; 他 认识 个 人 failed).
 bare_cls+preceding_noun_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun ] >,
+  [ +CONTEXT < [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
                                   VAL.SPR < > ] ] >,
     +OUTPUT < >,
