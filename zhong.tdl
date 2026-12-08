@@ -2187,7 +2187,18 @@ Here [HEAD.EXISTV -] prevent forming imperative sentences with 有 which seems a
 			    CONT.HOOK.INDEX.E.ASPECT non-aspect ] ].
 
 ;; FZZ 2017-08-27: removing MC + from HEAD-DTR, as optional subj can happen in sub clause, e.g. "下午 下课 以后 ， 我 喜欢 去 打球 。"
-opt-subj-declarative-phrase := decl-head-opt-subj-phrase &
+any-force-head-opt-subj-phrase := basic-head-opt-subj-phrase & basic-non-rel-clause &
+"""
+2026-12-07. A clause with no overt subject, sentence force left open (SF iforce): a
+statement with a dropped subject, a question, or a command. Chinese does not mark the
+difference on the verb (去 公园 is "[he] goes to the park" or "go to the park!"), so one
+underspecified analysis replaces the pair opt-subj-decl / opt-subj-imp, which gave every
+bare subjectless clause two readings (a fifth of all edges on the 50-sentence subset).
+"""
+  [ SYNSEM.LOCAL.CAT.MC #mc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.MC #mc ].
+
+opt-subj-declarative-phrase := any-force-head-opt-subj-phrase &
 """
 This rule discharges the subject of sentences.
 

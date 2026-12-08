@@ -234,7 +234,8 @@ opt-comp := head-opt-comp-phrase & [ STYLE robust ].
 ;;ZZF/FB/LMC 2016-3-16 allow subj to be optional
 opt-subj-decl := opt-subj-declarative-phrase & [ STYLE robust ].
 
-opt-subj-imp := opt-subj-imperative-phrase & [ STYLE robust ].
+;; 2026-12-07: opt-subj-imp removed. opt-subj-decl now leaves sentence force open and
+;; covers commands (see any-force-head-opt-subj-phrase).
 
 ;; SSH/ZZF 2015-04-08: 张三 李四 追 了  (i.e. SOV) 
 comp-head-final := comp-head-final-phrase & [ STYLE robust ].
