@@ -2477,7 +2477,8 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
   lexical rule copies LIGHT, out), and its TPREV names the unit that
   may precede it: a month follows a year, a day a month, an hour a day, minutes an hour.
   Nouns that are not numbered units leave TUNIT open and can precede any unit (去年 9 月,
-  今天 下午 3 点, 北京 时间 8 点).
+  今天 下午 3 点, 北京 时间 8 点). Before a year, month or day the left part is a time expression
+  (the head's TPSORT).
 - The head's variable is the phrase's; the left part is linked to it by of_p_rel (the 21st
   of September of 2025) and bound by a quantifier, as the first noun of a compound is.
 - The phrase has a specifier of its own, so minutes, which cannot stand alone, can after
@@ -2504,7 +2505,8 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 		      PUNCTUATED #punct,
 		      LOCAL [ CAT [ HEAD noun & [ EMPTY -,
 						  TUNIT date-u,
-						  TPREV #prev ],
+						  TPREV #prev,
+						  TPSORT #psort ],
 				    POSTHEAD #ph,
 				    TLAST #tlast,
 				    VAL [ SUBJ < >,
@@ -2524,7 +2526,7 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 						SPR < synsem > ],
 					  POSTHEAD - ],
 				    CONT.HOOK [ LTOP #larg,
-						INDEX #nhind ] ] ] ],
+						INDEX #nhind & [ SORT #psort ] ] ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,

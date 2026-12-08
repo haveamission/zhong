@@ -426,6 +426,26 @@ latin_word_join_tmr := two_one_tmt &
               +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
 
 ;;
+;; a Latin-script name with a number after it: |Deadpool 3|, |iPhone 15|, |Learjet 55|,
+;; |S&P 500| (2026-12-07).  the number is part of the name.  whether it is cannot be told
+;; from the form (Musk 5 月 表示 has a name and then a date), so the joined name is added
+;; beside the two tokens and the grammar decides; the lexical filtering rules do not
+;; remove it, since no lexicon entry spans the same two tokens.
+latin_word_number_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^(.+)$, +CLASS latin_ne,
+               +PRED ^_(.+)_n_unknown_rel$,
+               +TRAIT #trait, +POS #pos, +FROM #from,
+               +ID [ LIST #front, LAST #middle ] ],
+             [ +FORM ^([0-9]+)$, +CLASS non_ne, +POS null_pos, +TO #to,
+               +ID [ LIST #middle, LAST #back ] ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1} ${C2:+FORM:1}",
+              +CARG "${C1:+FORM:1} ${C2:+FORM:1}",
+              +PRED "_${C1:+PRED:1}+${C2:+FORM:1}_n_unknown_rel",
+              +TRAIT #trait, +CLASS latin_ne, +POS #pos,
+              +FROM #from, +TO #to,
+              +ID [ LIST #front, LAST #back ] ] >,
+  +POSITION "C1<C2, O1@C1, O1@C2" ].
+
 ;; names written in Chinese characters that the lexicon does not list, recognised by form
 ;; (2026-12-07).  each rule adds a name token beside the original one (add_ne_tmt), so a
 ;; word of the lexicon with the same spelling keeps its entry; the lexical filtering rule

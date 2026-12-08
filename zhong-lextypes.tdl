@@ -421,8 +421,12 @@ hour-u := date-u & not-year-u & not-month-u & not-day-u.
 minute-u := date-u & not-year-u & not-month-u & not-day-u.
 second-u := date-u & not-year-u & not-month-u & not-day-u.
 
+;;; TPSORT is the sort of what precedes a numbered unit in a date: a time expression before
+;;; a year, month or day (去年 9 月; not 猎鹰 9 号, where 号 is the number of a rocket), left
+;;; open by the hour, which also follows 北京 时间 and 当地 时间.
 noun :+ [ TUNIT tunit,
-	  TPREV tunit ].
+	  TPREV tunit,
+	  TPSORT semsort ].
 
 cat :+ [ TLAST tunit,
 	 TNOTBEFORE tunit ].
@@ -492,14 +496,16 @@ new one.
 
 year-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT year-u,
-				TPREV nounit-u ],
+				TPREV nounit-u,
+				TPSORT time-s ],
 			 TLAST year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "yofc_rel" ] ].
 
 month-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT month-u,
-				TPREV prev-year-u ],
+				TPREV prev-year-u,
+				TPSORT time-s ],
 			 TLAST month-u,
 			 TNOTBEFORE not-year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
@@ -507,7 +513,8 @@ month-noun-lex := free-date-unit-noun-lex &
 
 day-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT day-u,
-				TPREV prev-month-u ],
+				TPREV prev-month-u,
+				TPSORT time-s ],
 			 TLAST day-u,
 			 TNOTBEFORE not-month-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
