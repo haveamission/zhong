@@ -18,7 +18,7 @@
 ;; these joins make one token of them before the cardinal patterns below apply; only
 ;; the untagged copy of each token is joined.
 num_magnitude_join_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^([0-9０-９]+[.．]?[0-9０-９]*)$, +CLASS #class & non_ne,
+[ +INPUT < [ +FORM ^([0-9０-９]+(,[0-9０-９]{3})*[.．]?[0-9０-９]*)$, +CLASS #class & non_ne,
              +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
            [ +FORM ^([十百千万亿兆]+)$, +CLASS non_ne, +POS null_pos ] >,
   +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
@@ -26,7 +26,7 @@ num_magnitude_join_tmr := two_one_tmt &
               +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
 
 num_more_join_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^([0-9０-９]+[.．]?[0-9０-９]*[十百千万亿兆]*|[零〇一二两三四五六七八九十百千万亿兆]+)$,
+[ +INPUT < [ +FORM ^([0-9０-９]+(,[0-9０-９]{3})*[.．]?[0-9０-９]*[十百千万亿兆]*|[零〇一二两三四五六七八九十百千万亿兆]+)$,
              +CLASS #class & non_ne,
              +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
            [ +FORM ^([多余])$, +CLASS non_ne, +POS null_pos ] >,
@@ -37,9 +37,10 @@ num_more_join_tmr := two_one_tmt &
 
 ;; the joined forms are cardinals; they are classified here, before the identifier
 ;; patterns further down (which would take |250亿| for an identifier like |22a|).
-;; digits, an optional Chinese magnitude, an optional 多 / 余: |1.4亿| |204万| |500多|
+;; digits (with thousands separators once REPP has joined them), an optional Chinese
+;; magnitude, an optional 多 / 余: |1.4亿| |204万| |500多| |10,000多|
 card_ne_8_tmr := ne_tmt &
-[ +INPUT < [ +FORM ^[0-9０-９]+([.．][0-9０-９]+)?([十百千万亿兆]+[多余]?|[多余])$ ] >,
+[ +INPUT < [ +FORM ^[0-9０-９]+(,[0-9０-９]{3})*([.．][0-9０-９]+)?([十百千万亿兆]+[多余]?|[多余])$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
 ;; an approximate magnitude with 数 or 几: |数十亿| |数百| |几十万|

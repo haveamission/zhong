@@ -322,6 +322,9 @@ rslt-12_123 := goal-12_123-phrase.
 ;;张三 送 给 李四 苹果
 rslt-123_123 := goal-123_123-phrase.
 
+;; 2026-12-07: perfective 了 before a directional complement (走 了 出去), see zhong.tdl.
+pfv-dir := pfv-dir-compl-phrase.
+
 ;; 2026-12-07: goal compounds, see zhong.tdl.
 goal-12_13 := goal-12_13-phrase.
 dir-12_13 := dir-12_13-phrase.
