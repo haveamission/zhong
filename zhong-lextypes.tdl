@@ -1996,7 +1996,7 @@ this is used by 'comp-marker' to join aspect markers to verbs
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD marker & [ MOD <> ],
+	     LOCAL [ CAT [ HEAD nonpot-marker & [ MOD <> ],
 			   VAL [ COMPS < lex-synsem & 
 					 [ MODIFIED notmod,
 					   LOCAL [ CAT [ HEAD +vp & [ AUX - ],
@@ -2013,7 +2013,7 @@ this is used by 'comp-marker' to join aspect markers to verbs
 part-lex-item := raise-sem-lex-item & basic-one-arg & no-icons-lex-item &
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL.CAT [ HEAD marker & [ MOD < > ],
+	     LOCAL.CAT [ HEAD nonpot-marker & [ MOD < > ],
 			 VAL [ SPR < >,
 			       SUBJ < >,
 			       COMPS < #comp > ] ] ],

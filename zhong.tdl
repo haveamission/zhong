@@ -175,7 +175,13 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     RSLT-TRANS-SBJ luk,
     DIR-COMP luk,
     GOAL-COMP luk,
-    COMP-MARKED luk ].
+    COMP-MARKED luk,
+    INFIX-HOST synsem-min ].
+
+;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
+;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
+;;; The directional compound rules identify it with their first verb. Open on every
+;;; other sign.
 
 ;;; GOAL-COMP (2026-12-07). + on a verb marked as the second member of a compound whose
 ;;; object is where, to whom or as what the first verb's object ends up: 到, 成, 为, 作,
@@ -556,6 +562,10 @@ marker-or-punct := head &
  [ MOD <> ].
 marker := marker-or-punct.
 pot-marker := marker.
+;;; 2026-12-07: the head of every marker that is not the potential infix (aspect markers,
+;;; sentence-final particles). They said only HEAD marker, which unifies with pot-marker,
+;;; so 了, 着 and 的 passed as the infix of potential-compl-phrase (走 了 出去 as "can go out").
+nonpot-marker := marker.
 punct := marker-or-punct.
 
 
@@ -2473,6 +2483,7 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 		      LKEYS.KEYREL.ARG1 #event ] ],
 	   [ SYNSEM lex-synsem &
 		    [ LIGHT +,
+		      INFIX-HOST anti-synsem,
 		      BOUND #bound,
 		      ASPECTED #aspected,
 		      RSLT-COMP #rc,
@@ -2483,6 +2494,58 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 		      LOCAL [ CAT #cat & [ HEAD +vj ],
 			      CONT.HOOK #hook & [ LTOP #ltop,
 						  INDEX #event ] ],
+		      NON-LOCAL #nonloc ] ] >,
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; Perfective 了 between a verb and its directional complement (2026-12-07): 走 了 出去,
+;;; 拿 了 出来, 跑 了 进来, 站 了 起来. (Lü Shuxiang, 现代汉语八百词, entry 了: 动 + 了 + 趋;
+;;; Li & Thompson 1981 ch. 6.1 on verbal -le and ch. 3.2.3 on directional compounds; both
+;;; recalled, not looked up.) It is the verbal 了 and marks the first verb: the event is
+;;; the same as in 走 出去 了 with verbal 了. Only 了 (not 着, 过, sentence-final 了), only a
+;;; two-syllable directional complement (出去, 进来, 起来 …; *走 了 进), and not before a
+;;; resultative (*吃 了 完).
+;;;
+;;; As with the potential infix, 了 joins the directional first, [了 出去], and the unit is
+;;; still a marked directional second verb. 了 selects the verb it marks through its
+;;; COMPS; the unit keeps that in INFIX-HOST, and dir-compound-phrase identifies it with
+;;; the first verb, which makes the first verb's event perfective.
+pfv-dir-compl-phrase := basic-binary-phrase &
+"""
+<ex>他 走 了 出去
+<ex>他 把 书 拿 了 出来
+<nex>他 吃 了 完
+<nex>他 走 了 进
+<nex>他 走 着 出去
+"""
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND #bound,
+	     ASPECTED #aspected,
+	     RSLT-COMP -,
+	     DIR-COMP +,
+	     GOAL-COMP -,
+	     RSLT-TRANS-SBJ #rts,
+	     COMP-MARKED +,
+	     INFIX-HOST #host,
+	     LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc ],
+    ARGS < aspect-markers &
+	   [ SYNSEM.LOCAL.CAT [ HEAD nonpot-marker,
+				VAL.COMPS < #host &
+					    [ LOCAL.CONT.HOOK.INDEX.E.ASPECT perfective ] > ] ],
+	   dir-comp-marking-rule &
+	   [ SYNSEM lex-synsem &
+		    [ LIGHT +,
+		      BOUND #bound,
+		      ASPECTED #aspected,
+		      DIR-COMP +,
+		      RSLT-TRANS-SBJ #rts,
+		      COMP-MARKED +,
+		      LOCAL [ CAT #cat & [ HEAD verb & [ CHAR.LENGTH two ] ],
+			      CONT.HOOK #hook ],
 		      NON-LOCAL #nonloc ] ] >,
     C-CONT [ HOOK #hook,
 	     RELS <! !>,
@@ -2535,10 +2598,14 @@ dir-compound-phrase := vv-compound-phrase &
 """
 Directional V1+V2 (no V1 LENGTH constraint).
 V2 gated by DIR-COMP + (closed set of 19 directional verbs).
+2026-12-07: V1 is V2's INFIX-HOST, which is how the 了 of 走 了 出去 reaches V1 (see
+pfv-dir-compl-phrase).
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
-				      INDEX #arg1 ],
+  [ HEAD-DTR.SYNSEM #host &
+		    [ LOCAL.CONT.HOOK [ LTOP #ltop,
+					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ DIR-COMP +,
+			  INFIX-HOST #host,
 			  LOCAL.CONT.HOOK.INDEX #arg2 ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #arg1 ],
