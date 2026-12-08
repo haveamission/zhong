@@ -669,6 +669,7 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;;     nk-rel       relational nouns: a part or an attribute named relative to its
 ;;;                  whole (头, 腿, 脾气, 颜色). They are the inner subject of a
 ;;;                  subject-predicate predicate (他 头 疼; sp-predicate-phrase).
+;;;     nk-kin       kin terms, personal relations, one's institutions   妈妈, 朋友, 高中
 ;;;     nk-time      time nouns                              今天, 星期三
 ;;;     nk-loc       relational place nouns                  上, 里面, 周边
 ;;;     nk-wh        interrogative pronouns                  谁, 什么, 哪里
@@ -689,14 +690,13 @@ nk-nominal-or-empty := nkind.
 nk-nominal-or-nomz := nkind.
 nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz.
 nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
-nk-close := nk-nominal.
 nk-far := nk-nominal.
 nk-name-or-indef := nk-far.
 nk-pron := nk-far & [ SCLASS sc-pron ].
 nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
 nk-common := nk-far & [ SCLASS sc-plain ].
-nk-rel := nk-close & [ SCLASS sc-rel ].
-nk-kin := nk-close & [ SCLASS sc-kin ].
+nk-rel := nk-far & [ SCLASS sc-rel ].
+nk-kin := nk-nominal & [ SCLASS sc-kin ].
 nk-time := nk-far & [ SCLASS sc-other ].
 nk-loc := nk-far & [ SCLASS sc-other ].
 nk-wh := nk-far & [ SCLASS sc-pron ].
@@ -733,8 +733,8 @@ nk-notnoun := nkind & [ SCLASS sc-plain ].
 ;;;     sc-rel       a relational noun (a topic before a relational noun and its predicate
 ;;;                  is the outer subject of a subject-predicate predicate, sp-pred)
 ;;;   sc-none    no subject: dropped or extracted
-;;; nk-close (nk-rel, nk-kin) and nk-far (the other nominals) divide the heads of the two
-;;; pronoun-noun rules; see pronoun-noun-compound-phrase.
+;;; nk-kin and nk-far (the other nominals) divide the heads of the two pronoun-noun rules;
+;;; see pronoun-noun-compound-phrase.
 ;;; DROPC is the same device for complements: the rule that leaves a complement out
 ;;; (opt-comp) marks the head [DROPC +]; nothing else sets it.
 sclass := sort.
@@ -1820,10 +1820,10 @@ headed by one could be a root or take a subject but could not take a topic.
 					  SPR olist,
 					  SPEC < > ] ],
 			      CONT.HOOK #hook & [ INDEX #clause,
-						  CLAUSE-KEY #clause ] ] ],
-    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+						  CLAUSE-KEY #clause ] ] ],    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED unmarked-or-paren,
-			  LOCAL [ CAT.HEAD noun,
+			  LOCAL [ CAT [ HEAD noun,
+					NONSUBJ - ],
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
     C-CONT [ HOOK #hook,
@@ -1891,10 +1891,10 @@ basic-gapless-topic-phrase := head-final & head-compositional & topic-comment &
 					  CLAUSE-KEY #clause ] ],
 		      NON-LOCAL [ SLASH 0-dlist,
 				  QUE #que,
-				  REL 0-dlist ] ],
-    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+				  REL 0-dlist ] ],    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun & [ NKIND nk-nominal ],
+					NONSUBJ -,
 					VAL [ SUBJ olist,
 					      COMPS olist,
 					      SPR < > ] ],
@@ -1927,6 +1927,22 @@ gapless-topic-mod-phrase := basic-gapless-topic-phrase &
 		      LOCAL.CAT.HEAD.SUBJK sc-nonpron ],
     NON-HEAD-DTR.SYNSEM.BARE na-or-- ].
 
+gapless-topic-prn-phrase := basic-gapless-topic-phrase &
+"""
+2026-12-08. A personal pronoun as topic directly before a bare common noun and its
+predicate: 他 书 很 多, 我 钱 不 够, 她 人 在 家. (Yip & Rimmington 2004, 19.1: topic and
+sub-topic; here the relation is possession, not part and whole.) A pronoun does not form a
+compound with the noun after it, and pronoun + ordinary noun is not a subject noun phrase
+(pronoun-noun-ns-phrase), so this is the one analysis of the string. A relational noun
+there makes a subject-predicate predicate (sp-pred), a kin term a noun phrase (他 妻子).
+<ex>他 书 很 多
+<nex>他 妻子 来 了   (by this rule)
+<nex>他 头 疼   (by this rule)
+"""
+  [ HEAD-DTR.SYNSEM [ MODIFIED notmod,
+		      LOCAL.CAT.HEAD.SUBJK sc-plain ],
+    NON-HEAD-DTR.SYNSEM [ LIGHT +,
+			  LOCAL.CAT.HEAD.NKIND nk-pron ] ].
 extracted-comp-phrase := basic-extracted-comp-phrase &
 """
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
@@ -2800,7 +2816,7 @@ It is not clear why [EXISTV -] was added to the HEAD-DTR.
 
 
 
-basic-n-n-compound-phrase := head-final &
+basic-n-n-compound-phrase := n-n-compound-min-phrase &
 """[EMPTY -] to stop combining NPs with no head noun, like DeP.
 
 <ex> 中国 学生 们 来 了 。
@@ -2824,17 +2840,39 @@ My result is light -
 2026-12-08: a compound is [MODIFIED notmod]. The value was left open, so a compound passed
 both as an unmodified noun and as a modified one ([MODIFIED lmod], bare-np-unit and
 sp-pred-mod).
+"""  [ SYNSEM.LOCAL.CAT.NONSUBJ #nonsubj,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.NONSUBJ #nonsubj ].
+
+n-n-compound-min-phrase := head-final &
 """
-  [ SYNSEM [ LOCAL.CAT #cat,
+2026-12-08: basic-n-n-compound-phrase without the sharing of NONSUBJ between the head and
+the mother; everything else of CAT is shared one by one (it was LOCAL.CAT #cat). The one
+rule that does not share NONSUBJ is prn-n-compound-ns.
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD #head,
+			 VAL #val,
+			 MC #mc,
+			 MKG #mkg,
+			 HC-LIGHT #hcl,
+			 POSTHEAD #ph,
+			 NONCOMP #noncomp,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb ],
 	     NON-LOCAL #nonloc,
 	     MODIFIED notmod,
 	     LIGHT -  ],
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 		      PAREN nonbracket,
-		      LOCAL [ CAT #cat & 
-				  [ HEAD noun & [ EMPTY -,
-						  TUNIT nondate-u ],
-				    VAL.COMPS < > ],
+		      LOCAL [ CAT [ HEAD #head & noun & [ EMPTY -,
+							  TUNIT nondate-u ],
+				    VAL #val & [ COMPS < > ],
+				    MC #mc,
+				    MKG #mkg,
+				    HC-LIGHT #hcl,
+				    POSTHEAD #ph,
+				    NONCOMP #noncomp,
+				    TLAST #tlast,
+				    TNOTBEFORE #tnb ],
 			      CONT.HOOK [ LTOP #ltop,
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
@@ -2861,7 +2899,9 @@ sp-pred-mod).
 ;; - place nouns entered with a CARG and no PRED (世界, 法院, 加油站: 431 entries) and digit
 ;;   strings read as years or times are common nouns and time nouns. With no PRED of their
 ;;   own they passed as pronouns and as names at once.
-pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
+pronproper-noun-compound-phrase := pronproper-noun-min-phrase & basic-n-n-compound-phrase.
+
+pronproper-noun-min-phrase := n-n-compound-min-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
                             CAT.HEAD.NKIND nk-nominal-or-nomz,
                             CONT.HOOK.INDEX.SORT nontime-s ],
@@ -3019,12 +3059,43 @@ Forms a pronoun-noun compound phrase. The head has to be a noun with noun-relati
 Head noun can't be temporal noun, using nontime-s.
 Strictly the head noun should refers to human only, which is to be treated later, 
 e.g. adding a HUMAN +/- feature for all nouns
-"""
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-pron,
+"""  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-pron,
     ;; not a nominalized verb: 他 游泳 is a clause, and "his swimming" needs 的
-    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-nominal,
+    ;; 2026-12-08: a kin term or a personal relation (nk-kin); see below.
+    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-kin,
     C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
 
+;;; 2026-12-08: the pronoun possessor without 的, divided in two.
+;;; Yip & Rimmington 2004, 5.1.6.1 (looked up): "The presence of 的 usually depends on the
+;;; intimacy of the association or on the rhythm of the utterance. If the association is
+;;; close, 的 is more likely to be omitted" (你 妈妈). One rule took any noun as head, so
+;;; any pronoun before any noun homograph was a noun phrase that could be a subject or a
+;;; topic: 他 被 老师 批评 了 had 他 + 被 "quilt" in 12 of 14 readings, 他 苹果 吃 了 "his
+;;; apple ate".
+;;; - prn-n-compound (pronoun-noun-compound-phrase): the head is a kin term, a personal
+;;;   relation or an institution one belongs to (nk-kin: 他 妻子, 我 朋友, 他们 高中). No
+;;;   restriction on where the phrase stands. In the corpus the subjects of this shape are these: 他 妻子
+;;;   安慰道, 他 母亲 笑 了, 我 儿子 更 冷, 你 奶奶 住 在 哪里.
+;;; - prn-n-compound-ns (pronoun-noun-ns-phrase): any other noun as head, in written
+;;;   style and where a second 的 would follow. The phrase is not a subject, not a topic and
+;;;   not the first member of a compound ([NONSUBJ +]). In the corpus this shape is an
+;;;   object or stands before 的 or a place word: 利用 她 力量 的 人类, 处理 她 财产 的 方式,
+;;;   以 他们 形象 为 特色, 涉及 她 医疗 记录 的 隐私, 他 政治 影响力 的 下降, 你 篮子 里, 到 了
+;;;   她 家, 掉 在 他 头 上. Before a predicate, pronoun + ordinary noun is not a noun phrase
+;;;   but a topic and a subject (他 书 很 多, 他 年纪 大 了, 它 宽度 约 为 …; Yip & Rimmington
+;;;   19.1): those are sp-pred (relational nouns) and topic-prn-clause (other nouns).
+pronoun-noun-ns-phrase := pronproper-noun-min-phrase & c-cont-1 &
+"""
+<ex>我 喜欢 他 书
+<ex>他们 利用 她 力量 的 人 来 了
+<nex>他 书 很 好   (by this rule: 他 书 is not a subject)
+<nex>他 被 老师 批评 了   (with 他 被 as a noun phrase)
+"""
+  [ SYNSEM.LOCAL.CAT.NONSUBJ +,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-pron,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.NKIND nk-far,
+				NONSUBJ - ],
+    C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
 ;; for propernoun+noun, "中国 老师"
 ;; 2026-12-08:
 ;; - the head may be a nominalized verb: 中非 合作, 中国 经济 合作, 中非 合作 峰会. (By first
@@ -3140,7 +3211,10 @@ noun-noun-compound-phrase := basic-n-n-compound-phrase &
 For compounds with >2 nouns, we have bracketting ambiguity, e.g. [产品 [质量 问题]] or [[产品 质量] 问题]. 
 The rule allows both interpretations, leaving the ambiguity for statistical ranking model to determine later."""
   [ NON-HEAD-DTR [ NOMINALIZED -,
-                   SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
+                   ;; 2026-12-08: [NONSUBJ -]: not a pronoun possessor phrase of the written
+                   ;; style (她 医疗 记录 is 她 + [医疗 记录], not [她 医疗] + 记录).
+                   SYNSEM.LOCAL [ CAT [ VAL.SPR < synsem >,
+					NONSUBJ - ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < synsem >,

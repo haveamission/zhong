@@ -258,6 +258,7 @@ filler-head := filler-head-phrase & [ STYLE robust ].
 ;; 2026-12-08: a topic before a full clause, with no gap (see basic-gapless-topic-phrase).
 topic-clause := gapless-topic-phrase.
 topic-mod-clause := gapless-topic-mod-phrase.
+topic-prn-clause := gapless-topic-prn-phrase.
 
 extracted-comp := extracted-comp-phrase.
 
@@ -275,6 +276,8 @@ sp-pred-mod := sp-predicate-mod-phrase.
 n-n-compound := noun-noun-compound-phrase.
 nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
+;; 2026-12-08: pronoun possessor before an ordinary noun; not a subject or topic.
+prn-n-compound-ns := pronoun-noun-ns-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
