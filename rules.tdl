@@ -264,6 +264,8 @@ n-prp-compound := noun-proper-compound-phrase.
 ;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.
 num-unit := num-unit-phrase.
 date-seq := date-seq-phrase.
+date-seq-np := date-seq-np-phrase.
+name-desig := name-desig-phrase.
 
 ;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)
 bracket-appos := bracket-appos-phrase.

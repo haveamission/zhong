@@ -37269,7 +37269,7 @@ nphr. small town
 
 年_n_2 := n_-_le &
   [ STEM < "年" >,
-    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_年_n_2_rel",
     TRAITS native_token_list ].
@@ -53066,7 +53066,7 @@ Japanese Person
 
 月_n_2 := n_-_tm-unit_le &
   [ STEM < "月" >,
-    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-unit-u,
+    SYNSEM.LOCAL.CAT.HEAD.TUNIT free-month-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_月_n_2_rel",
     TRAITS native_token_list ].

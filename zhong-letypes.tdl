@@ -690,6 +690,13 @@ n_num_decade_le := decade-noun-lex & nonque-item
 <ex>20 世纪 90 年代
 """.
 
+n_num_desig_le := designator-noun-lex & nonque-item
+"""
+号 as the number of a thing in a series.
+<ex>阿波罗 11 号
+<ex>54 号 公路
+""".
+
 n_num_month_le := month-noun-lex & nonque-item
 """
 月 as the month of a date, after its numeral: 9 月 "September", 一 月 "January". One month

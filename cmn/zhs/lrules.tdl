@@ -27,6 +27,10 @@ rslt-comp-死 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "死" ].
 rslt-comp-到 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "到" ].
+;; 2026-12-08: 至 "to, up to" after a verb of change or motion, the written counterpart of 到
+;; (下降 至 1.7 %, 增加 至 10 亿, 延长 至 年底).
+rslt-comp-至 := rslt-comp-goal-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "至" ].
 rslt-comp-成 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
 rslt-comp-完 := rslt-comp-both-marking-rule &

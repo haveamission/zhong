@@ -2589,6 +2589,27 @@ propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CONT.RELS.LIST.FIRST named-relation & [ PRED named_rel ], 
     C-CONT.RELS <! [ PRED compound_p_rel ] !> ].
 
+;; 2026-12-08: a name and its number in a series: 阿波罗 11 号, 神舟 五 号, Kazu 1 号. Like
+;; prp-n-compound (name + noun), without that rule's test on the head's first relation:
+;; in numeral + 号 the first relation is the numeral's (the head is final), and the test
+;; there is meant to keep modified nouns out, which this head is not.
+name-desig-phrase := basic-n-n-compound-phrase & c-cont-1 &
+  [ HEAD-DTR.SYNSEM phr-synsem-min &
+		    [ LIGHT +,
+		      LOCAL [ CAT [ HEAD.TUNIT desig-u,
+				    VAL.SPR < synsem > ] ] ],
+    NON-HEAD-DTR.SYNSEM [ LIGHT +,
+                          LOCAL [ CAT.VAL.SPR < >,
+                                  CONT [ HOOK.INDEX #nhind,
+					 RELS.LIST.FIRST named-relation ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+					   PRED compound_p_rel,
+                                           ARG1 #hind,
+				           ARG2 #nhind ] !>,
+             HCONS <! !> ] ].
+
 ;; yet another for noun-propernoun phrases for appositions, treating as compounds now
 noun-proper-compound-phrase := basic-n-n-compound-phrase &
 """
@@ -2659,7 +2680,7 @@ front of it, which is its complement (date-unit-noun-lex in zhong-lextypes.tdl).
 <ex>9 月
 <ex>几 点
 """
-  [ SYNSEM.LOCAL.CAT.HEAD noun & [ TUNIT date-u ],
+  [ SYNSEM.LOCAL.CAT.HEAD noun,
     HEAD-DTR.SYNSEM [ POSTCOMP +,
 		      BOUND na-or-- ],
     NON-HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
@@ -2720,7 +2741,7 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 					  TNOTBEFORE #tnb,
 					  VAL [ SUBJ < >,
 						COMPS < >,
-						SPR < synsem > ],
+						SPR < synsem & [ OPT + ] > ],
 					  POSTHEAD - ],
 				    CONT.HOOK [ LTOP #larg,
 						INDEX #nhind ] ] ] ],
@@ -2735,6 +2756,61 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 				            ARG2 #nhind ] !>,
              HCONS <! qeq & [ HARG #harg,
                               LARG #larg ] !>,
+	     ICONS <! !> ] ].
+
+date-seq-np-phrase := head-final &
+"""
+2026-12-08. As date-seq, with a full noun phrase on the left, which has its own quantifier:
+上 个 月 5 日, 这 个 月 21 号, 那 年 9 月. Not a bare noun phrase ([BARE na-or--]): a bare noun
+on the left is date-seq. Not a single word either (a pronoun or a name is not a date).
+<ex>上 个 月 5 日
+<ex>他 这 个 月 21 号 来
+"""
+  [ SYNSEM [ LIGHT -,
+	     PUNCTUATED #punct,
+	     LOCAL.CAT [ POSTHEAD #ph,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < [ LOCAL.CAT [ HEAD det,
+						   VAL.SPR < > ],
+				       OPT + ] > ] ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM phr-synsem-min &
+		    [ LIGHT +,
+		      INTERJECTED na-or--,
+		      PUNCTUATED #punct,
+		      LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+						  TUNIT date-u,
+						  TLEFT #left ],
+				    POSTHEAD #ph,
+				    TLAST #tlast,
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR < [ ] > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind & [ SORT time-s ] ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM #left & phr-synsem-min &
+			  [ INTERJECTED na-or--,
+			    BARE na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					  TNOTBEFORE #tnb,
+					  VAL [ SUBJ < >,
+						COMPS < >,
+						SPR < > ],
+					  POSTHEAD - ],
+				    CONT.HOOK.INDEX #nhind ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+             RELS <! arg12-ev-relation & [ LBL #ltop,
+                                            PRED of_p_rel,
+                                            ARG1 #hind, 
+				            ARG2 #nhind ] !>,
+             HCONS <! !>,
 	     ICONS <! !> ] ].
 
 nom-noun-compound-phrase := basic-n-n-compound-phrase &

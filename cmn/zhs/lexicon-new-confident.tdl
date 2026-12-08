@@ -53658,3 +53658,25 @@ comma_c_2 := conj_-_x_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR ",", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_，_coord_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 号 as the number of a thing in a series (阿波罗 11 号, 54 号 公路).
+号_n_3 := n_num_desig_le &
+  [ STEM < "号" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "号", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_号_n_number_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 当选 with what one is elected as (当选 总统, 当选 人权 理事会 成员).
+当选_v_2 := v_np_le &
+  [ STEM < "当选" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_当选_v_2_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 于 and its noun phrase after the verb: 建 于 公元前 7 世纪, 成立 于 2010 年, 生 于
+;; 北京. Same type as 到_loc.
+于_loc := p_-_v_le &
+  [ STEM < "于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_于_p_rel",
+    TRAITS native_token_list ].

@@ -414,8 +414,11 @@ prev-month-u := tunit.
 prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
+desig-u := nondate-u.
 nounit-u := nondate-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
 free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
+free-month-u := free-unit-u & prev-month-u.
+free-year-u := free-unit-u & prev-year-u.
 dayperiod-u := nondate-u & not-year-u & not-month-u.
 date-u := unit-u.
 century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
@@ -532,6 +535,42 @@ decade-noun-lex := free-date-unit-noun-lex &
 			 TLAST year-u,
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "decade_rel" ] ].
+
+designator-noun-lex := single-rel-lex-item & basic-icons-lex-item & non-loc-lex-item &
+"""
+2026-12-08. 号 as the number of a thing in a series, after its numeral: 阿波罗 11 号 "Apollo
+11", 神舟 五 号, 9 号 火箭, 5 号 线, 54 号 公路. Built like the numbered units of a date (the
+numeral is the complement, rule num-unit, and is predicated of the same variable) but it is
+not a time. The phrase follows the name it numbers (rule name-desig) or precedes a noun
+(n-n-compound).
+<ex>阿波罗 11 号 登月 任务
+<ex>54 号 公路
+"""
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+	     POSTCOMP +,
+	     LOCAL [ CAT [ HEAD noun & [ TUNIT desig-u,
+					 EMPTY -,
+					 MEASURE - ],
+			   HC-LIGHT +,
+			   VAL [ SUBJ < >,
+				 SPR < [ LOCAL.CAT [ HEAD det,
+						     VAL.SPR < > ],
+					 OPT + ] >,
+				 COMPS < lex-synsem &
+					 [ OPT -,
+					   LOCAL [ CAT [ HEAD num & [ MOD < >,
+								      SERIAL + ],
+							 VAL.COMPS < > ],
+						   CONT.HOOK [ LTOP #ltop,
+							       INDEX #index ] ] ] > ] ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index & ref-ind & [ SORT common-s ] ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL #rel & noun-relation & [ LBL #ltop,
+						   ARG0 #index ] ] ].
 
 month-noun-lex := free-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT month-u,
