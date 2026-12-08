@@ -676,7 +676,8 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 ;;;   nk-empty     the noun half of a separable verb, which has no relation (饭 in 吃 饭)
 ;;;   nk-nomz      a verb or adjective made into a noun by a lexical rule
 ;;;     nk-nomz-v    from a verb (合作, 调查)
-;;;     nk-nomz-a    from an adjective (安全, 健康); not the first member of a compound
+;;;     nk-nomz-a    from an adjective (聪明, 幽默); not a member of a compound with a
+;;;                  nominalized verb (nom-n-compound: not 恢复 正常 as "recovery normality")
 ;;;   nk-de        the nominalizer 的
 ;;;   nk-part      partitives (所有_partitive_d)
 ;;;   nk-headless  a nominal built by a rule on something that is not a noun (EMPTY +)
@@ -690,7 +691,8 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
 nkind := sort.
 nk-nominal-or-empty := nkind.
 nk-nominal-or-nomz := nkind.
-nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz.
+nk-nominal-or-nomz-v := nk-nominal-or-nomz.
+nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
 nk-empty := nk-nominal-or-empty.
 nk-name-or-indef := nk-nominal.
 nk-pron := nk-nominal.
@@ -701,7 +703,7 @@ nk-loc := nk-nominal.
 nk-wh := nk-nominal.
 nk-indef := nk-name-or-indef.
 nk-nomz := nk-nominal-or-nomz.
-nk-nomz-v := nk-nomz.
+nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v.
 nk-nomz-a := nk-nomz.
 nk-de := nkind.
 nk-part := nkind.
@@ -3123,7 +3125,8 @@ set NOM-CMPD-HD - on nouns that should not participate).
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
     HEAD-DTR.SYNSEM.LOCAL [ CAT [ VAL.SPR < synsem >,
-                                  HEAD.NOM-CMPD-HD + ] ],
+                                  HEAD [ NOM-CMPD-HD +,
+					 NKIND nk-nominal-or-nomz-v ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,
