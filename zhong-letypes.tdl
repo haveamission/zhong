@@ -1757,6 +1757,12 @@ p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
 
 p_-_v_le := prep-vmod-lex & nonque-item.
+p_-_v-np_le := prep-vmod-np-lex & nonque-item
+"""
+于 with its noun phrase after the verb.
+<ex>他 生 于 北京
+<ex>公司 成立 于 2010 年
+""".
 x_-_pot_le := pot-infix-lex
 """
 得 and 不 between the verbs of a resultative or directional compound: 听 得 懂, 听 不 懂.

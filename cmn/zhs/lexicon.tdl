@@ -3734,10 +3734,12 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_世界性_n_1_rel",
     TRAITS native_token_list ].
 
-世界杯_n_1 := n_-_pn_le &
+;; 2026-12-08: was n_-_pn_le (a proper name). 世界杯 is counted and modified like a common
+;; noun (三 届 世界杯, 2022 年 世界杯, 去年 的 世界杯), as 奥运会 is.
+世界杯_n_1 := n_-_le &
   [ STEM < "世界杯" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.CARG "世界杯",
+    SYNSEM.LKEYS.KEYREL.PRED "_世界杯_n_1_rel",
     TRAITS native_token_list ].
 
 世界盃_n_1 := n_-_pn_le &
@@ -7874,6 +7876,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 今年_n_1 := n_-_tm_le &
   [ STEM < "今年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "今", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_今年_n_1_rel",
     TRAITS native_token_list ].
@@ -16566,6 +16569,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 前年_n_1 := n_-_tm_le &
   [ STEM < "前年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_前年_n_1_rel",
     TRAITS native_token_list ].
@@ -19848,6 +19852,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 去年_n_1 := n_-_tm_le &
   [ STEM < "去年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "去", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_去年_n_1_rel",
     TRAITS native_token_list ].
@@ -39381,6 +39386,7 @@ nphr. small town
 
 当年_n_1 := n_-_tm_le &
   [ STEM < "当年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_当年_n_1_rel",
     TRAITS native_token_list ].
@@ -51655,6 +51661,7 @@ Japanese Person
 
 明年_n_1 := n_-_tm_le &
   [ STEM < "明年" >,
+    SYNSEM.LOCAL.CAT.TLAST year-u,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "明", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_明年_n_1_rel",
     TRAITS native_token_list ].

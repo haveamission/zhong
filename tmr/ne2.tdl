@@ -46,10 +46,13 @@ card_before_year_tmr := token_mapping_rule &
   +POSITION "I1<C1, O1@I1" ].
 
 ;;
-;; (candidate) years: |950|, |1805|, |1957|, |2005|, et al.
+;; (candidate) years: |1805|, |1957|, |2005|, et al.
+;; 2026-12-08: four digits only (was three or four). digits standing alone as a year name
+;; are the years of the last millennium and this one (2025 世界杯); a three-digit string
+;; before a unit (999 美元) is an amount, and a three-digit year takes 年 (公元 950 年).
 ;;
 card_or_year_ne_tmr := ne_tmt &
-[ +INPUT < [ +FORM ^[12]?[0-9]{3}$ ] >,
+[ +INPUT < [ +FORM ^[12][0-9]{3}$ ] >,
   +OUTPUT < [ +CLASS card_or_year_ne ] > ].
 
 ;;

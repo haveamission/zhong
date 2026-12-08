@@ -3405,6 +3405,29 @@ prep-vmod-lex := adposition-lex &
                 CONT.HOOK.INDEX #ind2],
               NON-LOCAL.SLASH <!!>,
               OPT - ] > ].
+prep-vmod-np-lex := adposition-lex &
+"""
+2026-12-08. As prep-vmod-lex, but the noun phrase after the preposition may be a single word
+or a date: 生 于 北京, 建 于 去年, 成立 于 2010 年 (the complement of prep-vmod-lex is
+phr-synsem, which a name, a bare time noun and a numbered unit are not). For 于 after a verb.
+"""
+  [ SYNSEM[LOCAL.CAT [ HEAD prep & [ MOD <[ LOCAL intersective-mod &
+                                                  [ CONT.HOOK.INDEX #ind ] ] > ],
+               VAL [ SPR < >,
+                 COMPS < #comps >,
+                 SUBJ < > ] ],
+       NON-LOCAL.SLASH <!!>,
+       LKEYS.KEYREL [ARG1 #ind,
+             ARG2 #ind2]],
+    ARG-ST <  [ LOCAL.CAT.HEAD noun ],
+           #comps & canonical-synsem &
+            [ LOCAL[CAT [ VAL [ SPR < >,
+                    COMPS < > ],
+                  HEAD noun ] ,
+                CONT.HOOK.INDEX #ind2],
+              NON-LOCAL.SLASH <!!>,
+              OPT - ] > ].
+
 ;;; The complement marker 得 (2026-12-04).
 ;;; V 得 XP: 他 跑 得 很 快, 他 写 得 很 好, 他 高兴 得 跳 起来. 得 with the predicate that
 ;;; follows it is a post-head modifier of the verb or adjective before it; its relation
