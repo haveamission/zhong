@@ -576,6 +576,7 @@ VAL.SPR is not set to empty < > to allow some verbs to take degree specifiers
              PUNCTUATED -,
              RSLT-COMP -,
              DIR-COMP -,
+             GOAL-COMP -,
 	     LOCAL.CAT.HEAD verb & [ PRED-KEY #pred ],
 	     LKEYS.KEYREL.PRED #pred ] ].
 
@@ -2169,7 +2170,8 @@ basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
              PUNCTUATED -,
              ASPECT-MARKING -,
              RSLT-COMP +,
-             DIR-COMP - ] ].
+             DIR-COMP -,
+             GOAL-COMP - ] ].
 
 basic-attr-adj-lex := basic-int-mod-adj-lex & 
   [ SYNSEM [ PUNCTUATED -,
@@ -2296,6 +2298,7 @@ adj-redup-lex := no-spr-no-spec-lex-item &
             PUNCTUATED -,
             RSLT-COMP +,
             DIR-COMP -,
+            GOAL-COMP -,
 	    LOCAL [ CAT [ HEAD adj & [ MOD <> ],
                           VAL [ SUBJ < [ LOCAL [ CAT [ HEAD +nv,
 			                               VAL.SPR < > ],
@@ -3044,6 +3047,7 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
     DTR verb-lex &
         [ SYNSEM [ RSLT-COMP -,
                    DIR-COMP -,
+                   GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
@@ -3054,13 +3058,51 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    BOUND #bound ] ] ].
 
 rslt-comp-sbj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ + ].
+  [ SYNSEM [ RSLT-TRANS-SBJ +,
+	     GOAL-COMP - ] ].
 
 rslt-comp-obj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ - ].
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP - ] ].
 
 rslt-comp-both-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM.RSLT-TRANS-SBJ - ].
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP - ] ].
+
+;;; 2026-12-07: 到 and 成 are resultative second verbs and also take the place or the
+;;; product as their object (开 到 停车场, 做 成 小吃), so they are GOAL-COMP + as well.
+rslt-comp-goal-marking-rule := rslt-comp-marking-rule &
+  [ SYNSEM [ RSLT-TRANS-SBJ -,
+	     GOAL-COMP + ] ].
+
+;;; Lexical rule for the second verb of a goal compound that is not also a resultative or
+;;; directional second verb (为, 作, 在, 给, 入).
+goal-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ COMP-MARKED +,
+             GOAL-COMP +,
+             RSLT-COMP -,
+             DIR-COMP -,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR verb-lex &
+        [ SYNSEM [ GOAL-COMP -,
+                   RSLT-COMP -,
+                   DIR-COMP -,
+                   LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
 
 ;;; Lexical rule for directional complement V2 marking (closed set of 19)
 
@@ -3070,6 +3112,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
            [ COMP-MARKED +,
              DIR-COMP +,
              RSLT-COMP -,
+             GOAL-COMP -,
              LKEYS #lkeys,
              PUNCTUATED #punc,
              INTERJECTED #interj,
@@ -3080,6 +3123,7 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
     DTR verb-lex &
         [ SYNSEM [ DIR-COMP -,
                    RSLT-COMP -,
+                   GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
