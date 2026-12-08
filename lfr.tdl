@@ -113,12 +113,37 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;; adjective.
 ;;;   C1  a noun, determiner or adposition precedes it   国家 安全, 他 的 聪明, 为了 安全
 ;;;   C2  a transitive verb precedes it                  保持 健康, 保证 安全
+;;;   C3  an adjective with an attributive entry precedes it     巨大 胜利
+;;;       (not the attributive form made by a-attributive: with it every pair of
+;;;       predicative adjectives, 聪明 勇敢, would also be a noun phrase)
 nominalized_a+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +npd ],
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
-                                    VAL.COMPS cons ] ] >,
+                                    VAL.COMPS cons ] ],
+               [ ATTR-DERIVED -,
+                 SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
 
+;;; 2026-12-08: the attributive form of a predicative adjective (a-attributive, see cmn.tdl)
+;;; stands directly before the noun it qualifies. It is removed when no noun follows it,
+;;; and when the adjective has an attributive entry of its own (重要_j_2), which gives the
+;;; same analysis. "A noun" is a word with a noun relation of its own or a nominalized verb
+;;; or adjective (NKIND), not the noun entries of 的.
+attr_derived_a+no_noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-nomz ] ] >,
+    +INPUT < [ ATTR-DERIVED +,
+               SYNSEM.LOCAL.CAT.HEAD adj ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>I1" ].
+
+attr_derived_a+native_attr_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ ATTR-DERIVED -,
+                 SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ],
+                 TRAITS native_token_list ] >,
+    +INPUT < [ ATTR-DERIVED +,
+               SYNSEM.LOCAL.CAT.HEAD adj ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
