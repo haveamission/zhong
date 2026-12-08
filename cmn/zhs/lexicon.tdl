@@ -3680,11 +3680,12 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_专题_n_1_rel",
     TRAITS native_token_list ].
 
-且_c := conj_-_le &
+且_c := conj_-_e_le &
   [ STEM < "且" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "且", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_且_coord_rel",
-    TRAITS native_token_list ].
+    TRAITS native_token_list,
+    CFORM "1" ].
 
 且_r_1 := adv_-_vp-pre_le &
   [ STEM < "且" >,
@@ -9460,7 +9461,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_但愿_v_1_rel",
     TRAITS native_token_list ].
 
-但是_c := conj_-_le &
+但是_c := conj_-_e_le &
   [ STEM < "但是" >,
     NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "但", LENGTH two ],
@@ -19964,11 +19965,12 @@ s_不是_sc := conj_-_sub-pre_le &
 ; 2026-12-04: was conj-lex with CFORM "2". No coordination rule uses strategy 2, so the entry
 ; never applied. As conj_-_le the second 又 of 又 高 又 帅 joins the two predicates; the first
 ; 又 is the adverb 又_r_1.
-又_c := conj_-_le &
+又_c := conj_-_e_le &
   [ STEM < "又" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "又", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_又_coord_rel",
-    TRAITS native_token_list ].
+    TRAITS native_token_list,
+    CFORM "1" ].
 
 又_r_1 := adv_-_vp-pre_le &
   [ STEM < "又" >,
@@ -37412,12 +37414,13 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_年龄_n_1_rel",
     TRAITS native_token_list ].
 
-并_c := conj_-_le &
+并_c := conj_-_e_le &
   [ STEM < "并" >,
     NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_并_coord_rel",
-    TRAITS native_token_list ].
+    TRAITS native_token_list,
+    CFORM "1" ].
 
 并_r_1 := adv_-_vp-pre_le &
   [ STEM < "并" >,
@@ -51007,11 +51010,12 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_无须_a_1_rel",
     TRAITS native_token_list ].
 
-既_c := conj_-_le &
+既_c := conj_-_e_le &
   [ STEM < "既" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "既", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_既_coord_rel",
-    TRAITS native_token_list ].
+    TRAITS native_token_list,
+    CFORM "1" ].
 
 既_sc := conj_-_sub-pre_le &
   [ STEM < "既" >,
@@ -77419,12 +77423,19 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_者_n_1_rel",
     TRAITS native_token_list ].
 
-而_c := conj_-_le &
+;; 2026-12-08: retyped conj_-_le -> conj_-_e_le (joins predicates and clauses, not nouns):
+;; 而 joins adjectives, 并 predicate verbs; 而且 and 并且 are their two-syllable forms (Yip &
+;; Rimmington 2004, 22.1.1-22.1.3, looked up: "four conjunctions join nouns": 和, 跟, 同, 与).
+;; 又, 且, 既 and 但是 likewise join predicates or clauses (Lü Shuxiang, 现代汉语八百词;
+;; recalled, not looked up). With the open type, 角色 而 广为人知 and 亲切 又 犀利 的 … were
+;; also coordinations of nouns.
+而_c := conj_-_e_le &
   [ STEM < "而" >,
     NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_而_coord_rel",
-    TRAITS native_token_list ].
+    TRAITS native_token_list,
+    CFORM "1" ].
 
 而_sc := conj_-_sub-pre_le &
   [ STEM < "而" >,
@@ -77432,7 +77443,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_而_coord_rel",
     TRAITS native_token_list ].
 
-而且_c := conj_-_le &
+而且_c := conj_-_e_le &
   [ STEM < "而且" >,
     NO-CONJ-FRAG +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH two ],
