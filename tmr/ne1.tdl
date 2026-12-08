@@ -424,6 +424,29 @@ latin_word_join_tmr := two_one_tmt &
               +PRED "_${I1:+PRED:1}+${I2:+PRED:1}_n_unknown_rel",
               +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
 
+;;
+;; names written in Chinese characters that the lexicon does not list, recognised by form
+;; (2026-12-07).  each rule adds a name token beside the original one (add_ne_tmt), so a
+;; word of the lexicon with the same spelling keeps its entry; the lexical filtering rule
+;; generic_non_ne+native_lfr then removes the generic name wherever a lexicon entry covers
+;; the same span.  the name token activates generic_han_name_ne.
+;;
+;; (1) a transliterated foreign name: parts joined by the middle dot, |乔·拜登|,
+;; |巴拉克·奥巴马|, |毛拉·阿卜杜勒·加尼·巴拉达尔|, |J·K·罗琳|.  between parts written in
+;; Chinese characters or Latin letters the middle dot has no other use in running text.
+dot_name_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[A-Za-zÀ-ÖØ-öø-ÿ一-鿿]+([·•‧・][A-Za-zÀ-ÖØ-öø-ÿ一-鿿]+)+$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS dot_name_ne ] > ].
+
+;; with PoS tags in the input the token also arrives as a tagged copy, which activates the
+;; tag-driven generic entries.  for a dotted name the spelling decides, as for a
+;; Latin-script word, so the tagged copy is removed.
+dot_name_drop_tagged_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS dot_name_ne ] >,
+  +INPUT < [ +CLASS non_ne, +POS.+TAGS < string, ... > ] >,
+  +OUTPUT < >,
+  +POSITION "I1@C1" ].
+
 ;; phone numbers: （ 一四二 ） 二六八九三七五 
 ;;
 phone_number_ne_tmr := ne_tmt &
