@@ -15809,7 +15809,7 @@
     TRAITS native_token_list ].
 
 ; 运气 = luck/fortune, general common noun (运气很好)
-运气_n_1 := n_-_le &
+运气_n_1 := n_-_rel_le &
   [ STEM < "运气" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "运", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_运气_n_1_rel",
@@ -48442,7 +48442,7 @@
     TRAITS native_token_list ].
 
 ; 观察力 - observational ability, general common noun
-观察力_n_1 := n_-_le &
+观察力_n_1 := n_-_rel_le &
   [ STEM < "观察力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_观察力_n_1_rel",

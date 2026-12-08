@@ -135,6 +135,18 @@ n_-_pr-loc_le := loc-pronoun-lex & nonque-item.
 ;
 ;
 ;============================================================================
+n_-_rel_le := inalienable-noun-lex & nonque-item
+"""
+2026-12-08. Relational common nouns: a part or an attribute named relative to its whole.
+Same distribution as n_-_le, and in addition the inner subject of a subject-predicate
+predicate. Members are nouns attested in that position in the corpus or in the cited
+grammars; see the note in the lexicon where the entries are retyped.
+<ex>他 头 疼
+<ex>他 脾气 很 好
+<ex>头 很 疼
+<ex>我 看 头
+""".
+
 n_-_le := nonloc-common-noun-lex & nonque-item
 """
 Currently, general nouns such as dongxi (东西), shi (事).

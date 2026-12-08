@@ -384,7 +384,7 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_自行车_n_1_rel",
     TRAITS native_token_list ].
 
-个子_n_1 := n_-_le &
+个子_n_1 := n_-_rel_le &
 """ height, stature, build, size """
   [ STEM < "个子" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "个", LENGTH two ],

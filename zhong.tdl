@@ -666,6 +666,9 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;;     nk-name      names (named_rel)                       张三, 北京; a number as a noun
 ;;;     nk-indef     indefinite and quantifying nominals     大家, 所有, 大部分, 许多
 ;;;     nk-common    common nouns                            朋友, 问题
+;;;     nk-rel       relational nouns: a part or an attribute named relative to its
+;;;                  whole (头, 腿, 脾气, 颜色). They are the inner subject of a
+;;;                  subject-predicate predicate (他 头 疼; sp-predicate-phrase).
 ;;;     nk-time      time nouns                              今天, 星期三
 ;;;     nk-loc       relational place nouns                  上, 里面, 周边
 ;;;     nk-wh        interrogative pronouns                  谁, 什么, 哪里
@@ -690,6 +693,7 @@ nk-name-or-indef := nk-nominal.
 nk-pron := nk-nominal.
 nk-name := nk-name-or-indef.
 nk-common := nk-nominal.
+nk-rel := nk-nominal.
 nk-time := nk-nominal.
 nk-loc := nk-nominal.
 nk-wh := nk-nominal.
@@ -1824,6 +1828,131 @@ extracted-subj-phrase := basic-extracted-subj-phrase &
 			      CONT.HOOK #hook ] ],
     C-CONT [ HOOK #hook, RELS <! !>, HCONS <! !>, ICONS <! !> ] ].
 
+;;; Subject-predicate predicates (主谓谓语句, "double subject"), 2026-12-08.
+;;;   他 头 疼   大象 鼻子 长   他 脾气 很 好   这 本 书 封面 很 好看
+;;;   它 全身 沾 着 灰尘   他 腿 断 了   他 也 肚子 疼   脾气 好 的 人
+;;; Yip & Rimmington 2004, 19.1 "Topic and sub-topic" (looked up): "the topic once stated is
+;;; immediately followed by a sub-topic, which semantically has a part-whole relationship
+;;; with the topic ... because of the part-whole meaning relationship between the topic and
+;;; the sub-topic, the comment relates to the topic and the sub-topic together" (她 脾气 很 坏,
+;;; 这 两 个 孩子 身体 都 很 好). Chao 1968 (S-P predicates) and Zhu Dexi 1982 (主谓谓语句),
+;;; recalled, not looked up.
+;;; The inner subject and its predicate form a predicate of the outer nominal. That it is a
+;;; predicate and not a clause with a topic in front is shown by what can stand between and
+;;; around: 他 也 肚子 疼, 他 从小 身体 不 好, 脾气 好 的 人, 我 知道 他 头 疼. So this rule
+;;; builds a phrase that still wants a subject; subj-head, the adverbs and the relative
+;;; clause do the rest. (Until now the only analysis was a compound of the two nominals,
+;;; 他 脾气 as a noun phrase, which has no place for 也 and gives the wrong bracketing.)
+;;; - The inner subject is headed by a relational noun ([NKIND nk-rel]: a part or an
+;;;   attribute that is named relative to its whole, 头, 腿, 脾气, 颜色), and it has no
+;;;   determiner or possessor of its own: the rule takes the noun before it has become a
+;;;   noun phrase (SPR not yet discharged) and supplies the quantifier itself, as the
+;;;   compound rules do. The noun may be modified or compounded (右 腿, 两 条 腿). With any
+;;;   bare noun in that place every NP NP VP string had the analysis (他 苹果 吃 了), which
+;;;   is a different construction, the preposed object.
+;;; - The predicate is adjectival or verbal and complete but for its subject.
+;;; - The outer subject cannot be dropped ([OPT -]); otherwise every clause with a bare
+;;;   relational subject would have a second reading with a dropped possessor.
+;;; - Nothing is extracted from inside (SLASH 0-dlist on the head daughter). The SLASH of
+;;;   the new predicate is its subject's, as a verb's is (the lexical threading of SLASH):
+;;;   empty when the subject is there, the gap when it is relativized (脾气 好 的 人).
+;;; - Semantics: poss_p_rel(ARG1 part, ARG2 whole) in the restriction of the inner subject,
+;;;   the same place the pronoun-noun compound puts its relation; XARG of the new predicate
+;;;   is the outer subject.
+poss_p_rel := related_p_rel.
+
+basic-sp-predicate-phrase := head-nexus-phrase & head-final &
+  [ SYNSEM phr-synsem &
+	   [ LIGHT -,
+	     SPART #spart,
+	     MODIFIED notmod,
+	     NON-LOCAL.SLASH #slash,
+	     LOCAL.CAT [ POSTHEAD +,
+			 MC #mc,
+			 VAL [ SUBJ < [ OPT -,
+					NON-LOCAL.SLASH #slash,
+					LOCAL [ CAT [ HEAD noun,
+						      NONSUBJ -,
+						      VAL [ SUBJ olist,
+							    COMPS olist,
+							    SPR olist ] ],
+						CONT.HOOK.INDEX #whole & ref-ind ] ] >,
+			       COMPS < >,
+			       SPR #spr,
+			       SPEC #spec ] ] ],
+    HEAD-DTR.SYNSEM [ BOUND na-or--,
+		      SPART #spart,
+		      LOCAL [ CAT [ HEAD +vj,
+				    MC #mc,
+				    POSTHEAD +,
+				    VAL [ SUBJ < [ LOCAL [ CAT.HEAD #nhead,
+							   CONT.HOOK.INDEX #part ] ] >,
+					  COMPS < >,
+					  SPR #spr,
+					  SPEC #spec ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #index,
+					  ICONS-KEY #ikey,
+					  CLAUSE-KEY #ckey ] ],
+		      NON-LOCAL.SLASH 0-dlist ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM canonical-synsem &
+			  [ R-PERIPH na-or--,
+			    INTERJECTED na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD #nhead & noun & [ EMPTY -,
+								 NKIND nk-rel ],
+					  NONSUBJ -,
+					  VAL [ SUBJ < >,
+						COMPS olist,
+						SPR < [ LOCAL.CAT.HEAD det,
+							OPT + ] > ] ],
+				    CONT.HOOK [ LTOP #larg,
+						INDEX #part & [ COG-ST activ-or-less ] ] ],
+			    NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],
+					QUE 0-dlist,
+					REL 0-dlist ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index,
+		    XARG #whole,
+		    ICONS-KEY #ikey,
+		    CLAUSE-KEY #ckey ],
+	     RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #part,
+					RSTR #harg ],
+		     arg12-ev-relation & [ PRED poss_p_rel,
+					   LBL #larg,
+					   ARG1 #part,
+					   ARG2 #whole ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #larg ] !>,
+	     ICONS <! !> ] ].
+
+sp-predicate-phrase := basic-sp-predicate-phrase &
+"""
+The inner subject is a single noun.
+<ex>他 头 疼
+<ex>大象 鼻子 长
+<ex>他 也 肚子 疼
+<ex>它 全身 沾 着 灰尘
+<nex>他 我 疼
+<nex>他 张三 来 了
+<nex>他 苹果 吃 了   (by this rule)
+"""
+  [ NON-HEAD-DTR.SYNSEM.LIGHT + ].
+
+sp-predicate-mod-phrase := basic-sp-predicate-phrase &
+"""
+The inner subject is a noun with a modifier to its left (an adjective, a numeral and
+classifier): [LIGHT -, MODIFIED lmod], a modified phrase, not the word and not a compound
+(a compound's first member would be the whole that the outer subject already names:
+这 [孩子 身体] 很 好).
+<ex>他 两 条 腿 都 断 了
+<ex>他 右 腿 断 了
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LIGHT -,
+			  MODIFIED lmod ] ].
+
 ;; 2026-12-04: a coordination of nominals is [SORT nontime-s]. Its index is new and nothing
 ;; set SORT on it, so np-time-adp could turn any coordinated NP into a time adverbial
 ;; (书 和 笔 我 都 喜欢 with 书 和 笔 as "at book-and-pen time").
@@ -2549,9 +2678,14 @@ compound: (n-n-compound (mod-head-scop (是_ij) (由_n_1)) (馄饨_n_1)).
 what stands to the left of one is taken by date-seq, which checks the order of the units.
 
 My result is light - 
+
+2026-12-08: a compound is [MODIFIED notmod]. The value was left open, so a compound passed
+both as an unmodified noun and as a modified one ([MODIFIED lmod], bare-np-unit and
+sp-pred-mod).
 """
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
+	     MODIFIED notmod,
 	     LIGHT -  ],
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 		      PAREN nonbracket,

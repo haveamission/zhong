@@ -259,6 +259,10 @@ extracted-comp := extracted-comp-phrase.
 
 extracted-subj := extracted-subj-phrase.
 
+;; 2026-12-08: 他 头 疼, 大象 鼻子 长 (subject-predicate predicate; see sp-predicate-phrase).
+sp-pred := sp-predicate-phrase.
+sp-pred-mod := sp-predicate-mod-phrase.
+
 
 
 ;; Overenthusiastic
