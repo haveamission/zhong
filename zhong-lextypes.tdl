@@ -931,6 +931,36 @@ The original name was 'trans-loc-verb-lex' but this seems a bit
 			CONT.HOOK.INDEX #arg3 ],
 		OPT -] > ].
 
+trans-goal-verb-lex := basic-three-arg-no-hcons & main-verb-lex & basic-icons-lex-item &
+		       aspect-rule-dtr & verb-no-spr-item &
+"""
+2026-12-07. A verb that is itself a transitive verb + 到/成/为/作/于 (带到, 分成, 称为, 看作,
+用于): the lexical counterpart of the goal compounds (vv-12_13-phrase in zhong.tdl). Its
+first complement is the place, product or name, directly after the verb; the second is
+what is taken, divided or named, which never follows (it is the 把 object, the passive
+subject, a topic, or left out), so it is non-canonical.
+<ex>她 把 天狗 带到 了 海湾
+<ex>它 被 称为 国饮
+<nex>她 带到 海湾 天狗
+"""
+  [ SYNSEM [ LOCAL.CAT.VAL.COMPS < #goal, #theme >,
+	     LKEYS.KEYREL [ ARG1 #arg1,
+			    ARG2 #arg2,
+			    ARG3 #arg3 ] ],
+    ARG-ST  < [ LOCAL [ CAT.HEAD noun,
+			CONT.HOOK.INDEX #arg1 ] ],
+	      #goal & canonical-synsem &
+	      [ LOCAL [ CAT [ VAL [ SPR < >,
+				    COMPS < > ],
+			      HEAD noun ],
+			CONT.HOOK.INDEX #arg3 ],
+		OPT - ],
+	      #theme & non-canonical &
+	      [ LOCAL [ CAT [ VAL [ SPR < >,
+				    COMPS < > ],
+			      HEAD noun ],
+			CONT.HOOK.INDEX #arg2 ] ] > ].
+
 v_intrans-verb-lex := intransitive-verb-lex & verb-no-spr-item
 """
 
