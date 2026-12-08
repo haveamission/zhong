@@ -52953,3 +52953,10 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特别_a_1_rel",
     TRAITS native_token_list ].
+
+;;; 首 "first" in the numeral slot before a classifier (2026-12-07): 首 位 女性, 首 次 访问.
+首_num := a_-_num_le &
+  [ STEM < "首" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "首",
+    TRAITS native_token_list ].

@@ -14,7 +14,8 @@ import re
 import subprocess
 import sys
 
-SPLIT_PUNCT = set('。！？；，.!?;')
+import os as _os
+SPLIT_PUNCT = set('。！？；.!?;') if _os.environ.get('NO_COMMA_SPLIT') == '1' else set('。！？；，.!?;')
 
 
 CLOSERS = set('”’」』）)》〉】')
@@ -170,7 +171,7 @@ def main():
     sys.stderr.flush()
 
     yy_input = '\n'.join(yy_lines[i] for i in nonempty_indices) + '\n'
-    ace_cmd = [args.ace, '-g', args.grammar, '-yy', '-n', str(args.max_results), '--tsdb-stdout', '--timeout', '30']
+    ace_cmd = [args.ace, '-g', args.grammar, '-yy', '-n', str(args.max_results), '--tsdb-stdout','--max-chart-megabytes=10000','--max-unpack-megabytes=10000', '--timeout', '30']
     proc = subprocess.Popen(
         ace_cmd,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
@@ -285,7 +286,9 @@ def load_stems():
 def pieces(text, stems):
     """All lexicon words that take part in some complete division of text; [] if none or text is known."""
     n = len(text)
-    if n < 2 or text in stems or '·' in text or not re.search(r'[\u4e00-\u9fff]', text):
+    import os as _os
+    known_too = _os.environ.get('LATTICE_KNOWN') == '1'
+    if n < 2 or (text in stems and not known_too) or '·' in text or not re.search(r'[\u4e00-\u9fff]', text):
         return []
     fwd = [True] + [False] * n
     for i in range(1, n + 1):

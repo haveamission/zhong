@@ -86,73 +86,25 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1@I1" ].
 
-nominalized_v+following_verb_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+;;; 2026-12-07: one rule with negated position constraints replaces the ten rules that
+;;; listed what may NOT follow a nominalized verb (verb, adverb, adjective …). Those rules
+;;; deleted real compounds whose head also has a verb entry (游泳 比赛) and never fired on
+;;; the last word of a chunk.
+;;; The nominalized edge is removed unless one of these holds:
+;;;   C1  a noun follows it                 游泳 比赛, 调查 结果
+;;;   C2  a noun, adjective, determiner, classifier or adposition (的, 对, 在 …) precedes it
+;;;                                         此 次 袭击, 他 的 到来, 环境 保护, 结构 缺陷
+;;;       (measured on the 500 without "noun": 270 sentences and 716,830 edges; with it
+;;;       278 and 769,077)
+;;;   C3  a transitive verb precedes it     进行 调查, 引发 争议
+nominalized_v+unlicensed_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT.HEAD +njpd ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
     +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
+               SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_adv_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD adv ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_adj_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD adj ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_adp_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD adp ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_det_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD det ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_num_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_cls_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_prep_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD prep ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_marker_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD marker ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
-
-nominalized_v+following_conj_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD conj ] >,
-    +INPUT < [ NOMINALIZED +,
-              SYNSEM.LOCAL.CAT.HEAD noun ] >,
-    +OUTPUT < >,
-    +POSITION "C1>I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1" ].
 

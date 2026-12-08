@@ -434,3 +434,32 @@ v-nominalization-lex-rule := const-lex-rule &
                                          ARG1 #e ] !>,
              HCONS <! !>,
              ICONS <! !> ] ].
+
+;;; 2026-12-07: transitive verbs of two or more syllables nominalize too: 此 次 袭击,
+;;; 进行 调查, 他 的 选择, 环境 保护. The object is not expressed inside the nominal. One-syllable
+;;; transitive verbs are left out; they do not stand as nouns (*此 次 买).
+v-nominalization-tr-lex-rule := const-lex-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
+  [ NOMINALIZED +,
+    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
+                                                       COP -,
+                                                       CHAR.LENGTH more-than-one ],
+                                          VAL [ COMPS cons,
+                                                SUBJ < synsem > ] ],
+                                   CONT.HOOK [ LTOP #ltop,
+                                               INDEX #e ] ] ],
+    SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+                         VAL [ SPR < synsem >,
+                               COMPS < >,
+                               SUBJ < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+                  CONT.HOOK [ LTOP #ltop,
+                              INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+    C-CONT [ RELS <! arg1-relation & [ PRED "nominalize_rel",
+                                         LBL #ltop,
+                                         ARG0 #x,
+                                         ARG1 #e ] !>,
+             HCONS <! !>,
+             ICONS <! !> ] ].
