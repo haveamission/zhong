@@ -421,7 +421,7 @@ v-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz ],
+                                       NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,
@@ -451,7 +451,47 @@ v-nominalization-tr-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz ],
+                                       NKIND nk-nomz-v ],
+                         VAL [ SPR < synsem >,
+                               COMPS < >,
+                               SUBJ < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+                  CONT.HOOK [ LTOP #ltop,
+                              INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+    C-CONT [ RELS <! arg1-relation & [ PRED "nominalize_rel",
+                                         LBL #ltop,
+                                         ARG0 #x,
+                                         ARG1 #e ] !>,
+             HCONS <! !>,
+             ICONS <! !> ] ].
+
+;;; 2026-12-08: adjectives as nouns. "A verb or an adjective may be taken as a noun ... only
+;;; in a given context" (Yip & Rimmington 2004, 1.6, looked up; their example is 外表 的 美
+;;; 不 等于 内心 的 美), and "the presence of an attributive makes any item it qualifies ...
+;;; nominalised" (5.1, looked up). So far only verbs had the rule: 国家 安全, 心理 健康,
+;;; 他 的 聪明, 身后 的 危险 had the adjective as a predicate only, with the words before it
+;;; as its subject ((subj-head (国家) (安全)) as the object of 出于; 他 的 as a headless
+;;; noun phrase), or no analysis at all (他 喜欢 国防 和 边境 安全).
+;;; The input is a predicative adjective (it has a subject; [MOD < >]) of two or more
+;;; syllables. One-syllable adjectives are left out, as one-syllable transitive verbs are:
+;;; after 的 they do occur (外表 的 美), in compounds they do not (*天气 冷 as a noun phrase).
+;;; The noun is [NKIND nk-nomz-a]: it is the head of a compound or of a modified noun phrase,
+;;; not the first member of a compound (健康 问题 is adjective + noun), and its filter in
+;;; lfr.tdl keeps it only after a noun, a determiner, an adposition (的, 对, 为了) or a
+;;; transitive verb.
+a-nominalization-lex-rule := const-lex-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
+  [ NOMINALIZED +,
+    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
+                                                      CHAR.LENGTH more-than-one ],
+                                          VAL [ COMPS < >,
+                                                SUBJ < synsem > ] ],
+                                   CONT.HOOK [ LTOP #ltop,
+                                               INDEX #e ] ] ],
+    SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       NKIND nk-nomz-a ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,

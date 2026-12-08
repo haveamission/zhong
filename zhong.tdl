@@ -670,7 +670,9 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;;     nk-loc       relational place nouns                  上, 里面, 周边
 ;;;     nk-wh        interrogative pronouns                  谁, 什么, 哪里
 ;;;   nk-empty     the noun half of a separable verb, which has no relation (饭 in 吃 饭)
-;;;   nk-nomz      a verb made into a noun by a lexical rule (合作, 调查)
+;;;   nk-nomz      a verb or adjective made into a noun by a lexical rule
+;;;     nk-nomz-v    from a verb (合作, 调查)
+;;;     nk-nomz-a    from an adjective (安全, 健康); not the first member of a compound
 ;;;   nk-de        the nominalizer 的
 ;;;   nk-part      partitives (所有_partitive_d)
 ;;;   nk-headless  a nominal built by a rule on something that is not a noun (EMPTY +)
@@ -695,6 +697,8 @@ nk-loc := nk-nominal.
 nk-wh := nk-nominal.
 nk-indef := nk-name-or-indef.
 nk-nomz := nk-nominal-or-nomz.
+nk-nomz-v := nk-nomz.
+nk-nomz-a := nk-nomz.
 nk-de := nkind.
 nk-part := nkind.
 nk-headless := nkind.
@@ -3031,7 +3035,8 @@ set NOM-CMPD-HD - on nouns that should not participate).
 <ex>上班 时间
 <nex>坐 汽车 (as compound)"""
   [ NON-HEAD-DTR [ NOMINALIZED +,
-                   SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
+                   SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-nomz-v,
+					VAL.SPR < synsem > ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
     HEAD-DTR.SYNSEM.LOCAL [ CAT [ VAL.SPR < synsem >,

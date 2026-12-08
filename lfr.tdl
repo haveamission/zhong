@@ -107,3 +107,18 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>I1, !C2<I1, !C3<I1" ].
 
+;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
+;;; head of its noun phrase: it is kept only when something it can be the head for precedes
+;;; it. A following noun is no licence (健康 问题 is adjective + noun), nor is a preceding
+;;; adjective.
+;;;   C1  a noun, determiner or adposition precedes it   国家 安全, 他 的 聪明, 为了 安全
+;;;   C2  a transitive verb precedes it                  保持 健康, 保证 安全
+nominalized_a+unlicensed_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +npd ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1" ].
+

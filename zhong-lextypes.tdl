@@ -3137,9 +3137,8 @@ ZZF/FB 29-2-2016: associative phrase should precede specifiers in NP
                       CONT.HOOK.LTOP #ltop ],
              LKEYS.KEYREL.ARG1 #ind ],
     ARG-ST <  #comps &
-               [ LOCAL [ CAT [ HEAD +nv,
-                               VAL [ SPR < >,
-                                     SUBJ < >,
+               [ LOCAL [ CAT [ HEAD +nvj,
+                               VAL [ SUBJ < >,
                                      COMPS < > ] ],
                          CONT.HOOK.INDEX.SF prop ],
                  NON-LOCAL.SLASH 0-dlist,
@@ -3150,14 +3149,32 @@ de-assoc-n-lex := de-assoc-lex &
 Associative DE combining two noun phrases.
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n,
-    ARG-ST < [ LOCAL.CAT.HEAD noun ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD noun,
+			   VAL.SPR < > ] ] > ].
 
 de-assoc-v-lex := de-assoc-lex &
 """
 Associative DE with a clause, modifying a noun. 
+
+2026-12-08: the clause is headed by a verb or an adjective (was: verb). An adjective is a
+predicate in Mandarin and heads a clause as a verb does (Yip & Rimmington 2004, ch. 6,
+adjectival predicates, looked up; attributive clauses before 的, 5.2), so a clause with no
+gap before 的 may have either: 我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候. With `verb'
+only, 我 饿 的 时候 had no analysis with [我 饿] as the clause: 我 was left outside as a
+topic or as the first member of a compound (我 [饿 的 时候 判断力]).
+- The supertype said [SPR < >] for both kinds of complement. That is the test for a full
+  noun phrase and stays on the noun-phrase 的 (de-assoc-n-lex). A clause needs no
+  specifier: an adjective's degree word is optional (SPR olist here).
+- The clause is a predicate, not a modifier ([MOD < >]): an attributive-only adjective
+  (非法, 主要) has no subject at all, so it met [SUBJ < >] without being a clause. Those
+  take 的_att.
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
+<nex>非法 的 活动   (by this 的)
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
-    ARG-ST < [ LOCAL.CAT.HEAD verb ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+			   VAL.SPR olist ] ] > ].
 
 
 de-comp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item & norm-zero-arg &
