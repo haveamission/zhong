@@ -544,10 +544,13 @@ appos_rel := predsort.
 ;;; unmarked-or-bracket: no mark, or a closing bracket. unmarked-or-paren: no mark, or a
 ;;; closing bracket or quote.
 ;;; paren+: a bracket or a quote. nonparen: no mark, or a mark that is neither.
+;;; nonbracket (for PAREN): not a bracket, i.e. none or a quote.
 nocolon := luk.
 unmarked-or-paren := luk.
 unmarked-or-bracket := unmarked-or-paren.
 nonparen := luk.
+nonbracket := luk.
+na-or-- :+ nonbracket.
 na-or-- :+ nocolon.
 na-or-- :+ unmarked-or-bracket.
 na-or-- :+ nonparen.
@@ -557,7 +560,7 @@ noncolon+ := + & nocolon.
 other+ := noncolon+ & plain+.
 paren+ := noncolon+ & unmarked-or-paren.
 bracket+ := paren+ & unmarked-or-bracket.
-quote+ := paren+.
+quote+ := paren+ & nonbracket.
 
 ;;; A specifier list that does not ask for a determiner: empty (a noun phrase, a clause) or
 ;;; asking for a degree word (a verb or adjective). A noun that still wants its determiner
@@ -1336,6 +1339,10 @@ This rule joins a conjunction with a head 'non-conjunction' phrase (e.g. a comma
 absent is complete: an adjective or verb without a degree word (聪明 、 勇敢, 又 高 又 帅,
 再 坚强 、 再 独立).
 
+2026-12-08: the nonconj-dtr is [PUNCTUATED unmarked-or-paren] (was na-or--): a conjunct may
+end in a closing quote or bracket (“ 抓举 ” 和 “ 挺举 ”, 方块 ( Cube ) 和 小球 ( Sphere )).
+The same on the topic of filler-head-phrase (上映 的 X （ gloss ） 三 天 内 ……).
+
 2026-12-08: the nonconj-dtr is [INTERJECTED na-or--]. An interjection opens an utterance; it
 does not open a conjunct after 、, 和 or 并. 不 after 、 was read as the interjection 不_ij
 on the following clause (、 不 改变 中国 体制).
@@ -1350,7 +1357,7 @@ on the following clause (、 不 改变 中国 体制).
 			 LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
                                      VAL.SPR olist ],
                          NON-LOCAL #nonloc,
-                         PUNCTUATED na-or-- ] ].
+                         PUNCTUATED unmarked-or-paren ] ].
 ; #|
 ; bottom-coord-rule := conj-first-bottom-coord-rule &
 ;   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
@@ -1679,7 +1686,7 @@ headed by one could be a root or take a subject but could not take a topic.
 			      CONT.HOOK #hook & [ INDEX #clause,
 						  CLAUSE-KEY #clause ] ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
-			  PUNCTUATED na-or--,
+			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT.HEAD noun,
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
@@ -2053,10 +2060,6 @@ FIXME LMC&FCB tried to made MC - to stop punctuation-end to join; but it is some
 
 Needs to pass some important features, for example, NONSUBJ (whether something was marked as impossible to become a subject) 
 
-2026-12-08: the daughter is [PUNCTUATED unmarked-or-bracket] (was na-or--). A noun with a
-bracketed gloss (协会 （ ISNA ）, bracket-appos) ends in a closing bracket and still has to
-become a noun phrase. A closing bracket of its own never attaches to a noun that lacks its
-determiner (`rparen'), so a noun that ends in a bracket here always ends in a gloss.
 """
   [ SYNSEM.LOCAL.CAT [ NONSUBJ #nonsubj,
 		       TLAST #tlast,
@@ -2065,7 +2068,7 @@ determiner (`rparen'), so a noun that ends in a bracket here always ends in a gl
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
-    HEAD-DTR.SYNSEM [ PUNCTUATED unmarked-or-bracket,
+    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
 				    TLAST #tlast,
 				    TNOTBEFORE #tnb,
@@ -2466,6 +2469,7 @@ My result is light -
 	     NON-LOCAL #nonloc,
 	     LIGHT -  ],
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+		      PAREN nonbracket,
 		      LOCAL [ CAT #cat & 
 				  [ HEAD noun & [ EMPTY -,
 						  TUNIT nondate-u ],
@@ -2542,17 +2546,40 @@ basic-bracket-appos-phrase := head-initial & c-cont-1 &
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
 
+bracket-appos-np-phrase := basic-bracket-appos-phrase &
+"""
+2026-12-08 (second version). The gloss attaches to the whole noun phrase: the name, or
+the common noun with its compound members, modifiers and specifier. IC glosses 集成 电路,
+not 电路; (EDG) follows 来自 中国 上海 的 Edward Gaming as a whole. The first version
+attached it to the last noun word, on the ground that the compound has that noun's
+index; the bracketing was wrong (集成 [电路 （ IC ）]).
+The result is [PAREN bracket+] and is not the head of a specifier, modifier or compound
+rule (those heads are [PAREN nonbracket]), so there is one attachment site, the highest.
+A name keeps LIGHT, so a glossed name is still the first member of a compound
+(辉瑞 （ Pfizer ） 疫苗).
+<ex>西甲 （ LaLiga ） 很 好 。
+<ex>中国 生产 了 集成 电路 （ IC ） 。
+<nex>西甲 “ LaLiga ” 很 好 。
+"""
+  [ SYNSEM.LIGHT #light,
+    HEAD-DTR.SYNSEM [ LIGHT #light,
+		      PUNCTUATED na-or--,
+		      LOCAL.CAT.VAL.SPR < > ] ].
+
 bracket-appos-phrase := basic-bracket-appos-phrase &
 """
-The glossed noun is a word.
-<ex>西甲 （ LaLiga ） 很 好 。
-<ex>他 喜欢 西甲 （ LaLiga ） 。
-<nex>西甲 “ LaLiga ” 很 好 。
+The gloss on a common noun that is not the last word of its noun phrase: the first
+member of a compound (虚拟 现实 （ VR ） 平台). The glossed noun is a word that still
+lacks its determiner. Its mother is [PAREN bracket+, PUNCTUATED bracket+], which only
+the first member of a compound may be: bare-np and the heads of specifier, modifier and
+compound rules refuse it.
+<ex>虚拟 现实 （ VR ） 平台 很 好 。
 """
   [ SYNSEM.LIGHT +,
     HEAD-DTR.SYNSEM [ LIGHT +,
 		      BARE na-or--,
-		      PUNCTUATED na-or-- ] ].
+		      PUNCTUATED na-or--,
+		      LOCAL.CAT.VAL.SPR < synsem > ] ].
 
 bracket-appos-quoted-phrase := basic-bracket-appos-phrase &
 """
