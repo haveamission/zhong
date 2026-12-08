@@ -52725,3 +52725,231 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LKEYS.KEYREL.PRED _其它_q_rel,
     TRAITS native_token_list ].
 
+
+;;; Adjectives as manner adverbials (2026-12-07). A two-syllable adjective stands before a
+;;; verb with no 地: 迅速 传播, 正式 生效, 密切 合作, 成功 采集, 被 广泛 认为, 严格 保护.
+;;; These words had only adjective entries. Chosen by test against the failing chunks of
+;;; the full corpus: kept where a chunk then parsed with the word before a verb; dropped
+;;; where the only new parses read a noun or verb as an adverb (公众, 出现, 爆炸 …).
+迅速_r_adj := adv_-_vp-pre_le &
+  [ STEM < "迅速" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_迅速_a_1_rel",
+    TRAITS native_token_list ].
+
+正式_r_adj := adv_-_vp-pre_le &
+  [ STEM < "正式" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_正式_a_1_rel",
+    TRAITS native_token_list ].
+
+努力_r_adj := adv_-_vp-pre_le &
+  [ STEM < "努力" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "努", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_努力_a_1_rel",
+    TRAITS native_token_list ].
+
+快速_r_adj := adv_-_vp-pre_le &
+  [ STEM < "快速" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "快", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_快速_a_1_rel",
+    TRAITS native_token_list ].
+
+紧急_r_adj := adv_-_vp-pre_le &
+  [ STEM < "紧急" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "紧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_紧急_a_1_rel",
+    TRAITS native_token_list ].
+
+密切_r_adj := adv_-_vp-pre_le &
+  [ STEM < "密切" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "密", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_密切_a_1_rel",
+    TRAITS native_token_list ].
+
+慢慢_r_adj := adv_-_vp-pre_le &
+  [ STEM < "慢慢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "慢", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_慢慢_a_1_rel",
+    TRAITS native_token_list ].
+
+成功_r_adj := adv_-_vp-pre_le &
+  [ STEM < "成功" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_成功_a_1_rel",
+    TRAITS native_token_list ].
+
+显著_r_adj := adv_-_vp-pre_le &
+  [ STEM < "显著" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "显", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_显著_a_1_rel",
+    TRAITS native_token_list ].
+
+短暂_r_adj := adv_-_vp-pre_le &
+  [ STEM < "短暂" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_短暂_a_1_rel",
+    TRAITS native_token_list ].
+
+严重_r_adj := adv_-_vp-pre_le &
+  [ STEM < "严重" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "严", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_严重_a_1_rel",
+    TRAITS native_token_list ].
+
+安全_r_adj := adv_-_vp-pre_le &
+  [ STEM < "安全" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安全_a_1_rel",
+    TRAITS native_token_list ].
+
+广泛_r_adj := adv_-_vp-pre_le &
+  [ STEM < "广泛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广泛_a_1_rel",
+    TRAITS native_token_list ].
+
+直接_r_adj := adv_-_vp-pre_le &
+  [ STEM < "直接" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "直", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_直接_a_1_rel",
+    TRAITS native_token_list ].
+
+积极_r_adj := adv_-_vp-pre_le &
+  [ STEM < "积极" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "积", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_积极_a_1_rel",
+    TRAITS native_token_list ].
+
+详细_r_adj := adv_-_vp-pre_le &
+  [ STEM < "详细" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "详", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_详细_a_1_rel",
+    TRAITS native_token_list ].
+
+公平_r_adj := adv_-_vp-pre_le &
+  [ STEM < "公平" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_公平_a_1_rel",
+    TRAITS native_token_list ].
+
+仔细_r_adj := adv_-_vp-pre_le &
+  [ STEM < "仔细" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仔", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_仔细_a_1_rel",
+    TRAITS native_token_list ].
+
+大声_r_adj := adv_-_vp-pre_le &
+  [ STEM < "大声" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大声_a_1_rel",
+    TRAITS native_token_list ].
+
+明确_r_adj := adv_-_vp-pre_le &
+  [ STEM < "明确" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "明", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_明确_a_1_rel",
+    TRAITS native_token_list ].
+
+剧烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "剧烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "剧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_剧烈_a_1_rel",
+    TRAITS native_token_list ].
+
+缓慢_r_adj := adv_-_vp-pre_le &
+  [ STEM < "缓慢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缓", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_缓慢_a_1_rel",
+    TRAITS native_token_list ].
+
+谨慎_r_adj := adv_-_vp-pre_le &
+  [ STEM < "谨慎" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "谨", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_谨慎_a_1_rel",
+    TRAITS native_token_list ].
+
+原本_r_adj := adv_-_vp-pre_le &
+  [ STEM < "原本" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "原", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_原本_a_1_rel",
+    TRAITS native_token_list ].
+
+顺利_r_adj := adv_-_vp-pre_le &
+  [ STEM < "顺利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "顺", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_顺利_a_1_rel",
+    TRAITS native_token_list ].
+
+彻底_r_adj := adv_-_vp-pre_le &
+  [ STEM < "彻底" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "彻", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_彻底_a_1_rel",
+    TRAITS native_token_list ].
+
+勇敢_r_adj := adv_-_vp-pre_le &
+  [ STEM < "勇敢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "勇", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_勇敢_a_1_rel",
+    TRAITS native_token_list ].
+
+灵活_r_adj := adv_-_vp-pre_le &
+  [ STEM < "灵活" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灵", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灵活_a_1_rel",
+    TRAITS native_token_list ].
+
+罕见_r_adj := adv_-_vp-pre_le &
+  [ STEM < "罕见" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罕", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_罕见_a_1_rel",
+    TRAITS native_token_list ].
+
+非法_r_adj := adv_-_vp-pre_le &
+  [ STEM < "非法" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "非", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_非法_a_1_rel",
+    TRAITS native_token_list ].
+
+严格_r_adj := adv_-_vp-pre_le &
+  [ STEM < "严格" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "严", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_严格_a_1_rel",
+    TRAITS native_token_list ].
+
+神秘_r_adj := adv_-_vp-pre_le &
+  [ STEM < "神秘" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "神", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_神秘_a_1_rel",
+    TRAITS native_token_list ].
+
+猛烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "猛烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "猛", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_猛烈_a_1_rel",
+    TRAITS native_token_list ].
+
+激烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "激烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "激", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_激烈_a_1_rel",
+    TRAITS native_token_list ].
+
+强烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "强烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_强烈_a_1_rel",
+    TRAITS native_token_list ].
+
+高度_r_adj := adv_-_vp-pre_le &
+  [ STEM < "高度" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_高度_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 特别 "especially" before an adjective or a verb: 特别 寒冷, 特别 需要.
+特别_r_deg := adv_-_deg-pre_le &
+  [ STEM < "特别" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别_a_1_rel",
+    TRAITS native_token_list ].
