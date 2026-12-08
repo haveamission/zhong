@@ -1418,16 +1418,24 @@ The same on the topic of filler-head-phrase (上映 的 X （ gloss ） 三 天 
 2026-12-08: the nonconj-dtr is [INTERJECTED na-or--]. An interjection opens an utterance; it
 does not open a conjunct after 、, 和 or 并. 不 after 、 was read as the interjection 不_ij
 on the following clause (、 不 改变 中国 体制).
+
+2026-12-08: the phrase has the label (LTOP) of its conjunct, as it has its index. The
+coordination rules read the second conjunct's label from this phrase (R-HNDL of the
+coordination relation for predicates; the restriction of the quantifier for coordinated
+nouns below), and it was bound to nothing: in 他 很 高 、 很 帅 the R-HNDL was a handle no
+relation had.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   MC - ],
 		     COORD + ],
              NON-LOCAL #nonloc ],
+    C-CONT.HOOK.LTOP #ltop,
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
 			 INTERJECTED na-or--,
-			 LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
-                                     VAL.SPR olist ],
+			 LOCAL [ CAT [ HEAD +nvjrpcdm & #head ,
+				       VAL.SPR olist ],
+				 CONT.HOOK.LTOP #ltop ],
                          NON-LOCAL #nonloc,
                          PUNCTUATED unmarked-or-paren ] ].
 ; #|

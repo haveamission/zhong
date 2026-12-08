@@ -162,7 +162,16 @@ n1-top-coord := n1-top-coord-rule & [ STYLE robust ].
 ;; 2026-12-08: coordinated numerals before a shared classifier or unit, see zhong.tdl.
 num1-top-coord := num1-top-coord-rule.
 
-n1-mid-coord := n1-mid-coord-rule & [ STYLE robust ].
+;; 2026-12-08: n1-mid-coord and n1c-mid-coord are no longer rules. In the Matrix a mid rule
+;; builds the non-final part of "A, B and C" where the comma is not a conjunction, and its
+;; mother is [COORD +]. Here 、 and ， are conjunctions (conj-coord gives [COORD +]) and
+;; mid-coord-rule was redefined to [COORD -] in 2016, which made it take the same daughters
+;; and give the same mother as n1-top-coord. Every noun-phrase coordination therefore had
+;; two analyses, and the mid one has two relations without a predicate in its MRS (the
+;; quantifier and a second coordination relation of basic-np-mid-coord-rule, neither of
+;; which anything names). A 、 B 和 C is top(A, 、 top(B, 和 C)), as it already was.
+;; The types stay in zhong.tdl.
+; n1-mid-coord := n1-mid-coord-rule & [ STYLE robust ].
 
 conj-coord := bottom-coord-rule & [ STYLE robust ].
 
@@ -181,7 +190,7 @@ s1c-top-coord := s1c-top-coord-rule & [ STYLE robust ].
 
 n1c-top-coord := n1c-top-coord-rule & [ STYLE robust ].
 
-n1c-mid-coord := n1c-mid-coord-rule & [ STYLE robust ].
+; n1c-mid-coord := n1c-mid-coord-rule & [ STYLE robust ].   (see n1-mid-coord above)
 
 ; #|
 ; n3-top-coord := n3-top-coord-rule.
