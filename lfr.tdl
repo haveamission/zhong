@@ -140,7 +140,7 @@ nominalized_a+unlicensed_lfr := lexical_filtering_rule &
 attr_derived_a+no_noun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-nomz ] ] >,
     +INPUT < [ ATTR-DERIVED +,
-               SYNSEM.LOCAL.CAT.HEAD adj ] >,
+               SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
     +POSITION "!C1>I1" ].
 
@@ -149,6 +149,6 @@ attr_derived_a+native_attr_lfr := lexical_filtering_rule &
                  SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ],
                  TRAITS native_token_list ] >,
     +INPUT < [ ATTR-DERIVED +,
-               SYNSEM.LOCAL.CAT.HEAD adj ] >,
+               SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].

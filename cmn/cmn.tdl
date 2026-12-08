@@ -559,3 +559,20 @@ a-attributive-lex-rule := const-lex-rule & same-cont-lex-rule &
     C-CONT [ RELS <! !>,
              HCONS <! !>,
              ICONS <! !> ] ].
+
+;;; Every other lexical rule says [ATTR-DERIVED -]. A lexical rule does not copy the feature
+;;; from its daughter, so a rule that says nothing leaves it open, and the filtering rules
+;;; for the attributive form then also match that rule's output: the A-not-A form 好不好
+;;; (anota-lex-rule, an adjective) was deleted by attr_derived_a+no_noun_lfr and 你 还
+;;; 好不 好 lost its parse. A new lexical rule must be added to this list.
+rslt-comp-marking-rule :+ [ ATTR-DERIVED - ].
+goal-comp-marking-rule :+ [ ATTR-DERIVED - ].
+dir-comp-marking-rule :+ [ ATTR-DERIVED - ].
+redup-lex-rule :+ [ ATTR-DERIVED - ].
+tentative-lex-rule :+ [ ATTR-DERIVED - ].
+anota-lex-rule :+ [ ATTR-DERIVED - ].
+v_aux_ell-lex-rule :+ [ ATTR-DERIVED - ].
+no-spr-classifier-lex-rule :+ [ ATTR-DERIVED - ].
+v-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
+v-nominalization-tr-lex-rule :+ [ ATTR-DERIVED - ].
+a-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
