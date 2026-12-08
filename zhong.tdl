@@ -546,6 +546,20 @@ appos_rel := predsort.
 ;;; closing bracket or quote.
 ;;; paren+: a bracket or a quote. nonparen: no mark, or a mark that is neither.
 ;;; nonbracket (for PAREN): not a bracket, i.e. none or a quote.
+;;; MC of a topic-comment clause (2026-12-08). A subordinating conjunction takes a clause
+;;; that is [MC -], and filler-head-phrase was [MC +], so a topic inside a subordinate
+;;; clause had no analysis: 虽然 这 种 变化 人类 无法 察觉. It parsed only when the comma
+;;; attached to the clause before the conjunction took it, because a marker phrase takes MC
+;;; from the marker and the comma leaves it open. Now that the comma attaches above the
+;;; conjunction (plain-binary-phrase) that way is closed, and the clause is taken as what
+;;; it is: topic+ is a kind of + (a root, a full stop and a quotation take it as before)
+;;; that a subordinating conjunction accepts as well (sub-mc: - or topic+).
+;;; A topic in an adverbial clause is ordinary Mandarin: 虽然 这 本 书 我 看 过 ， ……,
+;;; 如果 这 件 事 你 不 同意 ， …… (Li & Thompson 1981 ch. 4 on topics, ch. 23 on linking
+;;; clauses; recalled, not looked up).
+sub-mc := luk.
+- :+ sub-mc.
+topic+ := + & sub-mc.
 nocolon := luk.
 unmarked-or-paren := luk.
 unmarked-or-bracket := unmarked-or-paren.
@@ -1795,13 +1809,17 @@ of feeling keep an optional degree adverb on SPR (verb-spr-item: 喜欢, 想, �
 headed by one could be a root or take a subject but could not take a topic.
 <ex>他 我 喜欢
 <ex>张三 我 喜欢
+
+2026-12-08: [MC topic+], was +: a subordinating conjunction takes a topic-comment clause
+(see topic+).
+<ex>虽然 这 本 书 我 看 过 ， 我 不 喜欢 。
 """
   [ SYNSEM [ L-PERIPH +,
 	     LOCAL.CAT [ VAL [ SUBJ < >,
 			       COMPS < >,
 			       SPR < >,
 			       SPEC < > ],
-			 MC + ] ],
+			 MC topic+ ] ],
     HEAD-DTR.SYNSEM [ L-PERIPH -,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD verb,
