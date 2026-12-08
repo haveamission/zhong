@@ -802,15 +802,18 @@ adjective (三 米 高, 高 三 厘米).
 """
   [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT measure-s ].
 
-c_-_time-unit_le := classifier-lex & nonque-item
+c_-_time-unit_le := classifier-lex & nonque-item &
 """
-Classifiers that are units of time (年, 月, 周, 小时, 秒). BARE-SORT is left open: with a noun
-they classify it (三 年 时间, 两 年 中文); bare after a numeral or determiner they can be a time
-adverbial (他 三 年 没 回家, 他 每 年 都 来).
+Classifiers that are units of time (年, 月, 周, 小时, 秒). With a noun they classify it (三 年
+时间); bare after a numeral or determiner they are a time expression ([BARE-SORT time-s],
+until 2026-12-07 left open): a time adverbial (他 三 年 没 回家, 他 每 年 都 来), a duration
+after the verb (他 等 了 三 年), a date (3 月 5 号), not a measure amount (*他 三 年 as "he is
+three years").
 <ex>他 三 年 没 回家
 <ex>他 每 年 都 来
 <nex>这 本 很 好 (with 这 本 as a time adverbial)
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT time-s ].
 
 c_-_verbal_le := classifier-lex & nonque-item &
 """
@@ -822,11 +825,12 @@ noun they classify it like any classifier (一 趟 车, 一 顿 饭).
 """
   [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT extent-s ].
 
-tm_cl_le := time-classifier-lex & nonque-item
+tm_cl_le := time-classifier-lex & nonque-item &
 """
 Currently used only for ambiguous cases, where a classifier can be both time words and normal classifiers (to reduce ambiguity)
 these classifiers are allowed to be pumped into a time adverbial.
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT time-s ].
 
 ntm_cl_le := nontime-classifier-lex & nonque-item &
 """

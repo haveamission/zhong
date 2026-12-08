@@ -355,6 +355,10 @@ ap-extent := ap-extent-phrase.
 
 measure-ap := measure-ap-phrase.
 
+time-pred := time-pred-phrase.
+
+measure-pred := measure-pred-phrase.
+
 
 comp-marker := comp-marker-phrase.
 

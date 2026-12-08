@@ -507,6 +507,7 @@ bridge_x_rel := predsort.
 place_p_rel := predsort.
 time_p_rel := predsort.
 extent_p_rel := predsort.
+be_v_id_rel := predsort.
 addressee_p_rel := predsort.
 
 fragment_head := head.
@@ -3338,6 +3339,105 @@ The measure before the adjective.
   [ SYNSEM.MODIFIED lmod-nonaspect,
     NON-HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
+;;; Nominal predicates without a copula (名词谓语句), 2026-12-07.
+;;; Mandarin lets a nominal be the predicate with no 是 only for a few kinds of content
+;;; (Chao 1968; Zhu Dexi 1982; Li & Thompson 1981; all recalled): the date, day or clock
+;;; time (今天 星期三, 现在 三 点), and an amount that describes the subject: age, price,
+;;; height, weight (娜娜 5 岁, 这 件 十 块, 他 一百 公斤). Native place (他 北京 人) and
+;;; attribute phrases (她 大 眼睛) also belong here and are not built yet.
+;;; The clause is affirmative and has no aspect: negation needs 是 (*今天 不 星期三), so the
+;;; predicate is [LZG no-lzg-asp], which 不, 没 and the aspect particles do not accept.
+;;; Adverbs and sentence-final 了 are fine (他 已经 三十 岁 了, 今天 才 星期二). The subject is
+;;; not dropped ([OPT -]): 三十 岁 alone is a noun phrase fragment, not a clause.
+;;; The rules are unary: the nominal becomes a predicate that wants a subject, with
+;;; be_v_id_rel (ARG1 the subject, ARG2 the nominal), the relation a copula would give.
+;;; The predicate is [HEAD adj]: a stative predicate that is not a verb, so it is not the
+;;; complement of an auxiliary and not a conjunct of verb phrases. Its subject is realized
+;;; in place (canonical-synsem): 三十 岁 的 人 is the amount with 的, not a relative clause
+;;; built on this predicate, and the predicate is not the second part of a compound.
+
+nominal-pred-phrase := unary-phrase &
+  [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ LZG no-lzg-asp,
+					MOD < > ],
+			   VAL [ SUBJ < canonical-synsem &
+					[ LOCAL [ CAT [ HEAD noun,
+							VAL [ SPR < >,
+							      COMPS < > ] ],
+						  CONT.HOOK.INDEX #sind ],
+					  OPT - ] >,
+				 COMPS < >,
+				 SPR < >,
+				 SPEC < > ] ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !> ],
+	     MODIFIED notmod,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LIGHT - ],
+    ARGS < [ SYNSEM [ INTERJECTED na-or--,
+		      PUNCTUATED na-or--,
+		      BOUND na-or--,
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #event,
+		    XARG #sind ],
+	     RELS.LIST.FIRST arg12-ev-relation &
+			     [ PRED be_v_id_rel,
+			       LBL #ltop,
+			       ARG0 #event,
+			       ARG1 #sind ],
+	     ICONS <! !> ] ].
+
+time-pred-phrase := nominal-pred-phrase &
+"""
+A date, day or clock time as predicate. The subject is a time noun (今天, 现在, 明天), not
+a bare numeral + unit: in 2025 年 9 月 21 日 no part is the predicate of another.
+<ex>今天 星期三
+<ex>现在 三 点
+<ex>明天 中秋节
+<nex>今天 不 星期三
+<nex>他 星期三
+<nex>今天 书
+"""
+  [ SYNSEM [ LOCAL.CAT.VAL.SUBJ < [ LOCAL [ CAT.HEAD.EMPTY -,
+						     CONT.HOOK.INDEX.SORT timepoint-s ] ] > ],
+    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD noun,
+				  VAL [ SPR < >,
+					COMPS < > ] ],
+			    CONT.HOOK.INDEX #nind & [ SORT timepoint-s ] ] ] >,
+    C-CONT [ RELS <! [ ARG2 #nind ] !>,
+	     HCONS <! !> ] ].
+
+measure-pred-phrase := nominal-pred-phrase &
+"""
+An amount as predicate: age, price, height, weight. The daughter is the numeral + unit
+phrase itself, as in measure-ap.
+<ex>娜娜 今年 5 岁
+<ex>这 件 十 块
+<ex>他 一百 公斤
+<nex>他 不 5 岁
+<nex>他 三 本
+"""
+  [ ARGS < [ SYNSEM.LOCAL.CAT [ HEAD classifier &
+				     [ BARE-SORT measure-s,
+				       MOD < [ LOCAL.CONT.HOOK [ LTOP #nltop,
+								 INDEX #nind ] ] > ],
+				VAL [ SPR < >,
+				      COMPS < > ] ] ] >,
+    C-CONT [ RELS <! [ ARG2 #nind ],
+		   noun-relation &
+		   [ PRED generic_n_rel,
+		     LBL #nltop,
+		     ARG0 #nind ],
+		   quant-relation &
+		   [ PRED exist_q_rel,
+		     ARG0 #nind,
+		     RSTR #harg ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #nltop ] !> ] ].
+
 
 
 
@@ -3414,7 +3514,11 @@ nontime-s := semsort.
 ;;; Unit nouns counted with 个 (小时, 星期, 月) are extent-s too; they never stand bare
 ;;; (see n_-_tm-unit_le and bare-np-unit).
 timepoint-s := time-s.
-extent-s := time-s.
+;;; thing-or-extent-s: what a locative noun with an obligatory complement takes (里, 中, 上):
+;;; a common noun (房间 里) or an amount of time (一 个 星期 里, 三 年 中), not a pronoun, a
+;;; name or a time point.
+thing-or-extent-s := semsort.
+extent-s := time-s & thing-or-extent-s.
 
 ;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
 ;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
@@ -3425,7 +3529,7 @@ measure-s := nontime-s.
 plain-s := nontime-s.
 
 
-common-s := nontime-s
+common-s := nontime-s & thing-or-extent-s
 """
 All common nouns should be nontime-s.
 """.
