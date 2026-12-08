@@ -53023,3 +53023,138 @@ s_更多_d := d_-_nocls_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _刻钟_x_rel,
     TRAITS native_token_list ].
+
+;;; Words that had an entry, but not for the category or frame they are used in (2026-12-08).
+;;; Each was found in a chunk of the 50-sentence subset that parsed only wrongly or not at all.
+;;; 发酵, 演变, 合作 are verbs (争议 持续 发酵, 逐渐 演变, 共同 合作); they had adjective entries only.
+发酵_v_1 := v_-_le &
+  [ STEM < "发酵" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发酵_v_1_rel",
+    TRAITS native_token_list ].
+
+演变_v_1 := v_-_le &
+  [ STEM < "演变" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "演", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_演变_v_1_rel",
+    TRAITS native_token_list ].
+
+合作_v_1 := v_-_le &
+  [ STEM < "合作" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_合作_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 同盟 is a noun (强化 同盟); it had an adjective entry only.
+同盟_n_1 := n_-_le &
+  [ STEM < "同盟" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_同盟_n_1_rel",
+    TRAITS native_token_list ].
+
+;;; 反射, 聚会, 挑衅 are also verbs (反射 光, 与 朋友 聚会, 故意 挑衅); they had noun entries only.
+反射_v_1 := v_np_le &
+  [ STEM < "反射" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "反", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_反射_v_1_rel",
+    TRAITS native_token_list ].
+
+聚会_v_1 := v_-_le &
+  [ STEM < "聚会" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "聚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_聚会_v_1_rel",
+    TRAITS native_token_list ].
+
+挑衅_v_1 := v_np_le &
+  [ STEM < "挑衅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_挑衅_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 减少 and 增加 without an object (人数 减少 了, 费用 增加 了); they had transitive entries only.
+减少_v_2 := v_-_le &
+  [ STEM < "减少" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "减", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_减少_v_1_rel",
+    TRAITS native_token_list ].
+
+增加_v_2 := v_-_le &
+  [ STEM < "增加" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_增加_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 充实 and 温暖 as adjectives (充实 地 享受, 温暖 的 地方); they had transitive verb entries only.
+充实_j_1 := a_-_pred_le &
+  [ STEM < "充实" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "充", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_充实_a_1_rel",
+    TRAITS native_token_list ].
+
+温暖_j_1 := a_-_pred_le &
+  [ STEM < "温暖" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "温", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_温暖_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 所谓 "so-called" before a noun (所谓 的 排毒 反应, 所谓 专家); it had a clause-taking verb entry only.
+所谓_j_1 := a_-_att_le &
+  [ STEM < "所谓" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "所", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_所谓_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 源于 with a noun phrase (源于 古代 的 角子); it had a clause-taking entry only.
+源于_v_np := v_np_le &
+  [ STEM < "源于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "源", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_源于_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 像是 with a clause (像是 藏品 活 过来); it had a noun-phrase-taking entry only.
+像是_v_2 := v_s_le &
+  [ STEM < "像是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_像是_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 指控 with an object and a verb phrase (指控 他 散布 谣言); it had a two-NP entry only.
+指控_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "指控" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_指控_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 深受 as a verb (深受 爱戴, 深受 欢迎); it had a preposition entry only. 爱戴 and 广为人知 had no entry;
+;;; the segmenter writes the latter as 广为 + 人知.
+深受_v_1 := v_np_le &
+  [ STEM < "深受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_深受_v_1_rel",
+    TRAITS native_token_list ].
+
+爱戴_v_1 := v_np_le &
+  [ STEM < "爱戴" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爱", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_爱戴_v_1_rel",
+    TRAITS native_token_list ].
+
+广为人知_j_1 := a_-_pred_le &
+  [ STEM < "广为", "人知" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广为人知_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 本 as a demonstrative (本 场 比赛, 本 公司); it had classifier and adverb entries only.
+本_d := d_-_le &
+  [ STEM < "本" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _本_q_rel,
+    TRAITS native_token_list ].
+
+本_d_nocls := d_-_nocls_le &
+  [ STEM < "本" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _本_q_rel,
+    TRAITS native_token_list ].
+
