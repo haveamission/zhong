@@ -1291,6 +1291,10 @@ This rule joins a conjunction with a head 'non-conjunction' phrase (e.g. a comma
 2026-12-04: SPR < > -> olist on the nonconj-dtr. A conjunct whose specifier is optional and
 absent is complete: an adjective or verb without a degree word (聪明 、 勇敢, 又 高 又 帅,
 再 坚强 、 再 独立).
+
+2026-12-08: the nonconj-dtr is [INTERJECTED na-or--]. An interjection opens an utterance; it
+does not open a conjunct after 、, 和 or 并. 不 after 、 was read as the interjection 不_ij
+on the following clause (、 不 改变 中国 体制).
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   MC - ],
@@ -1298,6 +1302,7 @@ absent is complete: an adjective or verb without a degree word (聪明 、 勇�
              NON-LOCAL #nonloc ],
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
+			 INTERJECTED na-or--,
 			 LOCAL.CAT [ HEAD +nvjrpcdm & #head ,
                                      VAL.SPR olist ],
                          NON-LOCAL #nonloc,

@@ -53574,4 +53574,19 @@ s_更多_d := d_-_nocls_le &
   [ STEM < "初唐" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "初", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_初唐_n_1_rel" ],
+;; 2026-12-08: 由 before a verb, for the source (由 馄饨 演变 而 来, 由 北京 出发) and for the one
+;; responsible (这 件 事 由 他 负责). 由_p is p_-_nomod_le: it has no MOD and nothing selects
+;; [PFORM you], so no 由 phrase could stand before a verb and 由 was read as the noun 由_n_1.
+由_p_2 := p_-_n-mod_le &
+  [ STEM < "由" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_由_p_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 被 with a retained object (被 泄露 了 数百万 用户 的 个人 信息); see
+;; v_bei_retobj_type_lex.
+被_v_2 := x_bei-retobj_le &
+  [ STEM < "被" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "被", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_被_v_affect_rel",
     TRAITS native_token_list ].
