@@ -631,6 +631,9 @@ head :+
 ;;; Every head that is not a verb is - here; the verb types say - in zhong-lextypes.tdl
 ;;; (verb-spr-item, verb-no-spr-item).
 +njrpcdmo :+ [ SPR-OBLIG - ].
+;;; The mother of a verb-phrase coordination has a head of its own (not a daughter's): - too.
+;;; Clause coordination says the same in s-coord-phrase.
+vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 
 
 lex-item :+ 
