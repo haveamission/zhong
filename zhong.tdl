@@ -1541,10 +1541,20 @@ extracted-subj-phrase := basic-extracted-subj-phrase &
 			      CONT.HOOK #hook ] ],
     C-CONT [ HOOK #hook, RELS <! !>, HCONS <! !>, ICONS <! !> ] ].
 
+;; 2026-12-04: a coordination of nominals is [SORT nontime-s]. Its index is new and nothing
+;; set SORT on it, so np-time-adp could turn any coordinated NP into a time adverbial
+;; (书 和 笔 我 都 喜欢 with 书 和 笔 as "at book-and-pen time").
+n-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
+np-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
+
+;; 2026-12-04: was SLASH 0-dlist on the mother and both conjuncts, which also ruled out a
+;; gap shared by both conjuncts. The three SLASH values are now one: no conjunct may have a
+;; gap the other lacks, and a relative clause over coordinated predicates works:
+;; 亲切 又 犀利 的 老年人, 聪明 、 勇敢 的 人.
 coord-phrase :+ 
-  [ SYNSEM.NON-LOCAL.SLASH 0-dlist,
-    LCOORD-DTR.SYNSEM.NON-LOCAL.SLASH 0-dlist,
-    RCOORD-DTR.SYNSEM.NON-LOCAL.SLASH 0-dlist ].
+  [ SYNSEM.NON-LOCAL.SLASH #slash,
+    LCOORD-DTR.SYNSEM.NON-LOCAL.SLASH #slash,
+    RCOORD-DTR.SYNSEM.NON-LOCAL.SLASH #slash ].
 
 
 basic-determiner-lex := norm-hook-lex-item & basic-icons-lex-item &

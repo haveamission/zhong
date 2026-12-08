@@ -246,7 +246,7 @@ s_你们_n := n_-_pr-2pl_le &
 
 
 有人_n := n_-_indef-pr_le &
- [ STEM < "有人" >,
+ [ STEM < "有", "人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-one ],
    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY human,
 	    LKEYS [ ALTKEYREL.PRED some_q_rel ] ],

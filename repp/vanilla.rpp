@@ -201,6 +201,9 @@
 
 ;;; Negation and Other Adverbs (remember order matters!!):
 ! (还)有 							 \1 有 
+; 2026-12-04: 有人 is 有 + 人 as well as a word ("someone"). Split here; the word entry
+; 有人_n has the two-token stem, so both analyses are available (总是 有 人 说 …).
+! 有人 							 有 人 
 
 ! (新)车 							 \1 车 
 
