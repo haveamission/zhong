@@ -1370,8 +1370,12 @@ on the following clause (、 不 改变 中国 体制).
 vp1-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 
+;; 2026-12-08: two predicates side by side are not the parts of one date (今天 3 月 5 号 is not
+;; "today is March and is the 5th"): TLAST of the first against TNOTBEFORE of the second.
 j1-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT "1",
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.TLAST #tlast,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.TNOTBEFORE #tlast ].
 
 ; #|
 ; vp1-bottom-coord-rule := conj-first-bottom-coord-rule & 
@@ -3703,10 +3707,20 @@ a bare numeral + unit: in 2025 年 9 月 21 日 no part is the predicate of anot
 <nex>今天 不 星期三
 <nex>他 星期三
 <nex>今天 书
+
+2026-12-08: the subject is not the part of the date that the predicate continues (its TLAST
+unifies with the predicate's TNOTBEFORE, see the date section of zhong-lextypes.tdl): 今天
+3 月 5 号 has 今天 as subject, and 9 月 is not the subject of 21 日. Both values go up, so a
+time modifier or a second predicate before this one is checked the same way.
 """
-  [ SYNSEM [ LOCAL.CAT.VAL.SUBJ < [ LOCAL [ CAT.HEAD.EMPTY -,
-						     CONT.HOOK.INDEX.SORT timepoint-s ] ] > ],
+  [ SYNSEM [ LOCAL.CAT [ TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 VAL.SUBJ < [ LOCAL [ CAT [ HEAD.EMPTY -,
+						    TLAST #tnb ],
+					      CONT.HOOK.INDEX.SORT timepoint-s ] ] > ] ],
     ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD noun,
+				  TLAST #tlast,
+				  TNOTBEFORE #tnb,
 				  VAL [ SPR < >,
 					COMPS < > ] ],
 			    CONT.HOOK.INDEX #nind & [ SORT timepoint-s ] ] ] >,

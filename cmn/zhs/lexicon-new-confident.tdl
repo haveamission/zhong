@@ -52669,10 +52669,9 @@ rdquot-marker-ascii := rquote &
     SYNSEM.LKEYS.KEYREL.CARG "多",
     TRAITS native_token_list ].
 
-半_num := a_-_num_le &
+半_num := a_-_num-frac_le &
   [ STEM < "半" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH one ],
-    SYNSEM.LOCAL.CAT.HEAD.SERIAL -,
     SYNSEM.LKEYS.KEYREL.CARG "半",
     TRAITS native_token_list ].
 

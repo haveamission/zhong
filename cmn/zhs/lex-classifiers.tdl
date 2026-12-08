@@ -495,7 +495,9 @@
     SYNSEM.LKEYS.KEYREL.PRED _叶_x_rel,
     TRAITS native_token_list ].
 
-号_cl := c_-_time-unit_le &
+;; 2026-12-08: was c_-_time-unit_le.  号 counts people and sizes (百十 号 人); N 号 as a time is
+;; the day of the month, 号_n_2, not a counted unit.
+号_cl := c_-_le &
   [ STEM < "号" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "号", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _号_x_rel,
@@ -1228,8 +1230,13 @@
     SYNSEM.LKEYS.KEYREL.PRED _曲曲_x_rel,
     TRAITS native_token_list ].
 
+;; 2026-12-08: months are counted with 个 (一 个 月; 一 月 is January: Yip & Rimmington 2016
+;; p. 45).  Without 个 only numerals that cannot number a month count them (半 月; the
+;; numeral is [SERIAL -]); 九 月 is September and nothing else.  每 月 and 这 月 take the
+;; classifier through the determiner and are not affected.
 月_cl := c_-_time-unit_le &
   [ STEM < "月" >,
+    SYNSEM.LOCAL.CAT.VAL.SPR < [ LOCAL.CAT.HEAD.SERIAL - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "月", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _月_x_rel,
     TRAITS native_token_list ].

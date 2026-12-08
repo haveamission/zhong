@@ -92,6 +92,7 @@ generic_foreign-word := proper-name-lex & nonque-item &
 
 generic_card := num-adj-lex & nonque-item &
  [ SYNSEM.LKEYS.KEYREL.CARG #carg,
+    SYNSEM.LOCAL.CAT.HEAD.SERIAL na-or-+,
    STEM < "_generic_card_ne_" >,
    TOKENS.+LIST generic_token_list &
 			    < [ +POS.+TAGS < "CD" >,
@@ -179,6 +180,7 @@ generic_pu := symbol &
 ;; (他 买 了 3 本 书 had a q-phrase reading).
 generic_num_ne := num-adj-lex & nonque-item &
   [ SYNSEM.LKEYS.KEYREL.CARG #carg,
+    SYNSEM.LOCAL.CAT.HEAD.SERIAL na-or-+,
     STEM < "_generic_num_ne_" >,
     TOKENS.+LIST generic_token_list & < [ +POS.+TAGS null,
 					  +CARG #carg,

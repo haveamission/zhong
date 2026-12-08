@@ -901,6 +901,12 @@ This type refers to numbers, percentages and a couple other special numeral entr
 They are marked as  [CARDINAL +].
 """.
 
+a_-_num-frac_le := frac-num-adj-lex & nonque-item
+"""
+半 as a numeral.
+<ex>半 年
+""".
+
 a_-_ord-prefix_le := ord-prefix-lex & nonque-item
 """
 The ordinal prefix 第.
@@ -1895,10 +1901,11 @@ This would also block sentences like:
 .
 
 
-num_q_le := num-adj-lex & question-item
+num_q_le := num-adj-lex & question-item &
 """
 This is a test to stop thinking of 几 as a determiner, and let it work as a number. 
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.SERIAL na-or-+ ].
 
 
 

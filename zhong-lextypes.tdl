@@ -443,7 +443,8 @@ basic-date-unit-noun-lex := single-rel-lex-item & basic-icons-lex-item & non-loc
 """
 A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日 and 号 in 21 日,
 点 in 4 点, 分 in 07 分.
-- [SORT time-s]: the phrase is a point in time and can be a time adverbial (np-time-adp).
+- [SORT timepoint-s]: the phrase is a point in time: a time adverbial (np-time-adp) or a
+  predicate (time-pred), not a duration.
 - [MEASURE -] keeps it out of the numeral + noun rule (rbst-meas-np).
 - [HC-LIGHT +]: numeral + unit is [LIGHT +], which date-seq asks of its head, so a date
   has one bracketing.
@@ -456,7 +457,7 @@ A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日
 			   HC-LIGHT +,
 			   VAL.SUBJ < > ],
 		     CONT [ HOOK [ LTOP #ltop,
-				   INDEX #index & ref-ind & [ SORT time-s ] ],
+				   INDEX #index & ref-ind & [ SORT timepoint-s ] ],
 			    RELS <! #rel !>,
 			    HCONS <! !> ] ],
 	     NON-LOCAL.SLASH 0-dlist,
@@ -2953,7 +2954,19 @@ This is a subtype for numbers that distinguishes between cardinal and noncardina
 
 This is ultimately to support the distinction between 二 (noncard) and 两 (card). This is being used in the 'spr-head-cl' rule to require that only cardinal numbers be available to serve as specifiers for classifiers.  
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL + ] ] ] ] ].
+  [ SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL +,
+				  SERIAL na-or-+ ] ] ] ] ].
+
+frac-num-adj-lex := num-adj-lex &
+"""
+2026-12-08. 半: a numeral before a classifier (半 年, 半 个 月) that numbers nothing
+([SERIAL -]): there is no 半 月 "month half" or 半 点 "half o'clock". Every other numeral is
+[SERIAL na-or-+], so a word that asks for [SERIAL -] (月 as a counter without 个) takes 半 only.
+<ex>半 年
+<ex>半 月
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD [ CARDINAL +,
+			    SERIAL - ] ].
 
 noncard-num-adj-lex:= num-adj-lex &
 """
@@ -2963,7 +2976,8 @@ This is ultimately to support the distinction between 二 (noncard) and 两 (car
 
 As such, 二 would not be able to be the specifier of a classifier. 
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL - ] ] ] ] ].
+  [ SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL -,
+				  SERIAL na-or-+ ] ] ] ] ].
 
 
 ; num-adj-lex := single-rel-lex-item & basic-icons-lex-item &
