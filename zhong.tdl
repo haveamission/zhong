@@ -1516,9 +1516,15 @@ extracted-comp-phrase := basic-extracted-comp-phrase &
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
 ;; SSH 2014-09-02: added [MC +] for blocking overgeneration 
 ;; FZZ 2017-01-12: removed [VAL.COMPS < >] from mother to allow verbs taking >1 comps
+
+2026-12-07: the mother is [MC na-or-+], was [MC +]. A verb that takes a VP complement wants
+it [MC na-or--] (vp-comp-verb-seq-lex), so with [MC +] here no object could be extracted
+from under 打算 or 开始, and a topic that belongs to the lower verb had no gap to bind.
+[MC -] contexts (clauses under a subordinating conjunction) stay closed to a gap, as before.
+<ex>这 本 书 他 打算 看
 """
   [ SYNSEM [ MODIFIED #modified,
-             LOCAL.CAT.MC + ],
+             LOCAL.CAT.MC na-or-+ ],
     HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
 		      LOCAL [ CAT.HEAD verb,
