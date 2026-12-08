@@ -2663,6 +2663,8 @@ My result is light -
 		    INDEX #hind ],
 	     ICONS <! !> ] ].
 
+;; 2026-12-08 (later): the head is a noun or a nominalized verb, not a nominalized adjective
+;; (nk-nominal-or-nomz-v, was nk-nominal-or-nomz): Musk 紧张 is subject and predicate.
 ;; ZZF 2016-11-30 a super type for pronoun-noun and propernoun-noun compounds
 ;; 2026-12-08: the members are chosen by the kind of their head word (HEAD.NKIND, see the
 ;; note at `nkind'), no longer by their first relation (RELS.LIST.FIRST), which the parser
@@ -2679,7 +2681,7 @@ My result is light -
 ;;   own they passed as pronouns and as names at once.
 pronproper-noun-compound-phrase := basic-n-n-compound-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
-                            CAT.HEAD.NKIND nk-nominal-or-nomz,
+                            CAT.HEAD.NKIND nk-nominal-or-nomz-v,
                             CONT.HOOK.INDEX.SORT nontime-s ],
     NON-HEAD-DTR.SYNSEM [ LIGHT +,
                           LOCAL [ CAT.VAL.SPR < >,                                       
@@ -2959,13 +2961,18 @@ The rule allows both interpretations, leaving the ambiguity for statistical rank
 2026-12-08: the first member is not headed by an adjective made into a noun ([NKIND
 nk-not-nomz-a]): such a nominal is the last word of its noun phrase (他 的 聪明), and in
 他 的 重要 发现 the adjective qualifies 发现, and [[他 的 重要] 发现] is no compound.
+Nor is such a nominal the head of the compound: noun + adjective is subject and predicate
+(气氛 紧张, 设计 不当), see nominalized_a+unlicensed_lfr in lfr.tdl. The filtering rule alone
+did not keep it out where the noun also has a transitive verb entry (设计), which licensed
+the adjective nominal as that verb's object.
 """
   [ NON-HEAD-DTR [ NOMINALIZED -,
                    SYNSEM.LOCAL [ CAT [ HEAD.NKIND nk-not-nomz-a,
 					VAL.SPR < synsem > ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR < synsem >,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.NKIND nk-not-nomz-a,
+				VAL.SPR < synsem > ],
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,
