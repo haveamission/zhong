@@ -7056,12 +7056,6 @@
     TRAITS native_token_list ].
 
 ; kilometer - bound time/measure noun requiring preceding number (万千米)
-千米_n_1 := n_-_tm-bound_le &
-  [ STEM < "千米" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "千", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_千米_n_1_rel",
-    TRAITS native_token_list ].
-
 ; South America - location proper noun
 南美洲_n_1 := n_-_l_pn_le &
   [ STEM < "南美洲" >,
@@ -55393,4 +55387,24 @@ tilde-marker := punctuation-end &
   [ STEM < "应" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_应_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 千米 "kilometre" is a unit of measure like 公里 and 米 (c_-_measure_le). It was
+;; 千米_n_1, n_-_tm-bound_le, the type of 点, 分, 分钟, 秒 (time nouns that need a numeral).
+;; 震源 深度 为 10 千米, 绵延 超过 100 千米.
+千米_cl := c_-_measure_le &
+  [ STEM < "千米" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "千", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED _千米_x_rel,
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 大 before a one-syllable verb, "greatly, heavily": 大 跌, 大 涨, 大 增, 大 喊,
+;; 大 哭, 大 获 全胜, 大 受 欢迎 (Lü Shuxiang, 现代汉语八百词, 大, the adverb use: 大 吃 一 惊,
+;; 大 有 希望; recalled, not looked up). 大 had only adjective entries, and 股市 大 跌 was a
+;; clause only as a resultative compound of 大 "big" and 跌 listed as an adjective.
+大_r_1 := adv_-_vp-pre_le &
+  [ STEM < "大" >,
+    SYNSEM.LOCAL.CAT.HEAD [ CHAR [ FCHAR "大", LENGTH one ],
+                            MOD < [ LOCAL.CAT.HEAD verb & [ CHAR.LENGTH one ] ] > ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大_a_1_rel",
     TRAITS native_token_list ].
