@@ -22300,7 +22300,8 @@
     TRAITS native_token_list ].
 
 ; 四散 "scatter in all directions" - intransitive verb (四散而逃, 四散逃离)
-四散_v_1 := v_-_le &
+;; 2026-12-09 v_-_le -> v_-_ser_le: 四散 opens a serial verb phrase (600e L594: 人群 四散 逃离); the serial type adds only the serial option
+四散_v_1 := v_-_ser_le &
   [ STEM < "四散" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "四", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_四散_v_1_rel" ],
@@ -58204,5 +58205,291 @@ T恤_n_1 := n_-_le &
   [ STEM < "完好", "无损" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "完", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_完好无损_a_2_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L150: 香气 扑鼻. 扑鼻 "assail the nostrils" is a verb (verb-object compound); only the adjective 扑鼻_j_1 existed, which the gold line does not accept (recalled: 现代汉语词典 扑鼻 动)
+扑鼻_v_1 := v_-_le &
+  [ STEM < "扑鼻" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_扑鼻_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L267, L672: 第一 泡 不 喝; 每 一 泡 的 味道 都 略 有 不同. 泡 as the classifier for one steeping of tea (第一 泡, 每 一 泡); only the verb 泡_v_1 existed (recalled: 现代汉语词典 泡 ⑤量)
+泡_cl := c_-_le &
+  [ STEM < "泡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "泡", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_泡_x_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1013: 宜家 日本 还 专门 给 Punch 捐 了 很多 毛绒 玩具. 专门 "specially, expressly" before a verb phrase; 专门_v_1 (v_vp_sequi_le) gives a verb reading the gold line does not accept (recalled: 现代汉语词典 专门 ①副)
+专门_r_1 := adv_-_vp-pre_le &
+  [ STEM < "专门" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "专", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_专门_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1065: 他 从 Kasvisva 村 的 家中 走失. 走失 "go missing" is a verb; only the adjective 走失_j_1 existed (recalled: 现代汉语词典 走失 动)
+走失_v_1 := v_-_le &
+  [ STEM < "走失" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_走失_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1073: 减慢 下落 的 速度. 下落 "fall, drop" as a verb; only the noun 下落_n_1 'whereabouts' existed (recalled: 现代汉语词典 下落 xiàluò 动)
+下落_v_1 := v_-_le &
+  [ STEM < "下落" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下落_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1104: 她 表示 选择 以 “ 翩然 离开 ” 的 方式 结束 生命. 选择 + VP "choose to do"; 选择_v_1 takes an NP only (recalled: Lü Shuxiang 八百词 选择)
+选择_v_vp := v_vp_sequi_le &
+  [ STEM < "选择" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "选", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_选择_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L696: 这些 关税 被 暂缓 实施 30 天. 暂缓 + VP "postpone doing"; 暂缓_v_1 takes an NP only (recalled: 现代汉语词典 暂缓)
+暂缓_v_vp := v_vp_sequi_le &
+  [ STEM < "暂缓" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暂", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暂缓_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L344: 正 准备 降落 Ronald Reagan Washington 国家 机场. 降落 + place NP "land at" (降落 机场); 降落_v_1 is intransitive and 降落_v_pploc takes 在-phrases only
+降落_v_np := v_np_le &
+  [ STEM < "降落" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_降落_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L486: 表示 愿意 与 美国 当选 总统 Donald Trump 对话. 对话 "hold talks" as a verb after a 与-phrase; only the noun 对话_n_1 existed (recalled: 现代汉语词典 对话 ②动)
+对话_v_1 := v_-_le &
+  [ STEM < "对话" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对话_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1057: 这 两 种 布 可以 粘在 一起. 粘 "stick" + 在-phrase; only the adjective 粘_j_1 'sticky' existed (recalled: 现代汉语词典 粘 zhān 动)
+粘_v_pploc := v_pp-pre_le &
+  [ STEM < "粘" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "粘", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_粘_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L496: 并 暗示 将 加拿大 并入 美国. 并入 with a theme and a goal "merge X into Y", as 改为_v_2 / 当成_v_1, so the disposal 将 X 并入 Y has a frame; 并入_v_1 takes the goal only (recalled: 现代汉语词典 并入)
+并入_v_2 := v_np-np_goal_le &
+  [ STEM < "并入" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_并入_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600e L903: Max 实际上 对于 宝藏 本身 并不 在意. 在意 "care, mind" used without an object (并不 在意, 不 在意); 在意_v_1 requires a clause (recalled: 现代汉语词典 在意)
+在意_v_2 := v_-_le &
+  [ STEM < "在意" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_在意_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1316: 猜测 两 人 是否 有 矛盾. 猜测 + clause "speculate (whether)"; only the noun 猜测_n_1 existed (recalled: 现代汉语词典 猜测 动)
+猜测_v_s := v_s_le &
+  [ STEM < "猜测" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "猜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_猜测_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L1250: 超重型 第一 级 助推器 成功 分离. 超重型 "super-heavy" (attributive, as 重型_j_1) was not in the lexicon
+超重型_j_1 := a_-_att_le &
+  [ STEM < "超重型" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超重型_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1250: 超重型 第一 级 助推器 成功 分离. 助推器 "booster (rocket stage)" was not in the lexicon
+助推器_n_1 := n_-_le &
+  [ STEM < "助推器" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "助", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_助推器_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1115, L1116, L1117: 波士顿 可能 达到 80 °F; 费城 81 °F; 纽约市 75 °F. The symbol °F "degrees Fahrenheit" as a measure word, as 华氏度_cl
+°F_cl := c_-_measure_le &
+  [ STEM < "°F" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "°", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_°F_x_rel",
+    TRAITS native_token_list ].
+
+;; 600e L837: 地心 大约 5000 °C 的 高温. The symbol °C "degrees Celsius" as a measure word, as 摄氏度_cl
+°C_cl := c_-_measure_le &
+  [ STEM < "°C" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "°", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_°C_x_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1067: 法雷尔 ，. Personal name (Farrell)
+法雷尔_n_1 := n_-_h_pn_le &
+  [ STEM < "法雷尔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "法", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "法雷尔",
+    TRAITS native_token_list ].
+
+;; 600e L1335: 小艾 。. Personal name, as 小迪_n / 小琳_n
+小艾_n := n_-_pn_le &
+  [ STEM < "小艾" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小艾",
+    TRAITS native_token_list ].
+
+;; 600e L861: 政府 希望 向 拉帕尔马加那利群岛 的 游客 保证. Place name (La Palma, Canary Islands) written as one token
+拉帕尔马加那利群岛_n_1 := n_-_l_pn_le &
+  [ STEM < "拉帕尔马加那利群岛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拉", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "拉帕尔马加那利群岛",
+    TRAITS native_token_list ].
+
+
+;; 600e L8: 目的 是 为了 减少 人们 的 孤独感. 孤独感 "sense of loneliness" was not in the lexicon (divided as 孤独 + 感), as 幸福感_n_1
+孤独感_n_1 := n_-_le &
+  [ STEM < "孤独感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "孤", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_孤独感_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L394: 价值 15 万 英镑 的 无障碍 游乐场 升级 计划. 无障碍 "barrier-free, accessible" (attributive) was not in the lexicon
+无障碍_j_1 := a_-_att_le &
+  [ STEM < "无障碍" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "无", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_无障碍_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L504: 警告 这些 行为 可能 构成 危害 人类罪 或 种族 灭绝 罪. 警告 + clause "warn that"; 警告_v_1 and 警告_v_pivot take an NP first (recalled: 现代汉语词典 警告)
+警告_v_s := v_s_le &
+  [ STEM < "警告" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_警告_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L795: 称 其 信息 未经 核实. 未经 "without (X) having (done)" + clause or subjectless clause (未经 核实; 500: 未经 议会 批准) was not in the lexicon; the segmenter writes it as one token, so 未 + 经 was the only analysis (recalled: Lü Shuxiang 八百词 未经, 现代汉语词典 未经)
+未经_v_s := v_s_le &
+  [ STEM < "未经" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "未", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_未经_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L878: 三 人 因 食用 濒危 海龟 炖汤 死亡. 炖汤 "stew, braised soup" was not in the lexicon
+炖汤_n_1 := n_-_le &
+  [ STEM < "炖汤" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "炖", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_炖汤_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L910: 对 医疗 保健 和 清洁 水 的 获取. Attributive 清洁 "clean" (清洁 水, 清洁 能源); 清洁_j_1 is predicative only
+清洁_j_2 := a_-_att_le &
+  [ STEM < "清洁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_清洁_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1064: 另 一起 游乐 设施 被 发现 严重 结构 问题 的 事件. 游乐 "amusement" as the modifier of 游乐 设施 / 游乐 场 was not in the lexicon
+游乐_n_1 := n_-_le &
+  [ STEM < "游乐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_游乐_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1079: 小 梅 妈妈 回答. The personal name 小梅 written as two tokens; 小梅_n is the one-token form
+小梅_n_2 := n_-_pn_le &
+  [ STEM < "小", "梅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "小梅",
+    TRAITS native_token_list ].
+
+;; 600e L220: 并 继续 支持 乌克兰 抵抗 俄罗斯 的 入侵. 支持 NP + VP "support NP in doing", object control as 推动_v_pivot; 支持_v_1 takes an NP only (recalled: Lü Shuxiang 八百词 支持)
+支持_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "支持" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "支", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_支持_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1379: 局势 可能 在 小心 地 向 缓和 方向 发展. 小心 "careful" as an adjective (小心 地, 很 小心); 小心_v_1 is the verb 'take care that' (recalled: 现代汉语词典 小心 ②形)
+小心_j_1 := a_-_pred_le &
+  [ STEM < "小心" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_小心_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L86: 翻转 的 速度 可能 会 慢 一些. 一些 "a little (more)" after an adjective in comparison (慢 一些, 好 一些), as 一点_r_1 (胖 一点) (recalled: Lü Shuxiang 八百词 一些; Li & Thompson 1981 on comparison)
+一些_r_1 := adv_-_deg-post_le &
+  [ STEM < "一", "些" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一些_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L605: 保证 它 能 稳定 工作. 稳定 "stably" as a manner adverbial without 地, as 慢慢_r_adj (recalled)
+稳定_r_adj := adv_-_vp-pre_le &
+  [ STEM < "稳定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "稳", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_稳定_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L336: 从 投资者 那里 窃取 了 约 300 万 美元. 那里 after a noun phrase denoting a person makes it a place ("his place"): Yip & Rimmington 2004, 11.2.1.2, 我 从 他 那儿 得到 你的 消息 (looked up). Typed as the localiser 里_n_loc; 那里_p is the free pronoun
+那里_n_loc := n-rel-loc_le &
+  [ STEM < "那里" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_那里_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 500 L433: 在 未经 议会 批准 的 情况 下 (未经 + NP, as 经 + NP was before the word had an entry; kept so that the chunk keeps its reading). 未经 + NP "without having gone through" (未经 许可) (recalled: 现代汉语词典 未经)
+未经_v_np := v_np_le &
+  [ STEM < "未经" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "未", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_未经_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L93: Jonathan 目睹 了 事故 并 立即 报警. 目睹 + NP "witness" (目睹 了 事故); 目睹_v_1 takes a clause only (recalled: 现代汉语词典 目睹)
+目睹_v_np := v_np_le &
+  [ STEM < "目睹" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "目", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_目睹_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L1046: 她 机械 地 挣扎 着 叫道. 机械 "mechanical, rigid" as an adjective (机械 地 'mechanically'); only the noun 机械_n_1 existed (recalled: 现代汉语词典 机械 ②形)
+机械_j_1 := a_-_pred_le &
+  [ STEM < "机械" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "机", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_机械_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1155: 但 整体 行动 仍 受 多方 限制. 多方 "many parties, many sides" as a noun (多方 限制, 多方 会谈); 多方_r_1 is the adverb 'in many ways' (recalled: 现代汉语词典 多方)
+多方_n_1 := n_-_le &
+  [ STEM < "多方" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多方_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L824: 因为 现在 无冰 的 西北 航道 允许 灰鲸 …. 无冰 "ice-free" was not in the lexicon
+无冰_j_1 := a_-_pred_le &
+  [ STEM < "无冰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "无", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_无冰_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L824: 无冰 的 西北 航道 (the Northwest Passage). 西北 "northwest" as a direction noun modifying a noun, as 北_n_dir; 西北_p is the postposition (recalled)
+西北_n_dir := n_-_loc_le &
+  [ STEM < "西北" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_西北_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600e L1111: 随着 新月 在 多 个 国家 被 成功 观测. 观测 "observe" as a verb; only the noun 观测_n_1 existed, so 被 观测 had 观测 as the agent (recalled: 现代汉语词典 观测 动)
+观测_v_1 := v_np_le &
+  [ STEM < "观测" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_观测_v_1_rel",
     TRAITS native_token_list ].
 
