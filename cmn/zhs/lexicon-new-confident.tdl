@@ -53832,3 +53832,10 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_毒丸_n_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 大面积 before a verb, "over a large area" (使 Kathmandu 大面积 被 淹 ，).
+大面积_r_1 := adv_-_vp-pre_le &
+  [ STEM < "大面积" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大面积_r_1_rel",
+    TRAITS native_token_list ].
