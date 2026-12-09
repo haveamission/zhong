@@ -53736,6 +53736,8 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "尤其是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_尤其是_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-08: 幸亏 before the subject (幸亏 消防队 来 得 快, 幸亏 你 来 了). 幸亏_r_1 is a
 ;; pre-verbal adverb only; 幸亏 stands before or after the subject (Lü Shuxiang, 现代汉语八百词,
 ;; 幸亏; recalled, not looked up; Li & Thompson 1978, 5.7.3 (85) 那 场 火 幸亏 消防队 来 得 快,
@@ -53753,4 +53755,87 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "指责" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_指责_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08 (regressions): entries for full-corpus chunks whose only earlier parse went
+;; through a wrong category.
+
+;; 比索 "peso" as a noun, like 美元_n_1 (用 美元 取代 比索, 比索 的 价值). The only entry was the
+;; unit classifier (五 比索), so 取代 比索 parsed with a bare classifier as object.
+比索_n_1 := n_-_le &
+  [ STEM < "比索" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比索_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 合影 "group photo" as a noun (拍摄 了 合影, 一 张 … 的 合影). The only entry was the
+;; intransitive verb, reached as an object through nominalization.
+合影_n_1 := n_-_c_le &
+  [ STEM < "合影" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_合影_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 双 "double, two-" before a noun: 双 倍, 双 城市, 双 手 (attributive only, as 单_j_1; Lü
+;; Shuxiang, 八百词, 双: 形, 只修饰名词; recalled). The only entry was the classifier (一 双 鞋),
+;; which stood in as a bare classifier.
+双_j_1 := a_-_att_le &
+  [ STEM < "双" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "双", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_双_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 千百万 "millions (and millions)" as one numeral, like 几百万_j. Without it the token
+;; divides into 千 + 百万, two numerals with no relation to each other.
+千百万_j := a_-_num_le & [ STEM < "千百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
+
+;; 另 / 另外 "another, other" before numeral + classifier: 另 一 章, 另 一 个 人, 另外 两 本 书
+;; (Lü Shuxiang, 八百词, 另: 指示词, 另 + 数量; recalled). The entries were a pre-verbal adverb
+;; and a subordinator, so 另 一 个 人 来 了 parsed only as "moreover, one person came".
+另_d := d_-_le &
+  [ STEM < "另" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "另", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_另_q_rel",
+    TRAITS native_token_list ].
+
+另外_d := d_-_le &
+  [ STEM < "另外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "另", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_另_q_rel",
+    TRAITS native_token_list ].
+
+;; 死 + 在 + place (死 在 家中, 死 在 医院), as 住_v_pploc.
+死_v_pploc := v_pp-pre_le &
+  [ STEM < "死" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_死_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 问及 "ask about": with a clause (被 问及 科莫 是否 应该 被 弹劾) and with a noun phrase
+;; (问及 这 个 问题), as 谈到_v_1 and 提及_v_1. Without an entry the token divided into 问 + 及.
+问及_v_1 := v_s_le &
+  [ STEM < "问及" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "问", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_问及_v_1_rel" ],
+    TRAITS native_token_list ].
+
+问及_v_2 := v_np_le &
+  [ STEM < "问及" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "问", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_问及_v_2_rel" ],
+    TRAITS native_token_list ].
+
+;; 问及 + person asked + clause, as 问_v_4; its passive keeps the clause (当 被 问及 科莫 是否
+;; 应该 被 弹劾 时: the one asked is the understood subject).
+问及_v_3 := v_np-s_le &
+  [ STEM < "问及" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "问", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_问及_v_3_rel" ],
+    TRAITS native_token_list ].
+
+;; 科莫 (Cuomo), a person's name. Without an entry the token divided into 科 (classifier) + 莫.
+科莫_n_1 := n_-_h_pn_le &
+  [ STEM < "科莫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "科莫",
     TRAITS native_token_list ].
