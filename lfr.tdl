@@ -195,6 +195,9 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;; 2026-12-08: C5, a closing quote or bracket precedes it: what stands before the mark is
 ;;; quoted and the rule cannot see past the mark, so the nominal after it is kept: “ 隐形 ”
 ;;; 保护, “ 反吸血鬼 ” 仪式 的 进行.
+;;; 2026-12-08 (coverbs): C6 an aspect marker (了, 过, 着 after a verb) precedes it: the
+;;; nominalized verb is the object of the verb that carries the marker, as under C3 without
+;;; one: 遭到 了 抵制, 受到 了 表扬, 进行 了 调查.
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
@@ -204,11 +207,14 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
                [ SYNSEM [ LOCAL.CAT.HEAD conj,
                           LKEYS.KEYREL.L-INDEX ref-ind ] ],
                [ SYNSEM [ PAREN paren+,
-                          LOCAL.CAT.HEAD punct ] ] >,
+                          LOCAL.CAT.HEAD punct ] ],
+               [ SYNSEM.LOCAL.CAT [ HEAD nonpot-marker,
+                                    POSTHEAD +,
+                                    VAL.COMPS < lex-synsem & [ LOCAL.CAT.HEAD +vp ] > ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1" ].
 
 ;;; 2026-12-08: one nominal per verb. Each entry of a verb is nominalized on its own, and the
 ;;; nominal expresses no complement, so the nominals of 下降_v_1 and 下降_v_2, or of the
@@ -250,6 +256,27 @@ nominalized_v+same_verb_two_comps_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].
+
+;;; 2026-12-08 (coverbs): a transitive verb directly after 被 is the passive predicate, not
+;;; the one who acts: 被 禁止 参加 活动, 被 认为 是 …, 被 设定 为 …, 被 推迟 到 2023 年. Under C3
+;;; above (a transitive verb precedes) 被 licensed the nominalized verb as its noun phrase,
+;;; and every such passive also had the reading "by the forbidding, … took part". In 260
+;;; corpus chunks with 被, 37 had that reading and in none was it right. A nominalized
+;;; intransitive verb is different: it cannot be the passive predicate (*被 爆炸), so after
+;;; 被 it is the one who acts (被 爆炸 惊醒, 被 到来 打断) and it is kept. So is a nominalized
+;;; transitive verb that opens a compound (C2: a noun entry follows it: 被 调查 人员 带走) or
+;;; has a determiner, classifier or 的 phrase before it (被 这 次 调查 困扰: then 被 is not the
+;;; word before it). Verbs that also name what they do have noun entries and are not
+;;; touched (被 批评 激怒, 被 袭击 惊醒).
+fw_bei+nomz_vt_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "被" >,
+                 SYNSEM.LOCAL.CAT.HEAD verb ],
+               [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, !C2>I1" ].
 
 ;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
 ;;; last word of its noun phrase and has something before it that marks it as a nominal:
@@ -523,3 +550,68 @@ adv_di+adj_or_verb_lfr := lexical_filtering_rule &
                                                               VAL.SUBJ < > ] ] > ] ] ] >,
     +OUTPUT < >,
     +POSITION "C1<I1" ].
+
+;;; 2026-12-08 (coverbs): two more nouns spelled like a function word, treated as 被, 会 and
+;;; 用 above (same contexts C2 to C5, the word matched by STEM).
+;;; 可能 `possibility' (可能_n_1) against 可能 `may, possibly' (adverb, adjective). 457 corpus
+;;; tokens; the word after it is 会 (112), 是 (33), a verb or a preposition in nearly all,
+;;; and there it is the adverb. The noun stands after 有 / 没有 (有 可能, 16 tokens), after 的
+;;; (4), after a determiner, classifier or adjective (这 种 可能, 一切 可能, 唯一 的 可能). The
+;;; noun edge is removed before a verb, adjective, adverb or preposition unless one of
+;;; those stands before it. Not caught: 这 可能 是 … (29 tokens), where 这 is the subject
+;;; and also a determiner, so the noun stays (`this possibility is …').
+;;; 约 `appointment' (约_n_1) and the name 约 (约_n_2) against 约 `about' before a numeral:
+;;; 141 corpus tokens, the next word a numeral in 111, 有 / 为 / 占 + numeral in 22; none is
+;;; the noun or the name. The noun and the name are removed directly before a numeral
+;;; (约 300 人) unless a determiner, classifier, adjective or 的 stands before it (这 个 约).
+;;; A verb before it is no exception here, as it is for the others: 约 + numeral follows a
+;;; verb in most tokens (损失 约 300 万, 下跌 约 3 %). Lost: the noun as a verb's object
+;;; directly before a numeral (赴 约 三 次), which the corpus does not have.
+
+fw_noun_keneng+pred_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vjr ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "可能" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_keneng+prep_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD prep ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "可能" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_yue+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "约" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C5>I1" ].
+
+fw_name_yue+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "约" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C5>I1" ].
