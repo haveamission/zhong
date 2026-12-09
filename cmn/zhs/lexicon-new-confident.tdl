@@ -9084,7 +9084,8 @@
     TRAITS native_token_list ].
 
 ; 坠落 means "to fall/plummet"; intransitive verb (坠落身亡, 悬崖坠落)
-坠落_v_1 := v_-_le &
+;; 2026-12-10: a serial first verb (坠落 身亡: 在 香港 从 一 座 68 层 的 摩天 大楼 坠落 身亡 。, gold 500), as 敲门, 四散.
+坠落_v_1 := v_-_ser_le &
   [ STEM < "坠落" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "坠", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_坠落_v_1_rel" ],
