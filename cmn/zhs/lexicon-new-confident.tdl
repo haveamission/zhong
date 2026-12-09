@@ -57604,11 +57604,15 @@ T恤_n_1 := n_-_le &
 ;;   describes it: a noun or a compound, not a noun that a classifier phrase, an adjective or a
 ;;   relative clause has modified (这 十二 只 动物 is 这_d with the classifier phrase; 这 [是 我
 ;;   的 朋友] as a noun phrase is not built).
+;; - 2026-12-09: [SPEC < [ NKIND nk-noun ] >]: a noun headword (common, relational, kin or time
+;;   noun), not a number standing as a noun (这 两 名 男孩 was also [这 两] with np-num), a name,
+;;   a pronoun or a 的-nominal.
 ;; Tested on: " 听听 这 风声 ， "
 这_d_nocl := d_-_d-prox-nocls_le &
   [ STEM < "这" >,
     SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "这", LENGTH one ],
-		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod,
+				    LOCAL.CAT.HEAD.NKIND nk-noun ] > ],
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
 	     LKEYS.KEYREL.PRED prox_dem_q_rel ],
     TRAITS native_token_list ].
@@ -57616,7 +57620,8 @@ T恤_n_1 := n_-_le &
 那_d_nocl := d_-_d-dist-nocls_le &
   [ STEM < "那" >,
     SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "那", LENGTH one ],
-		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod,
+				    LOCAL.CAT.HEAD.NKIND nk-noun ] > ],
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
     TRAITS native_token_list ].

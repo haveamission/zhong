@@ -961,10 +961,18 @@ nk-far := nk-nominal.
 nk-name-or-indef := nk-far & nk-possessor.
 nk-pron := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
-nk-common := nk-far & nk-possessor & [ SCLASS sc-plain ].
-nk-rel := nk-far & nk-possessor & [ SCLASS sc-rel ].
-nk-kin := nk-nominal & nk-possessor & [ SCLASS sc-kin ].
-nk-time := nk-far & [ SCLASS sc-other, SETTING + ].
+;;; 2026-12-09: nk-noun, the kinds of noun that are noun headwords in the plain sense: common,
+;;; relational, kin and time nouns (not names, numbers standing as nouns, pronouns,
+;;; quantifying or interrogative nominals, 的-nominals, place words). A demonstrative with no
+;;; classifier stands only before one of these (这_d_nocl, 那_d_nocl: "demonstratives may be
+;;; used as attributives on their own without measure words, placed directly in front of noun
+;;; headwords", Yip & Rimmington 2004, 5.1.5.3, looked up); 这 两 名 男孩 was also [这 [两]]
+;;; with the number 两 as a noun.
+nk-noun := nkind.
+nk-common := nk-far & nk-possessor & nk-noun & [ SCLASS sc-plain ].
+nk-rel := nk-far & nk-possessor & nk-noun & [ SCLASS sc-rel ].
+nk-kin := nk-nominal & nk-possessor & nk-noun & [ SCLASS sc-kin ].
+nk-time := nk-far & nk-noun & [ SCLASS sc-other, SETTING + ].
 nk-loc := nk-far & [ SCLASS sc-other, SETTING + ].
 nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
