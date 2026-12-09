@@ -859,10 +859,17 @@ not-aspect-lmod := xmod.
 notmod := notmod-or-rmod & notmod-or-lmod & not-aspect-lmod.
 
 hasmod := xmod.
-lmod := hasmod & notmod-or-lmod.
+lmod := hasmod & notmod-or-lmod & noncoord-mod.
 lmod-nonaspect := lmod & not-aspect-lmod.
 lmod-aspect := lmod.
-rmod := hasmod & notmod-or-rmod.
+rmod := hasmod & notmod-or-rmod & noncoord-mod.
+
+;; 2026-12-08 (Zhong): coord-notmod is the MODIFIED value of a coordination of nouns that
+;; still lack their determiner (n1bar-top-coord in zhong.tdl); noncoord-mod is every other
+;; value. A word that says [MODIFIED notmod] is compatible with both until a rule asks.
+noncoord-mod := xmod.
+plain-notmod := notmod & noncoord-mod.
+coord-notmod := notmod.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;  Basic types
@@ -3363,9 +3370,15 @@ bottom-coord-phrase := phrase &
 """
 
 [SYNSEM.LOCAL.CAT.HEAD.LOC -] to ensure none of these coordinated clauses gets pumped into locative adjuncts
+
+2026-12-08: [HEAD.LOC -] removed from this type. bottom-coord-rule (zhong.tdl) gives the
+conjunction + conjunct phrase the HEAD of the conjunct, so with LOC - here no place name
+(loc-name-lex is [LOC +]) could be a second or later conjunct: 西班牙 和 葡萄牙, 巴西 和
+喀麦隆, 我 喜欢 西班牙 和 葡萄牙 had no analysis, and 老师 和 西班牙 none while 西班牙 和 老师
+had one. The whole coordination is still [LOC -] (coord-phrase), and a conjunction +
+conjunct phrase is [COORD +], which no headed rule takes as a daughter.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD.LOC -] ],
-    CONJ-DTR sign,
+  [ CONJ-DTR sign,
     NONCONJ-DTR sign ].
 
 unary-bottom-coord-rule := bottom-coord-phrase & unary-phrase &

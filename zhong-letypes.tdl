@@ -1695,6 +1695,28 @@ This type requires the complement to always be present. And used [COP +] to bloc
 """.
 
 v_shide-adp_le := shi-mod-int-dep-lex & nonque-item.
+v_pp_cop_le := v_pp-lex & nonque-item &
+"""
+2026-12-08. The copula with a preposition phrase as its predicate: the cause, purpose or
+topic of the subject.
+<ex>这 是 由于 压力
+<ex>辞职 是 由于 党内 矛盾 的 增加
+<ex>这 是 为了 你
+The subject is what the preposition phrase is predicated of (v_pp-lex links the phrase's
+XARG to the subject). The copula had a noun-phrase entry and a clause entry only, so 这 是
+由于 压力 had no analysis. In 他 表示 辞职 是 由于 … 的 增加 the only readings with the
+right spans took 辞职 as a topic over a copula with an extracted complement (removed with
+the notional passive of the copula) or cut the noun phrase after 由于 into a clause.
+(是 followed by 因为 / 由于 / 为了 giving the reason for the subject: Lü Shuxiang, 现代汉语八百词,
+entry 是, recalled and not looked up.)
+The complement is a preposition word with its own complement ([HEAD prep, EMPTY -]), not
+a noun phrase standing as an adverbial and not a 的 phrase.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.COP +,
+		       VAL.COMPS < [ LOCAL.CAT [ HEAD prep & [ EMPTY - ],
+						 VAL.COMPS < > ],
+				     OPT - ] > ] ].
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.
@@ -1865,6 +1887,13 @@ x_-_att-de_le := de-attr-lex
 的 after an attributive-only adjective.
 <ex>非法 的 活动
 <ex>这 是 非法 的
+""".
+
+x_-_pp-de_le := de-pp-lex
+"""
+的 after a preposition phrase that qualifies a noun (2026-12-08).
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
 """.
 
 x_suo_le := v_suo_lex & nonque-item.

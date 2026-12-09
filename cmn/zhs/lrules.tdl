@@ -12,6 +12,8 @@ no-spr-classifier := no-spr-classifier-lex-rule.
 
 v-nominalization := v-nominalization-lex-rule.
 v-nominalization-tr := v-nominalization-tr-lex-rule.
+a-nominalization := a-nominalization-lex-rule.
+a-attributive := a-attributive-lex-rule.
 
 rslt-comp-懂 := rslt-comp-sbj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "懂" ].

@@ -96,10 +96,14 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;;       (measured on the 500 without "noun": 270 sentences and 716,830 edges; with it
 ;;;       278 and 769,077)
 ;;;   C3  a transitive verb precedes it     进行 调查, 引发 争议
+;;; 2026-12-08: C2 also takes a coordinating conjunction (HEAD conj): 和, 与, 及, 或 and 、 join
+;;; nominals, so the verb after one is the last conjunct of a nominal coordination or its
+;;; first word: 尸检 和 医疗 记录 保存, 公众 参与 和 全球 努力, 评论 和 幽默. (Predicates
+;;; joined by 、 or 并 keep their verb edge; this only keeps the noun edge as well.)
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
-               [ SYNSEM.LOCAL.CAT.HEAD +njpd ],
+               [ SYNSEM.LOCAL.CAT.HEAD +njpdo ],
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ] >,
     +INPUT < [ NOMINALIZED +,
@@ -107,3 +111,68 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>I1, !C2<I1, !C3<I1" ].
 
+;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
+;;; last word of its noun phrase and has something before it that marks it as a nominal:
+;;;   C1  a determiner, an adposition (的, 对, 为了) or a coordinating conjunction precedes it
+;;;                                           他 的 聪明, 身后 的 危险, 为了 安全, 评论 和 幽默
+;;;   C2  a transitive verb precedes it       保持 健康, 带来 欢乐, 充满 幸福
+;;;   C3  an adjective with an attributive entry precedes it     巨大 胜利
+;;;       (not the attributive form made by a-attributive: with it every pair of
+;;;       predicative adjectives, 聪明 勇敢, would also be a noun phrase)
+;;; It is removed otherwise.
+;;; A preceding noun is no licence: noun + adjective is subject and predicate (气氛 紧张,
+;;; 天气 冷). Measured on the 50 with a noun as licence: 24.7% of all edges came from this
+;;; one lexical rule. The adjectives that do head a compound after a noun or stand before
+;;; another noun (国家 安全, 心理 健康 问题, 世界 和平) have noun entries.
+;;; A following noun does not remove it here: the next word may only have a noun homograph
+;;; (他 的 聪明 帮助 了 我; a rule that removed the adjective nominal before any noun edge
+;;; left that sentence with no parse). That the nominal is the last word of its noun phrase
+;;; is said in the grammar: n-n-compound does not take a phrase headed by it as its first
+;;; member (zhong.tdl).
+nominalized_a+unlicensed_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +pdo ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ],
+               [ ATTR-DERIVED -,
+                 SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
+
+;;; After a transitive verb the adjective is the verb's object only if no adverb or adjective
+;;; follows it: in 饰演 亲切 又 犀利 的 老年人 角色 the word after 亲切 continues an adjective
+;;; phrase (又 犀利), and 亲切 is no object of 饰演. Without this rule that one noun edge
+;;; took the chunk from 13,721 to 32,506 edges. (A 的 phrase, determiner, preposition or
+;;; conjunction before the adjective is a stronger mark and is not affected: 他 的 聪明 很
+;;; 有名.)
+nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jr ],
+               [ SYNSEM.LOCAL.CAT.HEAD +pdo ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2>I1, !C3<I1" ].
+
+;;; 2026-12-08: the attributive form of a predicative adjective (a-attributive, see cmn.tdl)
+;;; stands directly before the noun it qualifies. It is removed when no noun follows it,
+;;; and when the adjective has an attributive entry of its own (重要_j_2), which gives the
+;;; same analysis. "A noun" is a word with a noun relation of its own or a nominalized verb
+;;; or adjective (NKIND), not the noun entries of 的.
+attr_derived_a+no_noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-nomz ] ] >,
+    +INPUT < [ ATTR-DERIVED +,
+               SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>I1" ].
+
+attr_derived_a+native_attr_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ ATTR-DERIVED -,
+                 SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ],
+                 TRAITS native_token_list ] >,
+    +INPUT < [ ATTR-DERIVED +,
+               SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
