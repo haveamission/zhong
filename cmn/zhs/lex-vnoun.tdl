@@ -1361,3 +1361,7 @@
 鼓掌_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
 鼓舞_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
 鼓舞_v_2 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+;;; 2026-12-10 (lead): entries added to the lexicon since the file was generated, whose stem is in the class.
+支持_v_pivot :+ [ VNOUN + ].
+谴责_v_pivot :+ [ VNOUN + ].
+选择_v_vp :+ [ VNOUN + ].
