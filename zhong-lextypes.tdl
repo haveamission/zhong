@@ -4552,8 +4552,12 @@ rslt-comp-adj-theme-agent-short-rule := rslt-comp-adj-marking-rule &
              RSLT-TRANS-SBJ + ] ].
 
 ;;; Verbs: sbj = agent, obj = theme, both = theme-agent.
+;;; 2026-12-09: 懂, 见, 会 as result verbs follow a verb (听 懂, 看 见, 学 会), whose agent
+;;; they are said of; an adjective is not their first verb (INFIX-HOST, see
+;;; rslt-marked-compound-phrase).
 rslt-comp-sbj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM [ RSLT-OBJ -,
+  [ SYNSEM [ INFIX-HOST.LOCAL.CAT.HEAD verb,
+             RSLT-OBJ -,
              RSLT-TRANS-SBJ +,
              GOAL-COMP - ] ].
 
@@ -4633,6 +4637,16 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    ASPECTED #asp,
                    SPART #spart,
                    BOUND #bound ] ] ].
+
+;;; 2026-12-09: a directional second verb whose first verb is a verb, not an adjective. An
+;;; adjective takes a directional complement only for a change of state: 好 起来, 冷 下来, 瘦
+;;; 下去, 清醒 过来 (Yip & Rimmington 2004, 8.5.3, looked up: 起来 'starting', 下去 'continuing',
+;;; 下来 'settling down or coming to a halt', 过来 'regaining consciousness'). With 来, 去, 上,
+;;; 下, 进, 出, 回, 起, 过去 and the other compounds of them the first verb is a verb of motion
+;;; or action: 可能 来, 可能 会 had a directional compound reading with the adjective 可能.
+;;; The first verb is the INFIX-HOST of the marked second verb (dir-compound-phrase).
+dir-comp-marking-v-rule := dir-comp-marking-rule &
+  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD verb ].
 
 ;;; Lexical rule types for aspect
 
