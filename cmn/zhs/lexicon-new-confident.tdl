@@ -9572,7 +9572,7 @@
     TRAITS native_token_list ].
 
 ; 用作 "to use as" - transitive verb (用作空军一号)
-用作_v_1 := v_np_le &
+用作_v_1 := v_np-np_goal_le &
   [ STEM < "用作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "用", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_用作_v_1_rel" ],
@@ -51301,7 +51301,7 @@
 ;;; spaCy merge fixes - tokens merged by spaCy that grammar expects split
 
 ;; 送往 - merge of 送+往 (2 sentences)
-送往_v := v_np_le &
+送往_v := v_np-np_goal_le &
   [ STEM < "送往" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_送往_v_1_rel",
@@ -53846,4 +53846,28 @@ hyphen-dash-marker := appositive-dash &
 中_dur := dur-marker_le &
   [ STEM < "中" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 其 as a third-person pronoun, not possessive: the object of 将 or 把 (然后 将 其
+;; 放回 母亲 身边 ， 它们 将 其 用作 口袋 …) and the subject of an embedded clause. 其_d is the
+;; possessive (其 症状). 现代汉语词典, 其: (1) his, her, its, their; (2) he, she, it, they
+;; (促 其 实现) (recalled, not looked up).
+其_n := n_-_pr-3sg_le &
+  [ STEM < "其" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: verb + 回 with the place after it and the thing moved as 把/将 object or passive
+;; subject (然后 将 其 放回 母亲 身边 ， 将 被 送回 它 以前 的 …). 放回_v_1 and 送回_v_1 (v_np_le)
+;; have the thing moved as object (放回 书).
+放回_v_2 := v_np-np_goal_le &
+  [ STEM < "放回" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_放回_v_1_rel",
+    TRAITS native_token_list ].
+
+送回_v_2 := v_np-np_goal_le &
+  [ STEM < "送回" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送回_v_1_rel",
     TRAITS native_token_list ].

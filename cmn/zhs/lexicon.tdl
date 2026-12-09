@@ -2628,7 +2628,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM.LKEYS.KEYREL.PRED "_下挫_a_1_rel",
     TRAITS native_token_list ].
 
-下放到_v_1 := v_np_le &
+下放到_v_1 := v_np-np_goal_le &
   [ STEM < "下放到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_下放到_v_1_rel" ],
@@ -15779,7 +15779,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_列为_v_1_rel" ],
     TRAITS native_token_list ].
 
-列入_v_1 := v_np_le &
+列入_v_1 := v_np-np_goal_le &
   [ STEM < "列入" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "列", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_列入_v_1_rel",
@@ -33987,11 +33987,10 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
 ;; Mandarin; it lives in words (将军, 大将, 名将, 老将, 主将, 将士), which have their own entries.
 ;; As a free noun it made a compound with any noun before 将 "will" or 将 = 把.
 
-将_p := p_-_n-mod_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_p_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 将_p (p_-_n-mod_le) removed. 将 before a noun phrase and a verb is the disposal
+;; marker, 将 = 把 (将_v_ba): the noun phrase is the object of the verb. As a preposition
+;; its phrase was an adjunct and the verb's object was left unbound, a second and wrong
+;; analysis of every 将 sentence; 把 has no such entry.
 
 将_r_1 := adv_-_vp-pre_le &
   [ STEM < "将" >,
@@ -39280,7 +39279,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_归功_v_1_rel",
     TRAITS native_token_list ].
 
-归因于_v_1 := v_np_le &
+归因于_v_1 := v_np-np_goal_le &
   [ STEM < "归因于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "归", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_归因于_v_1_rel",
@@ -48799,7 +48798,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_放出_v_1_rel" ],
     TRAITS native_token_list ].
 
-放到_v_1 := v_np_le &
+放到_v_1 := v_np-np_goal_le &
   [ STEM < "放到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_放到_v_1_rel" ],
@@ -90850,7 +90849,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_送入_v_1_rel" ],
     TRAITS native_token_list ].
 
-送到_v_1 := v_np_le &
+送到_v_1 := v_np-np_goal_le &
   [ STEM < "送到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_送到_v_1_rel" ],
