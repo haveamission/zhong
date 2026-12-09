@@ -800,6 +800,11 @@ nk-wh := nk-far & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
 nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v & nk-not-nomz-a.
+;;; 2026-12-08 (coverbs): the noun made from an intransitive verb (爆炸, 到来) and the one
+;;; made from a transitive verb (调查, 设定) are told apart: directly after 被 only the first
+;;; can be the one who acts (see fw_bei+nomz_vt_lfr in lfr.tdl).
+nk-nomz-vi := nk-nomz-v.
+nk-nomz-vt := nk-nomz-v.
 nk-nomz-a := nk-nomz.
 nk-de := nk-not-nomz-a & [ SCLASS sc-plain ].
 nk-part := nk-not-nomz-a & [ SCLASS sc-plain ].

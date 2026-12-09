@@ -204,6 +204,27 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1" ].
 
+;;; 2026-12-08 (coverbs): a transitive verb directly after 被 is the passive predicate, not
+;;; the one who acts: 被 禁止 参加 活动, 被 认为 是 …, 被 设定 为 …, 被 推迟 到 2023 年. Under C3
+;;; above (a transitive verb precedes) 被 licensed the nominalized verb as its noun phrase,
+;;; and every such passive also had the reading "by the forbidding, … took part". In 260
+;;; corpus chunks with 被, 37 had that reading and in none was it right. A nominalized
+;;; intransitive verb is different: it cannot be the passive predicate (*被 爆炸), so after
+;;; 被 it is the one who acts (被 爆炸 惊醒, 被 到来 打断) and it is kept. So is a nominalized
+;;; transitive verb that opens a compound (C2: a noun entry follows it: 被 调查 人员 带走) or
+;;; has a determiner, classifier or 的 phrase before it (被 这 次 调查 困扰: then 被 is not the
+;;; word before it). Verbs that also name what they do have noun entries and are not
+;;; touched (被 批评 激怒, 被 袭击 惊醒).
+fw_bei+nomz_vt_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "被" >,
+                 SYNSEM.LOCAL.CAT.HEAD verb ],
+               [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, !C2>I1" ].
+
 ;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
 ;;; last word of its noun phrase and has something before it that marks it as a nominal:
 ;;;   C1  a determiner, an adposition (的, 对, 为了) or a coordinating conjunction precedes it
