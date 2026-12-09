@@ -53745,13 +53745,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_独立_v_1_rel",
     TRAITS native_token_list ].
 
-;; 宽慰 'comfort' is a transitive verb beside the adjective (来 宽慰 自己).
-宽慰_v_1 := v_np_le &
-  [ STEM < "宽慰" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宽", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_宽慰_v_1_rel",
-    TRAITS native_token_list ].
-
 ;; Intransitive verbs that had only a predicative-adjective entry (a_-_pred_le). None takes 很
 ;; in standard usage and all take aspect marking, so each gets a verb entry.
 ;; 受伤 (至少 50 人 受伤, 尽管 脚踝 受伤)
@@ -53929,13 +53922,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_动乱_n_1_rel",
     TRAITS native_token_list ].
 
-;; 对峙 'confront each other' is a verb; it had only an adjective entry. The noun use (展开 的 对峙) is its nominalization.
-对峙_v_1 := v_-_le &
-  [ STEM < "对峙" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_对峙_v_1_rel",
-    TRAITS native_token_list ].
-
 ;; 胜利 'win' is a verb beside the adjective; the noun use (巨大 胜利) is its nominalization.
 胜利_v_1 := v_-_le &
   [ STEM < "胜利" >,
@@ -53948,13 +53934,6 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "努力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "努", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_努力_v_1_rel",
-    TRAITS native_token_list ].
-
-;; 发明 'invention' as a result noun (一个 重要 的 中国 发明).
-发明_n_1 := n_-_le &
-  [ STEM < "发明" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_发明_n_1_rel",
     TRAITS native_token_list ].
 
 ;; Auxiliaries that had only an adverb entry; 应当, 能, 会, 可以, 要 are v_vp_aux_le already.
@@ -54016,13 +53995,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_禁止_v_2_rel",
     TRAITS native_token_list ].
 
-;; 罚款 as a verb (多次 被 罚款); it had only the noun entry
-罚款_v_1 := v_np_le &
-  [ STEM < "罚款" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罚", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_罚款_v_1_rel",
-    TRAITS native_token_list ].
-
 ;; 存在 with the thing that exists after it (大楼 存在 严重 的 结构 缺陷)
 存在_v_2 := v_np_le &
   [ STEM < "存在" >,
@@ -54035,20 +54007,6 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "有关" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有关_v_2_rel",
-    TRAITS native_token_list ].
-
-;; 涉嫌 with a noun phrase (涉嫌 腐败 或 疏忽)
-涉嫌_v_2 := v_np_le &
-  [ STEM < "涉嫌" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_涉嫌_v_2_rel",
-    TRAITS native_token_list ].
-
-;; 绕 with a noun phrase (绕 月球 飞行)
-绕_v_2 := v_np_le &
-  [ STEM < "绕" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绕", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_绕_v_2_rel",
     TRAITS native_token_list ].
 
 ;; 要求 with a noun phrase (他们 要求 的 40%)
@@ -54141,13 +54099,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "无", LENGTH one ],
     TRAITS native_token_list ].
 
-;; 视为 with what the thing is regarded as (被 夏威夷 土著 视为 神圣), as 称为_v_1.
-视为_v_2 := v_np-np_goal_le &
-  [ STEM < "视为" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_视为_v_2_rel",
-    TRAITS native_token_list ].
-
 ;; 和平 'peace' as a noun (大多数 抗议 保持 和平); it had adjective and adverb entries only.
 和平_n_1 := n_-_le &
   [ STEM < "和平" >,
@@ -54155,24 +54106,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_和平_n_1_rel",
     TRAITS native_token_list ].
 
-;; 昏迷 'be in a coma' is a verb (导致 昏迷 is its nominalization); it had only an adjective entry.
-昏迷_v_1 := v_-_le &
-  [ STEM < "昏迷" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "昏", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_昏迷_v_1_rel",
-    TRAITS native_token_list ].
-
-;; Adjectives as manner adverbials, as 积极_r_adj: 迫切 (迫切 希望 找到 事故 的 真相), 强劲 (工资 强劲 增长).
+;; 迫切 as a manner adverbial, as 积极_r_adj (迫切 希望 找到 事故 的 真相).
 迫切_r_adj := adv_-_vp-pre_le &
   [ STEM < "迫切" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_迫切_a_1_rel",
-    TRAITS native_token_list ].
-
-强劲_r_adj := adv_-_vp-pre_le &
-  [ STEM < "强劲" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_强劲_a_1_rel",
     TRAITS native_token_list ].
 
 ;; 蜷缩 with a locative complement (蜷缩 在 他 的 座位 下面), as 站_v_pploc.
@@ -54216,13 +54154,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_涉事_a_1_rel",
     TRAITS native_token_list ].
 
-;; 家养 'domestic, home-raised', attributive only (家养 猫 或 狗)
-家养_j_1 := a_-_att_le &
-  [ STEM < "家养" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "家", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_家养_a_1_rel",
-    TRAITS native_token_list ].
-
 ;; 首播 'premiere' (在 本 季 首播 中)
 首播_n_1 := n_-_le &
   [ STEM < "首播" >,
@@ -54237,13 +54168,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_伤心欲绝_a_1_rel",
     TRAITS native_token_list ].
 
-;; 褒贬不一 'mixed (of opinions)' (人们 对 他 褒贬不一 的 评价)
-褒贬不一_j_1 := a_-_pred_le &
-  [ STEM < "褒贬不一" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "褒", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_褒贬不一_a_1_rel",
-    TRAITS native_token_list ].
-
 ;; 事发 'the incident happens' (就 在 事发 前不久)
 事发_v_1 := v_-_le &
   [ STEM < "事发" >,
@@ -54256,6 +54180,8 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "零", "和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_零和_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-08: 幸亏 before the subject (幸亏 消防队 来 得 快, 幸亏 你 来 了). 幸亏_r_1 is a
 ;; pre-verbal adverb only; 幸亏 stands before or after the subject (Lü Shuxiang, 现代汉语八百词,
 ;; 幸亏; recalled, not looked up; Li & Thompson 1978, 5.7.3 (85) 那 场 火 幸亏 消防队 来 得 快,
