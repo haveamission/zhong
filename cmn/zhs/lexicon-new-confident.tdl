@@ -53863,3 +53863,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_自封_v_1_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-08: 科莫多 (Komodo), which the segmenter writes 科莫 多 (科莫 多 国家 公园). With
+;; 科莫_n_1 (Cuomo) alone the chunk parsed with a person's name and the quantity word 多.
+科莫多_n_1 := n_-_l_pn_le &
+  [ STEM < "科莫", "多" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "科莫多",
+    TRAITS native_token_list ].
