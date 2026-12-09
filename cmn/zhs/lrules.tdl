@@ -46,6 +46,26 @@ rslt-comp-好 := rslt-comp-adj-theme-free-rule &
 ;; (吃 完, 讨论 完).
 rslt-comp-完 := rslt-comp-adj-theme-free-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
+;; 2026-12-09: the result verbs Yip & Rimmington 10.1 names (looked up: "a specific set of
+;; verbs ... which indicates the end-result of an action rather than the action itself,
+;; e.g. 破 'break', 倒 'topple'"; 打 破 了 一 只 盘子, 吹 倒 了 那 棵 大 树): theme. 倒 only as
+;; 'fall' (倒_v_1, not 倒_v_2 'pour').
+rslt-comp-破 := rslt-comp-obj-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "破" ].
+rslt-comp-倒 := rslt-comp-obj-marking-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "倒",
+                 LKEYS.KEYREL.PRED "_倒_v_1_rel" ] ].
+;; 2026-12-09: 会 'know how to, have mastered' after 学 (学 会 中文): agent, as 懂 is; only
+;; 会_v_2, not the modal 会.
+rslt-comp-会 := rslt-comp-sbj-marking-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "会",
+                 LKEYS.KEYREL.PRED "_会_v_2_rel" ] ].
+;; 2026-12-09: 着 zháo 'reach (the aim)': 睡 不 着, 找 得 着 (Y&R 10.2.2, looked up: 睡 不 着
+;; "could not go to sleep"). Only in the potential form (RSLT-POT +, see zhong.tdl): outside
+;; it, V 着 is the durative 着 zhe.
+rslt-comp-着 := rslt-comp-obj-marking-rule &
+  [ SYNSEM.RSLT-POT +,
+    DTR.SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel" ].
 rslt-comp-掉 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "掉" ].
 rslt-comp-住 := rslt-comp-obj-marking-rule &

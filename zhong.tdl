@@ -181,6 +181,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     RSLT-COMP luk,
     RSLT-TRANS-SBJ luk,
     RSLT-OBJ luk,
+    RSLT-POT luk,
     DIR-COMP luk,
     GOAL-COMP luk,
     COMP-MARKED luk,
@@ -203,6 +204,10 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
 ;;;                     form (这 种 药 吃 死 你): rules rslt-12_1-sbj, rslt-12_1-inv
 ;;; After a first verb without an object the complement is predicated of its subject
 ;;; (rslt-1_1-sbj: 长 大, 走 累), whatever its class. See rslt-compound-phrase.
+;;; RSLT-POT (2026-12-09): + on a result complement that follows its verb only with 得 or 不
+;;; in between (the potential form): 着 zháo, 睡 不 着, 找 得 着, kept apart from the durative
+;;; 着 zhe (睡 着 "sleeping"), which takes neither. The potential phrase is RSLT-POT -; the
+;;; second member of a compound is RSLT-POT na-or--.
 
 ;;; SUBJLESS (2026-12-08), a feature of CAT: + on a clause whose subject is dropped or
 ;;; extracted (the mothers of opt-subj-decl and extracted-subj), and on such a clause with
@@ -4213,7 +4218,8 @@ directional complement (看 不 清楚 had 46 readings). The first member is a w
 					     EMPTY -],
 				MC na-or-- ],
 			  COORD -,
-			  CONT.HOOK.INDEX #arg2 ] ] ].
+			  CONT.HOOK.INDEX #arg2 ],
+		  RSLT-POT na-or-- ] ].
 
 ;;; Potential complements (2026-12-04): 听 得 懂, 听 不 懂, 看 得 见, 回 不 来, 吃 得 完.
 ;;; 得 or 不 stands between the two verbs of a resultative or directional compound and says
@@ -4238,6 +4244,7 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 	     RSLT-TRANS-SBJ #rts,
 	     RSLT-OBJ #ro,
 	     RSLT-V1LEN #len,
+	     RSLT-POT -,
 	     COMP-MARKED +,
 	     LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc ],

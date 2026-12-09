@@ -55774,3 +55774,13 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_长_v_2_rel",
     TRAITS native_token_list ].
+
+;;; 着 zháo "reach, attain", the result verb of 睡 不 着 and 找 得 着 (Yip & Rimmington 10.2.2,
+;;; looked up). [COMP-MARKED +]: it is only the second member of a compound, through
+;;; rslt-comp-着, and never heads a phrase; elsewhere 着 is the durative marker zhe.
+着_v_zhao := v_-_le &
+  [ STEM < "着" >,
+    SYNSEM [ COMP-MARKED +,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
+    SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
+    TRAITS native_token_list ].
