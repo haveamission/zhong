@@ -636,6 +636,10 @@
 ; Order matters: thousands and decimals first, so that a range or a percentage is
 ; built from complete numbers (|2 , 500 - 4 , 000| -> |2,500-4,000|).
 ;===============================================================================
+; the non-breaking hyphen (U+2011) is written as the ordinary hyphen (2026-12-08):
+; |Coca‑ Cola| had no entry, since a Latin-script word is recognised by its letters,
+; apostrophe, period, ampersand and hyphen.
+!‑								 -
 ; thousands separator: exactly three digits after the comma. Repeated, because a
 ; match consumes the space the next group would need (|1 , 000 , 000|).
 ! ([0-9][0-9,]*) , ([0-9][0-9][0-9]) 				 \1,\2 
@@ -644,6 +648,8 @@
 ; decimal point left on the integer part, or standing alone: |1. 85|, |1 . 85|
 ! ([0-9][0-9,]*)\. ([0-9]+) 					 \1.\2 
 ! ([0-9][0-9,]*) \. ([0-9]+) 					 \1.\2 
+; the same before a per cent sign the segmenter left on the fraction (2026-12-08): |4. 2%|
+! ([0-9][0-9,]*)\. ([0-9]+[%％]) 					 \1.\2 
 ; per cent sign; the full-width sign after ASCII digits is written as the ASCII one,
 ; the form the lexicon lists (|60 ％| -> |60%|)
 ! ([0-9][0-9,.]*) ?[%％] 						 \1% 

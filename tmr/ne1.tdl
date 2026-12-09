@@ -427,6 +427,21 @@ latin_word_join_tmr := two_one_tmt &
               +PRED "_${I1:+PRED:1}+${I2:+PRED:1}_n_unknown_rel",
               +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
 
+;; two Latin-script names joined by an ampersand that the segmenter set apart: |S & P|,
+;; |Bed Bath & Beyond| (2026-12-08).  the ampersand alone has no entry; inside a name it is
+;; part of the spelling (the Latin word pattern above already allows it within a token).
+latin_word_amp_join_tmr := three_one_tmt &
+[ +INPUT < [ +FORM ^(.+)$, +CLASS #class & latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$,
+             +TRAIT #trait, +POS #pos ],
+           [ +FORM ^[&]$ ],
+           [ +FORM ^(.+)$, +CLASS latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1} & ${I3:+FORM:1}",
+              +CARG "${I1:+FORM:1} & ${I3:+FORM:1}",
+              +PRED "_${I1:+PRED:1}+${I3:+PRED:1}_n_unknown_rel",
+              +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
+
 ;;
 ;; a Latin-script name with a number after it: |Deadpool 3|, |iPhone 15|, |Learjet 55|,
 ;; |S&P 500| (2026-12-07).  the number is part of the name.  whether it is cannot be told

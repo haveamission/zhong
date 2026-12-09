@@ -54859,6 +54859,15 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_而_a_1_rel",
     TRAITS native_token_list ].
 
+;; ～ at the end of an utterance: the wave dash that draws out the last syllable in chat
+;; and dialogue (我 准备 了 三 种 不同 的 笑法 ～). An end mark like ！.
+tilde-marker := punctuation-end &
+  [ STEM < "～" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "～", LENGTH one ],
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF prop-or-comm,
+    TRAITS native_token_list ].
+
 ;; 假 "fake, false", attributive (假 新闻); 假 had only a preposition entry.
 假_j_1 := a_-_att_le &
   [ STEM < "假" >,
