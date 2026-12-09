@@ -20614,7 +20614,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_取下_v_1_rel" ],
     TRAITS native_token_list ].
 
-取代_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 600e L734: 英语 和 中文 已 取代 法语 成为 更 主流 的 语言 (取代 X 成为 Y, serial); the serial type adds only the serial option
+取代_v_1 := v_np_ser_le &
   [ STEM < "取代" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "取", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_取代_v_1_rel" ],
@@ -63809,7 +63810,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_照顾_v_1_rel" ],
     TRAITS native_token_list ].
 
-煮_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 600e L23: 煮粥 当 早餐 (煮 粥 + 当 早餐, serial); the serial type adds only the serial option
+煮_v_1 := v_np_ser_le &
   [ STEM < "煮" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "煮", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_煮_v_1_rel" ],
