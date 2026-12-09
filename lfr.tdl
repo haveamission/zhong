@@ -192,6 +192,10 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;; conjuncts). 而, 并, 又, 且, 而且, 既, 但是 and the event entries of 、 and ， join predicates
 ;;; (conj_-_e_le) and are no licence: after 又 in 亲切 又 犀利 的 老年人 角色 the adjective
 ;;; 犀利 was also kept as a noun.
+;;; 2026-12-09: C5-C7, an aspect particle precedes it: the transitive verb of C3 with 了, 过
+;;; or 着 (进行 了 交流, 发生 了 爆炸, 有 过 合作, 面临 着 破产). Without it 她 进行 了 交流 had
+;;; no reading with 交流 as the object; it parsed only while 交流 was also listed as an
+;;; adjective, as [她 进行 了] [交流] with 交流 the predicate.
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
@@ -199,11 +203,12 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
                [ SYNSEM [ LOCAL.CAT.HEAD conj,
-                          LKEYS.KEYREL.L-INDEX ref-ind ] ] >,
+                          LKEYS.KEYREL.L-INDEX ref-ind ] ],
+               [ STEM < "了" > ], [ STEM < "过" > ], [ STEM < "着" > ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1, !C7<I1" ].
 
 ;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
 ;;; last word of its noun phrase and has something before it that marks it as a nominal:
