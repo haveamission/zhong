@@ -382,8 +382,13 @@ had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作
 classifier-lex :+ no-spr-classifier-rule-dtr & 
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] > ].
 
-no-spr-classifier-lex-rule := const-val-change-only-lex-rule & 
- [ SYNSEM.LOCAL.CAT [ NONSUBJ +,
+;; 2026-12-08: [ASPECT-MARKING -]. The value is on SYNSEM and the rule copies only LOCAL
+;; and NON-LOCAL parts, so the bare classifier came out with it open and modified its noun
+;; twice over, by mod-head-int and by mod-head-int-aspect (the rule for 正在 and 在): every
+;; 对 人, 等 巨头, 种 方法 had two derivations with one meaning.
+no-spr-classifier-lex-rule := const-val-change-only-lex-rule &
+ [ SYNSEM.ASPECT-MARKING -,
+   SYNSEM.LOCAL.CAT [ NONSUBJ +,
 		      HEAD.MOD < [ LOCAL [ CAT.HEAD.GENERIC -,
 					   CONT.HOOK.INDEX.COG-ST type-id ] ] >,
 		      VAL [ SUBJ <>,
