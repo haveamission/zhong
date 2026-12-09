@@ -2132,12 +2132,17 @@ adj-head-int-cls := adj-head-int-mc &
 
 ;; 2016-2-21 ZZF: added phr-synsem to mother. 
 
+;; 2026-12-08: the head may end in a closing quote or bracket ([PUNCTUATED
+;; unmarked-or-paren], was na-or--): 他 也 喜欢 “ 树 ”, 这 可能 带来 “ 经济 核冬天 ”, 不 信任
+;; “ 交易型 关系 ” had no analysis, while the same with a non-scopal adverbial (他 在 家 喜欢
+;; “ 树 ”) parsed. A comma or full stop is still excluded, here and for every second
+;; daughter (plain-binary-phrase).
 adj-head-scop-phrase :+ 
   [ SYNSEM phr-synsem & 
            [ L-PERIPH #lperiph,
 	     R-PERIPH #rperiph ],
     HEAD-DTR.SYNSEM [ BOUND na-or--,
-                      PUNCTUATED na-or-- ],
+                      PUNCTUATED unmarked-or-paren ],
     NON-HEAD-DTR.SYNSEM [ L-PERIPH #lperiph,
 			  R-PERIPH #rperiph ] ].
 
@@ -2850,7 +2855,7 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
-    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+    HEAD-DTR.SYNSEM [ PUNCTUATED nonbracket,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
 				    TLAST #tlast,
 				    TNOTBEFORE #tnb,
@@ -5192,12 +5197,25 @@ opener-comp-phrase, paren-close-phrase and paren-unmatched-phrase in their own w
 2026-12-08: MODIFIED goes up from the head. A particle or a punctuation mark is not a
 modifier, and the value was open on the mother, so a marked phrase passed both as modified
 and as unmodified (我 来 了 as a clause with an adverbial in front).
+
+2026-12-08 (quotes inside a noun phrase):
+- BARE goes up from the head. A quoted bare noun phrase (“ 朋友 ” with bare-np inside the
+  marks) had BARE open, so it passed for a noun without a determiner and took a modifier
+  from outside: 他 的 “ 朋友 ” was (他 的) + the noun phrase “ 朋友 ”. With bare-np now
+  applying over a noun that ends in a closing quote (basic-bare-np-phrase), that reading
+  would have stood beside the right one, (bare-np (他 的 “ 朋友 ”)).
+- LIGHT is no longer [LIGHT -] for every marker phrase (the mother was phr-synsem). The
+  rules that add a particle or a plain mark say [LIGHT -] themselves; an opening and a
+  closing quote or bracket pass the value of what they enclose, so a quoted word is still
+  a word where a rule asks for one: the name in “ Fearless ” 专辑, “ 4A ” 标准
+  (prp-n-compound takes a [LIGHT +] first member).
 """
   [ STYLE #style,
-    SYNSEM phr-synsem & [ PAREN #paren,
+    SYNSEM phr-synsem-min & [ PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
 			  MODIFIED #modified,
+			  BARE #bare,
 			  LOCAL.CAT [ VAL [ SUBJ #subj,
 					    COMPS #comps,
 					    SPR #spr,
@@ -5206,6 +5224,7 @@ and as unmodified (我 来 了 as a clause with an adverbial in front).
 				      POSTHEAD #ph ] ],    HEAD-DTR.SYNSEM #synsem & [ POSTCOMP na-or--,
 				INTERJECTED #interjected,
 				MODIFIED #modified,
+				BARE #bare,
 				LOCAL [ CAT [ VAL [ SUBJ #subj,
 						    COMPS #comps,
 						    SPR #spr,
@@ -5234,13 +5253,15 @@ basic-comp-marker-phrase := base-comp-marker-phrase &
 ;;; their own rules below, so that they attach in one place.
 comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			binary-edges-phrase &
-  [ NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
+  [ SYNSEM.LIGHT -,
+    NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
 			  LOCAL.CAT.POSTHEAD na-or-+ ],
     HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
 
 marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & basic-head-final &
 			binary-edges-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
+  [ SYNSEM.LIGHT -,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
 
 ;;; Quotes and brackets (2026-12-08): the opening mark first.
 ;;;
@@ -5271,11 +5292,13 @@ closing mark ends (“ 好 ” 的 ”: the first closing mark is the partner).
 """
   [ SYNSEM [ OPEN +,
 	     ENCLOSED +,
+	     LIGHT #light,
 	     LPAREN #lparen ],
     NON-HEAD-DTR.SYNSEM [ LPAREN #lparen & lparen+,
 			  LOCAL.CAT [ HEAD punct,
 				      POSTHEAD na-or-- ] ],
-    HEAD-DTR.SYNSEM.LPAREN nonclosed ].
+    HEAD-DTR.SYNSEM [ LIGHT #light,
+		      LPAREN nonclosed ] ].
 
 paren-close-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			punct-from-second-phrase &
@@ -5290,11 +5313,13 @@ its left edge. The closing mark names its partner (PARTNER): ” closes what “
 """
   [ SYNSEM [ OPEN -,
 	     ENCLOSED +,
+	     LIGHT #light,
 	     LPAREN #paren ],
     NON-HEAD-DTR.SYNSEM [ PAREN #paren & paren+,
 			  LOCAL.CAT [ HEAD.PARTNER #partner,
 				      POSTHEAD + ] ],
     HEAD-DTR.SYNSEM [ LPAREN #partner & lparen+,
+		      LIGHT #light,
 		      OPEN +,
 		      ENCLOSED + ] ].
 
@@ -5316,6 +5341,7 @@ quoted sentence.
 """
   [ SYNSEM [ OPEN -,
 	     ENCLOSED +,
+	     LIGHT -,
 	     LPAREN unmatched+ ],
     NON-HEAD-DTR.SYNSEM [ PAREN paren+,
 			  LOCAL.CAT.POSTHEAD + ],
@@ -5339,7 +5365,8 @@ with) a quote or bracket.
 <ex>他 说 “ 我 来 了 ” ，
 <nex>我 来 了 。 。
 """
-  [ NON-HEAD-DTR.SYNSEM [ PAREN -,
+  [ SYNSEM.LIGHT -,
+    NON-HEAD-DTR.SYNSEM [ PAREN -,
 			  LOCAL.CAT.POSTHEAD + ],
     HEAD-DTR.SYNSEM [ PUNCTUATED +,
 		      PAREN + ] ].

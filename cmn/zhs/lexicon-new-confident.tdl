@@ -55071,3 +55071,11 @@ tilde-marker := punctuation-end &
 
 ;; 数 百 "several hundred" (REPP writes 数百 as two tokens), like 几百_j.
 数百_j2 := a_-_num_le & [ STEM < "数", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+
+;; 2026-12-08: 首次 as a noun, "a first": 创下 了 多 个 “ 首次 ”, 实现 了 三 个 首次. 首次_r_1
+;; is the adverb (首次 提出). Tested on: 此次 世界杯 创下 了 多 个 “ 首次 ” 。
+首次_n_1 := n_-_le &
+  [ STEM < "首次" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_首次_n_1_rel",
+    TRAITS native_token_list ].

@@ -2392,12 +2392,17 @@ aspect-markers := raise-sem-lex-item & no-icons-lex-item &
 
 
 this is used by 'comp-marker' to join aspect markers to verbs 
+
+2026-12-08: the complement is [LIGHT +] (was lex-synsem): the verb word, or the verb word
+in quotation marks, which passes LIGHT up (opener-comp-phrase, paren-close-phrase):
+已经 “ 缓解 ” 了 问题, 他 “ 走 ” 了.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD nonpot-marker & [ MOD <> ],
-			   VAL [ COMPS < lex-synsem & 
-					 [ MODIFIED notmod,
+			   VAL [ COMPS < canonical-synsem & 
+					 [ LIGHT +,
+					   MODIFIED notmod,
 					   LOCAL [ CAT [ HEAD +vp & [ AUX - ],
                                                          VAL.SUBJ < [] > ] ] ] >,
 				 SUBJ < >,
@@ -2418,6 +2423,8 @@ question and mood particles, which close a main clause (root-part-lex-item), and
 [POSTHEAD +]: the particle follows its clause (comp-marker); marker-comp, the rule for a
 marker in front, asks for na-or--. The value was open: 吗 他 来 parsed, and 了 and the mood
 particles were kept from the front only by their [R-PERIPH +].
+The clause has no mark at its end or ends in a closing quotation mark ([PUNCTUATED
+nonbracket], was -): 我 可以 叫 它 “ 毯子 云 ” 吗 ？
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
@@ -2427,7 +2434,7 @@ particles were kept from the front only by their [R-PERIPH +].
 			       SUBJ < >,
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp &
-             [ PUNCTUATED -,
+             [ PUNCTUATED nonbracket,
 	       INTERJECTED na-or--,
 	       LOCAL.CAT [ VAL [ SUBJ < >,
                                  COMPS < > ] ] ] > ].
