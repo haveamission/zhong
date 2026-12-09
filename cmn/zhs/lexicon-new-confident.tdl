@@ -57057,3 +57057,374 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "低", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_低头_v_1_rel",
     TRAITS native_token_list ].
+
+;; 600d L13, L681: 打击 有 组织 野生 动物 犯罪 / 打击 有 组织 犯罪 的 机构. 有组织 "organized", a non-predicative attributive (有组织犯罪 organized crime); the segmenter writes it 有 组织 (recalled: 现代汉语词典 有组织; no source looked up)
+有组织_j_1 := a_-_att_le &
+  [ STEM < "有", "组织" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有组织_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L327: 芬兰 的 幸福感 来自 文化 习惯. 幸福感 "sense of happiness" was not in the lexicon (split into 幸福 + 感 as a verb)
+幸福感_n_1 := n_-_le &
+  [ STEM < "幸福感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幸", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_幸福感_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L404: 袭击者 还 在 门 上 喷涂 “ RESIST ” 字样. 喷涂 "spray-paint" was not in the lexicon
+喷涂_v_1 := v_np_le &
+  [ STEM < "喷涂" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喷", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_喷涂_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L447: 加剧 了 局势 的 不确定性. 不确定性 "uncertainty" was not in the lexicon
+不确定性_n_1 := n_-_le &
+  [ STEM < "不确定性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不确定性_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L475: 必须 坚持 开放 的 地区主义. 地区主义 "regionalism" was not in the lexicon
+地区主义_n_1 := n_-_le &
+  [ STEM < "地区主义" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_地区主义_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L493: 尽管 可 再生 能源 有所 进展. 可再生 "renewable" written 可 再生 by the segmenter; attributive (可再生 能源) (recalled: 现代汉语词典 可再生)
+可再生_j_1 := a_-_att_le &
+  [ STEM < "可", "再生" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可再生_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L261: 提醒 人们 保护 生物 多样性 的 紧迫性. 紧迫性 "urgency" was not in the lexicon
+紧迫性_n_1 := n_-_le &
+  [ STEM < "紧迫性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "紧", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_紧迫性_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L575: 撞到 护栏. 护栏 "guardrail" was not in the lexicon
+护栏_n_1 := n_-_le &
+  [ STEM < "护栏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "护", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_护栏_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L664: COP30 被 视为 在 资金 与 公平 方面 小幅 前进. 小幅 "slightly, by a small margin" before a verb (小幅 下跌, 小幅 上涨) (recalled: 现代汉语词典 小幅);; also 600d L1296: 美元 和 股市 小幅 下跌
+小幅_r_1 := adv_-_vp-pre_le &
+  [ STEM < "小幅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_小幅_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L303: 联合国 儿童 基金会 和 救助 儿童 会. Save the Children (救助儿童会), an organization name written as three tokens
+救助儿童会_n_1 := n_-_l_pn_le &
+  [ STEM < "救助", "儿童", "会" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "救", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "救助儿童会",
+    TRAITS native_token_list ].
+
+;; 600d L727: 人们 对猫 的 喜爱 从古至今 都 没有 改变 ！ -- 从古至今 "from ancient times to the present", a time adverbial before the predicate, as 至今_r_1 (recalled: 现代汉语词典, idiom used adverbially)
+从古至今_r_1 := adv_-_vp-pre_le &
+  [ STEM < "从古至今" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_从古至今_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L746: 尽管 此次 世博会 力争 吸引 约 2800 万 参观者 ， -- noun "visitor" (recalled)
+参观者_n_1 := n_-_le &
+  [ STEM < "参观者" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "参", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_参观者_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L941: 并 引发 了 反对党 提出 不 信任 投票 的 威胁 。 -- 不信任 "no confidence" (不信任投票, 不信任案), lexicalised; the segmenter writes 不 信任
+不信任_n_1 := n_-_le &
+  [ STEM < "不", "信任" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不信任_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1003: 将 他 的 全名 从 Kanye West 改为 他 长期 以来 的 两 个 字母 昵称 Ye 。 -- noun "full name" (recalled)
+全名_n_1 := n_-_le &
+  [ STEM < "全名" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_全名_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1056: 包括 疏散 、 封闭 道路 和 停电 准备 。 -- 封闭 "seal off, close" + NP (recalled)
+封闭_v_1 := v_np_le &
+  [ STEM < "封闭" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "封", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_封闭_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1369: 他 就 开始 云游 四海 。 -- 云游 "roam, wander far and wide" (云游 四方, 云游 四海), a verb taking the area roamed (recalled: 现代汉语词典)
+云游_v_1 := v_np_le &
+  [ STEM < "云游" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "云", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_云游_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1369: 他 就 开始 云游 四海 。 -- 四海 "the four seas, the whole country/world", a noun (recalled)
+四海_n_1 := n_-_le &
+  [ STEM < "四海" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "四", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_四海_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L23: Portugal 三分之二 的 地区 处于 极端 火险 警报 之下 ; 火险 "fire hazard". Recalled: Xiandai Hanyu Cidian.
+火险_n_1 := n_-_le &
+  [ STEM < "火险" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "火", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_火险_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L29: 打进 两 球 并 助攻 一 次 ; 助攻 "make an assist" (sports), intransitive. Recalled: Xiandai Hanyu Cidian.
+助攻_v_1 := v_-_le &
+  [ STEM < "助攻" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "助", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_助攻_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L42: 世杰 就 被 称为 “ 勇者 中 的 勇者 ” ; 勇者 "brave person". Recalled: Xiandai Hanyu Cidian.
+勇者_n_1 := n_-_h_le &
+  [ STEM < "勇者" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "勇", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_勇者_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L119: 当地 社区 沉浸 在 悲痛 之中 ; 沉浸 "be immersed (在 …)", typed as 站_v_pploc. Recalled: Xiandai Hanyu Cidian.
+沉浸_v_1 := v_pp-pre_le &
+  [ STEM < "沉浸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "沉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_沉浸_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L244: 商人 可以 用 交子 到 银行 换 铜钱 ; 交子, Song-dynasty paper money.
+交子_n_1 := n_-_le &
+  [ STEM < "交子" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_交子_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L254: 成功 阅读 了 古卷 上 的 内容 ; 古卷 "ancient scroll".
+古卷_n_1 := n_-_le &
+  [ STEM < "古卷" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "古", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_古卷_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L274: … 月球 着 陆器 计划 的 一部分 ; 着陆器 "lander" (the segmenter splits it; RESEG rejoins once the word is known).
+着陆器_n_1 := n_-_le &
+  [ STEM < "着陆器" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_着陆器_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L331: 所以 我 不 怪 你 不 知道 麝鼠 是 什么 ; 麝鼠 "muskrat".
+麝鼠_n_1 := n_-_le &
+  [ STEM < "麝鼠" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "麝", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_麝鼠_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L340: 是 壮观 而 摄人 的 景象 ; 摄人 "captivating" (摄人心魄).
+摄人_j_1 := a_-_pred_le &
+  [ STEM < "摄人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "摄", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_摄人_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L391: 而 混乱 的 撤离 和 交通 拥堵 使 救援 工作 变 得 更加 困难 ; 拥堵 "congestion" (交通拥堵).
+拥堵_n_1 := n_-_le &
+  [ STEM < "拥堵" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拥", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_拥堵_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L482: 比 目前 男子 半程 马拉松 的 人类 世界 纪录 还 快 ; 半程 "half distance" (半程马拉松).
+半程_n_1 := n_-_le &
+  [ STEM < "半程" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_半程_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L534: 馒头 与 包子 在 最 开始 是 同 一 种 食物 ; 最开始 "the very beginning", a time word, written as two tokens by the segmenter.
+最开始_n_1 := n_-_tm_le &
+  [ STEM < "最", "开始" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最开始_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L566: 墓内 还 发现 了 葬书 Amduat 的 残片 ; 残片 "fragment".
+残片_n_1 := n_-_le &
+  [ STEM < "残片" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "残", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_残片_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L782: Castilla-La Manch a 大桥 是 西班牙 最 高 的 斜拉桥 ; 斜拉桥 "cable-stayed bridge".
+斜拉桥_n_1 := n_-_le &
+  [ STEM < "斜拉桥" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "斜", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_斜拉桥_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L884: 更 能 强身健体 ; idiom "strengthen the body".
+强身健体_v_1 := v_-_le &
+  [ STEM < "强身健体" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_强身健体_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L961: … 法官 对 迟来 的 正义 表示 歉意 ; 迟来 "come late" (迟来的正义).
+迟来_v_1 := v_-_le &
+  [ STEM < "迟来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迟", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_迟来_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L999: … 送去 了 流浪猫 福利院 ; 流浪猫 "stray cat".
+流浪猫_n_1 := n_-_le &
+  [ STEM < "流浪猫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_流浪猫_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1020: 已 对 其 发出 通缉令 ; 通缉令 "arrest warrant".
+通缉令_n_1 := n_-_le &
+  [ STEM < "通缉令" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_通缉令_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1134: … 被 一 名 假扮 送 货员 的 男子 枪杀 ; 送货员 "delivery man" (the segmenter splits it; RESEG rejoins once known).
+送货员_n_1 := n_-_h_le &
+  [ STEM < "送货员" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送货员_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1157: 亡灵节 的 气氛 和 很多 人 想 的 不 一样 ; Day of the Dead, typed as 复活节_n_1.
+亡灵节_n_1 := n_-_tm_le &
+  [ STEM < "亡灵节" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "亡", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_亡灵节_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L673: 叶公 正在 午睡 ; the Duke of She (叶公好龙), typed as 世杰_n.
+叶公_n_1 := n_-_pn_le &
+  [ STEM < "叶公" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "叶", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "叶公",
+    TRAITS native_token_list ].
+
+;; 600d L716: … 可能 点燃 了 天花板 上 的 易燃 材料 ; 易燃 "flammable".
+易燃_j_1 := a_-_att_le &
+  [ STEM < "易燃" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "易", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_易燃_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L765: 包括 与 高温 相关 的 死亡 、 灼烧 事件 ; 灼烧 "burn, scorch".
+灼烧_v_1 := v_np_le &
+  [ STEM < "灼烧" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灼烧_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L629: 该 作品 将 随 2025 年 世界 新闻 摄影展 在 全球 60 多 个 城市 巡展 ; 巡展 "exhibit on tour".
+巡展_v_1 := v_-_le &
+  [ STEM < "巡展" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "巡", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_巡展_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1182: … 在 Ticketmaster 上 开始 公开 售票 ; 售票 "sell tickets".
+售票_v_1 := v_-_le &
+  [ STEM < "售票" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "售", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_售票_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1197: 从 2019 年 开始 通过 Pop Mart 的 盲盒 销售 而 走红 ; 盲盒 "blind box".
+盲盒_n_1 := n_-_le &
+  [ STEM < "盲盒" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "盲", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_盲盒_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1235: 我 很 喜欢 收集 有趣 的 T恤 ; T恤 "T-shirt".
+T恤_n_1 := n_-_le &
+  [ STEM < "T恤" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "T", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_T恤_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1237: 使用 了 探地 雷达 、 无人机 和 重型 设备 ; 探地 "ground-penetrating" before a noun (探地雷达).
+探地_j_1 := a_-_att_le &
+  [ STEM < "探地" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "探", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_探地_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1317: 与 远处 船家 的 号子 遥相呼应 ; idiom "echo each other from afar", with a 与-phrase.
+遥相呼应_v_1 := v_-_le &
+  [ STEM < "遥相呼应" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遥", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遥相呼应_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1365: 死者 包括 两 名 越南裔 美国人 和 四 名 越南 公民 ; 越南裔 "of Vietnamese descent".
+越南裔_n_1 := n_-_le &
+  [ STEM < "越南裔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "越", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_越南裔_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L167: 一 股 强大 的 能量 在 他们 身上 涌动 ; 涌动 "surge".
+涌动_v_1 := v_-_le &
+  [ STEM < "涌动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涌", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涌动_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L184: 科学家 会 用 香蕉 来 测量 超低 放射性 ; 超低 "ultra-low" before a noun.
+超低_j_1 := a_-_att_le &
+  [ STEM < "超低" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超低_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L246: 这 一 发现 促使 拆弹 专家 展开 了 全面 调查 ; 拆弹 "defuse bombs" (拆弹专家).
+拆弹_v_1 := v_-_le &
+  [ STEM < "拆弹" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拆", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_拆弹_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L469: 下令 多次 寻找 长生不老药 ; "elixir of immortality".
+长生不老药_n_1 := n_-_le &
+  [ STEM < "长生不老药" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长生不老药_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L695: 他 和 另 一 名 撤离 的 阿富汗 残奥会 选手 扎基亚 … ; personal name (Zakia).
+扎基亚_n_1 := n_-_pn_le &
+  [ STEM < "扎基亚" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扎", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "扎基亚",
+    TRAITS native_token_list ].
+
+;; 600d L1350: 发射 阿尔忒弥斯 一 号 ( Artemis 1 ) 任务 的 最佳 情况 是 明年 春天 ; Artemis.
+阿尔忒弥斯_n_1 := n_-_pn_le &
+  [ STEM < "阿尔忒弥斯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阿", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "阿尔忒弥斯",
+    TRAITS native_token_list ].
