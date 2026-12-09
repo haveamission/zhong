@@ -828,14 +828,18 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SUBJK #subjk,
 ;;; TDL is monotonic: a noun type or a rule that builds a noun head of its own and does not
 ;;; say its NKIND leaves it open, and an open value passes every test. Every new one must
 ;;; set it.
+;;; 2026-12-09: SETTING, + on the nouns that set a scene in time or place (nk-time, nk-loc),
+;;; - on every other kind. A 的 phrase on such a noun (早期 的, 门 上 的, 明天 的) is an
+;;; attributive of time or location, which stands after the possessor; see de-assoc-n-lex.
 nkind := avm & [ SCLASS sclass,
-		  POSSDE luk ].
+		  POSSDE luk,
+		  SETTING bool ].
 nk-not-nomz-a := nkind.
 nk-nominal-or-empty := nk-not-nomz-a.
 nk-nominal-or-nomz := nkind.
 nk-nominal-or-nomz-v := nk-nominal-or-nomz.
 nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
-nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
+nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain, SETTING - ].
 ;;; 2026-12-09: nk-possessor, the nominals that can be the possessor without 的 before a
 ;;; noun with a 的 attributive (possessor-de-noun-phrase): every kind of nk-nominal except
 ;;; time and place nouns, which stand there as adverbials or locate the noun
@@ -843,7 +847,7 @@ nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
 ;;; an event is the possessor of its effect or role as a thing is ([经济 发展] 对 环境 的 影响,
 ;;; [他 的 离开] 对 球队 的 打击). Not the nouns made from adjectives (nk-nomz-a), which
 ;;; end their noun phrase (他 的 聪明).
-nk-possessor := nk-nominal-or-nomz-v & [ POSSDE na-or-- ].
+nk-possessor := nk-nominal-or-nomz-v & [ POSSDE na-or--, SETTING - ].
 nk-far := nk-nominal.
 nk-name-or-indef := nk-far & nk-possessor.
 nk-pron := nk-far & nk-possessor & [ SCLASS sc-pron ].
@@ -851,8 +855,8 @@ nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
 nk-common := nk-far & nk-possessor & [ SCLASS sc-plain ].
 nk-rel := nk-far & nk-possessor & [ SCLASS sc-rel ].
 nk-kin := nk-nominal & nk-possessor & [ SCLASS sc-kin ].
-nk-time := nk-far & [ SCLASS sc-other ].
-nk-loc := nk-far & [ SCLASS sc-other ].
+nk-time := nk-far & [ SCLASS sc-other, SETTING + ].
+nk-loc := nk-far & [ SCLASS sc-other, SETTING + ].
 nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
@@ -862,11 +866,11 @@ nk-nomz-v := nk-nomz & nk-possessor & nk-not-nomz-a.
 ;;; can be the one who acts (see fw_bei+nomz_vt_lfr in lfr.tdl).
 nk-nomz-vi := nk-nomz-v.
 nk-nomz-vt := nk-nomz-v.
-nk-nomz-a := nk-nomz.
-nk-de := nk-not-nomz-a & [ SCLASS sc-plain ].
-nk-part := nk-not-nomz-a & [ SCLASS sc-plain ].
-nk-headless := nk-not-nomz-a & [ SCLASS sc-plain ].
-nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause ].
+nk-nomz-a := nk-nomz & [ SETTING - ].
+nk-de := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
+nk-part := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
+nk-headless := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
+nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 
 ;;; 2026-12-08: SUBJK, what kind of subject a clause has. A head feature of the predicate,
 ;;; open in the lexicon and on the verb phrase, and fixed by the rule that discharges the
@@ -924,8 +928,9 @@ head :+ [ NKIND nkind,
 head :+ [ SVC luk ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
 ;;; 2026-12-09: DEATTR, + on the head of a 的 phrase after which a possessor before it may
-;;; drop its own 的 (possessor-de-noun-phrase): 的 after a preposition phrase (de-pp-lex)
-;;; and after an attributive adjective (de-attr-lex: 我们 主要 的 任务). - on the other 的
+;;; drop its own 的 (possessor-de-noun-phrase): 的 after a preposition phrase (de-pp-lex),
+;;; after an attributive adjective (de-attr-lex: 我们 主要 的 任务), and after a noun phrase of
+;;; time or place (de-assoc-n-lex with a [SETTING +] complement: 她 [早期 的 唱片 目录]). - on the other 的
 ;;; entries and on every other head that can modify (below).
 ;;; 的 after an adjectival clause with its subject (de-assoc-a-lex) is -: before 人口 最 多
 ;;; 的 城市 a noun is a place or whole the clause is about (中国 人口 最 多 的 城市, 全球 枪支
@@ -935,9 +940,10 @@ head :+ [ SVC luk ].
 ;;; outermost modifier is.
 ;;; The 的 of a relative clause (de-comp-lex) and of a clause without a gap
 ;;; (de-assoc-v-lex) are -: a noun phrase before such a clause is its subject (他 写 的 书 is
-;;; not "his book that someone wrote"). The 的 after a noun phrase (de-assoc-n-lex) is -:
-;;; 我们 学校 的 老师 has 我们 学校 as a unit (prn-n-compound), and [我们 [学校 的 老师]] would
-;;; be a second bracketing with no second meaning.
+;;; not "his book that someone wrote"). The 的 after a noun phrase (de-assoc-n-lex) is -
+;;; unless that noun phrase is one of time or place (SETTING): 我们 学校 的 老师 has 我们 学校
+;;; as a unit (prn-n-compound), and [我们 [学校 的 老师]] would be a second bracketing with no
+;;; second meaning.
 head :+ [ DEATTR luk ].
 xmod :+ [ DEMOD luk ].
 lex-item :+ 
