@@ -5489,12 +5489,13 @@
     SYNSEM.LKEYS.KEYREL.PRED "_这天_n_1_rel",
     TRAITS native_token_list ].
 
-; 一头 - classifier for large animals (一头黄牛, 一头大象, 一头灰鲸)
-一头_cl := c_-_le &
-  [ STEM < "一头" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一头_x_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 removed 一头_cl (c_-_le, "classifier for large animals"). 一头 is the numeral 一 with the
+;; classifier 头 (头_cl), not a classifier of its own: no numeral can precede it (*三 一头). The
+;; entry kept the lattice from dividing the token: of the 8 corpus chunks with 一头, 6 had no
+;; reading and 2 only readings with 一头 as a bare classifier (另 一头 'the
+;; other end' as 另 + classifier; 像 一头 大象 一样 with 一头 a classifier phrase and 大象 the
+;; subject of 一样). With it gone 一头 divides as 一 + 头_cl (600e L720 一头 罕见 的 灰鲸). 一头 as
+;; a noun 'one end' (另 一头) is not covered (recalled: 现代汉语词典 一头).
 
 ; 在线 - online, attributive adjective (在线版本, 在线课程, 在线上商店)
 在线_j_1 := a_-_att_le &
@@ -9823,12 +9824,10 @@
     SYNSEM.LKEYS.KEYREL.PRED "_过多_a_1_rel",
     TRAITS native_token_list ].
 
-; Classifier phrase meaning "a pair of" — functions as classifier
-一对_cl := c_-_le &
-  [ STEM < "一对" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一对_x_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 removed 一对_cl (c_-_le, "a pair of"). 一对 is the numeral 一 with the classifier 对
+;; (对_cl); it is not a classifier of its own (*三 一对). The entry kept the lattice from
+;; dividing the token, and none of the corpus chunks with 一对 (一对 双胞胎, 一对 夫妇, 一对
+;; 父子, 一对 大龙: 9 chunks) had a reading. With it gone 一对 divides as 一 + 对_cl (600e L161).
 
 ; Organization proper noun — World Health Organization
 世界卫生组织_n_1 := n_-_pn_le &
@@ -50601,12 +50600,11 @@
     SYNSEM.LKEYS.KEYREL.PRED "_最低_a_1_rel",
     TRAITS native_token_list ].
 
-; 某个 — indefinite determiner "a certain" (spaCy merges 某+个): "某个 地方"
-某个_n_1 := n_-_indef-pr_le &
-  [ STEM < "某个" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "某", LENGTH two ],
-    SYNSEM.LKEYS.ALTKEYREL.PRED "_某个_n_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 removed 某个_n_1 (n_-_indef-pr_le, ALTKEYREL _某个_n_rel). 某个 is the determiner 某
+;; with the classifier 个 (某 个 地方, 某 个 夏日), not a pronoun: its readings were noun-noun
+;; compounds (某个 + 地方), and 某个 夏日 (600e L614) had none. All three corpus uses are 某个 + noun;
+;; with the entry gone the token divides as 某_d + 个_cl, which covers them (recalled: Lü Shuxiang
+;; 八百词 某).
 
 ; 一整天 — time noun "the whole day": "忙 了 一整天"
 一整天_n := n_-_tm_le &
@@ -58491,5 +58489,13 @@ T恤_n_1 := n_-_le &
   [ STEM < "观测" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_观测_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 600e L720: 发现 了 一头 罕见 的 灰鲸. 灰鲸 "gray whale" was not in the lexicon (the lattice divided it as 灰 + 鲸)
+灰鲸_n_1 := n_-_le &
+  [ STEM < "灰鲸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灰", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灰鲸_n_1_rel",
     TRAITS native_token_list ].
 
