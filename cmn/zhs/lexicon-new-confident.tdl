@@ -55624,6 +55624,8 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD [ CHAR [ FCHAR "大", LENGTH one ],
                             MOD < [ LOCAL.CAT.HEAD verb & [ CHAR.LENGTH one ] ] > ],
     SYNSEM.LKEYS.KEYREL.PRED "_大_a_1_rel",
+    TRAITS native_token_list ].
+
 
 
 ;;; 2026-12-08 coverbs. The colloquial passive markers (Yip & Rimmington 13.3.1, read: in
