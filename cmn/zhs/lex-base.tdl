@@ -573,8 +573,19 @@ shide_sbj := v_shide-sbj_le &
 
 ; 2026-12-04: was d_-_le, a determiner that needs a classifier. 其 "its, their" stands
 ; directly before its noun (其 公民, 其 合同 义务).
+; 2026-12-09: SPEC < [ OPT - ] > on the determiners that take no classifier and either never
+; stand without their noun (该, 各, 各种, 本, 其 as a determiner, 这 一) or have an entry of
+; their own for that use (很多_n_1, 不少_n_1, 有些_n, 许多_n_1, 大量_n_1, 任何_n_1, 一切_n,
+; 其他_n_1, 所有_n_1; 其_n for 其). The rule that makes a lone determiner a noun phrase (0-nom-d)
+; asks for [OPT +], as it does of 什么 (wh-determiner-nocls-lex, which also has a pronoun
+; entry). It had made 该 a pronoun ("该 计划 已经 开始" as 该 + [计划 已经 开始]) and given
+; every word in the second group a second noun phrase. Yip & Rimmington 2004, 3.2 (looked
+; up): 该 is a formal demonstrative "followed immediately by nouns" (该 校, 该 地区); 此 is
+; also used on its own (与 此 有关) and keeps 0-nom-d, as do 这次, 这家, 点儿, the two-token
+; 很 多 / 更 多 and 有 的 (有的 is split by the preprocessor, so 有的_n_1 is not reached).
 其_d := d_-_nocls_le &
   [ STEM < "其" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _其_q_rel,
     TRAITS native_token_list ].
@@ -604,6 +615,7 @@ shide_sbj := v_shide-sbj_le &
 
 很多_d := d_-_nocls_le &
   [ STEM < "很多" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
 	SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
@@ -616,6 +628,7 @@ s_很多_d := d_-_nocls_le &
 
 不少_d := d_-_nocls_le &
   [ STEM < "不少" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-one ],
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3pl,
 	     LKEYS.KEYREL.PRED many_q_rel ],
@@ -624,6 +637,7 @@ s_很多_d := d_-_nocls_le &
 
 有些_d := d_-_nocls_le &
   [ STEM < "有些" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-one ],
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3pl,
 	     LKEYS.KEYREL.PRED some_q_rel ],
@@ -1157,7 +1171,9 @@ Note: There is another entry for 得 with the meaning 'to obtain'.
     SYNSEM [ LKEYS.KEYREL.PRED "_会_v_2_rel" ],
     TRAITS native_token_list ].
 
-会_v_3 := v_vp_sequi_le &
+;; 2026-12-09: retyped v_vp_sequi_le -> v_vp_sequi-spr_le (optional degree word: 很 愿意 帮 你,
+;; Yip & Rimmington 18.1.7, looked up; 很 会 说话 'be good at', recalled), as 想_v_2.
+会_v_3 := v_vp_sequi-spr_le &
   [ STEM < "会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "会", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_会_v_3_rel",
@@ -1183,7 +1199,7 @@ Note: There is another entry for 得 with the meaning 'to obtain'.
 ;; 和 before a verb phrase or clause that is the standard of a comparison (这 和 吃饭 一样
 ;; 重要, 和 去年 同期 相比). A filtering rule (he_p_comparison_lfr, lfr.tdl) removes it where no
 ;; word of comparison follows. 和_p_2 is 和 before a noun phrase.
-和_p := p_-_v-mod_le &
+和_p := p_-_v-equal_le &
   [ STEM < "和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_和_p_rel",

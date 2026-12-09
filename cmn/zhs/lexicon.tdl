@@ -3435,7 +3435,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_与_coord_rel",
     TRAITS native_token_list ].
 
-与_p := p_-_n-mod_le &
+与_p := p_-_n-equal_le &
   [ STEM < "与" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_与_p_rel",
@@ -4985,11 +4985,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_为生_v_1_rel",
     TRAITS native_token_list ].
 
-为由_v_1 := v_-_le &
-  [ STEM < "为由" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_为由_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 为由_v_1 (v_-_le) removed: 为由 is not a free verb; it closes 以 X (以 X 为由 "on the
+;; grounds of X"; all six uses in the corpus), which 为由_p_post now analyses. As a verb it made
+;; [健康 为由] a clause and [以 [健康 为由]] a preposition phrase.
 
 为着_p_1 := p_-_n-frame_le &
   [ STEM < "为着" >,
@@ -8047,11 +8045,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_仓库_n_1_rel",
     TRAITS native_token_list ].
 
-仓库_n_2 := n_-_le &
-  [ STEM < "仓库" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仓", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "仓库",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 仓库_n_2 removed: a second n_-_le entry beside 仓库_n_1 (see 城市_n_1).
 
 仓廪_n_1 := n_-_le &
   [ STEM < "仓廪" >,
@@ -8282,17 +8276,17 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_令_v_2_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: PFORM yi, for 为由_p_post (以 X 为由).
 以_p := p_-_n-mod_le &
   [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD.PFORM yi,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_以_p_rel",
     TRAITS native_token_list ].
 
-以_sc := conj_-_sub-pre_le &
-  [ STEM < "以" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以_coord_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 以_sc (conj_-_sub-pre_le, a clause subordinator) removed: 以 of purpose takes a
+;; verb phrase whose subject is that of the verb phrase before it, and modifies that verb
+;; phrase (以_pur, purp-vp-post-lex; Yip & Rimmington 2004, 14.2, looked up).
 
 
 
@@ -11827,7 +11821,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_像_n_1_rel",
     TRAITS native_token_list ].
 
-像_p := p_-_n-mod_le &
+像_p := p_-_n-equal_le &
   [ STEM < "像" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_像_p_rel",
@@ -17928,11 +17922,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_区域_n_1_rel",
     TRAITS native_token_list ].
 
-区域_n_2 := n_-_le &
-  [ STEM < "区域" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "区", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "区域",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 区域_n_2 removed: a second n_-_le entry beside 区域_n_1 (see 城市_n_1).
 
 区运_n_1 := n_-_le &
   [ STEM < "区运" >,
@@ -18559,11 +18549,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_协会_n_1_rel",
     TRAITS native_token_list ].
 
-协会_n_2 := n_-_le &
-  [ STEM < "协会" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "协", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "协会",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 协会_n_2 removed: a second n_-_le entry beside 协会_n_1 (see 城市_n_1).
 
 协助_v_1 := v_np_le &
   [ STEM < "协助" >,
@@ -22259,7 +22245,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "吉马",
     TRAITS native_token_list ].
 
-同_p := p_-_n-mod_le &
+同_p := p_-_n-equal_le &
   [ STEM < "同" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_同_p_rel",
@@ -26701,17 +26687,21 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_城墙_n_1_rel",
     TRAITS native_token_list ].
 
+;;; 2026-12-09: 3bd6725 (2026-12-07) moved 379 common nouns of place from the location-name
+;;; type n_-_l_pn_le to n_-_le. For 20 of them (仓库 区域 协会 城市 天地 委员会 客厅 工商 总医院 房市
+;;; 柜台 树林 校 海军 港 班 省 空军 舞台 都市) an n_-_le entry was already there, so the word had two
+;;; entries of one type, the moved one with a name relation (CARG) instead of the noun's own;
+;;; 山脚_n_2 and 巷_n_2 (upstream e08dab7) were the same with a bare string as PRED. Every
+;;; phrase with the word was built twice (城市 in 6 gold chunks, 协会 3, 委员会 5, 空军 1; 1,107 +
+;;; 1,095 + 952 + 794 extra readings at 300 per chunk). The second entry is removed; the
+;;; noun's own entry (_n_1, same type) does everything it did.
 城市_n_1 := n_-_le &
   [ STEM < "城市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "城", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_城市_n_1_rel",
     TRAITS native_token_list ].
 
-城市_n_2 := n_-_le &
-  [ STEM < "城市" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "城", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "城市",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 城市_n_2 removed: a second n_-_le entry beside 城市_n_1 (see 城市_n_1).
 
 城池_n_1 := n_-_le &
   [ STEM < "城池" >,
@@ -29146,11 +29136,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_天地_n_1_rel",
     TRAITS native_token_list ].
 
-天地_n_2 := n_-_le &
-  [ STEM < "天地" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "天地",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 天地_n_2 removed: a second n_-_le entry beside 天地_n_1 (see 城市_n_1).
 
 天堂_n_1 := n_-_le &
   [ STEM < "天堂" >,
@@ -30890,11 +30876,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_委员会_n_1_rel",
     TRAITS native_token_list ].
 
-委员会_n_2 := n_-_le &
-  [ STEM < "委员会" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "委", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.CARG "委员会",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 委员会_n_2 removed: a second n_-_le entry beside 委员会_n_1 (see 城市_n_1).
 
 
 
@@ -32716,11 +32698,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_客厅_n_1_rel",
     TRAITS native_token_list ].
 
-客厅_n_2 := n_-_le &
-  [ STEM < "客厅" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "客", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "客厅",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 客厅_n_2 removed: a second n_-_le entry beside 客厅_n_1 (see 城市_n_1).
 
 客客气气_j_1 := a_-_aabb_le &
   [ STEM < "客客气气" >,
@@ -35175,11 +35153,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_山脚_n_1_rel",
     TRAITS native_token_list ].
 
-山脚_n_2 := n_-_le &
-  [ STEM < "山脚" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "山", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "山脚",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 山脚_n_2 removed: a second n_-_le entry beside 山脚_n_1 (see 城市_n_1).
 
 山腰_n_1 := n_-_le &
   [ STEM < "山腰" >,
@@ -35580,11 +35554,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_工商_n_1_rel",
     TRAITS native_token_list ].
 
-工商_n_2 := n_-_le &
-  [ STEM < "工商" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "工", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "工商",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 工商_n_2 removed: a second n_-_le entry beside 工商_n_1 (see 城市_n_1).
 
 工地_n_1 := n_-_le &
   [ STEM < "工地" >,
@@ -36085,14 +36055,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_巷_n_1_rel",
     TRAITS native_token_list ].
 
-巷_n_2 := n_-_le &
-"""
-[xiàng] lane, alley
-"""
-  [ STEM < "巷" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "巷", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "巷",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 巷_n_2 removed: a second n_-_le entry beside 巷_n_1 (see 城市_n_1).
 
 巷子_n_1 := n_-_le &
   [ STEM < "巷子" >,
@@ -41061,11 +41024,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_总医院_n_1_rel",
     TRAITS native_token_list ].
 
-总医院_n_2 := n_-_le &
-  [ STEM < "总医院" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.CARG "总医院",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 总医院_n_2 removed: a second n_-_le entry beside 总医院_n_1 (see 城市_n_1).
 
 总和_n_1 := n_-_le &
   [ STEM < "总和" >,
@@ -43152,11 +43111,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_房市_n_1_rel",
     TRAITS native_token_list ].
 
-房市_n_2 := n_-_le &
-  [ STEM < "房市" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "房", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "房市",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 房市_n_2 removed: a second n_-_le entry beside 房市_n_1 (see 城市_n_1).
 
 房总出岛_n_1 := n_-_l_pn_le &
   [ STEM < "房总出岛" >,
@@ -55178,11 +55133,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_柜台_n_1_rel",
     TRAITS native_token_list ].
 
-柜台_n_2 := n_-_le &
-  [ STEM < "柜台" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "柜", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "柜台",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 柜台_n_2 removed: a second n_-_le entry beside 柜台_n_1 (see 城市_n_1).
 
 查_v_1 := v_s_le &
   [ STEM < "查" >,
@@ -55430,11 +55381,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_树林_n_1_rel",
     TRAITS native_token_list ].
 
-树林_n_2 := n_-_le &
-  [ STEM < "树林" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "树", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "树林",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 树林_n_2 removed: a second n_-_le entry beside 树林_n_1 (see 城市_n_1).
 
 树枝_n_1 := n_-_le &
   [ STEM < "树枝" >,
@@ -55520,11 +55467,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_校_n_1_rel",
     TRAITS native_token_list ].
 
-校_n_2 := n_-_le &
-  [ STEM < "校" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "校", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.CARG "校",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 校_n_2 removed: a second n_-_le entry beside 校_n_1 (see 城市_n_1).
 
 校园_n_1 := n_-_le &
   [ STEM < "校园" >,
@@ -60873,11 +60816,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_海军_n_1_rel",
     TRAITS native_token_list ].
 
-海军_n_2 := n_-_le &
-  [ STEM < "海军" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "海军",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 海军_n_2 removed: a second n_-_le entry beside 海军_n_1 (see 城市_n_1).
 
 海因里布许茨_n_1 := n_-_pn_le &
   [ STEM < "海因里布许茨" >,
@@ -61960,11 +61899,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_港_n_1_rel",
     TRAITS native_token_list ].
 
-港_n_2 := n_-_le &
-  [ STEM < "港" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "港", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.CARG "港",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 港_n_2 removed: a second n_-_le entry beside 港_n_1 (see 城市_n_1).
 
 港口_n_1 := n_-_le &
   [ STEM < "港口" >,
@@ -65878,11 +65813,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_班_n_1_rel",
     TRAITS native_token_list ].
 
-班_n_2 := n_-_le &
-  [ STEM < "班" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "班", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.CARG "班",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 班_n_2 removed: a second n_-_le entry beside 班_n_1 (see 城市_n_1).
 
 班智_n_1 := n_-_pn_le &
   [ STEM < "班智" >,
@@ -69215,11 +69146,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_省_n_1_rel",
     TRAITS native_token_list ].
 
-省_n_2 := n_-_le &
-  [ STEM < "省" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "省", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.CARG "省",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 省_n_2 removed: a second n_-_le entry beside 省_n_1 (see 城市_n_1).
 
 省主席_n_1 := n_-_le &
   [ STEM < "省主席" >,
@@ -72115,11 +72042,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_空军_n_1_rel",
     TRAITS native_token_list ].
 
-空军_n_2 := n_-_le &
-  [ STEM < "空军" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "空", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "空军",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 空军_n_2 removed: a second n_-_le entry beside 空军_n_1 (see 城市_n_1).
 
 空前_j_1 := a_-_pred_le &
   [ STEM < "空前" >,
@@ -79033,11 +78956,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_舞台_n_1_rel",
     TRAITS native_token_list ].
 
-舞台_n_2 := n_-_le &
-  [ STEM < "舞台" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "舞", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "舞台",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 舞台_n_2 removed: a second n_-_le entry beside 舞台_n_1 (see 城市_n_1).
 
 舞姬_n_1 := n_-_le &
   [ STEM < "舞姬" >,
@@ -87795,7 +87714,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_跟_coord_rel",
     TRAITS native_token_list ].
 
-跟_p := p_-_n-mod_le &
+跟_p := p_-_n-equal_le &
   [ STEM < "跟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跟", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_跟_p_rel",
@@ -91861,11 +91780,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_都市_n_1_rel",
     TRAITS native_token_list ].
 
-都市_n_2 := n_-_le &
-  [ STEM < "都市" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "都市",
-    TRAITS native_token_list ].
+;;; 2026-12-09: 都市_n_2 removed: a second n_-_le entry beside 都市_n_1 (see 城市_n_1).
 
 都市化_v_1 := v_np_le &
   [ STEM < "都市化" >,
@@ -103435,7 +103350,9 @@ adv. not wishing to do anything, disinclined
     SYNSEM.LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
     TRAITS native_token_list ].
 
-愿意_v_1 := v_vp_sequi_le &
+;; 2026-12-09: retyped v_vp_sequi_le -> v_vp_sequi-spr_le (optional degree word: 很 愿意 帮 你,
+;; Yip & Rimmington 18.1.7, looked up; 很 会 说话 'be good at', recalled), as 想_v_2.
+愿意_v_1 := v_vp_sequi-spr_le &
 """
 [yuàn yì] to to be willing, be ready; to hope, to wish
 """

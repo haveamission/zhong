@@ -1012,17 +1012,24 @@ punct := marker-or-punct &
 ;============================================================================
 +np :+ [ PFORM pform ].
 pform := avm.
-gei-or-xiang := pform.
+;; 2026-12-09: every preposition has a PFORM value: equal-std on the prepositions that
+;; introduce the standard of an equal comparison (像, 跟, 和, 同, 与, 如 + X + 一样), which
+;; 一样_p_post selects (pp-postp-equal-lex), and pform-other on all others (set on their
+;; lexical types in zhong-letypes.tdl). Before, PFORM was open on most prepositions, so a
+;; selection by PFORM let any of them in (see prep-theme-lex).
+pform-other := pform.
+equal-std := pform.
+gei-or-xiang := pform-other.
 gei := gei-or-xiang.
 xiang := gei-or-xiang.
-zai := pform.
-you := pform.
-dui := pform.
-voc := pform.
+zai := pform-other.
+you := pform-other.
+dui := pform-other.
+voc := pform-other.
 ;; 2026-12-08: 以 marking what is given (赋予 X 以 Y), see prep-theme-lex.
-yi := pform.
+yi := pform-other.
 ;; 2026-12-08: 在内 closing what is included (包括 X 在内), see within-adp-lex.
-zainei := pform.
+zainei := pform-other.
 
 
 +njd :+ 
@@ -1402,8 +1409,15 @@ POSTCOMP + == I'm after my comps
 
 LMC: added a BOUND na-or-- constrain to the NON-HEAD-DTR to prevent it 
 from picking up bound morphemes like 们.
+
+2026-12-09: the mother is [POSTCOMP na-or--]: a head takes one complement on its left, and
+what it has built takes any further complement on its right (head-comp). The mother's value
+was open, so a phrase could take a second complement on its left: 着_acc, which takes its
+verb on the left and that verb's object on the right ([[拿 着] 书]), had [他 [笑 着]] with
+他 as 笑's object.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD +njrpdmo,
+  [ SYNSEM [ POSTCOMP na-or--,
+             LOCAL.CAT.HEAD +njrpdmo ],
     HEAD-DTR.SYNSEM.POSTCOMP +,
     NON-HEAD-DTR.SYNSEM [ R-PERIPH na-or--,
                           CH na-or-+,
@@ -5314,6 +5328,7 @@ nominal-pred-phrase (周三 as subject of the predicate 和 周四).
   [ SYNSEM [ LOCAL.CAT [ HEAD prep & 
 			      [ EMPTY +,
 				FRONT -,
+				PFORM pform-other,
 				MOD < [ LOCAL intersective-mod &
 					      [ CAT [ HEAD +vj,
 						      VAL [ COMPS < > ] ],
@@ -5679,6 +5694,18 @@ v-extent-phrase := v-extent-type
 ;;; <nex>他 很 高兴 看 书
 serial := pred-pred.
 
+;;; 2026-12-09: the understood subject of the second verb phrase is coindexed with the first
+;;; one's (INDEX #sind) and is never realized by a rule, so nothing closed its NON-LOCAL
+;;; values, and a verb gathers SLASH from all its arguments: the second VP, and with it the
+;;; serial VP, had an open SLASH. The relative 的 (de-comp-lex, SLASH 1-dlist) then took the
+;;; whole serial VP as a relative clause with nothing extracted: 来到 学校 吃 饭 的 地方 as
+;;; "the place that came to school and ate" with the noun linked to nothing, beside the
+;;; gapless clause with 的_assoc_v. That subject is a gap of nothing ([SLASH 0-dlist]).
+;;; The first verb phrase's SLASH was 0-dlist, which also kept its subject from being a gap,
+;;; so the serial verb phrase had no relative clause on its subject (来到 学校 吃 饭 的 人 "the
+;;; people who came to school to eat"); the open SLASH above had stood in for it with nothing
+;;; linked. The first verb phrase's SLASH is now that of its subject: empty, or the subject
+;;; itself when extracted-subj makes it the gap; an object gap there stays excluded.
 serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
 			 MC #mc,
@@ -5697,7 +5724,8 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 						  COP -,
 						  EXISTV na-or--,
 						  DROPC na-or-- ],
-				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+							  NON-LOCAL.SLASH #hsl ] >,
 						 COMPS < > ],
 				    MC #mc,
 				    POSTHEAD #ph,
@@ -5707,8 +5735,8 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 			      COORD -,
 			      CONT.HOOK #hook & [ LTOP #ltop,
 						  INDEX #e1 ] ],
-		      NON-LOCAL.SLASH 0-dlist & [ LIST #first,
-						  LAST #mid ],
+		      NON-LOCAL.SLASH #hsl & [ LIST #first,
+					       LAST #mid ],
 		      INTERJECTED #interj,
 		      MODIFIED notmod,
 		      PUNCTUATED na-or--,
@@ -5716,7 +5744,10 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 		      BOUND na-or-- ],
     NON-HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
 			  LOCAL [ CAT [ HEAD verb & [ COP - ],
-					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+						       NON-LOCAL [ SLASH 0-dlist,
+								   REL 0-dlist,
+								   QUE 0-dlist ] ] >,
 					      COMPS < > ] ],
 				  COORD -,
 				  CONT.HOOK [ LTOP #ltop,
@@ -5947,9 +5978,13 @@ head-opt-comp-phrase := basic-head-opt-comp-phrase &
 LMC 2021-02-21: With the introduction of relational (locative) nouns -- which include variants with optional complements, this is no longer exclusive to verbs and prepositions. Added nouns as well.
 
 [FIXME]  Why would prepositions be able to have optional complements. Need to check this further.
+
+2026-12-09: +nvp -> +nvrp. 着 of accompanying manner (zhe-acc-lex) is an adverb that takes
+its verb's complements after the verb (argument composition), so the verb's object, when it
+is left out, is left out from 着's phrase: 他 吃 着 说, 背 对 着 说.
 """  [ SYNSEM phr-synsem,
     HEAD-DTR.SYNSEM [ ASPECTED +-or--,
-		      LOCAL.CAT.HEAD +nvp & [ DROPC + ] ] ].
+		      LOCAL.CAT.HEAD +nvrp & [ DROPC + ] ] ].
 
 
 sent-subj-phrase := head-valence-phrase & head-only &
