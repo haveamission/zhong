@@ -17253,7 +17253,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "动物园",
     TRAITS native_token_list ].
 
-动用_v_1 := v_np_le &
+动用_v_1 := v_np_ser_le &
   [ STEM < "动用" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_动用_v_1_rel" ],
@@ -26383,7 +26383,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_坐_v_2_rel",
     TRAITS native_token_list ].
 
-坐_v_3 := v_-_le &
+坐_v_3 := v_-_ser_le &
   [ STEM < "坐" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "坐", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_坐_v_3_rel" ],
@@ -44225,7 +44225,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_找出_v_1_rel" ],
     TRAITS native_token_list ].
 
-找到_v_1 := v_np_le &
+找到_v_1 := v_np_ser_le &
   [ STEM < "找到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "找", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_找到_v_1_rel" ],
@@ -45747,7 +45747,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_拿不回_v_1_rel",
     TRAITS native_token_list ].
 
-拿出_v_1 := v_np_le &
+拿出_v_1 := v_np_ser_le &
   [ STEM < "拿出" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拿", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_拿出_v_1_rel" ],

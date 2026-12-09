@@ -1588,6 +1588,17 @@ VP
 
 """.
 
+v_ap_sequi_le := v_ap_sequi-lex & nonque-item
+"""
+Subject equi with an adjectival complement: the verb's subject is the subject of the
+adjective (2026-12-09). The adjectival counterpart of v_vp_sequi_le, whose complement must be
+headed by a verb, and of the object-control v_np-ap_oequi_le (使 他 高兴).
+<ex> 投资者 保持 乐观 。
+<ex> 应对 气候 危机 的 努力 仍 显 不足 。
+<ex> 苹果 也 不 算 太 甜 。
+"""
+.
+
 v_np-vp_oequi_le := v_np-vp_oequi-lex & nonque-item
 """
 This type is used for object control verbs taking an NP and a VP complement. 
@@ -2228,6 +2239,7 @@ v_trans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_vp_aux_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_vp_sequi-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_vp_sequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_ap_sequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_weather_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
