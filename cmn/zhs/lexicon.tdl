@@ -89583,17 +89583,6 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_还是_a_1_rel",
     TRAITS native_token_list ].
 
-就_c := conj_-_le &
-"""
-[jiù] and then; and soon after;
-
-<ex>  我们 吃 饱 了 就 回 家 ！
-"""
-  [ STEM < "就" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_就_conj_rel",
-    TRAITS native_token_list ].
-
 
 s_还有_c := conj_-_le &
 """
