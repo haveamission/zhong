@@ -57816,6 +57816,8 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD verb ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "越", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_越来越_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: hedges before a numeral, as 大约_r_num and 将近_r_num (adv_-_num-pre_le): 过 了
 ;; 仿佛 一个 世纪 'what seemed like a century' (600d); 仿佛_r_1 (VP adverb) does not reach a
 ;; numeral. (大概, 差不多, 上 were checked: 大概 二十八九 岁 already parses with the scopal
