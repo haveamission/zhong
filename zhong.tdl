@@ -568,6 +568,8 @@ speaker_p_rel := predsort.
 colon_id_rel := predsort.
 ;;; a noun and the bracketed noun phrase that glosses it (西甲 （ LaLiga ）), cf. the ERG's appos_rel
 appos_rel := predsort.
+;;; a clause and the bracketed clause that comments on it (bracket-aside-phrase)
+aside_rel := predsort.
 
 ;;; kinds of [PUNCTUATED +]: the mark at the right edge. See `symbol' in zhong-lextypes.tdl.
 ;;;   colon+                    a colon
@@ -879,6 +881,8 @@ zai := pform.
 you := pform.
 dui := pform.
 voc := pform.
+;; 2026-12-08: 以 marking what is given (赋予 X 以 Y), see prep-theme-lex.
+yi := pform.
 
 
 +njd :+ 
@@ -1538,17 +1542,27 @@ comp-head-phrase := basic-head-1st-comp-phrase & head-final &
 ;; 2026-12-08: the coordination is of the kind of its first conjunct (NKIND), as it has the
 ;; SORT of its first conjunct: 刘德华 、 李雪健 is a name (刘德华 、 李雪健 等, 子女 Mercedes
 ;; 和 Jack), 老师 和 学生 a common noun.
+;; 2026-12-08: neither conjunct is a bound word (BOUND na-or--; the bottom rule passes the
+;; value of its conjunct up). The noun half of a separable verb (书 of 看 书, 觉 of 睡 觉) has
+;; no relation and no SORT, so with it as first conjunct the coordination had no SORT either
+;; and np-time-adp made 书 和 笔 a time adverbial. [SORT nontime-s] on the coordination
+;; (2026-12-04) closed that, but it also required the first conjunct of every coordination
+;; to be a non-time nominal, so two time nouns could not be coordinated (周三 和 周四).
 n-coord-phrase :+
 [ SYNSEM.LOCAL.CAT.HEAD.NKIND #nkind,
   SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
-  LCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.NKIND #nkind,
-			    CONT.HOOk.INDEX.SORT #sort ] ].
+  LCOORD-DTR.SYNSEM [ BOUND na-or--,
+		      LOCAL [ CAT.HEAD.NKIND #nkind,
+			      CONT.HOOk.INDEX.SORT #sort ] ],
+  RCOORD-DTR.SYNSEM.BOUND na-or-- ].
 
 np-coord-phrase :+
 [ SYNSEM.LOCAL.CAT.HEAD.NKIND #nkind,
   SYNSEM.LOCAL.CONT.HOOk.INDEX.SORT #sort,
-  LCOORD-DTR.SYNSEM.LOCAL [ CAT.HEAD.NKIND #nkind,
-			    CONT.HOOk.INDEX.SORT #sort ] ].
+  LCOORD-DTR.SYNSEM [ BOUND na-or--,
+		      LOCAL [ CAT.HEAD.NKIND #nkind,
+			      CONT.HOOk.INDEX.SORT #sort ] ],
+  RCOORD-DTR.SYNSEM.BOUND na-or-- ].
 
 ;; 2026-12-08: a coordination of noun phrases is bare when its first conjunct is. A
 ;; modifier or relative clause takes a head that is [BARE -] (adj-head-int-mc), so it
@@ -1679,6 +1693,9 @@ absent is complete: an adjective or verb without a degree word (聪明 、 勇�
 end in a closing quote or bracket (“ 抓举 ” 和 “ 挺举 ”, 方块 ( Cube ) 和 小球 ( Sphere )).
 The same on the topic of filler-head-phrase (上映 的 X （ gloss ） 三 天 内 ……).
 
+2026-12-08: BOUND of the nonconj-dtr is the phrase's, so that a nominal coordination can
+refuse a bound word as its second conjunct (see n-coord-phrase).
+
 2026-12-08: the nonconj-dtr is [INTERJECTED na-or--]. An interjection opens an utterance; it
 does not open a conjunct after 、, 和 or 并. 不 after 、 was read as the interjection 不_ij
 on the following clause (、 不 改变 中国 体制).
@@ -1698,11 +1715,13 @@ of a noun conjunct `unexpressed', so coordinated nouns could never take a determ
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   MC - ],
 		     COORD + ],
+	     BOUND #bound,
              NON-LOCAL #nonloc ],
     C-CONT.HOOK.LTOP #ltop,
     CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
 			 INTERJECTED na-or--,
+			 BOUND #bound,
 			 LOCAL [ CAT.HEAD +nvjrpcdm & #head,
 				 CONT.HOOK.LTOP #ltop ],
                          NON-LOCAL #nonloc,
@@ -2373,8 +2392,13 @@ classifier): [LIGHT -, MODIFIED lmod], a modified phrase, not the word and not a
 ;; 2026-12-04: a coordination of nominals is [SORT nontime-s]. Its index is new and nothing
 ;; set SORT on it, so np-time-adp could turn any coordinated NP into a time adverbial
 ;; (书 和 笔 我 都 喜欢 with 书 和 笔 as "at book-and-pen time").
-n-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
-np-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
+;; 2026-12-08: withdrawn. The coordination already has the SORT of its first conjunct
+;; (n-coord-phrase, np-coord-phrase above), so [SORT nontime-s] here required the first
+;; conjunct to be a non-time nominal and no two time nouns could be coordinated at all:
+;; 在 周三 和 周四, 我 喜欢 周三 和 周四 had only junk readings (和 周四 as a time adverbial or
+;; a predicate of its own).
+;n-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
+;np-coord-phrase :+ [ SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT nontime-s ].
 
 ;; 2026-12-04: was SLASH 0-dlist on the mother and both conjuncts, which also ruled out a
 ;; gap shared by both conjuncts. The three SLASH values are now one: no conjunct may have a
@@ -3275,6 +3299,57 @@ dash-appos-phrase := head-initial & c-cont-1 &
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-08: a clause and a bracketed clause that comments on it.
+;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
+;;; The clausal counterpart of the bracketed gloss: brackets mark a note on what stands
+;;; directly before them (GB/T 15834 on brackets; recalled, not looked up), and here the
+;;; note is a predication of its own, with or without its subject. The first daughter is
+;;; the clause with its subject realised or dropped (SUBJ < >) and with no gap (a clause
+;;; whose object is a topic further left is not yet the whole clause), so there is one
+;;; attachment site; the second is exactly what one pair of brackets encloses ([ENCLOSED +]) and is a
+;;; clause too. The mother is the first clause again. The two events are linked by
+;;; aside_rel(clause, note).
+;;; Until now a bracketed predicate parsed only as the complement of a verb that happened
+;;; to take a clause, or (c13) as the predicate of whatever stood before it.
+bracket-aside-phrase := head-initial & c-cont-1 &
+"""
+<ex>收入 很 高 （ 下降 56% ） 。
+<ex>票房 收入 2220 万 美元 （ 下降 56% ） ，
+<nex>收入 （ 下降 56% ） 很 高     (by this rule)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     INTERJECTED #interj ],
+    HEAD-DTR.SYNSEM [ INTERJECTED #interj & na-or--,
+		      PUNCTUATED na-or--,
+		      LOCAL [ COORD -,
+			      CAT #cat & [ HEAD +vj,
+					   VAL [ SUBJ < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
+			  PUNCTUATED bracket+,
+			  PAREN #paren & +,
+			  ENCLOSED +,
+			  LOCAL [ CAT [ HEAD +vj,
+					VAL [ SUBJ < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED aside_rel,
 					   LBL #ltop,
 					   ARG1 #hind,
 					   ARG2 #nhind ] !>,
@@ -4277,6 +4352,11 @@ This adjunct modifies VPs/APs prehead (both pre or post subject).
 It introduces a special 'xxx_p' relation in the semantics to make this link. 
 
 We've also added [COMPS < >] to the only daughter since we want to force optional complements to be discharged or filled before going through this. Some relational nouns have obligatory complements
+
+2026-12-08: the daughter is [COORD -]. A conjunction with its conjunct (和 周四) is [COORD +]:
+it is the second half of a coordination, not a nominal that can be an adverbial on its own.
+周三 和 周四 他 来 had 周三 and 和 周四 as two time adverbials. The same on the daughter of
+nominal-pred-phrase (周三 as subject of the predicate 和 周四).
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD prep & 
 			      [ EMPTY +,
@@ -4293,7 +4373,8 @@ We've also added [COMPS < >] to the only daughter since we want to force optiona
                                COMPS < > ] ],
              NON-LOCAL [ SLASH <! !>,
                          REL <! !> ] ],
-    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD noun,
+    ARGS < [ SYNSEM.LOCAL [ COORD -,
+			    CAT [ HEAD noun,
 				  TLAST #tlast,
 				  TNOTBEFORE #tnb,
                                   VAL [ SPR < >,
@@ -4625,6 +4706,7 @@ nominal-pred-phrase := unary-phrase &
     ARGS < [ SYNSEM [ INTERJECTED na-or--,
 		      PUNCTUATED na-or--,
 		      BOUND na-or--,
+		      LOCAL.COORD -,
 		      NON-LOCAL [ SLASH 0-dlist,
 				  REL 0-dlist ] ] ] >,
     C-CONT [ HOOK [ LTOP #ltop,
