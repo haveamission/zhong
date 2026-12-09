@@ -400,6 +400,8 @@ np-num := np-num-phrase
 Rule to pump numbers nouns.
 """.
 
+np-num-approx := np-num-approx-phrase.
+
 
 np-time-adp := np-time-adp-phrase.
 

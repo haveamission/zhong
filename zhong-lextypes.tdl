@@ -1680,7 +1680,7 @@ int-adv-num-pre := basic-int-adv-lex &
 <ex>至少 50 人 受伤
 <ex>大约 三 个 人 来 了
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num ] >,
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num & [ APPROX + ] ] >,
 			 VAL [ COMPS < >,
 			       SPEC < >,
 			       SPR < > ],
@@ -3072,6 +3072,11 @@ They have [HEAD num]. And the special head-feature [CARDINAL +].
 Their semantics is somewhat special, using CARG in a similar way as named relations.
 
 We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG1 on the relation it introduces. 
+
+2026-12-08: XARG is the ARG0 of the numeral's relation, the number itself. A numeral
+standing as a noun phrase names that number (np-num takes it from LKEYS.KEYREL.ARG0 of the
+word); a numeral with an approximator in front (约 41%, 近 5%) is a phrase and has no
+LKEYS, so the number is passed up through the hook for np-num-approx.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
@@ -3081,11 +3086,13 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 			   HEAD num & [ ; CARDINAL +,     ;TEST
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl, 
-				   INDEX #index ],
+				   INDEX #index,
+				   XARG #arg0 ],
 			    RELS <! #rel !>,
 			    HCONS <! !> ] ],
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
+						   ARG0 #arg0,
 						   ARG1 #index ] ] ].
 
 
@@ -3109,7 +3116,8 @@ the numeral is, so 第 二 个 is fine although *二 个 is not.
 							       INDEX #index ] ] ] >,
 				 SUBJ < >,
 				 SPR < > ],
-			   HEAD num & [ CARDINAL +,
+			   HEAD num & [ APPROX -,
+					CARDINAL +,
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl,
 				   INDEX #index ],

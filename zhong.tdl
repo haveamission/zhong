@@ -928,6 +928,11 @@ nm := noun.
 num :+ 
  [ CARDINAL bool ].
 
+;;; APPROX (2026-12-08): + on a numeral that an approximator has modified (约 41%, 近 5%;
+;;; int-adv-num-pre), - on an ordinal (第 二). See np-num-approx-phrase.
+num :+
+ [ APPROX luk ].
+
 ;; 2026-12-07: SERIAL says whether a numeral can number a unit in a date or clock time.
 ;; Left open by numerals in general (2025 年, 九 月, 二十一 日). 两 is [SERIAL na]: it counts
 ;; (两 年 is two years, never the year 2, which is 二 年) except with the hour (两 点 is two
@@ -4526,7 +4531,7 @@ nominal-pred-phrase (周三 as subject of the predicate 和 周四).
 
 
 
-np-num-phrase := unary-phrase &
+basic-np-num-phrase := unary-phrase &
 """
 This unary rule pumps a number (which has [HEAD num]) into a NP. 
 This need to happen so it can be used in sentences like:
@@ -4572,13 +4577,33 @@ a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, 
 		     CONT.HOOK [ INDEX #index & [SORT nontime-s],
 				 LTOP #ltop ] ],
 	     NON-LOCAL [ SLASH <! !> ] ],
-    ARGS < [ SYNSEM lex-synsem &
-		    [ LOCAL [ CAT [ HEAD num ],
-			      CONT.HOOK.LTOP #ltop ],
-		      LKEYS.KEYREL.ARG0 #index ] ] >,
+    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD num ],
+			    CONT.HOOK.LTOP #ltop ] ] >,
     C-CONT [ RELS <! !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+np-num-phrase := basic-np-num-phrase &
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index,
+    ARGS < [ SYNSEM lex-synsem & [ LKEYS.KEYREL.ARG0 #index ] ] > ].
+
+np-num-approx-phrase := basic-np-num-phrase &
+"""
+2026-12-08. A numeral with an approximator in front, standing as a noun phrase: 股价 下跌
+约 3%, 成功率 只有 大约 71%, 暴跌 逾 13%, 降至 约 6%. np-num takes the numeral word only, so
+约 41% was a noun phrase only before a unit or a noun (约 四十 人), and after a verb 约 was
+read as the verb "to make an appointment" (下跌 as its subject). The daughter is the
+numeral with an approximator before it ([HEAD.APPROX +], which the approximator asks of
+the numeral it modifies and the ordinal prefix 第 denies: 第 二 is not this rule's); the
+number is the XARG of the numeral (num-adj-lex).
+(Approximators before a numeral: Yip & Rimmington 2004, 2.5 on approximation; recalled.)
+<ex>股价 下跌 约 3%
+<nex>股价 下跌 第 二
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index,
+    ARGS < [ SYNSEM phr-synsem &
+		    [ LOCAL [ CAT.HEAD.APPROX +,
+			      CONT.HOOK.XARG #index ] ] ] > ].
 
 
 np-time-adp-phrase := np-adp-phrase &
@@ -5910,7 +5935,7 @@ basic-bare-nominal-phrase :+ unmarked-unary-phrase.
 nominal-pred-phrase :+ unmarked-unary-phrase.
 np-adp-phrase :+ inner-unary-phrase.
 np-time-adp-phrase :+ unmarked-unary-phrase.
-np-num-phrase :+ unmarked-unary-phrase.
+basic-np-num-phrase :+ unmarked-unary-phrase.
 unary-bottom-coord-rule :+ unmarked-unary-phrase.
 
 ;;; PCOORD goes up through the rules that complete a clause without adding a licenser
