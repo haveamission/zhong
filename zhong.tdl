@@ -3890,12 +3890,7 @@ dash-appos-phrase := head-initial & c-cont-1 &
 ;;; is a clause that does not open with a quotation mark or bracket (a quotation after a
 ;;; colon is the complement of the verb of saying before it, 他 说 ： “ …… ”).
 ;;; Semantics as bracket-aside-phrase: colon_rel(first clause, second clause).
-colon-expl-phrase := head-initial & c-cont-1 &
-"""
-<ex>他们 用 了 一个 方法 ： 把 蜂蜜 放在 一起 。
-<nex>他 问 ： 你 好 吗 ？   (by this rule)
-<nex>他 说 ： “ 你 好 。 ”   (by this rule)
-"""
+basic-colon-expl-phrase := head-initial & c-cont-1 &
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
 	     INTERJECTED #interj ],
@@ -3910,9 +3905,7 @@ colon-expl-phrase := head-initial & c-cont-1 &
 			      CONT.HOOK [ LTOP #ltop,
 					  INDEX #hind ] ],
 		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
-    NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
-			  PUNCTUATED na-or--,
-			  INTERJECTED na-or--,
+    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  LOCAL [ CAT [ HEAD +vj & [ MOD < > ],
 					VAL [ SUBJ < >,
 					      COMPS < > ] ],
@@ -3928,6 +3921,34 @@ colon-expl-phrase := head-initial & c-cont-1 &
 					   ARG2 #nhind ] !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+colon-expl-phrase := basic-colon-expl-phrase &
+"""
+<ex>他们 用 了 一个 方法 ： 把 蜂蜜 放在 一起 。
+<nex>他 问 ： 你 好 吗 ？   (by this rule)
+<nex>他 说 ： “ 你 好 。 ”   (by this rule)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
+			  PUNCTUATED na-or-- ] ].
+
+;;; 2026-12-09: the same with a quoted clause after the colon, when the first clause is not
+;;; a verb of saying that takes it: 小琳 坚定 地 点头 ： “ 我 确定 ！ ”, 小迪 吓 了 一 跳 ：
+;;; “ 哥哥 你 小心点 ！ ” (600e). The colon introduces the words the person of the first
+;;; clause says or thinks (GB/T 15834-2011 on the colon before a quotation; recalled). A verb
+;;; of saying whose quotation is its complement (他 说 ： “ …… ”) is no first daughter here:
+;;; the first clause has no complement left out ([DROPC na-or--] and COMPS < >), so 他 说 ：
+;;; is not a complete clause, and the quotation stays the complement of 说.
+;;; The second daughter is exactly a closed quotation (ENCLOSED +, OPEN -, a closed quote pair
+;;; at its left edge, the quote mark at its end) around a clause.
+colon-quote-phrase := basic-colon-expl-phrase &
+"""
+<ex>小琳 点头 ： “ 我 确定 ！ ”
+<nex>他 说 ： “ 你 好 。 ”   (by this rule)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LPAREN quote+,
+			  ENCLOSED +,
+			  OPEN -,
+			  PUNCTUATED quote+ ] ].
 
 ;;; 2026-12-08: a clause and a bracketed clause that comments on it.
 ;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
@@ -7489,7 +7510,7 @@ dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LIN
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].

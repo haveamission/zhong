@@ -337,6 +337,7 @@ bracket-aside := bracket-aside-phrase.
 bracket-pred-aside := bracket-pred-aside-phrase.
 ;;; a clause, a colon and the clause that spells it out (2026-12-09)
 colon-expl := colon-expl-phrase.
+colon-quote := colon-quote-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 

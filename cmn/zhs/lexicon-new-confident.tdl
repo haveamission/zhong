@@ -58649,3 +58649,23 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_灰鲸_n_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09 (constr6): 能否 'whether (one) can', the written A-not-A of the modal 能 before a
+;; verb phrase, as 是否_r_1 is of 是: 最终 能否 通过 还 不 确定, 短期 内 能否 反弹 仍 充满
+;; 不确定性, 民主党 能否 …… 展现 团结 (corpus, 6 sentences). Same type as 是否_r_1.
+能否_r_1 := adv_-_vp-pre_le &
+  [ STEM < "能否" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_能否_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (constr6): 确定 'certain, settled' as a predicative adjective, whose subject is
+;; the matter that is (not) settled, often a clause: 最终 能否 通过 还 不 确定, 该 法案 是否 会 ……
+;; 获得 通过 仍 不 确定, 007 的 未来 走向 仍 不 确定, 预后 尚 不 确定 (corpus, 7 sentences). The
+;; verb entries (确定_v_1 'determine that', 确定_v_2 'fix, confirm') take the one who decides as
+;; subject. (Lü Shuxiang, 现代汉语八百词, 确定: verb and adjective; recalled.)
+确定_j_1 := a_-_pred_le &
+  [ STEM < "确定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_确定_a_1_rel",
+    TRAITS native_token_list ].
+
