@@ -54612,3 +54612,25 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_确保_v_2_rel",
     TRAITS native_token_list ].
 
+;; 特别是 'in particular' before a predicate, a noun phrase or a preposition phrase, as 尤其是
+;; (尤其是_r_1 to _r_3). REPP writes it as 特别 是 (vanilla.rpp, "(特别)是"), so the entries
+;; have two-token stems and the compositional 特别 + 是 (他 特别 是 一 个 好 人) stays possible.
+;; Tested on: 特别是 以色列 士兵 要求 更 高 的 价格 。
+特别是_r_1 := adv_-_vp-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
+特别是_r_2 := adv_-_np-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
+特别是_r_3 := adv_-_pp-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
