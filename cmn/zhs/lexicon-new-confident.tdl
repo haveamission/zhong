@@ -49339,8 +49339,11 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_公布_v_2_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 包括_v_2 := v_np_le &
   [ STEM < "包括" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "包", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_包括_v_2_rel" ],
     TRAITS native_token_list ].
@@ -49357,8 +49360,11 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_呼吁_v_2_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 导致_v_2 := v_np_le &
   [ STEM < "导致" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_导致_v_2_rel" ],
     TRAITS native_token_list ].
@@ -49420,8 +49426,11 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_调查_v_2_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 造成_v_2 := v_np_le &
   [ STEM < "造成" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "造", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_造成_v_2_rel" ],
     TRAITS native_token_list ].
@@ -49432,8 +49441,11 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_需要_v_2_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 面临_v_2 := v_np_le &
   [ STEM < "面临" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "面", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_面临_v_2_rel" ],
     TRAITS native_token_list ].
@@ -50223,8 +50235,11 @@
 
 ; 涉及 — existing entry is v_s_le (sentential complement).
 ; Transitive: "涉及 问题", "涉及 多起事件".
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 涉及_v_2 := v_np_le &
   [ STEM < "涉及" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_涉及_v_2_rel",
     TRAITS native_token_list ].
@@ -53229,8 +53244,11 @@ s_更多_d := d_-_nocls_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_想到_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 意味着_v_np := v_np_le &
   [ STEM < "意味着" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_意味着_v_1_rel" ],
     TRAITS native_token_list ].
@@ -57959,6 +57977,19 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_那里_n_loc_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-09: verbs that always take their object. 成为, 作为, 包括, 来自, 具有, 变成, 遭到, 遭受,
+;;; 受到, 面临, 缺乏, 导致, 造成, 引起, 拥有, 涉及, 属于, 位于, 超过, 意味着, 处于, 陷入 name a relation
+;;; between their subject and their object (becoming, being as, including, coming from, having,
+;;; undergoing, causing, belonging to, being located at, exceeding, meaning, being in) and are
+;;; not used without it: in the 9,752 corpus sentences none of them (1,962 uses) is followed by
+;;; punctuation or by 了/过/着 + punctuation except where the object is the subject of a 由/被/所
+;;; construction (犯罪 由 … 偏见 所 导致; 由 Lynch 的 妻子 拥有), which is extraction, not a dropped
+;;; object. opt-comp left their object out anyway, so a clause or phrase ending in one of them,
+;;; or one where a noun after them is taken by something else, had a reading with the object
+;;; understood. Their object is now [OPT -] in the entry (extraction, 把 and passives are
+;;; unchanged). 来自_v_1, an intransitive 来自 beside 来自_v_2, is removed: in the gold dump it is
+;;; in 595 readings of 7 chunks, none correct, and the corpus has no 来自 without its source.
 
 ;;; 2026-12-09: 由 introducing the one who acts, the subject being what the verb acts on: 这 件
 ;;; 事 由 他 负责, 会议 由 他 主持, 犯罪 由 … 偏见 (所) 导致, 该 公司 由 Lynch 的 妻子 拥有 (Lü

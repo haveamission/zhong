@@ -9428,8 +9428,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_位_n_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 位于_v_1 := v_np_le &
   [ STEM < "位于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "位", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_位于_v_1_rel" ],
     TRAITS native_token_list ].
@@ -20697,8 +20700,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_受伤_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 受到_v_1 := v_np_le &
   [ STEM < "受到" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_受到_v_1_rel",
     TRAITS native_token_list ].
@@ -20799,8 +20805,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_变小_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 变成_v_1 := v_np_le &
   [ STEM < "变成" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_变成_v_1_rel" ],
     TRAITS native_token_list ].
@@ -27474,8 +27483,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_处_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 处于_v_1 := v_np_le &
   [ STEM < "处于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "处", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_处于_v_1_rel",
     TRAITS native_token_list ].
@@ -45535,8 +45547,11 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_拥抱_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 拥有_v_1 := v_np_le &
   [ STEM < "拥有" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拥", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_拥有_v_1_rel",
     TRAITS native_token_list ].
@@ -54392,14 +54407,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "来福",
     TRAITS native_token_list ].
 
-来自_v_1 := v_-_le &
-  [ STEM < "来自" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_来自_v_1_rel",
-    TRAITS native_token_list ].
-
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 来自_v_2 := v_np_le &
   [ STEM < "来自" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_来自_v_2_rel",
     TRAITS native_token_list ].
@@ -75774,8 +75786,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_缺_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 缺乏_v_1 := v_np_le &
   [ STEM < "缺乏" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缺", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_缺乏_v_1_rel",
     TRAITS native_token_list ].
@@ -91236,8 +91251,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_遭_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 遭到_v_1 := v_np_le &
   [ STEM < "遭到" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_遭到_v_1_rel",
     TRAITS native_token_list ].
@@ -91248,8 +91266,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_遭受_p_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 遭受_v_1 := v_np_le &
   [ STEM < "遭受" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_遭受_v_1_rel",
     TRAITS native_token_list ].
@@ -95044,8 +95065,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_陷于_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 陷入_v_1 := v_np_le &
   [ STEM < "陷入" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "陷", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_陷入_v_1_rel" ],
     TRAITS native_token_list ].
@@ -103310,6 +103334,8 @@ Which fruits are cheaper in wholesale?
              LKEYS.KEYREL.PRED "_成_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 成为_v_1 := v_np_le &
 """
 [chéng wéi] to become;
@@ -103321,6 +103347,7 @@ This was originally marked as 'no lzg' but it's clearly not the case:
 (I've never been a burden to anyone.)
 """
   [ STEM < "成为" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_成为_v_1_rel" ],
     TRAITS native_token_list ].
@@ -104588,11 +104615,14 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_跌_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 超过_v_1 := v_np_le &
 """
 [chāo guò] to surpass; to go beyond; to exceed;
 """
   [ STEM < "超", "过" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超过_v_1_rel",
     TRAITS native_token_list ].
@@ -105109,6 +105139,8 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 作为_v_1 := v_np_le &
 """
 [zuò wéi] to be as; to act as;
@@ -105117,6 +105149,7 @@ the polite version to answer this is: 免贵姓...
 被打有书证,交法院可以作了为证据吗?
 """
   [ STEM < "作为" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "作", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "_作为_v_1_rel" ],
@@ -105316,11 +105349,14 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 具有_v_1 := v_np_le &
 """
 [jù yǒu] to have; to possess;
 """
   [ STEM < "具有" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "具", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_具有_v_1_rel",
     SYNSEM.LOCAL.CAT.HEAD.LZG no-lzg-asp,
@@ -105875,11 +105911,14 @@ i.e.
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 属于_v_1 := v_np_le &
 """
 [shǔ yú] to belong to; to be part of;
 """
   [ STEM < "属于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "属", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "_属于_v_1_rel" ],
@@ -106025,10 +106064,13 @@ i.e.
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 引起_v_1 := v_np_le &
 """
 """
   [ STEM < "引起" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_引起_v_1_rel" ],
