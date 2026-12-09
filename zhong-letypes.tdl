@@ -1324,7 +1324,8 @@ Main root excludes SPR-OBLIG + via na-or--.
 No unary rule needed — just a root-level feature check.
 """
   [ SYNSEM.LOCAL.CAT [ HEAD [ SPR-OBLIG + ],
-                       VAL.SPR < [ LOCAL.CAT [ HEAD adv,
+                       VAL.SPR < [ OPT -,
+                                   LOCAL.CAT [ HEAD adv,
                                                VAL.SPEC < [ LOCAL.CAT.HEAD +vj ] > ] ] > ] ].
 
 v_vp_sequi-spr_le := v_sequi-spr-lex & nonque-item
