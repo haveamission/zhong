@@ -183,6 +183,10 @@ vp1-top-coord := vp1-top-coord-rule & [ STYLE robust ].
 
 j1-top-coord := j1-top-coord-rule & [ STYLE robust ].
 
+;; 2026-12-09: two adjectives side by side (帅气 勇敢 的 年轻人), see zhong.tdl.
+j1a-top-coord := j1a-top-coord-rule.
+j1a-bottom-coord := j1a-bottom-coord-rule.
+
 s1-top-coord := s1-top-coord-rule & [ STYLE robust ].
 
 vp1c-top-coord := vp1c-top-coord-rule & [ STYLE robust ].

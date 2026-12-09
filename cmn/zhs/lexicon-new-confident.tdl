@@ -54446,4 +54446,40 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "出", "门" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
+;; 2026-12-09: 的 after a clause with an adjectival predicate and its subject (我 饿 的 时候).
+;; See de-assoc-a-lex. Tested on: 阿聪 ： 我 饿 的 时候 判断力 不 好 嘛 ！  世界 上 最 大 的 冰山 A23a ，
+的_assoc_a := x_-_assoc-de-a_le &
+  [ STEM < "的" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _de_p_assoc_rel,
+    TRAITS native_token_list ].
+
+;; 2026-12-09: compass words before a place name, see dir-name-adj-lex. Only the three the
+;; corpus has. Tested on: 被 占领 的 东耶路撒冷 气氛 紧张 。 (东); 南加州 海岸 发生 了 重大 漏油
+;; 事件 … (南); 通常 出现 在 北 太平洋 。 (北).
+东_j_dir := a_-_dir-pn_le &
+  [ STEM < "东" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_东_a_dir_rel",
+    TRAITS native_token_list ].
+
+南_j_dir := a_-_dir-pn_le &
+  [ STEM < "南" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_南_a_dir_rel",
+    TRAITS native_token_list ].
+
+北_j_dir := a_-_dir-pn_le &
+  [ STEM < "北" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北_a_dir_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: categories that were missing.
+;; 交流 had an adjective entry only (交流_j_1); it is a verb (交流 经验, 互相 交流), and as a
+;; verb it nominalizes (交流 方式). Tested on: 但 它们 有 自己 的 交流 方式 。
+交流_v_1 := v_np_le &
+  [ STEM < "交流" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
     TRAITS native_token_list ].

@@ -2625,6 +2625,29 @@ Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH 
 			     SPR < >,
 			     SUBJ < > ] ] ].
 
+dir-name-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
+"""
+2026-12-09. A compass word before a place name: the eastern, southern or northern part of
+the place, itself a place. 东 耶路撒冷, 南 加州, 北 太平洋, 南 大西洋, 南 佛罗里达州.
+The compass words were relational place nouns only (东_n_loc: 学校 的 东, with the place
+before them), so a name after one had no analysis, and the segmenter's single tokens
+(东耶路撒冷, 南加州, 南太平洋), which the lattice divides into the two words, failed too.
+(Compass words used attributively before a noun, 东 城, 南 门, 北 岸: Lü Shuxiang,
+现代汉语八百词, 方位词, recalled and not looked up.)
+The word modifies a place name ([NKIND nk-name, LOC +]) that has no specifier to find, as
+a name has none, and adds its relation over the name's variable.
+<ex>他 去 了 南 加州
+<nex>南 张三 来 了
+"""
+  [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
+		       HEAD.MOD < [ LIGHT +,
+				    LOCAL.CAT [ HEAD noun & [ NKIND nk-name,
+							      LOC + ],
+						VAL.SPR < > ] ] >,
+		       VAL [ COMPS < >,
+			     SPR < >,
+			     SUBJ < > ] ] ].
+
 attr-adj-posthd-lex := basic-attr-adj-lex &
 """
 There was a constraint making bare-np or other SPR releasing rules
@@ -3187,12 +3210,20 @@ This a supertype of the Associative DE. It will be further defined for
 NP-NP association and CLAUSE-NP association.
 
 ZZF/FB 29-2-2016: associative phrase should precede specifiers in NP
+
+2026-12-09: [SPR olist] on the modified noun removed. It was meant to keep a 的 phrase
+outside the determiner, and it did so by making the noun's specifier `unexpressed', so no
+demonstrative could stand before noun phrase + 的 + noun or clause + 的 + noun at all. That
+holds for possessors (我 的 这 个 朋友) and not for the 的 phrases that describe: "post-
+numeral-and-measure attributives" of state or activity, characteristics, shape, colour,
+material (那些 她 做 的 菜, 一 顶 伞形 的 帽子, 一 条 天蓝色 的 裙子: Yip & Rimmington 2004,
+5.2, looked up), to which 这位 58 岁 的 演员 and 那 个 他 写 书 的 地方 belong. The grammar
+does not tell a possessor from a describing noun phrase, so both orders are open to both.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD postp-assoc & 
                                 [ MOD < [ BARE -,
-                                        LOCAL [ CONT.HOOK [ LTOP #ltop,
-                                                          INDEX #ind ],
-                                                CAT.VAL.SPR olist ]  ] > ],
+                                        LOCAL.CONT.HOOK [ LTOP #ltop,
+                                                          INDEX #ind ] ] > ],
 			   VAL.COMPS < #comps >,
                            POSTHEAD - ],
                       CONT.HOOK.LTOP #ltop ],
@@ -3215,26 +3246,40 @@ Associative DE combining two noun phrases.
 
 de-assoc-v-lex := de-assoc-lex &
 """
-Associative DE with a clause, modifying a noun. 
+Associative DE with a clause, modifying a noun. The clause is headed by a verb. A clause
+with an adjectival predicate takes de-assoc-a-lex (below). The supertype used to say
+[SPR < >] for both the noun-phrase and the clause complement, and it is now said here and
+on de-assoc-n-lex.
+<ex>他 写 书 的 地方
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+    ARG-ST < [ LOCAL.CAT [ HEAD verb,
+			   VAL.SPR < > ] ] > ].
 
-2026-12-08: the clause is headed by a verb or an adjective (was: verb). An adjective is a
-predicate in Mandarin and heads a clause as a verb does (Yip & Rimmington 2004, ch. 6,
-adjectival predicates, looked up; attributive clauses before 的, 5.2), so a clause with no
-gap before 的 may have either: 我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候. With `verb'
-only, 我 饿 的 时候 had no analysis with [我 饿] as the clause: 我 was left outside as a
-topic or as the first member of a compound (我 [饿 的 时候 判断力]).
-- The supertype said [SPR < >] for both kinds of complement. That is the test for a full
-  noun phrase and stays on the noun-phrase 的 (de-assoc-n-lex). A clause needs no
-  specifier: an adjective's degree word is optional (SPR olist here).
-- The clause is a predicate, not a modifier ([MOD < >]): an attributive-only adjective
-  (非法, 主要) has no subject at all, so it met [SUBJ < >] without being a clause. Those
-  take 的_att.
+de-assoc-a-lex := de-assoc-lex &
+"""
+2026-12-09. 的 after a clause whose predicate is an adjective and whose subject is there:
+我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候, 世界 上 最 大 的 冰山.
+Split from de-assoc-v-lex, which had taken verb and adjective clauses alike since
+2026-12-08 and is a verb clause again, as it was before ([HEAD verb, SPR < >]).
+The clause has an overt nominal subject ([SUBJK sc-nominal]), not a clause as subject. A subjectless adjective before 的 and a
+noun (好 的 书, 很 高 的 楼) is not a clause with a dropped subject as well: it is the
+relative clause whose gap is the adjective's subject (的_comp), or the attributive
+adjective with 的_att, and both say good(x), book(x). The dropped-subject reading said
+good(y), y unknown, and a book associated with that, which is not what any such phrase is
+taken to mean and added one reading to every adjective + 的 + noun (two thirds of the
+edges this branch had added). For the few head nouns where the dropped-subject reading is
+the intended one (饿 的 时候 without 我) the bracketing is the same as that of the relative
+clause, and that reading stays.
+The clause is a predicate, not a modifier ([MOD < >]): an attributive-only adjective has no
+subject at all. Its degree word is optional (SPR olist).
 <ex>我 饿 的 时候 他 来 了
 <ex>他 高兴 的 原因
 <nex>非法 的 活动   (by this 的)
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
-    ARG-ST < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+    ARG-ST < [ LOCAL.CAT [ HEAD adj & [ MOD < >,
+					SUBJK sc-nominal ],
 			   VAL.SPR olist ] ] > ].
 
 
