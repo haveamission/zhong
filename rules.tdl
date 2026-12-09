@@ -187,6 +187,10 @@ j1-top-coord := j1-top-coord-rule & [ STYLE robust ].
 j1a-top-coord := j1a-top-coord-rule.
 j1a-bottom-coord := j1a-bottom-coord-rule.
 
+;; 2026-12-09: an adjectival predicate and a verb phrase, either order, see zhong.tdl.
+vj1-top-coord := vj1-top-coord-rule.
+jv1-top-coord := jv1-top-coord-rule.
+
 s1-top-coord := s1-top-coord-rule & [ STYLE robust ].
 
 vp1c-top-coord := vp1c-top-coord-rule & [ STYLE robust ].

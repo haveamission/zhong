@@ -1760,15 +1760,26 @@ s-coord-phrase := event-coord-phrase &
 """
 ;; MATRIX REDEFINITION
 ;;ZZF 2016-11-29 included adj and removed "RCOORD-DTR.SYNSEM.LOCAL.CAT.MC #mc", as right item usually has a conj leading the construction, which is MC -. And ROOT requires MC +.
+2026-12-09: the clauses do not share SPR (coord-phrase in matrix.tdl), and the coordination
+has none: a clause with an adjectival predicate and no degree word is still open for one
+(SPR < [ OPT bool ] >), a verb clause is not (SPR < >), so 道路 受阻 、 天气 恶劣 had no
+coordination of the two clauses. Each clause has no obligatory specifier left (olist), and
+the coordination has the SPR of its first clause, as it has its SUBJK: what reads SPR to
+tell a verb clause from an adjectival one (的 after a verb clause, de-assoc-v-lex, [SPR < >])
+sees the first clause, so two adjectival clauses with dropped subjects are not a verb
+clause before 的 (聪明 、 勇敢 的 人).
 """  [ SYNSEM [ MODIFIED #modified,
 	     LOCAL.CAT [ MC #mc,
 			 HEAD verb & [ SPR-OBLIG -,
 				       SUBJK #subjk ],
-			 VAL.SUBJ < > ] ],
+			 VAL [ SUBJ < >,
+			       SPR #spr ] ] ],
     LCOORD-DTR.SYNSEM [ MODIFIED #modified,
 			LOCAL.CAT [ HEAD +vj & [ SUBJK #subjk ],
+				    VAL.SPR #spr & olist,
 				    MC #mc ] ],
-    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD +vj ].
+    RCOORD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
+				  VAL.SPR olist ] ].
 
 
 mid-coord-rule := topormid-coord-phrase &
@@ -1922,7 +1933,7 @@ vp1-top-coord-rule := basic-vp-top-coord-rule & apoly-top-coord-rule &
 ;; cardinal); its index is the coordination's, of which the classifier is then predicated,
 ;; and each numeral is predicated of its own conjunct. Until 2026-12-07 the only reading
 ;; with [999 和 1,099] as a unit took the two numbers as a proper name compounded with 美元.
-num-coord-phrase := coord-phrase &
+num-coord-phrase := spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT [ HEAD num & [ CARDINAL +,
 				    SERIAL na-or-+ ],
 		       VAL.SPR olist ],
@@ -1973,8 +1984,53 @@ j1a-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
 						 CHAR.LENGTH more-than-one ],
 			  PUNCTUATED na-or-- ] ] ].
 
+;;; 2026-12-09: predicates of unlike category: an adjectival predicate and a verb phrase,
+;;; in either order, with one subject: [更 健康 、 更 有 节奏感], 签证 [逾期 或 未 获 许可],
+;;; 他 [健康 、 有 钱]. Verbs and adjectives are one class of predicate words (谓词) and
+;;; coordinate as predicates (Zhu Dexi, 语法讲义, on 谓词; recalled, not looked up); the
+;;; gold sets want the coordination as the predicate (600d: 中国人 的 生活 方式 [更 健康 、 更
+;;; 有 节奏感]; 400c: 签证 [逾期 或 未 获 合法 工作 许可]). Only clauses could be coordinated across
+;;; the two categories (s-coord-phrase), so the subject sat inside the first conjunct and the
+;;; second had a dropped subject of its own.
+;;; Like s-coord-phrase, the mother is a verb; the conjuncts do not share SPR (an adjective
+;;; without a degree word is still open for one) and the coordination has none. Two rules,
+;;; one for each order, so that two verbs (vp1-top-coord) and two adjectives (j1-top-coord)
+;;; are not built a second time here. Conjunctions of strategy 1 only (、 并 而 或 又 ……).
+;;; Dates as in j1-top-coord (TLAST, TNOTBEFORE). The mother's head is its own, so what
+;;; selects a word class by a head feature is closed on it: not an auxiliary, a copula, 有
+;;; or the first verb of a serial verb phrase (健康 、 有 节奏 [感] was serial-vp).
+;;; <ex>他 更 健康 、 更 有 节奏感
+;;; <ex>这些 工人 签证 逾期 或 未 获 许可
+;;; <ex>他 健康 、 有 钱
+;;; <nex>他 健康 和 有 钱   (和 between predicates needs a licenser: strategy 1v)
+pred-coord-phrase := event-coord-phrase &
+  [ SYNSEM.LOCAL.CAT [ HEAD verb & [ SPR-OBLIG -,
+				     AUX -,
+				     COP -,
+				     SVC na-or--,
+				     EXISTV - ],
+		       VAL [ SUBJ < [ ] >,
+			     SPR < > ] ],
+    LCOORD-DTR.SYNSEM.LOCAL.CAT [ TLAST #tlast,
+				  VAL.SPR olist ],
+    RCOORD-DTR.SYNSEM.LOCAL.CAT [ TNOTBEFORE #tlast,
+				  VAL.SPR olist ] ].
+
+basic-pred-top-coord-rule := pred-coord-phrase & apoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "1",
+    C-CONT [ RELS <! !>,
+	     HCONS <! !> ] ].
+
+vj1-top-coord-rule := basic-pred-top-coord-rule &
+  [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD adj ].
+
+jv1-top-coord-rule := basic-pred-top-coord-rule &
+  [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD adj,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+
 ; #|
-; vp1-bottom-coord-rule := conj-first-bottom-coord-rule & 
+; vp1-bottom-coord-rule := conj-first-bottom-coord-rule &
 ;              vp-bottom-coord-phrase &
 ;   [ SYNSEM.LOCAL.COORD-STRAT "1" ].
 ; |#
