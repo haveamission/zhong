@@ -1787,19 +1787,71 @@ s1-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
 ;                    COORD-REL.PRED "_and_coord_rel" ] ].
 ; |#
 
-;;; Coordination Strategy 1v (和 between verbs that share a complement), 2026-12-07.
-;;; 和 joins nominals (和_c, strategy 1). Between verbs it is possible only when the verbs have
-;;; a complement or adverbial in common: 讨论 和 通过 了 预算, 调查 和 了解 情况 (Lü Shuxiang,
-;;; 现代汉语八百词, 和; recalled, not looked up). This rule covers the shared complement: the
-;;; conjuncts' VAL is one (coord-phrase), and COMPS is not empty, so the verbs take the same
-;;; object, which follows the coordination. Two full predicates joined by 和 stay out.
+;;; Coordination Strategy 1v: 和 between predicates and clauses (2026-12-07, 2026-12-08).
+;;;
+;;; 和 joins nominals (和_c, strategy 1; Yip & Rimmington 2004, 22.1.1, read: 和, 跟, 同, 与
+;;; "join nouns or nominal expressions"). It also stands between verbs, adjectives and
+;;; clauses, on one condition (Lü Shuxiang, 现代汉语八百词, 和: joined verbs or adjectives that
+;;; are the predicate must have a modifier or a complement in common; recalled, not looked
+;;; up). The corpus agrees. Of 62 cases of 和 before a verb in test_sentences_spacy.txt that
+;;; join predicates (2026-12-08): 24 stand where a nominal does (subject, object, after
+;;; 包括 / 例如, before 等, head after 的), 12 modify a noun (受伤 和 去世 的 人, 社交 和 聊天 的
+;;; 地方), 13 are verbs with one object (检测 和 区分 ……, 塑造 和 奠定 了 ……), 9 are the
+;;; complement of a verb or auxiliary (可以 读书 和 写字, 继续 传播 和 演变, 去 远足 和 野餐), 5
+;;; are under one adverbial (不停 挣扎 和 尖叫), 3 are clauses under one subordinator (由于
+;;; 基础 设施 老化 和 维护 不足). None is two independent predicates of a main clause with
+;;; nothing in common (他 唱歌 和 跳舞).
+;;;
+;;; Four rules, all for 和_c_2 (CFORM "1v"):
+;;;   v1v-top-coord   verbs with one object: COMPS is not empty and is the conjuncts' one
+;;;                   VAL, so the object follows the coordination. No condition on where
+;;;                   the result stands.
+;;;   vp1v-top-coord  complete verb phrases (COMPS < >).
+;;;   j1v-top-coord   adjectives and adjectival predicates.
+;;;   s1v-top-coord   clauses.
+;;; The last three give [PCOORD +]: a coordination that still needs something over it. The
+;;; value goes up from the head through the rules that only complete a clause (subject,
+;;; dropped subject, topic, particle, punctuation), and a root is [PCOORD na-or--]. Any
+;;; other rule leaves the value of its mother open, which is the licence: a head that takes
+;;; the coordination as its complement (auxiliary, verb, preposition, subordinator, 的), an
+;;; adverbial over both conjuncts, a predicate of which it is the subject.
 ;;; <ex>他 买 和 卖 书
 ;;; <ex>在 中国 创建 和 交易 数字 货币 一直 是 非法 的
+;;; <ex>他 可以 读书 和 写字
+;;; <ex>他 不停 挣扎 和 尖叫
+;;; <ex>导致 多 人 被捕 和 受伤
+;;; <ex>因为 天气 恶劣 和 能见度 差 ， 他 没 来
+;;; <ex>受伤 和 去世 的 人 很 多
 ;;; <nex>他 唱歌 和 跳舞
-;;; <nex>他 来 和 买 书   (来 has no object to share)
+;;; <nex>天气 恶劣 和 能见度 差
+cat :+ [ PCOORD luk ].
+
 v1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
   [ SYNSEM.LOCAL [ COORD-STRAT "1v",
 		   CAT.VAL.COMPS < [ ], ... > ] ].
+
+vp1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL.COMPS < > ] ] ].
+
+;;; Adjectives below the clause (the subject is still to come); adjectival clauses are
+;;; joined by the clause rule.
+j1v-top-coord-rule := basic-adj-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL [ SUBJ < [ ] >,
+			       COMPS < > ] ] ] ].
+
+;;; Clauses. The first has its subject ([SUBJK sc-overt]); the second may lack one (设计
+;;; 不当 和 使用 劣质 材料). Two subjectless predicates are the verb-phrase or adjective rule.
+s1v-top-coord-rule := basic-s-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL.COMPS < > ] ],
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK sc-overt ].
+
+;;; (The rules that pass PCOORD up are listed at the end of this file.)
 
 ;;; Coordination Strategy 1c (clause-boundary commas)
 
@@ -5549,3 +5601,25 @@ np-adp-phrase :+ inner-unary-phrase.
 np-time-adp-phrase :+ unmarked-unary-phrase.
 np-num-phrase :+ unmarked-unary-phrase.
 unary-bottom-coord-rule :+ unmarked-unary-phrase.
+
+;;; PCOORD goes up through the rules that complete a clause without adding a licenser
+;;; (see Coordination Strategy 1v).
+subj-head-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+any-force-head-opt-subj-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+basic-filler-head-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+basic-gapless-topic-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+base-comp-marker-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+question-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+

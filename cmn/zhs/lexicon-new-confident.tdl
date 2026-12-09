@@ -54221,3 +54221,46 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-08: 与, 跟, 及 and 以及 are conjunctions of the same class as 和 (Yip & Rimmington
+;; 2004, 22.1.1, read: 和, 跟, 同, 与 "join nouns or nominal expressions ... the difference
+;; between them being one of style"; 以及 is given there as the two-syllable variant of 和).
+;; They were conj_-_le, which joins anything anywhere (他 唱歌 与 跳舞 as a sentence). Now, as
+;; for 和: the _c entry joins nominals (conj_-_x_le, strategy 1), and the _c_2 entry joins
+;; predicates and clauses under the conditions of strategy 1v (zhong.tdl): one object, or
+;; a coordination that something stands over. 以及_c_2 may open a chunk (a last conjunct after
+;; a comma: ， 以及 ……), as 以及_c could; the one-syllable ones do not ([NO-CONJ-FRAG +]).
+;; <ex>他 还 对 老百姓 征收 重税 以及 强迫 劳动
+;; <ex>包括 拒绝 提供 文件 以及 拒绝 提供 证词
+
+与_c_2 := conj_-_e_le &
+  [ STEM < "与" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_与_coord_rel",
+    TRAITS native_token_list ].
+
+以及_c_2 := conj_-_e_le &
+  [ STEM < "以及" >,
+    CFORM "1v",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以及_coord_rel",
+    TRAITS native_token_list ].
+
+及_c_2 := conj_-_e_le &
+  [ STEM < "及" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "及", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_及_coord_rel",
+    TRAITS native_token_list ].
+
+跟_c_2 := conj_-_e_le &
+  [ STEM < "跟" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跟", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跟_coord_rel",
+    TRAITS native_token_list ].
+
