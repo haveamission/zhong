@@ -33984,11 +33984,9 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM [ LKEYS.KEYREL.PRED "_射落_v_1_rel" ],
     TRAITS native_token_list ].
 
-将_n_1 := n_-_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 将_n_1 (n_-_le) removed. 将 jiàng "general" is not a free word in modern
+;; Mandarin; it lives in words (将军, 大将, 名将, 老将, 主将, 将士), which have their own entries.
+;; As a free noun it made a compound with any noun before 将 "will" or 将 = 把.
 
 将_p := p_-_n-mod_le &
   [ STEM < "将" >,
@@ -52949,11 +52947,7 @@ Japanese Person
     SYNSEM [ LKEYS.KEYREL.PRED "_替换_v_1_rel" ], 
     TRAITS native_token_list ].
 
-最_n_1 := n_-_le &
-  [ STEM < "最" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_最_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 最_n_1 (n_-_le) removed. 最 has no noun use in modern Mandarin.
 
 最_r_1 := adv_-_deg-pre_le &
   [ STEM < "最" >,
@@ -67144,11 +67138,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "田野",
     TRAITS native_token_list ].
 
-由_n_1 := n_-_le &
-  [ STEM < "由" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_由_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 由_n_1 (n_-_le) removed. 由 "cause" is not a free word; it lives in words
+;; (理由, 由来), which have their own entries.
 
 由_p := p_-_nomod_le &
   [ STEM < "由" >,
@@ -92248,11 +92239,8 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 
-都_n_1 := n_-_le &
-  [ STEM < "都" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_都_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 都_n_1 (n_-_le) removed. 都 dū "capital" is not a free word; it lives in words
+;; (首都, 国都, 都市), which have their own entries.
 
 
 都_r_1 := adv_-_scop-prehd_le &
