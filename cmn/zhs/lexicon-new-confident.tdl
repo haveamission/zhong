@@ -57605,6 +57605,8 @@ T恤_n_1 := n_-_le &
   [ STEM < "慈善" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "慈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_慈善_n_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 一样 closing a preposition phrase of comparison into a modifier of the
 ;; predicate after it: 他 像 他 爸爸 一样 高, 像 一个 奇怪 的 未知物 一样 停留 在 …, 跟 我 一样
 ;; 喜欢 音乐 (Yip & Rimmington 2004, 11.2.6.3, looked up). 像_p, 跟_p, 和_p, 和_p_2, 同_p, 与_p

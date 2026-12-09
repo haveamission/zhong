@@ -927,15 +927,14 @@ nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 ;;; see pronoun-noun-compound-phrase.
 ;;; DROPC is the same device for complements: the rule that leaves a complement out
 ;;; (opt-comp) marks the head [DROPC +]; nothing else sets it.
+;;; 2026-12-09: sc-none divides into sc-dropped (opt-subj) and sc-extracted (extracted-subj:
+;;; a relative clause on its subject); sc-notextr is every kind but sc-extracted. Read by
+;;; s-coord-phrase: two clauses whose subjects are both extracted are the predicate
+;;; coordination with the subject extracted once (聪明 、 勇敢 的 人 had both).
 sclass := sort.
-sc-overt := sclass.
-sc-none := sclass.
-;;; 2026-12-09: sc-extracted, the subject is extracted (extracted-subj: a relative clause
-;;; on its subject); sc-notextr, anything else. Read by s-coord-phrase: two clauses whose
-;;; subjects are both extracted are the predicate coordination with the subject extracted
-;;; once (聪明 、 勇敢 的 人 had both).
 sc-notextr := sclass.
-sc-overt :+ sc-notextr.
+sc-overt := sc-notextr.
+sc-none := sclass.
 sc-dropped := sc-none & sc-notextr.
 sc-extracted := sc-none.
 ;;; 2026-12-09: sc-nominal, a subject that is a nominal, against sc-clause, a clause or
