@@ -54492,6 +54492,8 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "交流" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
+    TRAITS native_token_list ].
+
 ;;;
 ;;; 2026-12-08, branch noparse: words of the 500-sentence gold set that had no entry (or
 ;;; lacked the category used), each checked on the chunk quoted beside it.
@@ -55045,4 +55047,14 @@ tilde-marker := punctuation-end &
   [ STEM < "减让" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "减", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_减让_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: kept on purpose. The no-parse work replaced this entry by 一块_r_1 ("together",
+;; a two-token stem), judging the July entry mistaken: 一块 in 一块 石头 is 一 + 块, and REPP
+;; writes it as two tokens, so this one-token entry cannot be reached. Removing an entry
+;; needs Andy's approval of the exact item, so it stays until then.
+一块_cl := c_-_le &
+  [ STEM < "一块" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一块_x_rel",
     TRAITS native_token_list ].
