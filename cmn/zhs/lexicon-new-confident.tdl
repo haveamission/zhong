@@ -55098,3 +55098,21 @@ tilde-marker := punctuation-end &
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-08: 溜 "to slip, to sneak (somewhere)", intransitive motion verb; 溜 had only a
+;; classifier entry. With the directional second verbs it gives 溜 进 了 驾驶舱, 溜 走, 溜 出去.
+;; Tested on: 发现 一 条 5 英尺 长 的 毒 眼镜蛇 溜进 了 他 的 驾驶舱 ，
+溜_v_1 := v_-_le &
+  [ STEM < "溜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "溜", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_溜_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 一带 一路 "the Belt and Road", a name; the segmenter writes it as two tokens,
+;; which had only the entries 一带 (localizer "the area of") and 一路 (adverb "all the way").
+;; Tested on: 这 是 因为 中国 通过 “ 一带 一路 ” 倡议 多年 向 这些 国家 提供 贷款 ，
+一带一路_n_1 := n_-_pn_le &
+  [ STEM < "一带", "一路" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "一带一路",
+    TRAITS native_token_list ].
