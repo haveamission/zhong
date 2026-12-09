@@ -55117,3 +55117,271 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: intransitive verbs that were listed only as predicative adjectives (X_j_1, a_-_pred_le;
+;; removed). None takes 很; all take 了/过, 正在, 已经 (爆炸 了, 已经 倒闭, 正在 好转). CC-CEDICT glosses
+;; each as a verb (looked up).
+对峙_v_1 := v_-_le &
+  [ STEM < "对峙" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对峙_v_1_rel",
+    TRAITS native_token_list ].
+
+爆炸_v_1 := v_-_le &
+  [ STEM < "爆炸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爆", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_爆炸_v_1_rel",
+    TRAITS native_token_list ].
+
+身亡_v_1 := v_-_le &
+  [ STEM < "身亡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_身亡_v_1_rel",
+    TRAITS native_token_list ].
+
+遇难_v_1 := v_-_le &
+  [ STEM < "遇难" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遇", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遇难_v_1_rel",
+    TRAITS native_token_list ].
+
+康复_v_1 := v_-_le &
+  [ STEM < "康复" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "康", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_康复_v_1_rel",
+    TRAITS native_token_list ].
+
+倒闭_v_1 := v_-_le &
+  [ STEM < "倒闭" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "倒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_倒闭_v_1_rel",
+    TRAITS native_token_list ].
+
+破产_v_1 := v_-_le &
+  [ STEM < "破产" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "破", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_破产_v_1_rel",
+    TRAITS native_token_list ].
+
+退役_v_1 := v_-_le &
+  [ STEM < "退役" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "退", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_退役_v_1_rel",
+    TRAITS native_token_list ].
+
+衰退_v_1 := v_-_le &
+  [ STEM < "衰退" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "衰", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_衰退_v_1_rel",
+    TRAITS native_token_list ].
+
+失业_v_1 := v_-_le &
+  [ STEM < "失业" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "失", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_失业_v_1_rel",
+    TRAITS native_token_list ].
+
+生长_v_1 := v_-_le &
+  [ STEM < "生长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_生长_v_1_rel",
+    TRAITS native_token_list ].
+
+失控_v_1 := v_-_le &
+  [ STEM < "失控" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "失", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_失控_v_1_rel",
+    TRAITS native_token_list ].
+
+开幕_v_1 := v_-_le &
+  [ STEM < "开幕" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开幕_v_1_rel",
+    TRAITS native_token_list ].
+
+放学_v_1 := v_-_le &
+  [ STEM < "放学" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_放学_v_1_rel",
+    TRAITS native_token_list ].
+
+获胜_v_1 := v_-_le &
+  [ STEM < "获胜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "获", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_获胜_v_1_rel",
+    TRAITS native_token_list ].
+
+生病_v_1 := v_-_le &
+  [ STEM < "生病" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_生病_v_1_rel",
+    TRAITS native_token_list ].
+
+成长_v_1 := v_-_le &
+  [ STEM < "成长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_成长_v_1_rel",
+    TRAITS native_token_list ].
+
+获释_v_1 := v_-_le &
+  [ STEM < "获释" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "获", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_获释_v_1_rel",
+    TRAITS native_token_list ].
+
+分离_v_1 := v_-_le &
+  [ STEM < "分离" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_分离_v_1_rel",
+    TRAITS native_token_list ].
+
+发育_v_1 := v_-_le &
+  [ STEM < "发育" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发育_v_1_rel",
+    TRAITS native_token_list ].
+
+失利_v_1 := v_-_le &
+  [ STEM < "失利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "失", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_失利_v_1_rel",
+    TRAITS native_token_list ].
+
+存活_v_1 := v_-_le &
+  [ STEM < "存活" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "存", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_存活_v_1_rel",
+    TRAITS native_token_list ].
+
+散落_v_1 := v_-_le &
+  [ STEM < "散落" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "散", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_散落_v_1_rel",
+    TRAITS native_token_list ].
+
+显现_v_1 := v_-_le &
+  [ STEM < "显现" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "显", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_显现_v_1_rel",
+    TRAITS native_token_list ].
+
+毕业_v_1 := v_-_le &
+  [ STEM < "毕业" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毕", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_毕业_v_1_rel",
+    TRAITS native_token_list ].
+
+缩水_v_1 := v_-_le &
+  [ STEM < "缩水" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缩", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_缩水_v_1_rel",
+    TRAITS native_token_list ].
+
+迟到_v_1 := v_-_le &
+  [ STEM < "迟到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迟", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_迟到_v_1_rel",
+    TRAITS native_token_list ].
+
+长大_v_1 := v_-_le &
+  [ STEM < "长大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长大_v_1_rel",
+    TRAITS native_token_list ].
+
+出土_v_1 := v_-_le &
+  [ STEM < "出土" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_出土_v_1_rel",
+    TRAITS native_token_list ].
+
+发霉_v_1 := v_-_le &
+  [ STEM < "发霉" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发霉_v_1_rel",
+    TRAITS native_token_list ].
+
+回升_v_1 := v_-_le &
+  [ STEM < "回升" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_回升_v_1_rel",
+    TRAITS native_token_list ].
+
+垮台_v_1 := v_-_le &
+  [ STEM < "垮台" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "垮", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_垮台_v_1_rel",
+    TRAITS native_token_list ].
+
+好转_v_1 := v_-_le &
+  [ STEM < "好转" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "好", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_好转_v_1_rel",
+    TRAITS native_token_list ].
+
+延伸_v_1 := v_-_le &
+  [ STEM < "延伸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "延", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_延伸_v_1_rel",
+    TRAITS native_token_list ].
+
+死去_v_1 := v_-_le &
+  [ STEM < "死去" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_死去_v_1_rel",
+    TRAITS native_token_list ].
+
+涨_v_1 := v_-_le &
+  [ STEM < "涨" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涨", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涨_v_1_rel",
+    TRAITS native_token_list ].
+
+演化_v_1 := v_-_le &
+  [ STEM < "演化" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "演", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_演化_v_1_rel",
+    TRAITS native_token_list ].
+
+出事_v_1 := v_-_le &
+  [ STEM < "出事" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_出事_v_1_rel",
+    TRAITS native_token_list ].
+
+分娩_v_1 := v_-_le &
+  [ STEM < "分娩" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_分娩_v_1_rel",
+    TRAITS native_token_list ].
+
+变_v_2 := v_-_le &
+  [ STEM < "变" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_变_v_2_rel",
+    TRAITS native_token_list ].
+
+丢_v_2 := v_-_le &
+  [ STEM < "丢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "丢", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_丢_v_2_rel",
+    TRAITS native_token_list ].
+
+开_v_2 := v_-_le &
+  [ STEM < "开" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 遍布 and 长满 take an object (遍布 全国, 长满 了 叶子); they were listed as predicative adjectives.
+遍布_v_1 := v_np_le &
+  [ STEM < "遍布" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遍", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遍布_v_1_rel",
+    TRAITS native_token_list ].
+
+长满_v_1 := v_np_le &
+  [ STEM < "长满" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长满_v_1_rel",
+    TRAITS native_token_list ].
