@@ -19043,7 +19043,7 @@
     TRAITS native_token_list ].
 
 ; 看作 "regard as/consider as" - transitive verb (把X看作Y)
-看作_v_1 := v_np_le &
+看作_v_1 := v_np-np_goal_le &
   [ STEM < "看作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_看作_v_1_rel" ],
@@ -24795,7 +24795,7 @@
     TRAITS native_token_list ].
 
 ; 评为 "to be rated as" - transitive verb taking NP complement (评为最佳新人)
-评为_v_1 := v_np_le &
+评为_v_1 := v_np-np_goal_le &
   [ STEM < "评为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "评", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_评为_v_1_rel" ],
@@ -26741,7 +26741,7 @@
     TRAITS native_token_list ].
 
 ; 称作 "to call/refer to as" - transitive verb (被称作是...)
-称作_v_1 := v_np_le &
+称作_v_1 := v_np-np_goal_le &
   [ STEM < "称作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_称作_v_1_rel" ],
@@ -53741,4 +53741,12 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "指责" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_指责_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 视为 with an adjective phrase (被 夏威夷 土著 视为 神圣 的 地方); with a noun
+;; phrase it is 视为_v_1.
+视为_v_2 := v_np-ap_goal_le &
+  [ STEM < "视为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
     TRAITS native_token_list ].

@@ -1224,7 +1224,7 @@ The original name was 'trans-loc-verb-lex' but this seems a bit
 			CONT.HOOK.INDEX #arg3 ],
 		OPT -] > ].
 
-trans-goal-verb-lex := basic-three-arg-no-hcons & main-verb-lex & basic-icons-lex-item &
+basic-trans-goal-verb-lex := basic-three-arg-no-hcons & main-verb-lex & basic-icons-lex-item &
 		       aspect-rule-dtr & verb-no-spr-item &
 """
 2026-12-07. A verb that is itself a transitive verb + 到/成/为/作/于 (带到, 分成, 称为, 看作,
@@ -1243,9 +1243,7 @@ subject, a topic, or left out), so it is non-canonical.
     ARG-ST  < [ LOCAL [ CAT.HEAD noun,
 			CONT.HOOK.INDEX #arg1 ] ],
 	      #goal & canonical-synsem &
-	      [ LOCAL [ CAT [ VAL [ SPR < >,
-				    COMPS < > ],
-			      HEAD noun ],
+	      [ LOCAL [ CAT.VAL.COMPS < >,
 			CONT.HOOK.INDEX #arg3 ],
 		OPT - ],
 	      #theme & non-canonical &
@@ -1253,6 +1251,26 @@ subject, a topic, or left out), so it is non-canonical.
 				    COMPS < > ],
 			      HEAD noun ],
 			CONT.HOOK.INDEX #arg2 ] ] > ].
+
+trans-goal-verb-lex := basic-trans-goal-verb-lex &
+  [ ARG-ST < [ ], [ LOCAL.CAT [ HEAD noun,
+				VAL.SPR < > ] ], [ ] > ].
+
+trans-ap-goal-verb-lex := basic-trans-goal-verb-lex &
+"""
+2026-12-08. A verb + 为/作/成 that says what something is taken to be, with an adjective
+phrase after it: 视为 神圣, 定为 非法, 评为 优秀. As trans-goal-verb-lex (视为 天才) but for
+the category of what follows the verb. The adjective phrase is a predicate without its
+subject, not a clause (its SUBJ is not discharged). Lü Shuxiang, 八百词, under 为 (wéi)
+after a verb, has both a noun and an adjective after V + 为 (recalled, not looked up).
+<ex>这 个 地方 被 土著 视为 神圣
+<ex>老师 把 他 视为 很 聪明
+<nex>老师 视为 他 神圣
+"""
+  [ ARG-ST < [ ], [ LOCAL.CAT [ HEAD adj,
+				VAL [ SPR olist,
+				      SUBJ < synsem > ] ],
+		    NON-LOCAL.SLASH 0-dlist ], [ ] > ].
 
 v_intrans-verb-lex := intransitive-verb-lex & verb-no-spr-item
 """
@@ -4161,7 +4179,7 @@ np-xp-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_np-s_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 pp-s-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 ditrans-pp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
-trans-goal-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].        ; the thing affected is never in situ
+basic-trans-goal-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].        ; the thing affected is never in situ
 v_pp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_exist-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 aux-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].

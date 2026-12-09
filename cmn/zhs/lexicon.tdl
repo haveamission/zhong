@@ -15774,7 +15774,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_列_n_1_rel",
     TRAITS native_token_list ].
 
-列为_v_1 := v_np_le &
+列为_v_1 := v_np-np_goal_le &
   [ STEM < "列为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "列", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_列为_v_1_rel" ],
@@ -32515,7 +32515,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_定_v_2_rel",
     TRAITS native_token_list ].
 
-定为_v_1 := v_np_le &
+定为_v_1 := v_np-np_goal_le &
   [ STEM < "定为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "定", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_定为_v_1_rel" ],
@@ -39399,7 +39399,7 @@ nphr. small town
 
 
 
-当成_v_1 := v_np_le &
+当成_v_1 := v_np-np_goal_le &
   [ STEM < "当成" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_当成_v_1_rel" ],
@@ -46118,7 +46118,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 
-指定为_v_1 := v_np_le &
+指定为_v_1 := v_np-np_goal_le &
   [ STEM < "指定为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_指定为_v_1_rel" ],
@@ -69748,7 +69748,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_看得见_v_1_rel" ],
     TRAITS native_token_list ].
 
-看成_v_1 := v_np_le &
+看成_v_1 := v_np-np_goal_le &
   [ STEM < "看成" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_看成_v_1_rel" ],
@@ -83733,7 +83733,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_视_v_1_rel" ],
     TRAITS native_token_list ].
 
-视为_v_1 := v_np_le &
+视为_v_1 := v_np-np_goal_le &
   [ STEM < "视为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_视为_v_1_rel" ],
@@ -106539,7 +106539,7 @@ i.e.
     TRAITS native_token_list ].
 
 
-当作_v_1 := v_np_le &
+当作_v_1 := v_np-np_goal_le &
 """
 [dàng zuò] to treat as; to regard as;
 """

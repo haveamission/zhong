@@ -1480,6 +1480,15 @@ name, then the thing affected, which is never in situ.
 <ex>雨点 把 阳光 分成 不同 的 颜色
 """.
 
+v_np-ap_goal_le := trans-ap-goal-verb-lex & nonque-item
+"""
+2026-12-08. A transitive verb + 为/作/成 written as one word, followed by an adjective phrase
+that says what the thing is taken to be. The thing itself is never in situ (把 object,
+passive subject, topic, or left out). The same verbs with a noun phrase are v_np-np_goal_le.
+<ex>这 个 地方 被 土著 视为 神圣
+<ex>老师 把 他 视为 很 聪明
+""".
+
 v_pp-s_le := pp-s-comp-verb-lex & nonque-item
 """
 
