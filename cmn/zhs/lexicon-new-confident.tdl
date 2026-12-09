@@ -57570,3 +57570,35 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "…", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_ellipsis_x_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: words missing from chunks whose coordination or bracketed note is now built.
+;; 节奏感 "sense of rhythm" (中国人 的 生活 方式 更 健康 、 更 有 节奏感).
+节奏感_n_1 := n_-_le &
+  [ STEM < "节奏感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "节", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_节奏感_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 规范 as a predicate adjective "regular, up to standard" (门票 销售 不 规范); 规范_n_1 is
+;; the noun "norm".
+规范_j_1 := a_-_pred_le &
+  [ STEM < "规范" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "规", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_规范_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 在逃 "be at large" as a predicate (嫌疑人 （ 仍 在逃 ）); 在逃_r_1 is the adverb before a
+;; verb (在逃 期间 …).
+在逃_v_1 := v_-_le &
+  [ STEM < "在逃" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_在逃_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 慈善 "charity" as a noun (参加 慈善 和 Invictus Games 相关 活动); 慈善_j_1 is the attributive
+;; adjective (慈善 活动).
+慈善_n_1 := n_-_le &
+  [ STEM < "慈善" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "慈", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_慈善_n_1_rel",
+    TRAITS native_token_list ].
