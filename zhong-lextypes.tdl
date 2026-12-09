@@ -438,13 +438,18 @@ prev-month-u := tunit.
 prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
+;;; 2026-12-08: nondesig-u, everything but desig-u (the 号 of 阿波罗 11 号). prp-n-compound asks
+;;; it of its head: a name and its number in a series is name-desig and was also
+;;; prp-n-compound (two derivations, one MRS), since that rule no longer tests the head's
+;;; first relation.
+nondesig-u := tunit.
 desig-u := nondate-u.
-nounit-u := nondate-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
-free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
+nounit-u := nondate-u & nondesig-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nondate-u & nondesig-u & unit-u & not-year-u & not-month-u & not-day-u.
 free-month-u := free-unit-u & prev-month-u.
 free-year-u := free-unit-u & prev-year-u.
-dayperiod-u := nondate-u & not-year-u & not-month-u.
-date-u := unit-u.
+dayperiod-u := nondate-u & nondesig-u & not-year-u & not-month-u.
+date-u := unit-u & nondesig-u.
 century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
 year-u := date-u & prev-year-u & not-month-u & not-day-u.
 month-u := date-u & prev-month-u & not-year-u & not-day-u.

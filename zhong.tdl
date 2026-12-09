@@ -3577,8 +3577,11 @@ pronoun-noun-ns-phrase := pronproper-noun-min-phrase & c-cont-1 &
 ;;   as before. (Before, because the relation of these words has no fixed PRED and so was
 ;;   also a named_rel.)
 ;; - a place phrase as first member (世界 上 所有 的 孩子) is now loc-n-compound, below.
+;; 2026-12-08: the head is not a series designation (numeral + 号: [TUNIT nondesig-u]); that
+;; is name-desig.
 propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-name-or-indef, 
+    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.TUNIT nondesig-u,
     C-CONT.RELS <! [ PRED compound_p_rel ] !> ].
 
 ;; 2026-12-08: a name and its number in a series: 阿波罗 11 号, 神舟 五 号, Kazu 1 号. Like

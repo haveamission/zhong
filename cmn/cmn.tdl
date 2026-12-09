@@ -429,6 +429,11 @@ _ting_x_rel := intensifier_x_rel.
 ;;; Overgeneration is controlled by forward-looking LFRs in lfr.tdl.
 ;;; See the NOMINALIZED feature documentation at the top of this file.
 
+;;; 2026-12-08: the three nominalization rules give [TUNIT nounit-u]: a verb or adjective
+;;; used as a noun is not a unit of time and not a series designation (号). The value was
+;;; open (the rules build a new noun HEAD), so name-desig (阿波罗 11 号), which asks for
+;;; [TUNIT desig-u], took any nominalized verb as its head and doubled every name +
+;;; nominalized verb that prp-n-compound builds (中非 合作): two derivations, one MRS.
 v-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
@@ -439,6 +444,7 @@ v-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
@@ -469,6 +475,7 @@ v-nominalization-tr-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
@@ -512,6 +519,7 @@ a-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-a ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
