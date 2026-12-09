@@ -780,23 +780,29 @@ event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SUBJK #subjk,
 ;;; TDL is monotonic: a noun type or a rule that builds a noun head of its own and does not
 ;;; say its NKIND leaves it open, and an open value passes every test. Every new one must
 ;;; set it.
-nkind := avm & [ SCLASS sclass ].
+nkind := avm & [ SCLASS sclass,
+		  POSSDE luk ].
 nk-not-nomz-a := nkind.
 nk-nominal-or-empty := nk-not-nomz-a.
 nk-nominal-or-nomz := nkind.
 nk-nominal-or-nomz-v := nk-nominal-or-nomz.
 nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
 nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
+;;; 2026-12-09: nk-possessor, the nominals that can be the possessor without 的 before a
+;;; noun with a 的 attributive (possessor-de-noun-phrase): every kind of nk-nominal except
+;;; time and place nouns, which stand there as adverbials or locate the noun
+;;; (loc-n-compound).
+nk-possessor := nk-nominal & [ POSSDE na-or-- ].
 nk-far := nk-nominal.
-nk-name-or-indef := nk-far.
-nk-pron := nk-far & [ SCLASS sc-pron ].
+nk-name-or-indef := nk-far & nk-possessor.
+nk-pron := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
-nk-common := nk-far & [ SCLASS sc-plain ].
-nk-rel := nk-far & [ SCLASS sc-rel ].
-nk-kin := nk-nominal & [ SCLASS sc-kin ].
+nk-common := nk-far & nk-possessor & [ SCLASS sc-plain ].
+nk-rel := nk-far & nk-possessor & [ SCLASS sc-rel ].
+nk-kin := nk-nominal & nk-possessor & [ SCLASS sc-kin ].
 nk-time := nk-far & [ SCLASS sc-other ].
 nk-loc := nk-far & [ SCLASS sc-other ].
-nk-wh := nk-far & [ SCLASS sc-pron ].
+nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
 nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v & nk-not-nomz-a.
@@ -861,6 +867,23 @@ head :+ [ NKIND nkind,
 ;;; (serial-vp-phrase); na-or-- on every other verb type (zhong-letypes.tdl).
 head :+ [ SVC luk ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
+;;; 2026-12-09: DEATTR, + on the head of a 的 phrase after which a possessor before it may
+;;; drop its own 的 (possessor-de-noun-phrase): 的 after a preposition phrase (de-pp-lex)
+;;; and after an attributive adjective (de-attr-lex: 我们 主要 的 任务). - on the other 的
+;;; entries and on every other head that can modify (below).
+;;; 的 after an adjectival clause with its subject (de-assoc-a-lex) is -: before 人口 最 多
+;;; 的 城市 a noun is a place or whole the clause is about (中国 人口 最 多 的 城市, 全球 枪支
+;;; 管控 最 严格 的 国家), not a possessor of the city, and on the 50 the reading cost more
+;;; edges than any other (subjects made of nominalized verbs: [拥有 复杂] 的). The intersective modifier rules copy it into the MODIFIED value (feature
+;;; DEMOD) of the noun they build (adj-head-int-mc), so a noun phrase knows what its
+;;; outermost modifier is.
+;;; The 的 of a relative clause (de-comp-lex) and of a clause without a gap
+;;; (de-assoc-v-lex) are -: a noun phrase before such a clause is its subject (他 写 的 书 is
+;;; not "his book that someone wrote"). The 的 after a noun phrase (de-assoc-n-lex) is -:
+;;; 我们 学校 的 老师 has 我们 学校 as a unit (prn-n-compound), and [我们 [学校 的 老师]] would
+;;; be a second bracketing with no second meaning.
+head :+ [ DEATTR luk ].
+xmod :+ [ DEMOD luk ].
 lex-item :+ 
  [ STEM.FIRST #str,
    SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR #str ].
@@ -934,6 +957,18 @@ postp-comp := postp-nominalizable.
 ;; 2026-12-08: the head of 来说, 相比, 而言 closing a preposition phrase (pp-postp-lex). Not
 ;; nominalizable: 对 他 来说 is never a noun phrase.
 postp-circum := postp.
+;;; 2026-12-09: DEATTR values (see the note at head :+ [ DEATTR ]).
+noun :+ [ DEATTR - ].
+verb :+ [ DEATTR - ].
+adj :+ [ DEATTR - ].
+adv :+ [ DEATTR - ].
+det :+ [ DEATTR - ].
+num :+ [ DEATTR - ].
+comp :+ [ DEATTR - ].
+conj :+ [ DEATTR - ].
+marker-or-punct :+ [ DEATTR - ].
+prep :+ [ DEATTR - ].
+postp-circum :+ [ DEATTR - ].
 
 
 ;; SSH 2014-09-02: Gender is necessary to distinguish he and she. 
@@ -2076,8 +2111,10 @@ This is being split into classifiers/non-classifier below, so we can pass the fe
 				  NONCOMP #nc ],
                       BOUND na-or--,
                       BARE - ],
+    SYNSEM.MODIFIED.DEMOD #deattr,
     NON-HEAD-DTR.SYNSEM [ BOUND na-or--,
-			  LOCAL.CAT [ HEAD.MEASURE #meas,
+			  LOCAL.CAT [ HEAD [ MEASURE #meas,
+					     DEATTR #deattr ],
                                       VAL.SPEC < >,
 				      NONSUBJ #ns,
 				      NONCOMP #nc ] ] ].
@@ -3312,7 +3349,8 @@ rule that does not share NONSUBJ is prn-n-compound-ns.
 pronproper-noun-compound-phrase := pronproper-noun-min-phrase & basic-n-n-compound-phrase.
 
 pronproper-noun-min-phrase := n-n-compound-min-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
+  [ HEAD-DTR.SYNSEM.MODIFIED.DEMOD na-or--,
+    HEAD-DTR.SYNSEM.LOCAL [ CAT.VAL.SPR < synsem >,
                             CAT.HEAD.NKIND nk-nominal-or-nomz-v,
                             CONT.HOOK.INDEX.SORT nontime-s ],
     NON-HEAD-DTR.SYNSEM [ LIGHT +,
@@ -3566,6 +3604,114 @@ pronoun-noun-ns-phrase := pronproper-noun-min-phrase & c-cont-1 &
     HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.NKIND nk-far,
 				NONSUBJ - ],
     C-CONT.RELS <! [ PRED _de_p_assoc_rel ] !> ].
+;;; 2026-12-09: a possessor noun phrase without 的 before a noun whose outermost attributive
+;;; ends in 的.
+;;;   他 在 商业 方面 的 贡献      人们 对 恢复 生物 多样性 的 热情      它 对 地球 自转 的 影响
+;;;   这 两 只 熊猫 在 中国 的 送别 仪式      我们 美丽 的 祖国
+;;; Attributives of possession stand first, before those of location, time, state, and the
+;;; rest (Yip & Rimmington 2004, 5.2, looked up: 她 的 一 个 朋友 before 门 上 的 那 层 油漆);
+;;; whether the possessor keeps its 的 depends on the closeness of the association and on
+;;; rhythm (5.1.6.1, looked up). Before a second 的 attributive the possessor's own 的 is
+;;; normally left out, so that two 的 do not follow one another at different levels (他 对 我
+;;; 的 帮助, not 他 的 对 我 的 帮助; Zhu Dexi, 语法讲义, on multiple attributives, recalled,
+;;; not looked up). The structure is [他 [[对 我 的] 帮助]]: the 的 phrase qualifies the noun,
+;;; the possessor the noun so qualified.
+;;; Before, the possessor had a place only when it was a single word that could be the first
+;;; member of a compound (女性 [在 … 的 贡献] by n-n-compound, Carter [...] by prp-n-compound)
+;;; or a pronoun that is not a subject (prn-n-compound-ns). 人们 (a noun with 们), a noun
+;;; phrase with a determiner and a pronoun subject had none, and the 的 phrase went into a
+;;; relative clause with 对 or 在 as its verb, or the possessor became a subject.
+;;; - The head is a noun not yet specified (SPR < synsem >) whose outermost modifier is a 的
+;;;   phrase ([MODIFIED.DEMOD +], set by the modifier rules from the head of the modifier),
+;;;   and a phrase ([LIGHT -]: a word leaves MODIFIED open).
+;;;   A head modified by an adjective without 的 (他 新 书) is left to the compound and
+;;;   pronoun rules as before.
+;;; - The possessor is a full noun phrase (SPR < >) of a kind that can possess
+;;;   (nk-possessor): not a time or place noun, which before such a noun is an adverbial or
+;;;   locates it (loc-n-compound).
+;;; - The relation is that of 的_assoc_n, _de_p_assoc_rel(head, possessor). The result is a
+;;;   full noun phrase: the rule binds the head's variable as bare-np does (exist_q), since
+;;;   a determiner or numeral and classifier stands after the possessor, not before it
+;;;   (5.2: 她 的 一 个 朋友); [这 两 只 [熊猫 在 中国 的 送别 仪式]] is not a reading.
+;;;   It is [BARE -] and [MODIFIED lmod].
+;;; - The compound rules no longer take such a head after a first member that could be its
+;;;   possessor (noun-noun-compound-phrase, via POSSDE; pronproper-noun-min-phrase), nor
+;;;   after a nominalized verb (nom-noun-compound-phrase): 女性 [在 … 的 贡献] as a compound
+;;;   gave the same bracketing as this rule with a second relation. Place phrases
+;;;   (loc-n-compound: 地球 上 [各种各样 的 生命]) and time nouns (过去 [与 … 的 往来]) keep
+;;;   their compounds.
+possessor-de-noun-phrase := head-final &
+"""
+<ex>他 在 商业 方面 的 贡献 很 大
+<ex>人们 对 环境 的 热情 很 高
+<nex>他 新 书 很 好   (by this rule)
+<nex>今天 新 的 会议 很 重要   (by this rule: 今天 is an adverbial)
+"""
+  [ SYNSEM [ LIGHT -,
+	     BARE -,
+	     PUNCTUATED #punct,
+	     MODIFIED lmod-nonaspect & [ DEMOD + ],
+	     LOCAL.CAT [ HEAD #head,
+			 VAL [ SPR < >,
+			       SUBJ < >,
+			       COMPS < >,
+			       SPEC #spec ],
+			 MC #mc,
+			 MKG #mkg,
+			 POSTHEAD #ph,
+			 NONCOMP #noncomp,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 NONSUBJ #ns ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+		      PAREN nonbracket,
+		      LPAREN nonbracket,
+		      PUNCTUATED #punct,
+		      LIGHT -,
+		      MODIFIED lmod & [ DEMOD + ],
+		      LOCAL [ CAT [ HEAD #head & noun & [ EMPTY -,
+							  NKIND nk-nominal-or-nomz-v ],
+				    VAL [ SPR < [ LOCAL.CAT.HEAD det,
+						  OPT + ] >,
+					  SUBJ < >,
+					  COMPS < >,
+					  SPEC #spec ],
+				    MC #mc,
+				    MKG #mkg,
+				    POSTHEAD #ph,
+				    NONCOMP #noncomp,
+				    TLAST #tlast,
+				    TNOTBEFORE #tnb,
+				    NONSUBJ #ns ],
+			      CONT.HOOK [ LTOP #hltop,
+					  INDEX #hind & [ SORT nontime-s ] ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+			  INTERJECTED na-or--,
+			  LOCAL [ CAT [ HEAD noun & [ NKIND nk-possessor ],
+					VAL [ SPR < >,
+					      SUBJ olist,
+					      COMPS < > ],
+					POSTHEAD - ],
+				  CONT.HOOK.INDEX #nhind & [ SORT nontime-s ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist,
+				      QUE 0-dlist ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! quant-relation & [ PRED exist_q_rel,
+					LBL #ltop,
+					ARG0 #hind,
+					RSTR #harg ],
+		     arg12-ev-relation & [ PRED _de_p_assoc_rel,
+					   LBL #hltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #hltop ] !>,
+	     ICONS <! !> ] ].
+
 ;; for propernoun+noun, "中国 老师"
 ;; 2026-12-08:
 ;; - the head may be a nominalized verb: 中非 合作, 中国 经济 合作, 中非 合作 峰会. (By first
@@ -3688,6 +3834,14 @@ Nor is such a nominal the head of the compound: noun + adjective is subject and 
 (气氛 紧张, 设计 不当), see nominalized_a+unlicensed_lfr in lfr.tdl. The filtering rule alone
 did not keep it out where the noun also has a transitive verb entry (设计), which licensed
 the adjective nominal as that verb's object.
+
+2026-12-09: when the first member is a noun of a kind that can possess (nk-possessor:
+common nouns, names, pronouns, kin terms ...), the head is not a noun whose outermost
+modifier is a 的 attributive of the kind possessor-de-noun-phrase takes (the head's
+MODIFIED.DEMOD is identified with the first member's NKIND.POSSDE, which is na-or-- on
+nk-possessor and open on the other kinds). 女性 [在 … 的 贡献] is possessor and possessed,
+built by possessor-de-noun-phrase; as a compound it was the same bracketing with a second
+relation. A time noun keeps the compound: 其 [过去 [与 Jeffrey Epstein 的 往来]].
 """
   [ NON-HEAD-DTR [ NOMINALIZED -,
                    ;; 2026-12-08: [NONSUBJ -]: not a pronoun possessor phrase of the written
@@ -3697,8 +3851,10 @@ the adjective nominal as that verb's object.
 					NONSUBJ - ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD.NKIND nk-not-nomz-a,
-				VAL.SPR < synsem > ],
+    HEAD-DTR.SYNSEM [ MODIFIED.DEMOD #demod,
+		      LOCAL.CAT [ HEAD.NKIND nk-not-nomz-a,
+				  VAL.SPR < synsem > ] ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND.POSSDE #demod,
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,
@@ -3866,9 +4022,12 @@ set NOM-CMPD-HD - on nouns that should not participate).
 					VAL.SPR < synsem > ],
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
-    HEAD-DTR.SYNSEM.LOCAL [ CAT [ VAL.SPR < synsem >,
-                                  HEAD [ NOM-CMPD-HD +,
-					 NKIND nk-nominal-or-nomz-v ] ] ],
+    ;; 2026-12-09: not a head whose outermost modifier is a 的 attributive (see
+    ;; noun-noun-compound-phrase): [鼓励 [生育 的 政策]] is no compound.
+    HEAD-DTR.SYNSEM [ MODIFIED.DEMOD na-or--,
+		      LOCAL [ CAT [ VAL.SPR < synsem >,
+				    HEAD [ NOM-CMPD-HD +,
+					   NKIND nk-nominal-or-nomz-v ] ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,
