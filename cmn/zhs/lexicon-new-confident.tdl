@@ -49783,14 +49783,17 @@
 ;;;   _这次_q_rel := q_rel.
 ;;; ====================================================================
 
+;;; 2026-12-09: SPEC < [ OPT - ] >: not a noun phrase on its own (see 其_d in lex-base.tdl).
 该_d_1 := d_-_nocls_le &
   [ STEM < "该" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _该_q_rel,
     TRAITS native_token_list ].
 
 各_d_1 := d_-_nocls_le &
   [ STEM < "各" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _各_q_rel,
     TRAITS native_token_list ].
@@ -52654,20 +52657,25 @@ rdquot-marker-ascii := rquote &
 ;;; Quantifiers that stand directly before a noun, with no classifier (2026-12-04):
 ;;; 各种 问题, 所有 用户, 许多 人, 更 多 人, 大量 游客, 其他 违规 行为. Same type as 很多_d and
 ;;; 不少_d. Each made a failing corpus chunk parse.
+;;; 2026-12-09: SPEC < [ OPT - ] > on all but s_更多_d: alone, each is its noun entry or
+;;; nothing (see 其_d in lex-base.tdl).
 各种_d_nocls := d_-_nocls_le &
   [ STEM < "各种" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _各种_q_rel,
     TRAITS native_token_list ].
 
 所有_d_nocls := d_-_nocls_le &
   [ STEM < "所有" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "所", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 许多_d := d_-_nocls_le &
   [ STEM < "许多" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "许", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
@@ -52680,24 +52688,28 @@ s_更多_d := d_-_nocls_le &
 
 大量_d := d_-_nocls_le &
   [ STEM < "大量" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
 
 任何_d := d_-_nocls_le &
   [ STEM < "任何" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "任", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 一切_d := d_-_nocls_le &
   [ STEM < "一切" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 其他_d := d_-_nocls_le &
   [ STEM < "其他" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _其它_q_rel,
     TRAITS native_token_list ].
@@ -52942,6 +52954,7 @@ s_更多_d := d_-_nocls_le &
 ;;; Formal written Chinese.
 这一_d := d_-_d-prox-nocls_le &
   [ STEM < "这", "一" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED prox_dem_q_rel,
     TRAITS native_token_list ].
@@ -53154,6 +53167,7 @@ s_更多_d := d_-_nocls_le &
 
 本_d_nocls := d_-_nocls_le &
   [ STEM < "本" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _本_q_rel,
     TRAITS native_token_list ].
