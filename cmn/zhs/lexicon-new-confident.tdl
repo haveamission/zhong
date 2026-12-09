@@ -56354,19 +56354,7 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_之际_subord_rel",
     TRAITS native_token_list ].
 
-;; 随着 + clause (随着 年轻人 学习 主流 语言); beside 随着_p
-随着_sc := conj_-_sub-pre_le &
-  [ STEM < "随着" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "随", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_随着_subord_rel",
-    TRAITS native_token_list ].
 
-;; 最后 before numeral + classifier (最后 一 个, 最后 两 集), as 另_d; beside 最后_n_1
-最后_d := d_-_le &
-  [ STEM < "最后" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_最后_q_rel",
-    TRAITS native_token_list ].
 
 
 ;; 来 between two verb phrases, the second the purpose of the first (试 了 很多 办法 来 照顾 它), as 以_sc; beside 来_v_1, 来_v_2, 来_v_3
