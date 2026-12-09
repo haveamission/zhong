@@ -49885,13 +49885,12 @@
     SYNSEM.LKEYS.KEYREL.PRED "_呀_a_1_rel",
     TRAITS native_token_list ].
 
-; 吧 — sentence-final particle for suggestion/uncertainty, missing from lexicon.
-; Used for: "走吧" (let's go), "好吧" (fine then), "是吧" (right?).
-吧_r_1 := adv_-_ij-posthd_le &
-  [ STEM < "吧" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吧", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_吧_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 吧_r_1 (adv_-_ij-posthd_le, a post-head adverb) removed. 吧 is "the end-of-sentence
+;; particle" (Yip & Rimmington 2004, imperatives: 进来 吧, 你 先 走 吧, 好 吧; looked up), which
+;; 吧_crs (lex-base.tdl) already is: every chunk 吧_r_1 parsed (走 吧, 好 吧,
+;; 是 吧, 你 是 学生 吧) 吧_crs parsed with the same bracketing, and as an adverb it let 了
+;; follow it (他 来 吧 了) and stood alone as a fragment. Sentence-final particles close the
+;; sentence; 了 comes before 吧, not after (Li & Thompson 1981, ch. 7, recalled).
 
 ; 显示 "show/display/indicate" — existing entry is v_s_le (sentential complement).
 ; Missing transitive use: "显示数据", "显示结果". Also intransitive: "数据显示".

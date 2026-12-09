@@ -3781,23 +3781,10 @@ TEST
     TRAITS native_token_list ].
 
 
-没有_r_1 := adv_-_neg_le &
-"""
-For now, assume this works as 没 (mei), except it can't modify 有 (you, to have).
-[FIXME] It's is quite possible that it's not 100% the same as 没 (mei).
-
-Added [EXISTV -] to block 有 from being modified with this.
-"""
-  [ STEM < "没", "有" >,
-    SYNSEM.LOCAL.CAT.POSTHEAD -,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
-    ; SYNSEM [ LOCAL.CAT.HEAD.MOD < [ LOCAL [ CAT.HEAD [ LZG guo-zhe-mei-asp,
-    SYNSEM [ LOCAL.CAT.HEAD.MOD < [ LOCAL [ CAT.HEAD [ LZG guo-zhe-asp,
-						       EXISTV -],
-					    CONT.HOOK.INDEX.E.ASPECT imp-exp-or-dur ] ] >,
-	     LKEYS.KEYREL.PRED _mei_x_rel ],
-    TRAITS native_token_list ].
-
+;;; 2026-12-09: 没有_r_1 removed. It was 没有_r_2 with the verb's aspect class narrowed
+;;; to guo-zhe-asp, a subtype of 没有_r_2's guo-zhe-mei-asp, and otherwise the same entry
+;;; (stem, relation, EXISTV -, aspect): every verb it modified 没有_r_2 modified too, with one
+;;; MRS, so each 没有 + verb was built twice (13 gold chunks, 1,313 extra readings).
 没有_r_2 := adv_-_neg_le &
 """
 Check: 没有_r for documentation.
