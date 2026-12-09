@@ -18,7 +18,7 @@
 ;;; The comment on each line gives: corpus tokens; NN tags; light-verb objects; after a
 ;;; classifier; "jieba vn" where that is the source.
 ;;; A new verb gets the property by a line here (with its evidence), or by rerunning the script.
-;;; 1196 stems, 1340 entries.
+;;; 1197 stems, 1341 entries.
 
 上任_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
 上升_v_1 :+ [ VNOUN + ].   ; 42 tok; NN 4; light 0; cls 0
@@ -309,6 +309,7 @@
 叫喊_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
 召唤_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
 召回_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 0; cls 0
+可能_v_deg :+ [ VNOUN + ].   ; 457 tok; NN 23; light 1; cls 1
 吃掉_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 0; light 0; cls 1
 合作_v_1 :+ [ VNOUN + ].   ; 80 tok; NN 62; light 0; cls 2
 合并_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0

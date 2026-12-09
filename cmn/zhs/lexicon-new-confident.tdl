@@ -57608,6 +57608,8 @@ T恤_n_1 := n_-_le &
   [ STEM < "导致" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_导致_v_s_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: the ellipsis at the start of an utterance, a pause or silence before the
 ;; speaker goes on (可心 ： …… 我 无话可说 。, 可心 ： （ 沉默 两 秒 ） …… 可以 。). GB/T 15834-2011
 ;; gives the ellipsis for speech that breaks off or hesitates, and for silence (recalled, not
