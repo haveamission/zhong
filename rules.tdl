@@ -280,6 +280,8 @@ filler-head-ns := filler-head-ns-phrase & [ STYLE robust ].
 topic-clause := gapless-topic-phrase.
 topic-mod-clause := gapless-topic-mod-phrase.
 topic-prn-clause := gapless-topic-prn-phrase.
+;; 2026-12-09: a place phrase before a clause with a noun subject (历史 上 破坏性 最 严重).
+topic-loc-clause := gapless-topic-loc-phrase.
 
 extracted-comp := extracted-comp-phrase.
 
@@ -299,6 +301,10 @@ nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
 ;; 2026-12-08: pronoun possessor before an ordinary noun; not a subject or topic.
 prn-n-compound-ns := pronoun-noun-ns-phrase.
+;; 2026-12-09: possessor without 的 before a noun with a 的 attributive (他 对 我 的 帮助).
+poss-de-n := possessor-de-noun-phrase.
+;; 2026-12-09: a definite noun phrase as possessor without 的 before a relational noun (该 公司 股价).
+poss-def-n := possessor-def-noun-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.

@@ -87,6 +87,11 @@ rslt-comp-得了 := rslt-comp-obj-marking-rule &
 ;; source and of the orientation literature.
 rslt-comp-清楚 := rslt-comp-adj-theme-free-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "清楚" ].   ; 弄 清楚 问题, 解释 清楚
+;; 2026-12-09: 清 'clear', the one-syllable form of 清楚 as a result complement (看 清, 听 清,
+;; 读 不 清, 数 不 清; recalled: Lü Shuxiang 八百词 清; Yip & Rimmington 10.1 has 看 不 清楚, looked
+;; up). 600d: 但 书名 她 竟然 都 读 不 清 了.
+rslt-comp-清 := rslt-comp-adj-theme-free-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "清" ].   ; 看 清, 读 不 清
 rslt-comp-明白 := rslt-comp-adj-theme-free-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "明白" ].   ; 弄 明白, 讲 明白
 rslt-comp-干净 := rslt-comp-adj-theme-free-rule &
@@ -101,6 +106,11 @@ rslt-comp-亮 := rslt-comp-adj-theme-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "亮" ].   ; 照 亮, 擦 亮
 rslt-comp-红 := rslt-comp-adj-theme-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "红" ].   ; 染 红, 哭 红 了 眼睛
+;; 2026-12-09: 直 'straight' (坐 直, 站 直, 伸 直, 挺 直 腰): the posture the subject of an
+;; intransitive verb or the object (身子, 腰) ends up in (recalled: Lü Shuxiang 八百词 直).
+;; 600d: 玛雅 从 床上 坐直 了 身子.
+rslt-comp-直 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "直" ].   ; 坐 直, 挺 直
 rslt-comp-满 := rslt-comp-adj-theme-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "满" ].   ; 写 满, 装 满
 rslt-comp-熟 := rslt-comp-adj-theme-short-rule &
