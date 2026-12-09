@@ -1014,12 +1014,14 @@ v_s-comp-spr-lex := s-comp-verb-lex & verb-spr-item.
 ;vp-comp-verb-lex := main-verb-lex & basic-two-arg-no-hcons & basic-icons-lex-item & aspect-rule-dtr &
 
 
-vp-comp-verb-lex := main-verb-lex & basic-two-arg & basic-icons-lex-item & aspect-rule-dtr &
+xp-comp-verb-lex := main-verb-lex & basic-two-arg & basic-icons-lex-item & aspect-rule-dtr &
 """
 2026-12-07: the subject of the VP complement is unexpressed, as in np-xp-comp-verb-lex and
 subj-raise-aux. It was an unconstrained synsem. The VP's SLASH is the sum of its arguments'
 SLASH values, so the never-realised subject left it open, and 这 本 书 他 打算 看 parsed with
 the topic bound to nothing (看 with a dropped object) instead of to the object of 看.
+2026-12-09: split into a verbal (vp-comp-verb-lex) and an adjectival (ap-comp-verb-lex)
+complement, as np-xp-comp-verb-lex is split into np-vp- and np-ap-comp-verb-lex.
 """
   [ SYNSEM [ LOCAL.CAT.VAL.COMPS < #comp >,
 	     LKEYS.KEYREL [ ARG1 #ind ] ],
@@ -1027,12 +1029,29 @@ the topic bound to nothing (看 with a dropped object) instead of to the object 
 		      CONT.HOOK.INDEX #ind ] ],
 	     #comp &
              [ LOCAL[ CAT [ VAL [ SUBJ < unexpressed >,
-				  SPR < >,
 				  COMPS < > ],
-			    HEAD verb ] ],
+			    HEAD +vj ] ],
 	       OPT - ] > ].
 
+vp-comp-verb-lex := xp-comp-verb-lex &
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT [ VAL.SPR < >,
+					       HEAD verb ] ] > ].
+
+ap-comp-verb-lex := xp-comp-verb-lex &
+"""
+2026-12-09: a verb whose one complement is an adjectival predicate, its subject the verb's
+subject: 保持 乐观 'remain optimistic', 显 不足 'appear insufficient', 不 算 太 甜 'does not count
+as too sweet', 可谓 恰如其分 'may be called apt'. The adjective's own specifier is left open, as in
+np-ap-comp-verb-lex (使 他 高兴 / 使 他 很 高兴).
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD adj ] > ].
+
 vp-comp-verb-seq-lex := vp-comp-verb-lex &
+  [ SYNSEM.LOCAL [ CAT.VAL.COMPS < [ LOCAL [ CAT.MC na-or--,
+					     CONT.HOOK.XARG #xarg ] ] >,
+		   CONT.HOOK.XARG #xarg ] ].
+
+ap-comp-verb-seq-lex := ap-comp-verb-lex &
   [ SYNSEM.LOCAL [ CAT.VAL.COMPS < [ LOCAL [ CAT.MC na-or--,
 					     CONT.HOOK.XARG #xarg ] ] >,
 		   CONT.HOOK.XARG #xarg ] ].
@@ -1421,6 +1440,8 @@ v_light-verb-lex := v_light-verb-lexeme &
              LKEYS.KEYREL.PRED #pred ] ].
 
 v_sequi-lex := vp-comp-verb-seq-lex & trans-first-arg-control-lex-item & verb-no-spr-item.
+
+v_ap_sequi-lex := ap-comp-verb-seq-lex & trans-first-arg-control-lex-item & verb-no-spr-item.
 
 v_sequi-spr-lex := vp-comp-verb-seq-lex & trans-first-arg-control-lex-item & verb-spr-item.
 

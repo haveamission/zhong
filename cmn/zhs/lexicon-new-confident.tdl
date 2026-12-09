@@ -57428,3 +57428,39 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阿", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "阿尔忒弥斯",
     TRAITS native_token_list ].
+
+;; 600d L788: 投资者 也 因 预期 美联储 可能 降息 而 保持 乐观. 保持 + adjective 'remain, stay (optimistic)', the subject being the adjective's subject (recalled: Lü Shuxiang 八百词 保持; 保持_v_2 is the object-control frame 保持 门窗 关闭)
+保持_v_3 := v_ap_sequi_le &
+  [ STEM < "保持" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保持_v_3_rel",
+    TRAITS native_token_list ].
+
+;; 600d L494: 但 应对 气候 危机 的 努力 仍 显 不足. 显 + adjective 'appear, look (insufficient)' (recalled: 现代汉语词典 显 ②; 显_v_1 is intransitive 'show', 显_v_2 transitive)
+显_v_3 := v_ap_sequi_le &
+  [ STEM < "显" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "显", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_显_v_3_rel",
+    TRAITS native_token_list ].
+
+;; 600d L638: 苹果 也 不 算 太 甜. 算 + adjective 'count as, be considered (too sweet)' (recalled: Lü Shuxiang 八百词 算 '认作, 当作'; 算_v_1 is transitive 'calculate')
+算_v_2 := v_ap_sequi_le &
+  [ STEM < "算" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "算", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_算_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L865: 可谓 恰如其分. 可谓 'may be called' + adjective (recalled: 现代汉语词典 可谓 动; 可谓_r_1 is an adverb only, which the gold line does not accept)
+可谓_v_1 := v_ap_sequi_le &
+  [ STEM < "可谓" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可谓_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1343: 暴风雪 条件 导致 能见度 极 低. 导致 NP + adjective 'cause NP to be (very low)', object control as 使_v_3 (recalled: Lü Shuxiang 八百词 导致; 导致_v_pivot takes NP + VP only)
+导致_v_ap := v_np-ap_oequi_le &
+  [ STEM < "导致" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_1_rel",
+    TRAITS native_token_list ].
+
