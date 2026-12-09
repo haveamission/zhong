@@ -104,6 +104,12 @@ token_trait := sort.
 anti_trait := token_trait.
 native_trait := token_trait.
 generic_trait := token_trait.
+;; a generic token is plain unless a token mapping rule says otherwise.  a reduplicated
+;; name (tmr/ne1.tdl) is redup_generic_trait: the lexical filtering rule that removes a
+;; generic entry beside a native one (lfr.tdl) asks for plain_generic_trait, so it leaves
+;; that name to rules of its own.
+plain_generic_trait := generic_trait.
+redup_generic_trait := generic_trait.
 
 native_token_list := list.
 native_token_cons := native_token_list & cons &
@@ -143,9 +149,15 @@ proper_ne := named_entity.
 latin_ne := named_entity.
 ;; a name written in Chinese characters that the lexicon does not list, recognised by its
 ;; form (tmr/ne1.tdl).  it activates generic_han_name_ne.  subtypes by pattern:
-;; a transliterated foreign name with a middle dot (乔·拜登).
+;; a transliterated foreign name with a middle dot (乔·拜登);
 han_name_ne := named_entity.
 dot_name_ne := han_name_ne.
+;; a surname followed by a given name of one or two characters (苏然, 杨紫琼).
+surname_name_ne := han_name_ne.
+;; a name with the prefix 阿 (阿青).
+prefix_name_ne := han_name_ne.
+;; a reduplicated given name (乐乐, 阳阳).
+redup_name_ne := han_name_ne.
 ;; a title with its title marks (《 静夜 思 》), joined into one name (tmr/ne2.tdl).
 ;; title_part is the unfinished join; no entry takes it.
 title_ne := proper_ne.
