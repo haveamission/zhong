@@ -65,6 +65,7 @@
 :include "lexicon".
 :include "lexicon-core".
 :include "lexicon-new-confident".
+:include "lex-vnoun".
 :end :instance.
 
 :begin :instance :status generic-lex-entry.

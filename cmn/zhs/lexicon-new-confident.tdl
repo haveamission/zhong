@@ -57569,3 +57569,45 @@ T恤_n_1 := n_-_le &
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
     TRAITS native_token_list ].
+
+;; 2026-12-09 (nomz2): three words whose chunks parsed only through a verb used as a noun in
+;; a wrong analysis (军 士长 as 军士 + the noun of 长 'grow'; 听起来 [像是 脚步声] with 像是 a
+;; noun in a compound with 脚步声; 警告 你 [后果 自负] with 后果 自负 a compound noun). The verbs
+;; 长, 像是 and 自负 are not nouns there, and those noun readings went with the class of verbs
+;; used as nouns (VNOUN, cmn/cmn.tdl).
+;; - 军士长 'sergeant major', one word (军士 'sergeant' + 长 'chief').
+;; - 听起来 + a clause, as 看上去_v_1: 听起来 像是 脚步声 'it sounds like footsteps'.
+;; - 警告 + the one warned + a clause, as 告诉_v_3: 我 警告 你 后果 自负 'I warn you (that) you
+;;   bear the consequences'.
+;; Tested on: " 军士长 说 ， ", " "军 士长 摇摇头 说 。 ", " 听起来 像是 脚步声 。 ",
+;; " "但 我 警告 你 后果 自负 。 " "
+军士长_n_1 := n_-_h_le &
+  [ STEM < "军士长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "军", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_军士长_n_1_rel",
+    TRAITS native_token_list ].
+
+听起来_v_s := v_s_le &
+  [ STEM < "听起来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_听起来_v_s_rel",
+    TRAITS native_token_list ].
+
+警告_v_s := v_np-s_le &
+  [ STEM < "警告" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_警告_v_s_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (nomz2): 导致 with a clause as its object, 'lead to (the situation that) …':
+;; 导致 [多部 电视剧 的 拍摄 中断] 以及 [相关 活动 延期]. 导致 takes a noun phrase or a clause
+;; (Lü Shuxiang, 现代汉语八百词, recalled). The chunk parsed before only with 延期 'postpone' as
+;; a noun heading a compound with 活动, which went with the class of verbs used as nouns
+;; (VNOUN). 导致_v_pivot (导致 + noun phrase + verb phrase) gives no constituent to the clause
+;; and cannot coordinate two of them.
+;; Tested on: " 导致 多部 电视剧 的 拍摄 中断 以及 相关 活动 延期 ， "
+导致_v_s := v_s_le &
+  [ STEM < "导致" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_s_rel",
+    TRAITS native_token_list ].

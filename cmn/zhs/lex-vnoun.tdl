@@ -1,0 +1,1362 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;; Verbs used as nouns (Zhu Dexi's 名动词), generated 2026-12-09 by
+;;; scripts/vnoun (tag.py, mine.py, klass.py, gen_vnoun.py) from the corpus test_sentences_spacy.txt (9,752 sentences).
+;;; Each line marks one verb entry [VNOUN +] (see VNOUN in cmn/cmn.tdl). The nominalization
+;;; rules give such a verb a noun that may stand in every nominal position: the head of a
+;;; compound after a noun (环境 保护), the first member of a compound (调查 结果), the object of
+;;; a verb (进行 调查, 受到 批评), after a classifier (此 次 袭击). A verb not listed here is used
+;;; as a noun only where a 的 phrase or a determiner or classifier marks it (他 的 到来, 该
+;;; 法律 的 实施; Yip & Rimmington 2004, 5.1), and not as a member of a compound (lfr.tdl,
+;;; nominalized_v+not_vnoun_*).
+;;; A verb stem of two or more characters is listed if, among its corpus tokens, at least
+;;; 3% are in a noun context: tagged NN by spaCy zh_core_web_trf (CTB tags), the object
+;;; of 进行 / 加以 / 予以 / 给予 / 作出 / 做出 / 展开 / 受到 / 遭到, or after a numeral or
+;;; determiner + 次 / 种 / 项 / 个 / 场 / 轮 / 番 / 系列 / 波 / 起 / 例. 的 + verb does not count.
+;;; A verb rare in the corpus is also listed if the jieba dictionary (its tags are those of the
+;;; PKU-annotated People's Daily corpus) tags it vn, 名动词; not if the corpus has 20 or more
+;;; tokens of it and under 3% in a noun context (有关, 预计).
+;;; The comment on each line gives: corpus tokens; NN tags; light-verb objects; after a
+;;; classifier; "jieba vn" where that is the source.
+;;; A new verb gets the property by a line here (with its evidence), or by rerunning the script.
+;;; 1196 stems, 1340 entries.
+
+上任_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+上升_v_1 :+ [ VNOUN + ].   ; 42 tok; NN 4; light 0; cls 0
+上升_v_2 :+ [ VNOUN + ].   ; 42 tok; NN 4; light 0; cls 0
+上市_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+上映_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 3; light 0; cls 0
+上涨_v_1 :+ [ VNOUN + ].   ; 41 tok; NN 3; light 0; cls 0
+上涨_v_2 :+ [ VNOUN + ].   ; 41 tok; NN 3; light 0; cls 0
+上线_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 3; light 0; cls 0
+上诉_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 2; light 0; cls 0
+上诉_v_2 :+ [ VNOUN + ].   ; 8 tok; NN 2; light 0; cls 0
+下台_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+下棋_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+下滑_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 5; light 0; cls 0
+下调_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 2; light 0; cls 0
+下跌_v_1 :+ [ VNOUN + ].   ; 65 tok; NN 9; light 0; cls 1
+下跌_v_2 :+ [ VNOUN + ].   ; 65 tok; NN 9; light 0; cls 1
+下跪_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+下降_v_1 :+ [ VNOUN + ].   ; 54 tok; NN 12; light 0; cls 0
+下降_v_2 :+ [ VNOUN + ].   ; 54 tok; NN 12; light 0; cls 0
+下雨_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 0; cls 0
+不满_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 26; light 0; cls 0
+不符_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+专攻_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+专门_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 3; light 0; cls 0
+中断_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 13; light 0; cls 0
+中断_v_2 :+ [ VNOUN + ].   ; 31 tok; NN 13; light 0; cls 0
+中毒_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 10; light 0; cls 0
+为期_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 0; light 3; cls 2
+主导_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 6; light 0; cls 0
+主张_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
+主持_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 1; light 0; cls 0
+主演_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 6; light 0; cls 0
+主管_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+举办_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 1; light 0; cls 1
+习惯_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 9; light 0; cls 0
+习惯_v_np :+ [ VNOUN + ].   ; 14 tok; NN 9; light 0; cls 0
+买回_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+了解_v_1 :+ [ VNOUN + ].   ; 37 tok; NN 14; light 0; cls 0
+了解_v_np :+ [ VNOUN + ].   ; 37 tok; NN 14; light 0; cls 0
+争夺_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 1
+争斗_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+争议_v_1 :+ [ VNOUN + ].   ; 48 tok; NN 47; light 1; cls 0
+争论_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+事发_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 7; light 0; cls 0
+互动_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+交付_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 1
+交接_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+交易_v_1 :+ [ VNOUN + ].   ; 52 tok; NN 50; light 1; cls 0
+交易_v_2 :+ [ VNOUN + ].   ; 52 tok; NN 50; light 1; cls 0
+交流_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 14; light 5; cls 0
+交融_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+交谈_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 1; cls 0
+交配_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+亮相_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+亲吻_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+介入_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+介绍_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+介绍_v_2 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+付出_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+代表_v_1 :+ [ VNOUN + ].   ; 29 tok; NN 10; light 0; cls 0
+代表_v_2 :+ [ VNOUN + ].   ; 29 tok; NN 10; light 0; cls 0
+任命_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 8; light 0; cls 0
+任命_v_pivot :+ [ VNOUN + ].   ; 24 tok; NN 8; light 0; cls 0
+任职_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+企图_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+休假_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+休息_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 0; cls 0
+休整_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+优化_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+会晤_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 6; light 0; cls 0
+会谈_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 10; light 0; cls 0
+会面_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+传承_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+传播_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 8; light 0; cls 0
+传染_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+传染_v_2 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+传言_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+传说_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 7; light 0; cls 0
+传送_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+伤害_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 20; light 1; cls 0
+伪造_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 4; light 0; cls 1
+估计_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 6; light 0; cls 0
+住宿_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+住院_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 10; light 0; cls 0
+体现_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 1
+体验_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 3; light 0; cls 0
+作战_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 2; light 0; cls 0
+作案_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 4; light 0; cls 0
+作证_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+使用_v_1 :+ [ VNOUN + ].   ; 165 tok; NN 15; light 0; cls 1
+供应_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 17; light 0; cls 0
+供应_v_2 :+ [ VNOUN + ].   ; 17 tok; NN 17; light 0; cls 0
+供水_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+供给_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+依赖_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 7; light 0; cls 0
+依赖_v_np :+ [ VNOUN + ].   ; 23 tok; NN 7; light 0; cls 0
+侮辱_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+侵害_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+侵略_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 5; light 0; cls 0
+侵蚀_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+促销_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+保健_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+保存_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+保密_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+保护_v_1 :+ [ VNOUN + ].   ; 93 tok; NN 31; light 1; cls 0
+保护_v_2 :+ [ VNOUN + ].   ; 93 tok; NN 31; light 1; cls 0
+保留_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 1; light 0; cls 0
+保证_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 2; light 0; cls 0
+保证_v_2 :+ [ VNOUN + ].   ; 18 tok; NN 2; light 0; cls 0
+保证_v_3 :+ [ VNOUN + ].   ; 18 tok; NN 2; light 0; cls 0
+保释_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+保障_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 9; light 0; cls 0
+保鲜_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+信任_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 16; light 0; cls 0
+修复_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 9; light 1; cls 0
+修改_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+修正_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+修道_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+倒塌_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 4; light 0; cls 0
+倒数_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+倒退_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+倒闭_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 0; cls 0
+值守_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+倾向_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+假设_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+假设_v_2 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+停滞_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+停火_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 15; light 0; cls 0
+停电_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 8; light 0; cls 0
+停留_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 1; light 0; cls 0
+停留_v_pploc :+ [ VNOUN + ].   ; 12 tok; NN 1; light 0; cls 0
+偷窃_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+偿还_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+储存_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+充电_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+克制_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+入侵_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 5; light 0; cls 0
+入境_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+入籍_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+入院_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+公开_v_1 :+ [ VNOUN + ].   ; 59 tok; NN 1; light 0; cls 1
+关停_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+关切_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 5; light 0; cls 0
+关心_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+关心_v_2 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+关心_v_spr :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+关怀_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+关注_v_1 :+ [ VNOUN + ].   ; 70 tok; NN 39; light 2; cls 0
+关闭_v_1 :+ [ VNOUN + ].   ; 51 tok; NN 5; light 0; cls 0
+兴起_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+具有_v_1 :+ [ VNOUN + ].   ; 39 tok; NN 0; light 0; cls 2
+养殖_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+养活_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+养育_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+冒险_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 15; light 0; cls 1
+写作_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+写字_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+冲关_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+冲击_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 9; light 1; cls 0
+冲撞_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+冲洗_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+冲破_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+冲销_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+决定_v_1 :+ [ VNOUN + ].   ; 106 tok; NN 47; light 0; cls 0
+决定_v_2 :+ [ VNOUN + ].   ; 106 tok; NN 47; light 0; cls 0
+决心_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+冷冻_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+冷却_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+准备_v_1 :+ [ VNOUN + ].   ; 75 tok; NN 22; light 0; cls 0
+准备_v_2 :+ [ VNOUN + ].   ; 75 tok; NN 22; light 0; cls 0
+减免_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+减少_v_1 :+ [ VNOUN + ].   ; 56 tok; NN 5; light 0; cls 0
+减少_v_2 :+ [ VNOUN + ].   ; 56 tok; NN 5; light 0; cls 0
+减弱_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+出产_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+出口_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 23; light 0; cls 0
+出售_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 4; light 0; cls 0
+出演_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+出版_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+出生_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 4; light 0; cls 0
+出生_v_pploc :+ [ VNOUN + ].   ; 28 tok; NN 4; light 0; cls 0
+出行_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 4; light 0; cls 1
+出访_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+出资_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+出赛_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+击败_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 0; light 0; cls 1
+分别_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 1; light 0; cls 0
+分割_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+分化_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+分娩_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+分析_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 15; light 0; cls 0
+分解_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+分配_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+分配_v_2 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+创业_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+创作_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 5; light 0; cls 0
+创新_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 13; light 0; cls 0
+创造_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 1; light 0; cls 0
+判决_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 9; light 0; cls 0
+判刑_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+判断_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 1; cls 0
+到来_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 10; light 0; cls 0
+制作_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 9; light 0; cls 0
+制裁_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 7; light 0; cls 0
+制造_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 3; light 0; cls 0
+刷卡_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+刺激_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 3; light 0; cls 1
+削弱_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 0; light 0; cls 1
+剥削_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+加剧_v_1 :+ [ VNOUN + ].   ; 64 tok; NN 3; light 0; cls 0
+加密_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 8; light 1; cls 0
+加工_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+加息_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 0; cls 0
+加热_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+加速_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 0; cls 0
+动员_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+助推_v_pivot :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+助攻_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+努力_v_1 :+ [ VNOUN + ].   ; 64 tok; NN 26; light 1; cls 0
+劳作_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+劳动_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 5; light 0; cls 0
+勒索_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+勒索_v_2 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+包容_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+匹配_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 1; cls 0
+区别_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+医治_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+升空_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 0; light 0; cls 0; jieba vn
+升级_v_1 :+ [ VNOUN + ].   ; 55 tok; NN 18; light 0; cls 0
+升级_v_2 :+ [ VNOUN + ].   ; 55 tok; NN 18; light 0; cls 0
+升高_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+协助_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 2; light 0; cls 0
+协调_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 3; light 1; cls 0
+卖淫_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+卫冕_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+印刷_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+危害_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+压迫_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+厌恶_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+去世_v_1 :+ [ VNOUN + ].   ; 69 tok; NN 6; light 0; cls 0
+参与_v_1 :+ [ VNOUN + ].   ; 51 tok; NN 2; light 0; cls 0
+参考_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+参观_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+参赛_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 3; light 0; cls 0
+反击_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 5; light 1; cls 0
+反制_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 8; light 0; cls 1
+反对_v_1 :+ [ VNOUN + ].   ; 47 tok; NN 10; light 0; cls 0
+反对_v_2 :+ [ VNOUN + ].   ; 47 tok; NN 10; light 0; cls 0
+反射_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+反应_v_1 :+ [ VNOUN + ].   ; 57 tok; NN 54; light 4; cls 0
+反弹_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 4; light 0; cls 0
+反感_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+反攻_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+反锁_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+反驳_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+发作_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+发售_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+发射_v_1 :+ [ VNOUN + ].   ; 40 tok; NN 7; light 0; cls 1
+发展_v_1 :+ [ VNOUN + ].   ; 64 tok; NN 48; light 0; cls 0
+发布_v_1 :+ [ VNOUN + ].   ; 100 tok; NN 3; light 0; cls 0
+发布_v_2 :+ [ VNOUN + ].   ; 100 tok; NN 3; light 0; cls 0
+发掘_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+发明_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 6; light 0; cls 0
+发烧_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+发现_v_1 :+ [ VNOUN + ].   ; 262 tok; NN 29; light 0; cls 0
+发现_v_2 :+ [ VNOUN + ].   ; 262 tok; NN 29; light 0; cls 0
+发笑_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+发给_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 0; jieba vn
+发育_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+发行_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 5; light 0; cls 0
+发表_v_1 :+ [ VNOUN + ].   ; 47 tok; NN 0; light 0; cls 2
+发言_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+发配_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+发酵_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 1
+发霉_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+受伤_v_1 :+ [ VNOUN + ].   ; 108 tok; NN 3; light 0; cls 1
+受损_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 2; light 0; cls 0
+受灾_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 1; light 0; cls 0
+受阻_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+变动_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+变化_v_1 :+ [ VNOUN + ].   ; 87 tok; NN 78; light 0; cls 0
+变暖_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 10; light 0; cls 0
+变更_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+变硬_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+变通_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+叫做_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 0; light 0; cls 2
+叫喊_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+召唤_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+召回_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 0; cls 0
+吃掉_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 0; light 0; cls 1
+合作_v_1 :+ [ VNOUN + ].   ; 80 tok; NN 62; light 0; cls 2
+合并_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+合影_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+合成_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+合计_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+同情_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+同意_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 1; light 0; cls 0
+同意_v_2 :+ [ VNOUN + ].   ; 25 tok; NN 1; light 0; cls 0
+启动_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 3; light 0; cls 0
+启动_v_2 :+ [ VNOUN + ].   ; 26 tok; NN 3; light 0; cls 0
+启发_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+启用_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+吸毒_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+告别_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+呼吸_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 11; light 0; cls 0
+命令_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 22; light 0; cls 0
+命名_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 2; light 0; cls 0
+和解_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 10; light 1; cls 0
+咨询_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 6; light 0; cls 0
+咬伤_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+哀悼_v :+ [ VNOUN + ].   ; 30 tok; NN 22; light 0; cls 0
+品味_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+响应_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+哭泣_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+唸书_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+喜爱_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 9; light 0; cls 0
+喜爱_v_2 :+ [ VNOUN + ].   ; 13 tok; NN 9; light 0; cls 0
+喷发_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 8; light 0; cls 0
+喷火_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+嘲笑_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+回升_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+回响_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+回复_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+回家_v_1 :+ [ VNOUN + ].   ; 32 tok; NN 3; light 0; cls 0
+回家_v_2 :+ [ VNOUN + ].   ; 32 tok; NN 3; light 0; cls 0
+回应_v_1 :+ [ VNOUN + ].   ; 47 tok; NN 25; light 4; cls 1
+回归_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 5; light 0; cls 0
+回忆_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+回忆_v_2 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+回报_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+回收_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+回答_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 4; light 0; cls 0
+回答_v_2 :+ [ VNOUN + ].   ; 26 tok; NN 4; light 0; cls 0
+团结_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 11; light 0; cls 0
+团聚_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+囤积_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+地处_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+坚定_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 0; light 1; cls 0
+坚持_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 3; light 0; cls 0
+坚持_v_2 :+ [ VNOUN + ].   ; 20 tok; NN 3; light 0; cls 0
+坠楼_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+垄断_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 8; light 0; cls 0
+垮台_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+堵塞_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+增加_v_1 :+ [ VNOUN + ].   ; 92 tok; NN 10; light 0; cls 0
+增加_v_2 :+ [ VNOUN + ].   ; 92 tok; NN 10; light 0; cls 0
+增强_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+增长_v_1 :+ [ VNOUN + ].   ; 63 tok; NN 33; light 0; cls 0
+增长_v_2 :+ [ VNOUN + ].   ; 63 tok; NN 33; light 0; cls 0
+声援_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+处理_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 9; light 1; cls 0
+处罚_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+备受_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 0; light 0; cls 1
+复兴_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+复工_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+复活_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 0; jieba vn
+外号_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+大胜_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+失业_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 0
+失事_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+失利_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 1
+失恋_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+失控_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 0; light 0; cls 0; jieba vn
+失效_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+失联_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+失败_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 5; light 0; cls 0
+失踪_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 3; light 0; cls 0
+夺冠_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 0; light 0; cls 1
+夺得_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 0; light 0; cls 1
+奇怪_v_1 :+ [ VNOUN + ].   ; 46 tok; NN 0; light 1; cls 5
+奉献_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+奉献_v_2 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+奔走_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+奔跑_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+奔跑_v_pploc :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+奖励_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+妥协_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+威吓_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+威胁_v_1 :+ [ VNOUN + ].   ; 73 tok; NN 45; light 3; cls 0
+存储_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+存在_v_1 :+ [ VNOUN + ].   ; 77 tok; NN 4; light 0; cls 0
+存在_v_2 :+ [ VNOUN + ].   ; 77 tok; NN 4; light 0; cls 0
+存活_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 0; jieba vn
+孤立_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+学习_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 10; light 1; cls 0
+学习_v_2 :+ [ VNOUN + ].   ; 33 tok; NN 10; light 1; cls 0
+安慰_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+安排_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 5; light 0; cls 0
+安排_v_2 :+ [ VNOUN + ].   ; 11 tok; NN 5; light 0; cls 0
+安装_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+定义_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+定性_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+定罪_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 4; light 0; cls 1
+实施_v_1 :+ [ VNOUN + ].   ; 45 tok; NN 2; light 0; cls 0
+实践_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+实验_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 13; light 1; cls 0
+审判_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 2
+审查_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 8; light 0; cls 0
+审核_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+审理_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+审议_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+审议_v_2 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+审问_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+宣判_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+宣誓_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+宽恕_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+寄宿_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+寄生_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 1
+寒暄_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+对付_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+对冲_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+对峙_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 3; light 0; cls 0
+对应_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 0; jieba vn
+对待_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+对战_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+对抗_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 6; light 0; cls 0
+对接_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+寻找_v_1 :+ [ VNOUN + ].   ; 37 tok; NN 3; light 0; cls 0
+导电_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+封禁_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+封锁_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 11; light 0; cls 0
+封闭_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+射杀_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+尊敬_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+尊重_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 4; light 2; cls 0
+尖叫_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+尝试_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 5; light 0; cls 1
+尝试_v_np :+ [ VNOUN + ].   ; 17 tok; NN 5; light 0; cls 1
+居住_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 0; cls 0
+居住_v_pploc :+ [ VNOUN + ].   ; 10 tok; NN 1; light 0; cls 0
+屏蔽_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+展示_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 2; light 0; cls 0
+展示_v_2 :+ [ VNOUN + ].   ; 24 tok; NN 2; light 0; cls 0
+崛起_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+崩裂_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+巡展_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+巡查_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+工业化_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 6; light 0; cls 0
+工作_v_1 :+ [ VNOUN + ].   ; 166 tok; NN 132; light 0; cls 2
+左右_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 1; light 0; cls 0
+希望_v_1 :+ [ VNOUN + ].   ; 89 tok; NN 17; light 0; cls 1
+希望_v_2 :+ [ VNOUN + ].   ; 89 tok; NN 17; light 0; cls 1
+带领_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 3; light 0; cls 0
+带领_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 3; light 0; cls 0
+帮助_v_1 :+ [ VNOUN + ].   ; 108 tok; NN 27; light 0; cls 1
+帮助_v_2 :+ [ VNOUN + ].   ; 108 tok; NN 27; light 0; cls 1
+干涉_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+平衡_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 9; light 0; cls 0
+广播_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 5; light 0; cls 0
+庆祝_v_1 :+ [ VNOUN + ].   ; 60 tok; NN 19; light 0; cls 0
+庆祝_v_2 :+ [ VNOUN + ].   ; 60 tok; NN 19; light 0; cls 0
+应付_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+应用_v_1 :+ [ VNOUN + ].   ; 37 tok; NN 29; light 0; cls 0
+度假_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+康复_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 7; light 0; cls 0
+延误_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 4; light 0; cls 0
+延迟_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+延长_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+建筑_v_1 :+ [ VNOUN + ].   ; 36 tok; NN 36; light 0; cls 0
+建议_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 8; light 0; cls 0
+建设_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 7; light 0; cls 0
+开发_v_1 :+ [ VNOUN + ].   ; 29 tok; NN 7; light 0; cls 0
+开展_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 2; light 0; cls 0
+开庭_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+开放_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 3; light 0; cls 0
+开玩笑_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+开赛_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+引导_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+引导_v_pivot :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+引爆_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+引进_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+引领_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+弹劾_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 5; light 0; cls 0
+强奸_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 4; light 1; cls 0
+归来_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+归类_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+当选_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 2; light 0; cls 0
+当选_v_2 :+ [ VNOUN + ].   ; 21 tok; NN 2; light 0; cls 0
+影响_v_1 :+ [ VNOUN + ].   ; 219 tok; NN 141; light 10; cls 0
+影射_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+往来_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 6; light 0; cls 0
+往来_v_2 :+ [ VNOUN + ].   ; 7 tok; NN 6; light 0; cls 0
+循环_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+微笑_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+忏悔_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+忧虑_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+快攻_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+怀孕_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 3; light 0; cls 0
+怀疑_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 5; light 0; cls 0
+怀疑_v_np :+ [ VNOUN + ].   ; 21 tok; NN 5; light 0; cls 0
+思考_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+思考_v_np :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+恋爱_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+恐惧_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 6; light 0; cls 0
+恐慌_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 7; light 0; cls 0
+恢复_v_1 :+ [ VNOUN + ].   ; 63 tok; NN 4; light 0; cls 0
+悼念_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 5; light 0; cls 0
+惊奇_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 3; light 0; cls 0
+惊讶_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 5; light 0; cls 0
+惩罚_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 2; cls 0
+想法_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 9; light 0; cls 0
+想象_v :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
+想象_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
+想象_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
+意味_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+意图_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+意外_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 5; light 0; cls 0
+意识_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 9; light 0; cls 0
+感兴趣_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+感动_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+感受_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+感恩_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+感染_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 8; light 0; cls 0
+感觉_v_1 :+ [ VNOUN + ].   ; 29 tok; NN 13; light 0; cls 0
+感谢_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 8; light 0; cls 0
+感谢_v_2 :+ [ VNOUN + ].   ; 27 tok; NN 8; light 0; cls 0
+感谢_v_spr :+ [ VNOUN + ].   ; 27 tok; NN 8; light 0; cls 0
+慰问_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 7; light 0; cls 0
+成名_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+成年_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+成立_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 2; light 0; cls 0
+战斗_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 16; light 1; cls 1
+战败_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+所谓_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 0; light 1; cls 0
+手持_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+扎营_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+打击_v_1 :+ [ VNOUN + ].   ; 42 tok; NN 24; light 1; cls 1
+打卡_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+打捞_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+打斗_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+打车_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+执勤_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+执教_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+执行_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 7; light 0; cls 0
+扩展_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+扩建_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 3; light 0; cls 0
+扩张_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+扩散_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+扫描_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 3; light 0; cls 0
+扰乱_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+扳平_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+批准_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 10; light 0; cls 0
+批准_v_2 :+ [ VNOUN + ].   ; 31 tok; NN 10; light 0; cls 0
+批判_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+批评_v_1 :+ [ VNOUN + ].   ; 70 tok; NN 23; light 5; cls 0
+批评_v_pivot :+ [ VNOUN + ].   ; 70 tok; NN 23; light 5; cls 0
+承包_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+承受_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+承诺_v_1 :+ [ VNOUN + ].   ; 53 tok; NN 13; light 0; cls 0
+抓捕_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+投入_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+投票_v_1 :+ [ VNOUN + ].   ; 48 tok; NN 37; light 4; cls 3
+投资_v_1 :+ [ VNOUN + ].   ; 32 tok; NN 25; light 2; cls 0
+投递_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+投降_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+抗击_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+抗议_v_1 :+ [ VNOUN + ].   ; 68 tok; NN 55; light 0; cls 1
+抗议_v_2 :+ [ VNOUN + ].   ; 68 tok; NN 55; light 0; cls 1
+抛售_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+抢劫_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+抢救_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 1; cls 0
+报告_v_1 :+ [ VNOUN + ].   ; 79 tok; NN 55; light 0; cls 0
+报告_v_2 :+ [ VNOUN + ].   ; 79 tok; NN 55; light 0; cls 0
+报复_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 12; light 2; cls 0
+报警_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+报道_v_1 :+ [ VNOUN + ].   ; 74 tok; NN 47; light 0; cls 0
+报道_v_2 :+ [ VNOUN + ].   ; 74 tok; NN 47; light 0; cls 0
+抨击_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+抵制_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 4; light 2; cls 0
+抵抗_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 3; light 0; cls 0
+担保_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+担忧_v_1 :+ [ VNOUN + ].   ; 114 tok; NN 99; light 0; cls 0
+拆弹_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+拍打_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+拍摄_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 2; light 0; cls 0
+拍照_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+拍照_v_2 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+拓展_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+拘留_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 2; light 1; cls 0
+招手_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+拦截_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 4; light 0; cls 2
+拨款_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+指导_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 5; light 0; cls 0
+指引_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+指挥_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+指控_v_1 :+ [ VNOUN + ].   ; 101 tok; NN 68; light 1; cls 6
+指控_v_pivot :+ [ VNOUN + ].   ; 101 tok; NN 68; light 1; cls 6
+指示_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 2; light 1; cls 0
+指路_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+挑战_v_1 :+ [ VNOUN + ].   ; 92 tok; NN 81; light 0; cls 2
+挑衅_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+挑选_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+挖掘_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+挤满_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 1
+挥手_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+振兴_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+捉迷藏_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+捍卫_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+捐赠_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+捐赠_v_2 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+捕捉_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+捕捞_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+捕杀_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+捕获_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+捕食_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+损坏_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 7; light 1; cls 0
+损失_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 20; light 1; cls 0
+损害_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 6; light 1; cls 0
+损毁_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+授权_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+排列_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+排名_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 6; light 1; cls 0
+排练_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+排队_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+探查_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+探究_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+探索_v :+ [ VNOUN + ].   ; 32 tok; NN 12; light 0; cls 0
+探索_v_1 :+ [ VNOUN + ].   ; 32 tok; NN 12; light 0; cls 0
+探询_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+探险_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 10; light 0; cls 0
+接待_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+接种_v_1 :+ [ VNOUN + ].   ; 44 tok; NN 3; light 0; cls 0
+接管_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 2; light 0; cls 0
+接触_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 5; light 1; cls 0
+控制_v_1 :+ [ VNOUN + ].   ; 41 tok; NN 15; light 0; cls 0
+控股_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+推动_v_1 :+ [ VNOUN + ].   ; 58 tok; NN 2; light 0; cls 0
+推动_v_3 :+ [ VNOUN + ].   ; 58 tok; NN 2; light 0; cls 0
+推动_v_pivot :+ [ VNOUN + ].   ; 58 tok; NN 2; light 0; cls 0
+推广_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+推测_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+推荐_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+推荐_v_2 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+推荐_v_3 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+推进_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 5; light 0; cls 0
+推迟_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 1; light 0; cls 0
+掩护_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+描述_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 2; light 0; cls 0
+提升_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+提取_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+提名_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 8; light 0; cls 0
+提案_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+提议_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 5; light 0; cls 0
+提醒_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 3; light 0; cls 0
+提醒_v_2 :+ [ VNOUN + ].   ; 21 tok; NN 3; light 0; cls 0
+援助_v_1 :+ [ VNOUN + ].   ; 42 tok; NN 36; light 0; cls 0
+援引_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 0; light 0; cls 0; jieba vn
+搏斗_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+搜寻_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+搜查_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 1; cls 0
+搜索_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 15; light 0; cls 0
+搬迁_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+摔倒_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+摩擦_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 4; light 0; cls 0
+撞击_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 2; light 0; cls 0
+撤离_v_1 :+ [ VNOUN + ].   ; 36 tok; NN 5; light 0; cls 0
+播放_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+撰写_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+操作_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 8; light 0; cls 0
+操纵_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+擒杀_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 1
+攀登_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+支付_v_1 :+ [ VNOUN + ].   ; 35 tok; NN 13; light 0; cls 0
+支付_v_2 :+ [ VNOUN + ].   ; 35 tok; NN 13; light 0; cls 0
+支持_v_1 :+ [ VNOUN + ].   ; 136 tok; NN 53; light 0; cls 1
+支援_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+支配_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+收入_v_1 :+ [ VNOUN + ].   ; 51 tok; NN 47; light 0; cls 0
+收养_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+收成_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+收藏_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+收购_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 12; light 0; cls 0
+改变_v_1 :+ [ VNOUN + ].   ; 49 tok; NN 15; light 0; cls 0
+改善_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 6; light 0; cls 0
+改版_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 1; cls 0
+改编_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+改进_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+改造_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+改革_v_1 :+ [ VNOUN + ].   ; 30 tok; NN 28; light 2; cls 0
+攻击_v_1 :+ [ VNOUN + ].   ; 49 tok; NN 33; light 3; cls 1
+放缓_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+救助_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+救命_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+救急_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+救援_v_1 :+ [ VNOUN + ].   ; 62 tok; NN 58; light 4; cls 0
+救济_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+教书_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+教学_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 6; light 0; cls 0
+教给_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+教育_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 25; light 0; cls 0
+散射_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+散射_v_2 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+散播_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+敬仰_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+整合_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+斗争_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 13; light 0; cls 0
+新任_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+施展_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+旅游_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 16; light 0; cls 0
+旅行_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 14; light 0; cls 1
+旋转_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+无意_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+日出_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+早睡早起_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+普及_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+普遍化_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+暂停_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 1; light 0; cls 0
+暗杀_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 1; cls 1
+暴跌_v :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+暴跌_v_2 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+暴露_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+更名_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+更换_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+更改_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+更新_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 7; light 1; cls 0
+替代_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+有别于_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 1
+有助_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+有染_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+有空_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+有空_v_2 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+服刑_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 2; light 0; cls 0
+服务_v_1 :+ [ VNOUN + ].   ; 66 tok; NN 65; light 0; cls 0
+服役_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+服用_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 0; light 0; cls 0; jieba vn
+期待_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 10; light 0; cls 2
+期待_v_2 :+ [ VNOUN + ].   ; 14 tok; NN 10; light 0; cls 2
+来袭_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+枪杀_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 1; light 0; cls 0
+标志_v_1 :+ [ VNOUN + ].   ; 45 tok; NN 5; light 0; cls 0
+标志_v_2 :+ [ VNOUN + ].   ; 45 tok; NN 5; light 0; cls 0
+标记_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+核准_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+核实_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+栽培_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+栽种_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+梦想_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+梦见_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 1
+检查_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 15; light 2; cls 0
+检测_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+检测_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+检验_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+模仿_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+欢呼_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+欢迎_v_1 :+ [ VNOUN + ].   ; 42 tok; NN 31; light 0; cls 0
+欢迎_v_2 :+ [ VNOUN + ].   ; 42 tok; NN 31; light 0; cls 0
+欣慰_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+正常化_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+武装_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 19; light 0; cls 0
+歧视_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 9; light 0; cls 0
+死亡_v_1 :+ [ VNOUN + ].   ; 190 tok; NN 47; light 0; cls 1
+死守_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+殴打_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 1; cls 0
+比作_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+比喻_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 1; light 0; cls 0
+比喻_v_np :+ [ VNOUN + ].   ; 18 tok; NN 1; light 0; cls 0
+比赛_v_1 :+ [ VNOUN + ].   ; 87 tok; NN 86; light 0; cls 10
+比较_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 5; light 3; cls 0
+毕业_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+求助_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+求救_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 4; light 0; cls 0
+汇集_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+污染_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 20; light 0; cls 1
+沉没_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 1; light 0; cls 0
+沉睡_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+沟通_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 2; cls 0
+沦陷_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+治理_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 5; light 0; cls 0
+治疗_v_1 :+ [ VNOUN + ].   ; 36 tok; NN 30; light 0; cls 0
+泄漏_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+泄露_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 4; light 0; cls 0
+泡茶_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+注册_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+注意_v_1 :+ [ VNOUN + ].   ; 34 tok; NN 6; light 0; cls 0
+注意_v_2 :+ [ VNOUN + ].   ; 34 tok; NN 6; light 0; cls 0
+活动_v_1 :+ [ VNOUN + ].   ; 189 tok; NN 186; light 0; cls 2
+活用_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+流传_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 0; light 0; cls 0; jieba vn
+流传_v_2 :+ [ VNOUN + ].   ; 7 tok; NN 0; light 0; cls 0; jieba vn
+流动_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 0; cls 0
+流浪_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+测试_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 25; light 1; cls 1
+测量_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+浏览_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+浪费_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+浮游_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+消化_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+消耗_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+消费_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 0
+消逝_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+涌入_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+液化_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+深入_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 1; cls 0
+深思熟虑_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+混合_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 1; cls 1
+清理_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 3; light 0; cls 0
+清算_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+渡河_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+温暖_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 2; light 0; cls 0
+渴望_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+游历_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+游戏_v_1 :+ [ VNOUN + ].   ; 37 tok; NN 37; light 0; cls 0
+游泳_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 0; cls 0
+游行_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 10; light 0; cls 0
+游览_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+滑冰_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 0
+滑雪_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 10; light 0; cls 0
+满意_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+满足_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 1; light 0; cls 0
+滥用_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 3; light 0; cls 0
+演习_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+演出_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 5; light 1; cls 0
+演变_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+演唱_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+演示_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+演讲_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 15; light 2; cls 1
+演讲_v_2 :+ [ VNOUN + ].   ; 18 tok; NN 15; light 2; cls 1
+漠视_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+漫步_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+激励_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+激增_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+灌溉_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+灌输_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+灌输_v_2 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+灭火_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 4; light 0; cls 0
+灭绝_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 9; light 0; cls 0
+灼烧_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+点头_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 5; light 0; cls 0
+点头_v_2 :+ [ VNOUN + ].   ; 10 tok; NN 5; light 0; cls 0
+烧伤_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+热爱_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 4; light 0; cls 0
+热爱_v_2 :+ [ VNOUN + ].   ; 9 tok; NN 4; light 0; cls 0
+照料_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+照顾_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 4; light 0; cls 0
+燃放_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+燃烧_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 1; cls 0
+爆发_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 7; light 0; cls 0
+爆炸_v_1 :+ [ VNOUN + ].   ; 39 tok; NN 30; light 0; cls 0
+爆红_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+爱好_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+爱好_v_2 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+爱戴_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+牴触_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+牵连_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+牺牲_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+犯罪_v_1 :+ [ VNOUN + ].   ; 43 tok; NN 42; light 0; cls 1
+状告_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+犹豫_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+犹豫_v_2 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+独立_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 7; light 1; cls 1
+猜想_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+献花_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+玩儿_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+玩火_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+现代化_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+理解_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 3; light 0; cls 0
+理解_v_2 :+ [ VNOUN + ].   ; 15 tok; NN 3; light 0; cls 0
+理解_v_spr :+ [ VNOUN + ].   ; 15 tok; NN 3; light 0; cls 0
+理论_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+生产_v_1 :+ [ VNOUN + ].   ; 40 tok; NN 28; light 0; cls 0
+生存_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 9; light 0; cls 0
+生息_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+生成_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+生效_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 1; light 0; cls 0
+生活_v_1 :+ [ VNOUN + ].   ; 87 tok; NN 71; light 0; cls 2
+生活_v_pploc :+ [ VNOUN + ].   ; 87 tok; NN 71; light 0; cls 2
+生病_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+生还_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+生长_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+用于_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 0; light 0; cls 1
+用于_v_vp :+ [ VNOUN + ].   ; 33 tok; NN 0; light 0; cls 1
+申诉_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+申请_v :+ [ VNOUN + ].   ; 24 tok; NN 10; light 0; cls 0
+申请_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 10; light 0; cls 0
+留言_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+疏散_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 1; light 0; cls 0
+痛心_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+登基_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+登山_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 5; light 0; cls 0
+登记_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 3; light 0; cls 0
+登陆_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+监听_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+监控_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 9; light 0; cls 0
+监测_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 8; light 1; cls 0
+监督_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 11; light 1; cls 0
+监禁_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 18; light 0; cls 0
+监管_v_1 :+ [ VNOUN + ].   ; 38 tok; NN 36; light 0; cls 0
+盗窃_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+盘问_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 1; cls 0
+目击_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+直觉_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+相处_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+相撞_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+相遇_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+相间_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+看守_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+睡觉_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+知情_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 3; light 0; cls 0
+短缺_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 6; light 0; cls 0
+研习_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+研判_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+研发_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+研拟_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+研磨_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+研究_v_1 :+ [ VNOUN + ].   ; 116 tok; NN 99; light 1; cls 5
+研究_v_2 :+ [ VNOUN + ].   ; 116 tok; NN 99; light 1; cls 5
+破产_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 7; light 0; cls 0
+破坏_v_1 :+ [ VNOUN + ].   ; 48 tok; NN 27; light 2; cls 0
+破裂_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+确认_v_1 :+ [ VNOUN + ].   ; 60 tok; NN 3; light 0; cls 0
+确认_v_2 :+ [ VNOUN + ].   ; 60 tok; NN 3; light 0; cls 0
+确诊_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 1
+碰撞_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+磋商_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+示威_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 8; light 0; cls 0
+礼让_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+祈祷_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 6; light 0; cls 0
+祈祷_v_np :+ [ VNOUN + ].   ; 13 tok; NN 6; light 0; cls 0
+祝愿_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+祝福_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 9; light 0; cls 0
+祝贺_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 6; light 0; cls 0
+禁赛_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+禁食_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 1; cls 0
+离去_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+离婚_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+离开_v_1 :+ [ VNOUN + ].   ; 49 tok; NN 4; light 0; cls 0
+离职_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+称呼_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+称赞_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 1; light 1; cls 0
+移动_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 5; light 0; cls 0
+移植_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+移民_v_1 :+ [ VNOUN + ].   ; 53 tok; NN 53; light 0; cls 0
+移转_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+稳定_v_1 :+ [ VNOUN + ].   ; 57 tok; NN 15; light 0; cls 1
+穿着_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 1; light 0; cls 0
+穿越_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+突击_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+突破_v_1 :+ [ VNOUN + ].   ; 25 tok; NN 11; light 0; cls 0
+窃取_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+窒息_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+竞争_v_1 :+ [ VNOUN + ].   ; 43 tok; NN 40; light 0; cls 0
+竞技_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+竞选_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 20; light 0; cls 0
+等待_v_1 :+ [ VNOUN + ].   ; 29 tok; NN 1; light 0; cls 0
+签署_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 2; light 0; cls 0
+签证_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 20; light 0; cls 0
+简化_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+管制_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+管控_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+管理_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 13; light 0; cls 0
+类似于_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 0; light 0; cls 1
+粉碎_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+索赔_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+繁殖_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 3; light 0; cls 0
+繁荣_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 3; light 0; cls 0
+约合_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+约束_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+纪念_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 4; light 0; cls 1
+纵火_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+练习_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 3; light 0; cls 2
+组成_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+组成_v_2 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+组织_v_1 :+ [ VNOUN + ].   ; 99 tok; NN 86; light 0; cls 1
+终止_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+经历_v_1 :+ [ VNOUN + ].   ; 43 tok; NN 13; light 0; cls 1
+经营_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+绑架_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 1; cls 0
+结合_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+结婚_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 0; cls 0
+结束_v_1 :+ [ VNOUN + ].   ; 63 tok; NN 3; light 0; cls 0
+结案_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+结账_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+统一_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 0; light 0; cls 0; jieba vn
+统治_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 7; light 0; cls 0
+继承_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+续签_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+续订_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+维修_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 6; light 0; cls 1
+维护_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 3; light 0; cls 0
+维持_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 0; light 1; cls 0
+综合_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 0; jieba vn
+缓和_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 4; light 0; cls 0
+缓解_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 4; light 0; cls 0
+编写_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+编辑_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 7; light 1; cls 0
+罚款_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 4; light 0; cls 0
+罢工_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 17; light 1; cls 0
+翻新_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 1; cls 0
+翻译_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+翻转_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+考古_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 6; light 0; cls 0
+考虑_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 5; light 0; cls 0
+考虑_v_2 :+ [ VNOUN + ].   ; 31 tok; NN 5; light 0; cls 0
+考试_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 8; light 0; cls 0
+考验_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+耕作_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+耗资_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 0; light 0; cls 1
+聊天_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 11; light 0; cls 0
+联系_v_1 :+ [ VNOUN + ].   ; 38 tok; NN 24; light 0; cls 0
+联络_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+聚会_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+聚集_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 1; light 0; cls 0
+聚集_v_pploc :+ [ VNOUN + ].   ; 14 tok; NN 1; light 0; cls 0
+肯定_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+胆怯_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+胜利_v_1 :+ [ VNOUN + ].   ; 50 tok; NN 49; light 0; cls 7
+胡说八道_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+脱水_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+脱钩_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+腐烂_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+自制_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+自杀_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+自焚_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+自称_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 1
+自费_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+致力于_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 0; light 0; cls 1
+致力于_v_np :+ [ VNOUN + ].   ; 11 tok; NN 0; light 0; cls 1
+致敬_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+致死_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+航海_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+航行_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 0
+花费_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+获取_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+获释_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+营业_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+营救_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 1; cls 0
+营造_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+落泪_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+落脚_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 1
+蒐集_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+蒸发_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+蒸发_v_2 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+蓄水_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+蔑视_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 1
+蔓延_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 1; light 0; cls 0
+藐视_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+虐待_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+融化_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
+融合_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+融和_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+行凶_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+行走_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+行销_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+行驶_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+行驶_v_pploc :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+衍生_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+衡量_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+补助_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+补助_v_2 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+补空_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+补贴_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+补贴_v_2 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+表决_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 1; cls 0
+表演_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 20; light 0; cls 1
+表现_v_1 :+ [ VNOUN + ].   ; 60 tok; NN 37; light 0; cls 0
+表达_v_1 :+ [ VNOUN + ].   ; 52 tok; NN 2; light 0; cls 0
+衰退_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 8; light 0; cls 0
+被捕_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 1; light 0; cls 0
+被控_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+袭击_v_1 :+ [ VNOUN + ].   ; 145 tok; NN 105; light 4; cls 5
+裁员_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 9; light 0; cls 0
+裁定_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 1; light 0; cls 0
+装设_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+装载_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+要求_v_1 :+ [ VNOUN + ].   ; 97 tok; NN 13; light 0; cls 1
+要求_v_2 :+ [ VNOUN + ].   ; 97 tok; NN 13; light 0; cls 1
+要求_v_3 :+ [ VNOUN + ].   ; 97 tok; NN 13; light 0; cls 1
+要求_v_vp :+ [ VNOUN + ].   ; 97 tok; NN 13; light 0; cls 1
+覆盖_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 2; light 0; cls 0
+见面_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 1; light 0; cls 0
+观察_v :+ [ VNOUN + ].   ; 23 tok; NN 4; light 0; cls 0
+观察_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 4; light 0; cls 0
+观看_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 1; light 0; cls 0
+规划_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+规定_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 12; light 0; cls 0
+规定_v_np :+ [ VNOUN + ].   ; 20 tok; NN 12; light 0; cls 0
+觅食_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+角逐_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+解决_v_1 :+ [ VNOUN + ].   ; 55 tok; NN 9; light 0; cls 0
+解密_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+解渴_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+解说_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+解释_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 1; cls 0
+解除_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+触碰_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+誓言_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 0; cls 0
+警告_v_1 :+ [ VNOUN + ].   ; 88 tok; NN 23; light 0; cls 0
+警告_v_pivot :+ [ VNOUN + ].   ; 88 tok; NN 23; light 0; cls 0
+警告_v_s :+ [ VNOUN + ].   ; 88 tok; NN 23; light 0; cls 0
+警惕_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 8; light 0; cls 0
+计划_v_1 :+ [ VNOUN + ].   ; 203 tok; NN 107; light 0; cls 3
+计划_v_2 :+ [ VNOUN + ].   ; 203 tok; NN 107; light 0; cls 3
+计算_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 3; light 0; cls 0
+订婚_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 4; light 0; cls 0
+订阅_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 0
+认可_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+认定_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+认罪_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 5; light 0; cls 0
+认识_v_1 :+ [ VNOUN + ].   ; 16 tok; NN 3; light 0; cls 0
+认输_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+讨论_v_1 :+ [ VNOUN + ].   ; 73 tok; NN 39; light 5; cls 1
+讨论_v_2 :+ [ VNOUN + ].   ; 73 tok; NN 39; light 5; cls 1
+训斥_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+训练_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 12; light 0; cls 0
+记录_v_1 :+ [ VNOUN + ].   ; 55 tok; NN 36; light 0; cls 1
+讲究_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+讲话_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 9; light 0; cls 0
+许愿_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 1; light 0; cls 0
+讽刺_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 4; light 0; cls 0
+设定_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 1; light 0; cls 0
+设置_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 2; light 0; cls 0
+设计_v_1 :+ [ VNOUN + ].   ; 30 tok; NN 18; light 0; cls 0
+访问_v_1 :+ [ VNOUN + ].   ; 41 tok; NN 21; light 0; cls 0
+证实_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 1; light 0; cls 0
+证实_v_2 :+ [ VNOUN + ].   ; 28 tok; NN 1; light 0; cls 0
+证明_v_1 :+ [ VNOUN + ].   ; 21 tok; NN 8; light 0; cls 0
+证明_v_np :+ [ VNOUN + ].   ; 21 tok; NN 8; light 0; cls 0
+评估_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 5; light 0; cls 0
+评估_v_np :+ [ VNOUN + ].   ; 12 tok; NN 5; light 0; cls 0
+评判_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+识别_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+诉讼_v_1 :+ [ VNOUN + ].   ; 30 tok; NN 30; light 0; cls 2
+诊断_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 3; light 0; cls 0
+试演_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+试销_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+询问_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 1; cls 0
+询问_v_2 :+ [ VNOUN + ].   ; 6 tok; NN 1; light 1; cls 0
+误导_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+诱导_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+请求_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 7; light 0; cls 0
+调动_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+调往_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+调整_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 5; light 0; cls 0
+调查_v_1 :+ [ VNOUN + ].   ; 190 tok; NN 145; light 19; cls 0
+调查_v_2 :+ [ VNOUN + ].   ; 190 tok; NN 145; light 19; cls 0
+调查_v_3 :+ [ VNOUN + ].   ; 190 tok; NN 145; light 19; cls 0
+调派_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+调节_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+调配_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+谈判_v_1 :+ [ VNOUN + ].   ; 50 tok; NN 48; light 1; cls 0
+谈笑_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+谈论_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 0; light 0; cls 0; jieba vn
+谈话_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 0; light 0; cls 0; jieba vn
+谋杀_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 14; light 0; cls 2
+谦让_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+谴责_v_1 :+ [ VNOUN + ].   ; 34 tok; NN 4; light 0; cls 0
+豁免_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+象征_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 17; light 0; cls 0
+象征_v_2 :+ [ VNOUN + ].   ; 33 tok; NN 17; light 0; cls 0
+负担_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 1
+贡献_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 20; light 1; cls 0
+质疑_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 14; light 2; cls 0
+质疑_v_2 :+ [ VNOUN + ].   ; 24 tok; NN 14; light 2; cls 0
+贩运_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 4; light 0; cls 0
+购买_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 3; light 0; cls 0
+购物_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 9; light 0; cls 0
+资助_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+赏赐_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+赔偿_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+赔偿_v_2 :+ [ VNOUN + ].   ; 8 tok; NN 4; light 0; cls 0
+赞扬_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 3; light 1; cls 0
+赞赏_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+走向_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+走私_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 6; light 0; cls 0
+起步_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+起源_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 7; light 0; cls 0
+起火_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 1; light 0; cls 0
+起立_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+起诉_v_1 :+ [ VNOUN + ].   ; 24 tok; NN 10; light 1; cls 0
+起飞_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+跋涉_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+跑步_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+跳动_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 2; light 0; cls 0
+跳高_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+踢球_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+蹂躏_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+身为_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+身亡_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 1; light 0; cls 0
+身穿_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+转变_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 6; light 0; cls 0
+转播_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+转机_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+转移_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 1; light 0; cls 0
+转身_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 1; light 0; cls 0
+轰动_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+轻信_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+辅导_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+辐射_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+辞职_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 4; light 0; cls 0
+辞职_v_2 :+ [ VNOUN + ].   ; 28 tok; NN 4; light 0; cls 0
+辩护_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 6; light 1; cls 0
+达成_v_1 :+ [ VNOUN + ].   ; 49 tok; NN 2; light 0; cls 0
+迁徙_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+过活_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+运作_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 4; light 0; cls 0
+运动_v_1 :+ [ VNOUN + ].   ; 27 tok; NN 26; light 0; cls 0
+运用_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 0; light 0; cls 0; jieba vn
+运营_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 10; light 0; cls 0
+运行_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 4; light 0; cls 0
+运转_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+运载_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+运输_v_1 :+ [ VNOUN + ].   ; 17 tok; NN 16; light 0; cls 0
+运送_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 1; light 0; cls 0
+返回_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 1; light 0; cls 0
+进口_v_1 :+ [ VNOUN + ].   ; 31 tok; NN 27; light 0; cls 0
+进攻_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 5; light 0; cls 0
+违抗_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+违法_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+违约_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+违规_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+连任_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 0; cls 0
+连接_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+迫害_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+迫降_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+追寻_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+追悼_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+追踪_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+退休_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 9; light 0; cls 0
+退化_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+退役_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 1; cls 0
+退房_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+退让_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+送礼_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+适应_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+适用_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+逃离_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+逆转_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+选举_v_1 :+ [ VNOUN + ].   ; 59 tok; NN 58; light 0; cls 1
+选举_v_2 :+ [ VNOUN + ].   ; 59 tok; NN 58; light 0; cls 1
+选择_v_1 :+ [ VNOUN + ].   ; 51 tok; NN 18; light 0; cls 0
+选用_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+通报_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+通报_v_np :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+通知_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 5; light 0; cls 0
+通话_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 13; light 1; cls 0
+逝世_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+逮捕_v_1 :+ [ VNOUN + ].   ; 33 tok; NN 8; light 1; cls 0
+遇害_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+道歉_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 5; light 0; cls 0
+遗传_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+遗弃_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+遗留_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+遗留_v_2 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+遣返_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 4; light 1; cls 0
+遭遇_v_1 :+ [ VNOUN + ].   ; 32 tok; NN 5; light 0; cls 0
+遮盖_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 1; light 0; cls 0
+避孕_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+避暑_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+邀请_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+邀请_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+郊游_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+部署_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 4; light 0; cls 0
+配合_v_1 :+ [ VNOUN + ].   ; 14 tok; NN 1; light 0; cls 0
+配置_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+配音_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+酿酒_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+采访_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 7; light 0; cls 0
+释放_v_1 :+ [ VNOUN + ].   ; 28 tok; NN 4; light 0; cls 0
+重启_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 3; light 0; cls 0
+重塑_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+重复_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+重复_v_2 :+ [ VNOUN + ].   ; 7 tok; NN 2; light 0; cls 0
+重建_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 8; light 0; cls 0
+重整_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+重演_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+重置_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+重视_v_1 :+ [ VNOUN + ].   ; 4 tok; NN 2; light 0; cls 0
+重返_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 1; light 0; cls 0
+野餐_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 2; light 0; cls 0
+鉴定_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+针对_v_1 :+ [ VNOUN + ].   ; 38 tok; NN 0; light 1; cls 1
+钓鱼_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 0; cls 1
+钦佩_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+销售_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 12; light 0; cls 0
+错失_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+锻炼_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+镇压_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+问候_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 2; light 0; cls 0
+问责_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+间隔_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+阅读_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 3; light 0; cls 0
+防备_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+防守_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+防御_v_1 :+ [ VNOUN + ].   ; 22 tok; NN 18; light 0; cls 0
+阻挠_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 1; cls 0
+阻碍_v_1 :+ [ VNOUN + ].   ; 11 tok; NN 1; light 0; cls 0
+附设_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+陈述_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+降价_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+降息_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+降息_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 4; light 0; cls 0
+降温_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 1; light 0; cls 0
+限制_v_1 :+ [ VNOUN + ].   ; 61 tok; NN 29; light 1; cls 0
+限制_v_np :+ [ VNOUN + ].   ; 61 tok; NN 29; light 1; cls 0
+陪伴_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 3; light 0; cls 0
+隐瞒_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+隐藏_v_1 :+ [ VNOUN + ].   ; 13 tok; NN 1; light 0; cls 0
+隐藏_v_nploc :+ [ VNOUN + ].   ; 13 tok; NN 1; light 0; cls 0
+隔离_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 2; light 1; cls 0
+集会_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 7; light 0; cls 1
+雇佣_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+零卖_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+需要_v_1 :+ [ VNOUN + ].   ; 109 tok; NN 4; light 0; cls 0
+需要_v_2 :+ [ VNOUN + ].   ; 109 tok; NN 4; light 0; cls 0
+震动_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+震惊_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 3; light 0; cls 0
+震撼_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 0; light 0; cls 1
+革命_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0
+革新_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+预付_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+预估_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+预售_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+预售_v_2 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+预报_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+预料_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+预期_v_1 :+ [ VNOUN + ].   ; 26 tok; NN 12; light 0; cls 0
+预测_v_1 :+ [ VNOUN + ].   ; 23 tok; NN 7; light 0; cls 0
+预测_v_2 :+ [ VNOUN + ].   ; 23 tok; NN 7; light 0; cls 0
+预约_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+预订_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+预防_v_1 :+ [ VNOUN + ].   ; 8 tok; NN 6; light 0; cls 1
+预防_v_np :+ [ VNOUN + ].   ; 8 tok; NN 6; light 0; cls 1
+领先_v_1 :+ [ VNOUN + ].   ; 19 tok; NN 7; light 0; cls 0
+领导_v_1 :+ [ VNOUN + ].   ; 36 tok; NN 14; light 0; cls 0
+领航_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+飞动_v_1 :+ [ VNOUN + ].   ; 0 tok; NN 0; light 0; cls 0; jieba vn
+飞行_v_1 :+ [ VNOUN + ].   ; 30 tok; NN 23; light 0; cls 0
+驱动_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 0; cls 0
+驱逐_v_1 :+ [ VNOUN + ].   ; 10 tok; NN 2; light 1; cls 0
+驾驶_v_1 :+ [ VNOUN + ].   ; 20 tok; NN 10; light 0; cls 0
+验尸_v_1 :+ [ VNOUN + ].   ; 1 tok; NN 1; light 1; cls 0
+验证_v_1 :+ [ VNOUN + ].   ; 7 tok; NN 4; light 0; cls 0
+骚扰_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 1; light 0; cls 0
+麻烦_v_1 :+ [ VNOUN + ].   ; 6 tok; NN 4; light 0; cls 0
+麻烦_v_2 :+ [ VNOUN + ].   ; 6 tok; NN 4; light 0; cls 0
+鼓励_v_1 :+ [ VNOUN + ].   ; 18 tok; NN 1; light 0; cls 0
+鼓励_v_2 :+ [ VNOUN + ].   ; 18 tok; NN 1; light 0; cls 0
+鼓掌_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 2; light 0; cls 0
+鼓舞_v_1 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0
+鼓舞_v_2 :+ [ VNOUN + ].   ; 2 tok; NN 1; light 0; cls 0

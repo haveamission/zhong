@@ -50,6 +50,26 @@ phrase :+ [ NOMINALIZED - ].
 ;;; (nominalized_v+same_verb_*_lfr) keep one, and need to see which frame each came from.
 sign :+ [ NOMZ-COMPS list ].
 
+;;; VNOUN (2026-12-09): + on the verbs that are also used as nouns in their own right, Zhu
+;;; Dexi's 名动词 (语法讲义, recalled): 研究, 调查, 发展, 保护, 支持, 影响, 变化. Such a verb is the
+;;; object of the dummy verbs 进行, 加以, 给予 (Yip & Rimmington 2004, 17.5, looked up: "a
+;;; dummy ... verb is introduced before the original verb, making it the verbal object of the
+;;; dummy verb"), of the receiving verbs 受到, 得到, 遭到 (ibid. 13.4: "the formal object of the
+;;; 'receive' verb is always a nominalised verb"), takes a classifier (此 次 袭击) and is a member
+;;; of a noun compound without 的 (环境 保护, 调查 结果). Other verbs are used as nouns only where
+;;; an attributive makes them one: "the presence of an attributive makes any item it qualifies
+;;; ... nominalised" (ibid. 5.1, looked up: 您 无微不至 的 关怀, 我 刚才 的 失礼), and "if a verbal
+;;; item with the noun constitutes an established expression, it does not take 的 ...
+;;; otherwise in most cases, verbal attributives do require 的" (ibid. 5.1.2, looked up). The
+;;; relational and causative verbs (包括, 导致, 认为, 成为, 位于, 是否) are not nouns at all.
+;;; The value is set in cmn/zhs/lex-vnoun.tdl, a list of entries generated from corpus
+;;; evidence; every other verb leaves it open. The nominalization rules copy it to the noun
+;;; they make, and the filtering rules nominalized_v+not_vnoun_* (lfr.tdl) remove the noun of
+;;; a verb that is not [VNOUN +] unless 的, a determiner or a classifier stands before it, and
+;;; wherever a noun follows it. (A filtering rule matches by unification, so an open value
+;;; counts there as "not +".)
+sign :+ [ VNOUN bool ].
+
 ;;; ATTR-DERIVED (2026-12-08): + on the attributive form that a-attributive-lex-rule makes of
 ;;; a predicative adjective, - on every lexical entry and phrase. It is what the two
 ;;; filtering rules for that form (lfr.tdl) recognize it by, as NOMINALIZED is for the
@@ -466,7 +486,9 @@ v-nominalization-lex-rule := const-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
     NOMZ-COMPS < >,
-    DTR lex-item & [ SYNSEM.COMP-MARKED na-or--,
+    VNOUN #vnoun,
+    DTR lex-item & [ VNOUN #vnoun,
+                     SYNSEM.COMP-MARKED na-or--,
                      SYNSEM.LOCAL [ CAT [ HEAD verb,
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
@@ -513,7 +535,9 @@ v-nominalization-tr-lex-rule := const-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
     NOMZ-COMPS #comps,
-    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
+    VNOUN #vnoun,
+    DTR lex-item & [ VNOUN #vnoun,
+                     SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
                                                        CHAR.LENGTH more-than-one ],
                                           VAL [ COMPS #comps & canon-cons,
