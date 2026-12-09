@@ -1546,6 +1546,12 @@ Or
 <ex> 昨天 很 热 。
 This restriction was removed for the time being.
 <ex> 今天 过 了 以后 我 可以 吃 饭 。
+
+2026-12-08: the subject has no subject of its own left to find ([SUBJ < >]): a noun phrase,
+or a clause. A predicate standing as subject (学习 方法 很 好, 确认 …… 开始) was taken twice,
+as a bare verb phrase (SUBJ olist let it through) and as the same verb phrase made a
+clause by opt-subj-decl; the two differ only in whether the understood subject of 学习 has
+a variable. The clause is the one kept: it is what SUBJK calls a clausal subject.
 """  [ SYNSEM.LOCAL.CAT [ MC #mc ],
     SYNSEM.SPART #spart,
     SYNSEM.MODIFIED notmod,
@@ -1562,7 +1568,8 @@ This restriction was removed for the time being.
 			   LOCAL [ CAT [ MC +,
                                          HEAD +nvjp & [ NKIND.SCLASS #subjk ],
 					 NONSUBJ -,
-					 VAL.SPR olist ] ],
+					 VAL [ SUBJ < >,
+					       SPR olist ] ] ],
 ; 					 VAL.SPR olist ],
 ; 				   CONT.HOOK.INDEX.SORT nontime-s ],
 			   NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],
