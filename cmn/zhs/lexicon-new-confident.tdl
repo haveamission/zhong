@@ -54277,3 +54277,34 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_尤其是_a_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: adverbs that form one phrase with a preposition phrase (adv_-_pp-pre_le, the
+;; type made for 尤其是 在 ……): 就 在 这时 "right at that moment", 早 在 2011 年 "as early as
+;; 2011", 仅 在 …… 前 "only … before", 尤其 在 …… 之际. (就: 加强肯定, 就 在 这儿; 早 在 + time:
+;; recalled from Lü Shuxiang, 八百词, 就 and 早; not looked up.) Without them the preposition
+;; phrase standing alone as a chunk had only the reading with 在 as the verb "be at" and the
+;; adverb on it. The predicates are those of the words' pre-verbal entries.
+
+就_r_pp := adv_-_pp-pre_le &
+  [ STEM < "就" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_就_a_1_rel",
+    TRAITS native_token_list ].
+
+早_r_pp := adv_-_pp-pre_le &
+  [ STEM < "早" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_早_a_1_rel",
+    TRAITS native_token_list ].
+
+仅_r_pp := adv_-_pp-pre_le &
+  [ STEM < "仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仅", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_仅_a_1_rel",
+    TRAITS native_token_list ].
+
+尤其_r_pp := adv_-_pp-pre_le &
+  [ STEM < "尤其" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_尤其_a_1_rel",
+    TRAITS native_token_list ].
