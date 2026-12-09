@@ -204,6 +204,26 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
 ;;; After a first verb without an object the complement is predicated of its subject
 ;;; (rslt-1_1-sbj: 长 大, 走 累), whatever its class. See rslt-compound-phrase.
 
+;;; SUBJLESS (2026-12-08), a feature of CAT: + on a clause whose subject is dropped or
+;;; extracted (the mothers of opt-subj-decl and extracted-subj), and on such a clause with
+;;; its particle or mark (comp-marker). A modifier does not attach to such a clause; it
+;;; attaches below, to the predicate. With no subject between them the two attachments are
+;;; one string and one meaning: 昨天 来 了 was (mod 昨天 (opt-subj-decl 来 了)) and
+;;; (opt-subj-decl (mod 昨天 来 了)) with the same MRS, and likewise for 因此, 也许, 可能, a
+;;; 如果 / 因为 / 但 clause, a preposition phrase; in relative clauses the same with
+;;; extracted-subj. Of 23,565 readings of 100 chunks, 1,316 differed from another reading in
+;;; this alone. With a subject the two positions are different word orders (昨天 他 来, 他
+;;; 昨天 来) and both stay.
+;;; The condition is stated once for each kind of modifier, in the type its MOD value has:
+;;; intersective-mod and scopal-mod are [CAT.SUBJLESS na-or--].
+;;; Interjections modify a whole utterance and never a predicate (对 ， 来 了): their MOD
+;;; value is utt-scopal-mod, which has no such condition (matrix.tdl: scopal-mod-min, with
+;;; the two subtypes scopal-mod and utt-scopal-mod; the scopal modifier rules ask for
+;;; scopal-mod-min).
+cat :+ [ SUBJLESS luk ].
+intersective-mod :+ [ CAT.SUBJLESS na-or-- ].
+scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
+
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
 ;;; The directional compound rules identify it with their first verb. Open on every
@@ -252,6 +272,14 @@ lex-item :+ [ SYNSEM [ PAREN #paren,
 ;;; An opening mark does not take a fragment, so there too the order is fixed.
 lex-item :+ [ SYNSEM.ENCLOSED - ].
 lex-rule :+ [ SYNSEM.ENCLOSED - ].
+;;; 2026-12-08: the output of a lexical rule is not a conjunction with its conjunct
+;;; ([COORD -], as on every word). infl-lex-rule and const-lex-rule had it (nocoord); the
+;;; rules built on other Matrix types did not (v_aux_ell-lr, tentative-x-olr), so an
+;;; auxiliary with its verb phrase understood (能够) or a verb with 一下 (收拾 一下) passed for
+;;; the right-hand part of a coordination that has no conjunction, under each of the
+;;; top-coordination rules at once: [设法 找到] [能够], [帮 王 爷爷] [收拾 一下] as vp1-, vp1c- and
+;;; vp1v-top-coord. The constraint is stated on each such rule type in zhong-lextypes.tdl
+;;; (not on lex-rule: the Matrix has an inflecting rule for affixal conjunctions, [COORD +]).
 basic-unary-phrase :+ [ SYNSEM.ENCLOSED - ].
 inner-unary-phrase := basic-unary-phrase &
   [ ARGS < [ SYNSEM.ENCLOSED na-or-- ] > ].
@@ -294,7 +322,20 @@ not-ma := spart.
 crs := not-ma.
 ma := not-crs.
 no-spart := spart.
-not-crs-not-ma := not-crs & not-ma.
+;;; Layers of sentence-final particles (2026-12-08). The particles come in a fixed order
+;;; and stack: 了 吗, 了 吧, 了 呢, 的 呢, 的 吧, 的 啊 (Zhu Dexi 1982, 语法讲义 ch. 16: 了 and
+;;; 的 inside, the question and mood particles 吗 吧 呢 啊 outside; Li & Thompson 1981 ch. 7
+;;; on each particle; both recalled, not looked up). There was one value `crs' for every
+;;; particle but 吗 and a crs particle refused a crs clause, so only 了 吗 stacked.
+;;;   below-mood     no particle yet, or an inner one (了, 的, 而已)
+;;;   crs-inner      the clause ends in 了, 的 or 而已
+;;;   crs-mood       the clause ends in 吧, 啊, 呀, 啦 or 呢
+;;; An inner particle takes a clause with no particle (not-crs-not-ma); a mood particle and
+;;; 吗 take a below-mood clause. 吗 took any not-ma clause, 吧 吗 included.
+below-mood := not-ma.
+not-crs-not-ma := not-crs & below-mood.
+crs-inner := crs & below-mood.
+crs-mood := crs.
 
 
 
@@ -825,6 +866,11 @@ nk-wh := nk-far & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
 nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v & nk-not-nomz-a.
+;;; 2026-12-08 (coverbs): the noun made from an intransitive verb (爆炸, 到来) and the one
+;;; made from a transitive verb (调查, 设定) are told apart: directly after 被 only the first
+;;; can be the one who acts (see fw_bei+nomz_vt_lfr in lfr.tdl).
+nk-nomz-vi := nk-nomz-v.
+nk-nomz-vt := nk-nomz-v.
 nk-nomz-a := nk-nomz.
 nk-de := nk-not-nomz-a & [ SCLASS sc-plain ].
 nk-part := nk-not-nomz-a & [ SCLASS sc-plain ].
@@ -939,6 +985,11 @@ nm := noun.
 
 num :+ 
  [ CARDINAL bool ].
+
+;;; APPROX (2026-12-08): + on a numeral that an approximator has modified (约 41%, 近 5%;
+;;; int-adv-num-pre), - on an ordinal (第 二). See np-num-approx-phrase.
+num :+
+ [ APPROX luk ].
 
 ;; 2026-12-07: SERIAL says whether a numeral can number a unit in a date or clock time.
 ;; Left open by numerals in general (2025 年, 九 月, 二十一 日). 两 is [SERIAL na]: it counts
@@ -1268,9 +1319,15 @@ head-2nd-comp-phrase := basic-head-2nd-comp-phrase & head-initial &
 """
 ;; SSH 2015-04-16: adp -> prep
 
+2026-12-08: the first complement, which this rule skips, is then realized (canonical-synsem
+on it): the rule is for 发 给 你 一 本 书, where the object follows the preposition phrase.
+When the object is dropped or extracted there is nothing to skip: 发 给 你 is (head-comp
+(opt-comp 发) [给 你]) and was also (opt-comp (head-2nd-comp 发 [给 你])), and the same pair
+with extracted-comp; one MRS each.
 """
   [ SYNSEM phr-synsem &
        [ LOCAL.CAT.HEAD verb ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST canonical-synsem,
     HEAD-DTR.SYNSEM.POSTCOMP na-or--,
     NON-HEAD-DTR.SYNSEM [ LOCAL.CAT.HEAD prep,
                           R-PERIPH na-or--,
@@ -1549,6 +1606,12 @@ Or
 <ex> 昨天 很 热 。
 This restriction was removed for the time being.
 <ex> 今天 过 了 以后 我 可以 吃 饭 。
+
+2026-12-08: the subject has no subject of its own left to find ([SUBJ < >]): a noun phrase,
+or a clause. A predicate standing as subject (学习 方法 很 好, 确认 …… 开始) was taken twice,
+as a bare verb phrase (SUBJ olist let it through) and as the same verb phrase made a
+clause by opt-subj-decl; the two differ only in whether the understood subject of 学习 has
+a variable. The clause is the one kept: it is what SUBJK calls a clausal subject.
 """  [ SYNSEM.LOCAL.CAT [ MC #mc ],
     SYNSEM.SPART #spart,
     SYNSEM.MODIFIED notmod,
@@ -1565,7 +1628,8 @@ This restriction was removed for the time being.
 			   LOCAL [ CAT [ MC +,
                                          HEAD +nvjp & [ NKIND.SCLASS #subjk ],
 					 NONSUBJ -,
-					 VAL.SPR olist ] ],
+					 VAL [ SUBJ < >,
+					       SPR olist ] ] ],
 ; 					 VAL.SPR olist ],
 ; 				   CONT.HOOK.INDEX.SORT nontime-s ],
 			   NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],
@@ -2144,12 +2208,17 @@ adj-head-int-cls := adj-head-int-mc &
 
 ;; 2016-2-21 ZZF: added phr-synsem to mother. 
 
+;; 2026-12-08: the head may end in a closing quote or bracket ([PUNCTUATED
+;; unmarked-or-paren], was na-or--): 他 也 喜欢 “ 树 ”, 这 可能 带来 “ 经济 核冬天 ”, 不 信任
+;; “ 交易型 关系 ” had no analysis, while the same with a non-scopal adverbial (他 在 家 喜欢
+;; “ 树 ”) parsed. A comma or full stop is still excluded, here and for every second
+;; daughter (plain-binary-phrase).
 adj-head-scop-phrase :+ 
   [ SYNSEM phr-synsem & 
            [ L-PERIPH #lperiph,
 	     R-PERIPH #rperiph ],
     HEAD-DTR.SYNSEM [ BOUND na-or--,
-                      PUNCTUATED na-or-- ],
+                      PUNCTUATED unmarked-or-paren ],
     NON-HEAD-DTR.SYNSEM [ L-PERIPH #lperiph,
 			  R-PERIPH #rperiph ] ].
 
@@ -2223,6 +2292,12 @@ headed by one could be a root or take a subject but could not take a topic.
 2026-12-08: [MC topic+], was +: a subordinating conjunction takes a topic-comment clause
 (see topic+).
 <ex>虽然 这 本 书 我 看 过 ， 我 不 喜欢 。
+
+2026-12-08: the topic is a noun phrase ([SPR < >]). Nothing said so, and a noun that still
+lacks its quantifier was also a topic when its specifier is optional (a compound, a
+numbered date unit, 都_n_1): [采取 措施] …, [2 月] … as topic with bare-np and without,
+the second with the noun's variable bound by no quantifier. The same on the outer subject
+of sp-predicate-phrase.
 """
   [ SYNSEM [ L-PERIPH +,
 	     LOCAL.CAT [ VAL [ SUBJ < >,
@@ -2241,6 +2316,7 @@ headed by one could be a root or take a subject but could not take a topic.
 						  CLAUSE-KEY #clause ] ] ],    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun,
+					VAL.SPR < >,
 					NONSUBJ - ],
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
@@ -2396,6 +2472,7 @@ from under 打算 or 开始, and a topic that belongs to the lower verb had no g
 extracted-subj-phrase := basic-extracted-subj-phrase & 
   [ SYNSEM [ MODIFIED #modified,
 	     LOCAL.CAT [ MC +,
+			 SUBJLESS +,
 			 VAL.SPEC < [] > ] ],    HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-none ],
@@ -2451,7 +2528,7 @@ basic-sp-predicate-phrase := head-nexus-phrase & head-final &
 						      NONSUBJ -,
 						      VAL [ SUBJ olist,
 							    COMPS olist,
-							    SPR olist ] ],
+							    SPR < > ] ],
 						CONT.HOOK.INDEX #whole & ref-ind ] ] >,
 			       COMPS < >,
 			       SPR #spr,
@@ -2603,6 +2680,7 @@ basic-head-mod-phrase-simple := head-mod-phrase & binary-headed-phrase &
 
 Added [NONSUBJ] feature to the copying.
 Added [INTERJECTED] feature to the copying.
+2026-12-08: SUBJLESS of the head is what the modifier's MOD value sees (see SUBJLESS above).
 """
   [ SYNSEM [ INTERJECTED #interjected,
 	     LOCAL.CAT.MKG #mkg,
@@ -2615,6 +2693,7 @@ Added [INTERJECTED] feature to the copying.
 			   VAL #val,
 			   POSTHEAD #ph,
 			   MC #hmc,
+			   SUBJLESS #subjless,
 			   HC-LIGHT - ],
 		     CONT.HOOK #hdhook & [ ICONS-KEY.IARG1 #clause,
 					   CLAUSE-KEY #clause ],  
@@ -2631,7 +2710,8 @@ Added [INTERJECTED] feature to the copying.
 							NONSUBJ #nonsubj,
 							VAL #val,
 							POSTHEAD #ph,
-							MC #hmc ],
+							MC #hmc,
+							SUBJLESS #subjless ],
 						  AGR #agr,
 						  CONT.HOOK #hdhook ],
 					  NON-LOCAL #nonloc,
@@ -2862,7 +2942,7 @@ Needs to pass some important features, for example, NONSUBJ (whether something w
 			     SUBJ < >,
 			     COMPS < > ],
 		       MC bool],
-    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+    HEAD-DTR.SYNSEM [ PUNCTUATED nonbracket,
 	              LOCAL [ CAT [ NONSUBJ #nonsubj,
 				    TLAST #tlast,
 				    TNOTBEFORE #tnb,
@@ -3218,7 +3298,8 @@ statement with a dropped subject, a question, or a command. Chinese does not mar
 difference on the verb (去 公园 is "[he] goes to the park" or "go to the park!"), so one
 underspecified analysis replaces the pair opt-subj-decl / opt-subj-imp, which gave every
 bare subjectless clause two readings (a fifth of all edges on the 50-sentence subset).
-"""  [ SYNSEM.LOCAL.CAT.MC #mc,
+"""  [ SYNSEM.LOCAL.CAT [ MC #mc,
+		       SUBJLESS + ],
     HEAD-DTR.SYNSEM.LOCAL.CAT [ MC #mc,
 				HEAD.SUBJK sc-none ] ].
 
@@ -3603,8 +3684,11 @@ pronoun-noun-ns-phrase := pronproper-noun-min-phrase & c-cont-1 &
 ;;   as before. (Before, because the relation of these words has no fixed PRED and so was
 ;;   also a named_rel.)
 ;; - a place phrase as first member (世界 上 所有 的 孩子) is now loc-n-compound, below.
+;; 2026-12-08: the head is not a series designation (numeral + 号: [TUNIT nondesig-u]); that
+;; is name-desig.
 propernoun-noun-compound-phrase := pronproper-noun-compound-phrase & c-cont-1 &
   [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-name-or-indef, 
+    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.TUNIT nondesig-u,
     C-CONT.RELS <! [ PRED compound_p_rel ] !> ].
 
 ;; 2026-12-08: a name and its number in a series: 阿波罗 11 号, 神舟 五 号, Kazu 1 号. Like
@@ -4268,8 +4352,19 @@ ones that link it to the agent of a verb with an object RSLT-TRANS-SBJ +.
 <ex>我 洗 干净 了 衣服
 <nex>经济 发展 迅速 (as a compound)
 <nex>他 吃 不同 的 水果 (as a compound)
+
+2026-12-08: the mother is [RSLT-COMP -, DIR-COMP -] on the resultative and goal compounds,
+and [RSLT-COMP -] on the directional ones. vv-compound-phrase left both open (for 走 [进 来],
+a directional compound as directional second verb, which stays), so any compound was at
+once a resultative and a directional second verb of the verb before it: 来 [吃 不同] and
+中 [上 涨] were built by dir-12_12 and by rslt-marked-12_12 (the same for 1_12 and 12_1),
+two derivations of a structure the language does not have. The second member of a
+resultative or directional compound is one verb or adjective, or a directional verb with
+来 / 去 (Li & Thompson 1981, 3.2.3, recalled, not looked up); a verb with its own result
+complement is not a complement.
 """
-  [ SYNSEM.DIR-COMP -,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
     HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
@@ -4289,7 +4384,8 @@ rslt-marked-compound-phrase := vv-compound-phrase &
 Resultative V1+V2 for marked verbal V2 (no V1 LENGTH constraint).
 V2 must be verb (HEAD verb) to block adjective V2 leaking past the LENGTH gate.
 """
-  [ SYNSEM.DIR-COMP -,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
     HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
@@ -4309,7 +4405,8 @@ V2 gated by DIR-COMP + (closed set of 19 directional verbs).
 2026-12-07: V1 is V2's INFIX-HOST, which is how the 了 of 走 了 出去 reaches V1 (see
 pfv-dir-compl-phrase).
 """
-  [ HEAD-DTR.SYNSEM #host &
+  [ SYNSEM.RSLT-COMP -,
+    HEAD-DTR.SYNSEM #host &
 		    [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ DIR-COMP +,
@@ -4622,7 +4719,8 @@ goal-compound-phrase := vv-compound-phrase &
 """
 V2 gated by GOAL-COMP + (到, 成, 为, 作, 在, 给, 入).
 """
-  [ SYNSEM.DIR-COMP -,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
     HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
@@ -4733,7 +4831,7 @@ nominal-pred-phrase (周三 as subject of the predicate 和 周四).
 
 
 
-np-num-phrase := unary-phrase &
+basic-np-num-phrase := unary-phrase &
 """
 This unary rule pumps a number (which has [HEAD num]) into a NP. 
 This need to happen so it can be used in sentences like:
@@ -4779,13 +4877,33 @@ a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, 
 		     CONT.HOOK [ INDEX #index & [SORT nontime-s],
 				 LTOP #ltop ] ],
 	     NON-LOCAL [ SLASH <! !> ] ],
-    ARGS < [ SYNSEM lex-synsem &
-		    [ LOCAL [ CAT [ HEAD num ],
-			      CONT.HOOK.LTOP #ltop ],
-		      LKEYS.KEYREL.ARG0 #index ] ] >,
+    ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD num ],
+			    CONT.HOOK.LTOP #ltop ] ] >,
     C-CONT [ RELS <! !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+np-num-phrase := basic-np-num-phrase &
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index,
+    ARGS < [ SYNSEM lex-synsem & [ LKEYS.KEYREL.ARG0 #index ] ] > ].
+
+np-num-approx-phrase := basic-np-num-phrase &
+"""
+2026-12-08. A numeral with an approximator in front, standing as a noun phrase: 股价 下跌
+约 3%, 成功率 只有 大约 71%, 暴跌 逾 13%, 降至 约 6%. np-num takes the numeral word only, so
+约 41% was a noun phrase only before a unit or a noun (约 四十 人), and after a verb 约 was
+read as the verb "to make an appointment" (下跌 as its subject). The daughter is the
+numeral with an approximator before it ([HEAD.APPROX +], which the approximator asks of
+the numeral it modifies and the ordinal prefix 第 denies: 第 二 is not this rule's); the
+number is the XARG of the numeral (num-adj-lex).
+(Approximators before a numeral: Yip & Rimmington 2004, 2.5 on approximation; recalled.)
+<ex>股价 下跌 约 3%
+<nex>股价 下跌 第 二
+"""
+  [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index,
+    ARGS < [ SYNSEM phr-synsem &
+		    [ LOCAL [ CAT.HEAD.APPROX +,
+			      CONT.HOOK.XARG #index ] ] ] > ].
 
 
 np-time-adp-phrase := np-adp-phrase &
@@ -5123,8 +5241,11 @@ The measure before the adjective.
 ;;; in place (canonical-synsem): 三十 岁 的 人 is the amount with 的, not a relative clause
 ;;; built on this predicate, and the predicate is not the second part of a compound.
 
+;;; 2026-12-08: the mother is [COORD -]; it was open, and a date predicate (6月 30日) stood as
+;;; the right-hand part of a coordination with no conjunction (j1-top-coord, j1v-top-coord).
 nominal-pred-phrase := unary-phrase &
-  [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ LZG no-lzg-asp,
+  [ SYNSEM [ LOCAL [ COORD -,
+		     CAT [ HEAD adj & [ LZG no-lzg-asp,
 					MOD < > ],
 			   VAL [ SUBJ < canonical-synsem &
 					[ LOCAL [ CAT [ HEAD noun,
@@ -5404,12 +5525,25 @@ opener-comp-phrase, paren-close-phrase and paren-unmatched-phrase in their own w
 2026-12-08: MODIFIED goes up from the head. A particle or a punctuation mark is not a
 modifier, and the value was open on the mother, so a marked phrase passed both as modified
 and as unmodified (我 来 了 as a clause with an adverbial in front).
+
+2026-12-08 (quotes inside a noun phrase):
+- BARE goes up from the head. A quoted bare noun phrase (“ 朋友 ” with bare-np inside the
+  marks) had BARE open, so it passed for a noun without a determiner and took a modifier
+  from outside: 他 的 “ 朋友 ” was (他 的) + the noun phrase “ 朋友 ”. With bare-np now
+  applying over a noun that ends in a closing quote (basic-bare-np-phrase), that reading
+  would have stood beside the right one, (bare-np (他 的 “ 朋友 ”)).
+- LIGHT is no longer [LIGHT -] for every marker phrase (the mother was phr-synsem). The
+  rules that add a particle or a plain mark say [LIGHT -] themselves; an opening and a
+  closing quote or bracket pass the value of what they enclose, so a quoted word is still
+  a word where a rule asks for one: the name in “ Fearless ” 专辑, “ 4A ” 标准
+  (prp-n-compound takes a [LIGHT +] first member).
 """
   [ STYLE #style,
-    SYNSEM phr-synsem & [ PAREN #paren,
+    SYNSEM phr-synsem-min & [ PAREN #paren,
 			  INTERJECTED #interjected,
 			  SPART #spart,
 			  MODIFIED #modified,
+			  BARE #bare,
 			  LOCAL.CAT [ VAL [ SUBJ #subj,
 					    COMPS #comps,
 					    SPR #spr,
@@ -5418,6 +5552,7 @@ and as unmodified (我 来 了 as a clause with an adverbial in front).
 				      POSTHEAD #ph ] ],    HEAD-DTR.SYNSEM #synsem & [ POSTCOMP na-or--,
 				INTERJECTED #interjected,
 				MODIFIED #modified,
+				BARE #bare,
 				LOCAL [ CAT [ VAL [ SUBJ #subj,
 						    COMPS #comps,
 						    SPR #spr,
@@ -5446,13 +5581,17 @@ basic-comp-marker-phrase := base-comp-marker-phrase &
 ;;; their own rules below, so that they attach in one place.
 comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			binary-edges-phrase &
-  [ NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
+  [ SYNSEM [ LIGHT -,
+	     LOCAL.CAT.SUBJLESS #subjless ],
+    NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
 			  LOCAL.CAT.POSTHEAD na-or-+ ],
-    HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
+    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+		      LOCAL.CAT.SUBJLESS #subjless ] ].
 
 marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & basic-head-final &
 			binary-edges-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
+  [ SYNSEM.LIGHT -,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD na-or-- ] ].
 
 ;;; Quotes and brackets (2026-12-08): the opening mark first.
 ;;;
@@ -5483,11 +5622,13 @@ closing mark ends (“ 好 ” 的 ”: the first closing mark is the partner).
 """
   [ SYNSEM [ OPEN +,
 	     ENCLOSED +,
+	     LIGHT #light,
 	     LPAREN #lparen ],
     NON-HEAD-DTR.SYNSEM [ LPAREN #lparen & lparen+,
 			  LOCAL.CAT [ HEAD punct,
 				      POSTHEAD na-or-- ] ],
-    HEAD-DTR.SYNSEM.LPAREN nonclosed ].
+    HEAD-DTR.SYNSEM [ LIGHT #light,
+		      LPAREN nonclosed ] ].
 
 paren-close-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			punct-from-second-phrase &
@@ -5502,11 +5643,13 @@ its left edge. The closing mark names its partner (PARTNER): ” closes what “
 """
   [ SYNSEM [ OPEN -,
 	     ENCLOSED +,
+	     LIGHT #light,
 	     LPAREN #paren ],
     NON-HEAD-DTR.SYNSEM [ PAREN #paren & paren+,
 			  LOCAL.CAT [ HEAD.PARTNER #partner,
 				      POSTHEAD + ] ],
     HEAD-DTR.SYNSEM [ LPAREN #partner & lparen+,
+		      LIGHT #light,
 		      OPEN +,
 		      ENCLOSED + ] ].
 
@@ -5528,6 +5671,7 @@ quoted sentence.
 """
   [ SYNSEM [ OPEN -,
 	     ENCLOSED +,
+	     LIGHT -,
 	     LPAREN unmatched+ ],
     NON-HEAD-DTR.SYNSEM [ PAREN paren+,
 			  LOCAL.CAT.POSTHEAD + ],
@@ -5551,7 +5695,8 @@ with) a quote or bracket.
 <ex>他 说 “ 我 来 了 ” ，
 <nex>我 来 了 。 。
 """
-  [ NON-HEAD-DTR.SYNSEM [ PAREN -,
+  [ SYNSEM.LIGHT -,
+    NON-HEAD-DTR.SYNSEM [ PAREN -,
 			  LOCAL.CAT.POSTHEAD + ],
     HEAD-DTR.SYNSEM [ PUNCTUATED +,
 		      PAREN + ] ].
@@ -5826,7 +5971,7 @@ comma passed for the adverbial that opens the clause (subconj-mod-frag).
 				VAL saturated ] ] > ].
 
 frag-vmod-scop-rule := frag-vmod-rule &
-  [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL scopal-mod &
+  [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL scopal-mod-min &
                                                  [ CONT.HOOK.LTOP #larg ] ] > ] >,
     C-CONT [ RELS.LIST.FIRST.LBL #larg,
 	     ICONS <! !> ] ].
@@ -5902,7 +6047,7 @@ speaker-label-s-phrase := speaker-label-phrase &
   [ ARGS < [ ],
 	   [ SYNSEM.R-PERIPH na-or-+,
 	     SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite,
+			    CAT [ HEAD +vjc & [ FORM finite,
 						 SPR-OBLIG na-or-- ],
 				  MC +,
 				  VAL [ SUBJ < >,
@@ -5912,7 +6057,7 @@ speaker-label-s-spr-phrase := speaker-label-phrase &
   [ ARGS < [ ],
 	   [ SYNSEM.R-PERIPH na-or-+,
 	     SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite,
+			    CAT [ HEAD +vjc & [ FORM finite,
 						 SPR-OBLIG + ],
 				  MC +,
 				  VAL [ SUBJ < >,
@@ -5999,7 +6144,7 @@ is barred from it (NO-CONJ-FRAG +, see basic-conj-lex): 而且 很 便宜 。 is
 		      LKEYS.KEYREL [ R-INDEX #sind,
 				     R-HNDL #sltop ] ] ],
 	   [ SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite ],
+			    CAT [ HEAD +vjc & [ FORM finite ],
 				  MC +,
 				  VAL [ SUBJ < >,
 					COMPS < > ] ],
@@ -6095,7 +6240,7 @@ basic-bare-nominal-phrase :+ unmarked-unary-phrase.
 nominal-pred-phrase :+ unmarked-unary-phrase.
 np-adp-phrase :+ inner-unary-phrase.
 np-time-adp-phrase :+ unmarked-unary-phrase.
-np-num-phrase :+ unmarked-unary-phrase.
+basic-np-num-phrase :+ unmarked-unary-phrase.
 unary-bottom-coord-rule :+ unmarked-unary-phrase.
 
 ;;; PCOORD goes up through the rules that complete a clause without adding a licenser

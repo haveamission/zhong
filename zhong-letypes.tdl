@@ -1518,6 +1518,13 @@ name, then the thing affected, which is never in situ.
 <ex>雨点 把 阳光 分成 不同 的 颜色
 """.
 
+v_np-vp_goal_le := trans-vp-goal-verb-lex & nonque-item
+"""
+A transitive verb + 为 written as one word, followed by a verb phrase that says what the
+thing is taken to be doing. The thing itself is never in situ.
+<ex>此举 被 视为 蓄意 挑衅
+""".
+
 v_np-ap_goal_le := trans-ap-goal-verb-lex & nonque-item
 """
 2026-12-08. A transitive verb + 为/作/成 written as one word, followed by an adjective phrase
@@ -1764,6 +1771,20 @@ a noun phrase standing as an adverbial and not a 的 phrase.
 						 VAL.COMPS < > ],
 				     OPT - ] > ] ].
 
+v_sc_cop_le := v_sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a reason or purpose clause as its predicate.
+<ex>这 是 因为 他 病 了
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+<nex>这 是 因为   (the connective alone)
+""".
+
+v_s-sc_cop_le := v_s-sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a clause as subject and a reason clause as predicate.
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+""".
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.
@@ -1989,7 +2010,32 @@ It introduces no semantics, and links extracted arguments (SUBJ or COMPS).
 x_-_altobj-de_le := de-4shi-lex & nonque-item.
 
 x_bei_le := v_bei_type_lex & nonque-item.
+x_bei-agt_le := v_bei_agent_type_lex & nonque-item
+"""
+A colloquial passive marker, which needs its agent: 让, 叫.
+<ex>他 让 狗 咬 了
+<nex>他 让 咬 了
+""".
 x_ba_le := v_ba_type_lex & nonque-item.
+v_np-vp_pass_le := pass-verb-lex & verb-no-spr-item & nonque-item
+"""
+A verb of suffering or receiving, then the one who acts, then a verb whose object is the
+subject.
+<ex>他 遭 警方 逮捕
+<ex>他 遭到 两 党 批评
+""".
+v_np-vp_pass-spr_le := pass-verb-lex & verb-spr-item & nonque-item
+"""
+The same with a degree word before it.
+<ex>他 很 受 人们 尊敬
+<ex>最 受 游客 欢迎 的 城市
+""".
+x_bei-suo_le := v_bei_suo_type_lex & nonque-item
+"""
+为 as the passive marker of 为 … 所 V.
+<ex>他 为 人 所 知
+<nex>他 为 人 知
+""".
 x_bei-retobj_le := v_bei_retobj_type_lex & nonque-item
 """
 被 with a retained object and an affected subject.
@@ -2012,6 +2058,8 @@ x_-_pp-de_le := de-pp-lex
 x_suo_le := v_suo_lex & nonque-item.
 
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
+x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
+x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.
 x_-_pre-adv_le := adv_prefix_form_lex & nonque-item.
 
 
@@ -2128,6 +2176,7 @@ v_bap-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_inv-shide_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-ap_oequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-pp_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
@@ -2146,6 +2195,8 @@ v_pp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-pre_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_s-sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_prevpp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
@@ -2162,6 +2213,10 @@ v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-retobj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-suo_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-agt_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 
 ;;; NOBJ (zhong-lextypes.tdl): v_-_ser_le is built on intransitive-verb-lex directly and has
 ;;; to say its value itself (v_np_ser_le has + from transitive-verb-lex).
