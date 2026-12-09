@@ -54349,6 +54349,8 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "科莫", "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科莫多",
+    TRAITS native_token_list ].
+
 ;; 2026-12-08: 与, 跟, 及 and 以及 are conjunctions of the same class as 和 (Yip & Rimmington
 ;; 2004, 22.1.1, read: 和, 跟, 同, 与 "join nouns or nominal expressions ... the difference
 ;; between them being one of style"; 以及 is given there as the two-syllable variant of 和).
