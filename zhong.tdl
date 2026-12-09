@@ -4461,8 +4461,14 @@ subject-oriented-phrase := head-initial &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
+;;; 2026-12-09: the object need not be animate (it was [ANIMACY animate]). What a result
+;;; complement is said of through the object is typically a thing: 打 破 杯子, 洗 干净 衣服,
+;;; 吹 倒 了 那 棵 大 树 (Yip & Rimmington 10.1.2, looked up), 哭 红 了 双眼; and the object of
+;;; a directional compound too: 拿 出 书. Nouns rarely carry an animacy value, so the
+;;; constraint seldom applied, but where one did (an [ANIMACY inanimate] noun) a correct
+;;; compound failed.
 object-oriented-phrase := head-initial & 
-  [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp & [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ] >,
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #comp > ].
 
 ;;; 2026-12-09: the causee of the inverted form is expressed ([OPT -]): 这 种 药 吃 死 你,

@@ -4403,8 +4403,14 @@ All adjectives expect exactly one such degree modifier (i.e. SPR < [ ] >), while
 <ex> 他 高高 。
 <ex> 他 高 高 。
 <nex> 他 很 高高 。
+2026-12-09: the reduplicated adjective is not the second member of a compound (RSLT-COMP,
+DIR-COMP, GOAL-COMP -, as adj-redup-lex): the rule left them open, and 对 乐乐 was built as
+a directional compound (dir-1_1-obj (对_j_1) (redup-adj-olr 乐_j_1)).
 """
-  [ SYNSEM [ LOCAL [ CAT [ HEAD adj, 
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT [ HEAD adj, 
 			   VAL [ SUBJ #subj,
 				 COMPS #comps,
 				 SPR < >,
