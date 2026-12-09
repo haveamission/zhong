@@ -41,6 +41,15 @@ sign :+ [ NOMINALIZED bool ].
 lex-item :+ [ NOMINALIZED - ].
 phrase :+ [ NOMINALIZED - ].
 
+;;; NOMZ-COMPS (2026-12-08): on a nominalized verb, the COMPS list of the verb entry it was
+;;; made from. A verb with several entries (下降_v_1 intransitive and 下降_v_2 transitive;
+;;; 喜欢_v_1 with a noun phrase, _v_2 with a clause, _v_3 with a verb phrase) got one noun
+;;; from each, and since the nominal expresses no complement the nouns were the same word
+;;; with the same behaviour: every analysis with the nominal came once per entry (此 次 下降
+;;; twice, 他 喜欢 猫 as a noun phrase three times). The filtering rules in lfr.tdl
+;;; (nominalized_v+same_verb_*_lfr) keep one, and need to see which frame each came from.
+sign :+ [ NOMZ-COMPS list ].
+
 ;;; ATTR-DERIVED (2026-12-08): + on the attributive form that a-attributive-lex-rule makes of
 ;;; a predicative adjective, - on every lexical entry and phrase. It is what the two
 ;;; filtering rules for that form (lfr.tdl) recognize it by, as NOMINALIZED is for the
@@ -345,7 +354,7 @@ TEST
 ; LE TYPES
 ;
 ;================================================================================
-crs_le := spart-lex-item & nonque-item &
+crs-part-lex-item := spart-lex-item & nonque-item &
 """
 CRS stands for 'Currently Relevant State', as proposed by Li & Thompson (1981).
 It refers to the uses of 了 (LE) and it broadly encompasses multiple uses:
@@ -363,12 +372,19 @@ we can encode the possible combinations of sent-final-particles.
 紧张_j_2, 非法) has no subject, so it met [SUBJ < >] and took 的_crs or 了_crs as if it were
 a clause, and then still modified the next noun: every attributive adjective + 的 + noun
 had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作_n_1)).
+
+2026-12-08: split in two, as the note above asks.
+- crs_le: 了, 的, 而已. The clause may be subordinate: MC is passed up from the clause, not
+  required to be + (因为 天 黑 了 ， …; 但 他 不 来 了 。). The clause has no particle yet.
+- x_-_mood_le: 吧, 啊, 呀, 啦, 呢. A main clause ([MC +]), which may already end in 了 or 的
+  (他 不 来 了 吧, 他 是 昨天 来 的 呢). See the SPART layers in zhong.tdl.
+  It is the right edge of the utterance ([R-PERIPH +], which a complement, a subject and a
+  relative clause may not be). crs_le had this too, so a clause in 了 was no complement of
+  a conjunction or of a verb (我 知道 他 不 来 了 only with 了 over the whole sentence).
 """
   [ STYLE robust,
-    SYNSEM [ R-PERIPH +,
-	     SPART crs,
-	     LOCAL.CAT [ VAL [ COMPS < [ SPART not-crs-not-ma,
-					 LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+    SYNSEM [ SPART crs,
+	     LOCAL.CAT [ VAL [ COMPS < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
 						     VAL [ SUBJ < >,
 							   COMPS < > ],
 						     MC #mc ],
@@ -376,14 +392,28 @@ had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作
 			       SPEC < >],
 			 MC #mc ] ] ].
 
+crs_le := crs-part-lex-item &
+  [ SYNSEM [ SPART crs-inner,
+	     LOCAL.CAT.VAL.COMPS < [ SPART not-crs-not-ma ] > ] ].
+
+x_-_mood_le := crs-part-lex-item & root-part-lex-item &
+  [ SYNSEM [ R-PERIPH +,
+	     SPART crs-mood,
+	     LOCAL.CAT.VAL.COMPS < [ SPART below-mood ] > ] ].
+
 
 ;; SSH 2015-04-16: In Mandarin Chinese, classifiers must co-occur with
 ;; numerals. (ex. *(一) 只 猫 走 了).
 classifier-lex :+ no-spr-classifier-rule-dtr & 
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] > ].
 
-no-spr-classifier-lex-rule := const-val-change-only-lex-rule & 
- [ SYNSEM.LOCAL.CAT [ NONSUBJ +,
+;; 2026-12-08: [ASPECT-MARKING -]. The value is on SYNSEM and the rule copies only LOCAL
+;; and NON-LOCAL parts, so the bare classifier came out with it open and modified its noun
+;; twice over, by mod-head-int and by mod-head-int-aspect (the rule for 正在 and 在): every
+;; 对 人, 等 巨头, 种 方法 had two derivations with one meaning.
+no-spr-classifier-lex-rule := const-val-change-only-lex-rule &
+ [ SYNSEM.ASPECT-MARKING -,
+   SYNSEM.LOCAL.CAT [ NONSUBJ +,
 		      HEAD.MOD < [ LOCAL [ CAT.HEAD.GENERIC -,
 					   CONT.HOOK.INDEX.COG-ST type-id ] ] >,
 		      VAL [ SUBJ <>,
@@ -424,17 +454,24 @@ _ting_x_rel := intensifier_x_rel.
 ;;; Overgeneration is controlled by forward-looking LFRs in lfr.tdl.
 ;;; See the NOMINALIZED feature documentation at the top of this file.
 
+;;; 2026-12-08: the three nominalization rules give [TUNIT nounit-u]: a verb or adjective
+;;; used as a noun is not a unit of time and not a series designation (号). The value was
+;;; open (the rules build a new noun HEAD), so name-desig (阿波罗 11 号), which asks for
+;;; [TUNIT desig-u], took any nominalized verb as its head and doubled every name +
+;;; nominalized verb that prp-n-compound builds (中非 合作): two derivations, one MRS.
 v-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS < >,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb,
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz-v ],
+                                       TUNIT nounit-u,
+                                       NKIND nk-nomz-vi ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,
@@ -452,19 +489,37 @@ v-nominalization-lex-rule := const-lex-rule &
 ;;; 2026-12-07: transitive verbs of two or more syllables nominalize too: 此 次 袭击,
 ;;; 进行 调查, 他 的 选择, 环境 保护. The object is not expressed inside the nominal. One-syllable
 ;;; transitive verbs are left out; they do not stand as nouns (*此 次 买).
+;;; 2026-12-08 (coverbs): not a verb that has a complement built into it. 称为, 视为, 分成,
+;;; 带到, 用于, 列入 (the goal verbs, basic-trans-goal-verb-lex) are a verb + 为 / 成 / 到 / 于
+;;; written as one word; what they name or reach must follow, and what is named or taken
+;;; never does. They are not names of actions: *这 次 称为, *进行 视为, and 被 称为 X 塔 的
+;;; 大楼 had 称为 as a noun in a compound with what followed. "The formal object of the
+;;; `receive' verb is always a nominalised verb. It cannot therefore incorporate a
+;;; complement" (Yip & Rimmington, Comprehensive Grammar, 13.4, read). The rule tells them
+;;; by the complement that is never in place: every complement of the input is canonical
+;;; (canon-cons); the goal verbs' second complement is non-canonical. 排除_v_2 (排除 … 在外)
+;;; is of that type; 排除_v_1 nominalizes as before.
+canon-list := list.
+canon-cons := canon-list & cons &
+  [ FIRST canonical-synsem,
+    REST canon-list ].
+canon-null := canon-list & null.
+
 v-nominalization-tr-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS #comps,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
                                                        CHAR.LENGTH more-than-one ],
-                                          VAL [ COMPS cons,
+                                          VAL [ COMPS #comps & canon-cons,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz-v ],
+                                       TUNIT nounit-u,
+                                       NKIND nk-nomz-vt ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,
@@ -507,6 +562,7 @@ a-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-a ],
                          VAL [ SPR < synsem >,
                                COMPS < >,

@@ -438,13 +438,18 @@ prev-month-u := tunit.
 prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
+;;; 2026-12-08: nondesig-u, everything but desig-u (the 号 of 阿波罗 11 号). prp-n-compound asks
+;;; it of its head: a name and its number in a series is name-desig and was also
+;;; prp-n-compound (two derivations, one MRS), since that rule no longer tests the head's
+;;; first relation.
+nondesig-u := tunit.
 desig-u := nondate-u.
-nounit-u := nondate-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
-free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
+nounit-u := nondate-u & nondesig-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nondate-u & nondesig-u & unit-u & not-year-u & not-month-u & not-day-u.
 free-month-u := free-unit-u & prev-month-u.
 free-year-u := free-unit-u & prev-year-u.
-dayperiod-u := nondate-u & not-year-u & not-month-u.
-date-u := unit-u.
+dayperiod-u := nondate-u & nondesig-u & not-year-u & not-month-u.
+date-u := unit-u & nondesig-u.
 century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
 year-u := date-u & prev-year-u & not-month-u & not-day-u.
 month-u := date-u & prev-month-u & not-year-u & not-day-u.
@@ -475,10 +480,16 @@ A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日
 - [MEASURE -] keeps it out of the numeral + noun rule (rbst-meas-np).
 - [HC-LIGHT +]: numeral + unit is [LIGHT +], which date-seq asks of its head, so a date
   has one bracketing.
+- 2026-12-08: [NKIND nk-time]. The type did not say its NKIND, and an open value passes
+  every test: 2020年 and 1 月 were the first member of a compound as a name (prp-n-compound),
+  as a relational place noun (loc-n-compound) and as a pronoun possessor
+  (prn-n-compound-ns) at once, three derivations with one MRS for 1 月 6 日 事件 and
+  2020年 6月 30日 第二 季度.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD noun & [ TUNIT date-u,
+					 NKIND nk-time,
 					 EMPTY -,
 					 MEASURE - ],
 			   HC-LIGHT +,
@@ -1274,6 +1285,19 @@ after a verb, has both a noun and an adjective after V + 为 (recalled, not look
 				      SUBJ < synsem > ] ],
 		    NON-LOCAL.SLASH 0-dlist ], [ ] > ].
 
+trans-vp-goal-verb-lex := basic-trans-goal-verb-lex &
+"""
+2026-12-08 (coverbs). 视为 with a verb phrase that says what the thing is taken to be doing:
+被 视为 蓄意 挑衅, 被 视为 在 资金 方面 小幅 前进. As trans-ap-goal-verb-lex, for a verbal
+predicate: a verb phrase without its subject, nothing extracted, not the copula.
+<ex>此举 被 视为 蓄意 挑衅
+<nex>他 视为 此举 挑衅
+"""
+  [ ARG-ST < [ ], [ LOCAL.CAT [ HEAD verb & [ COP -, AUX - ],
+				VAL [ SPR olist,
+				      SUBJ < synsem > ] ],
+		    NON-LOCAL.SLASH 0-dlist ], [ ] > ].
+
 v_intrans-verb-lex := intransitive-verb-lex & verb-no-spr-item
 """
 
@@ -1439,12 +1463,78 @@ But links things incorrectly.
 			    HCONS <! qeq & [ HARG #ind2,
 					     LARG #ltop ] !> ] ] ] ].
 
+;;; The copula with a reason or purpose clause as its predicate (2026-12-08): 这 是 因为 他
+;;; 病 了, 他 离开 俱乐部 是 因为 俱乐部 没 钱, 这 是 由于 气候 变 了. The complement is the phrase
+;;; a clause connective builds with its clause (subord-conj-lex: a scopal adverbial headed
+;;; by the connective), not the connective alone and not an adverb ([phr-synsem]). It has
+;;; no gap. The copula's ARG2 is that clause phrase (through a qeq, as for a clause
+;;; complement); the connective's own first argument, the clause it would otherwise
+;;; modify, stays open: the subject names it (这; a nominal). The copula entries for a
+;;; noun phrase, a clause and a preposition phrase (v_np_cop_le, v_s_le, v_pp_cop_le) gave
+;;; 这 是 因为 他 病 了 only as 这 是 with the 因为 clause as a modifier after it, or with
+;;; 因为 他 as a preposition phrase. (Lü Shuxiang, 现代汉语八百词, 是: 是 + 因为 / 由于 / 为了
+;;; giving the reason; Li & Thompson 1981 ch. 23 on 因为 clauses; both recalled.)
+v_sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
+		       CONT.HOOK.INDEX #ind ] ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #ind,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
+;;; The same with a clause as subject: 他 离开 俱乐部 是 因为 俱乐部 没 钱, 蜂蜜 能 保存 这么 久
+;;; 是 因为 它 几乎 没有 水. What is explained is a state of affairs, said as a full clause
+;;; with its own subject in place (not a verb phrase with a dropped subject: 离开 俱乐部 是
+;;; 因为 … is the nominal reading). Both arguments are clauses: ARG1 and ARG2 are handles.
+v_s-sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < canonical-synsem &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     VAL [ SUBJ < >,
+				   COMPS < > ] ],
+		       CONT.HOOK.LTOP #sltop ],
+	       MODIFIED notmod-or-lmod,
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #sharg,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #sharg,
+					   LARG #sltop ],
+				   qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
+;; 2026-12-08: 所 names itself in HEAD.PRED-KEY (it has no relation, so the value was open):
+;; the passive marker 为 takes only a verb phrase that 所 heads (v_bei_suo_type_lex).
 v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
                           RELS <!!> ],
                    CAT [ MC +,
-                         HEAD.SPR-OBLIG -,
+                         HEAD [ SPR-OBLIG -,
+                                PRED-KEY "suo_marker_rel" ],
                          VAL [  SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR <>, 
 							    COMPS <> ] ],
@@ -1491,13 +1581,100 @@ v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item
 	   NON-LOCAL.SLASH #slash ] ].
   
   
-v_bei_type_lex := v_npvpslash_type_lex &
-[ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CONT.HOOK.INDEX #ind1 ],
-				   OPT +],
+;;; 2026-12-08: the passive marker's frame without a word on whether the agent may be left
+;;; out. 被 and 给 may stand directly before the verb (v_bei_type_lex); the colloquial
+;;; markers 让 and 叫 need their agent (v_bei_agent_type_lex), see below.
+v_bei_base_type_lex := v_npvpslash_type_lex &
+[ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CONT.HOOK.INDEX #ind1 ] ],
 				 [ LOCAL [ CAT [ VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #ind1 ] > ] ] ],
 				   OPT -,
 				   NON-LOCAL.SLASH <! [CONT.HOOK.INDEX #ind2] !>]>,
 			 SUBJ < [ LOCAL [ CONT.HOOK.INDEX #ind2 ] ] > ] ].
+
+v_bei_type_lex := v_bei_base_type_lex &
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT + ], [ ] > ].
+
+;;; 为 … 所 V, the classical variant of the passive: 他 的 讲话 为 掌声 所 淹没, 这位 老师 为 学生
+;;; 所 爱戴, 他 为 人 所 知 (Yip & Rimmington, Comprehensive Grammar, 13.3.5, read: 为 "like 被, is
+;;; followed by the initiator of the action in the verb, while 所 precedes the verb itself").
+;;; 为 needs the one who acts and needs 所: without 所 the string 为 + noun + verb is 为 `for'
+;;; and its phrase (他 为 我 买 了), and the passive survives only in set phrases, which are
+;;; words (广为人知, 不为人知).
+v_bei_suo_type_lex := v_bei_base_type_lex &
+"""
+<ex>他 为 人 所 知
+<nex>他 为 人 知
+"""
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ], [ LOCAL.CAT.HEAD.PRED-KEY "suo_marker_rel" ] > ].
+
+;;; 让 and 叫 as passive markers in speech: 那个 警察 让 流氓 打伤 了, 杯子 叫 他 打破 了. The one
+;;; who acts is always named, if only as 人 (Yip & Rimmington, Comprehensive Grammar, 13.3.1,
+;;; read: with 让, 叫, 给 "the initiator is either identified precisely or vaguely"; Li &
+;;; Thompson 1981, ch. 16, recalled: 被 alone may drop its agent). Without the agent the
+;;; string is the causative or the verb `call': 他 让 打 了 is no passive.
+v_bei_agent_type_lex := v_bei_base_type_lex &
+"""
+<ex>他 让 狗 咬 了
+<ex>杯子 叫 他 打破 了
+<nex>杯子 让 打破 了
+"""
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ], [ ] > ].
+
+;;; 2026-12-08: verbs of receiving and suffering with the one who acts and a bare verb after
+;;; them: 受 人 尊敬, 受 法律 保护, 深受 人们 喜爱, 遭 警方 逮捕, 遭到 两 党 批评, 遭受 一 名
+;;; 袭击者 攻击. The subject is what the lower verb acts on. With 的 the object is a noun
+;;; phrase whose head is a nominalized verb and whose attributive is the one who acts (受到
+;;; 老师 的 表扬; Yip & Rimmington, Comprehensive Grammar, 13.4 "the lexical passive", read:
+;;; "receiver + verb + initiator (as an attributive) + nominalised verb"), and that is the
+;;; verb's ordinary noun phrase object (受_v_1, 受到_v_1, 遭到_v_1). Without 的 the one who
+;;; acts can be a phrase that is no attributive of a noun (人们, 两 党, 一 名 袭击者) and the
+;;; verb can have an adverbial of its own (遭 警方 当场 逮捕): the object is a clause with its
+;;; object missing (Lü Shuxiang, 八百词, 受: takes noun, verb and clause objects, 受 大家 欢迎;
+;;; recalled, not looked up). The frame is that of 让 and 叫 as passive markers
+;;; (v_bei_agent_type_lex): the one who acts, then a verb phrase lacking its object, which
+;;; is the subject. Unlike 被 the verb has its own relation (affected, event), as
+;;; v_bei_retobj_type_lex has. Without the one who acts (受 欢迎, 遭 批评, 遭到 袭击) the
+;;; ordinary entries apply.
+;;; The prepositions 受_p, 遭_p, 遭受_p, 深受_p gave 受 人 尊敬 as a preposition phrase before
+;;; 尊敬, whose object was then dropped and bound to nothing.
+pass-verb-lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
+"""
+<ex>他 受 人 尊敬
+<ex>他 遭 警方 逮捕
+<nex>他 受 人 来
+"""
+[ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD [ SPR-OBLIG -,
+				AUX +,
+				NOBJ - ],
+			 VAL [ COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD noun,
+						       VAL [ SPR < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.INDEX #agent ],
+					 NON-LOCAL.SLASH <! !> ],
+				       [ OPT -,
+					 LOCAL [ CAT [ HEAD verb & [ COP - ],
+						       VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #agent,
+								      NON-LOCAL.SLASH <! !> ] >,
+							     COMPS < > ] ],
+						 CONT.HOOK #hook & [ LTOP #ltop,
+								     INDEX #event ] ],
+					 NON-LOCAL.SLASH <! [ CAT [ HEAD noun,
+								    VAL [ SPR < >,
+									  COMPS < > ] ],
+							      CONT.HOOK.INDEX #aff ] !> ] >,
+			       SUBJ < [ LOCAL [ CAT [ HEAD noun,
+						      VAL [ SPR < >,
+							    COMPS < > ] ],
+						CONT.HOOK.INDEX #aff ],
+					NON-LOCAL.SLASH #slash ] > ] ],
+		   CONT [ HOOK #hook,
+			  RELS <! #rel !> ] ],
+	   LKEYS.KEYREL #rel & arg12-ev-relation & [ LBL #ltop,
+						     ARG1 #aff,
+						     ARG2 #event ],
+	   NON-LOCAL.SLASH #slash ] ].
 
 v_bei_retobj_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 """
@@ -1659,7 +1836,26 @@ int-adv-num-pre := basic-int-adv-lex &
 <ex>至少 50 人 受伤
 <ex>大约 三 个 人 来 了
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num ] >,
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num & [ APPROX + ] ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
+;; An approximator before a number that stands alone as a nominal (2026-12-09): 暴跌 近 20%,
+;; 上涨 约 12.5%, 占 约 一半. With a classifier or noun after the numeral the approximator
+;; modifies the numeral (int-adv-num-pre: 近 20 人). A bare number becomes a nominal by
+;; np-num, which takes the numeral word itself, so the approximator comes on top of that
+;; nominal: a noun that is a pumped number ([EMPTY +, NKIND nk-name]) and has not yet been
+;; made a full noun phrase.
+int-adv-numnp-pre := basic-int-adv-lex &
+"""
+<ex>股价 暴跌 近 20%
+<nex>近 学生 来 了
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD noun & [ EMPTY +,
+								NKIND nk-name ],
+						  VAL.SPR < [ ] > ] ] >,
 			 VAL [ COMPS < >,
 			       SPEC < >,
 			       SPR < > ],
@@ -1951,7 +2147,7 @@ tag-adv-lex := scop-adv-posthd-lex &
 
 
 
-interjection-lex := basic-scopal-adv-lex &
+interjection-lex := basic-adv-lex & utt-scopal-mod-lex & raise-index-mod-lex-item &
 """
 Lexical type for interjections (which may appear at the beginning or the end of a sentence).
 Interjections are being treated as sentencial adverbs. (e.g. 哎. 哦, 嗯, 噢, 哎呀)
@@ -1972,10 +2168,16 @@ These sentences are then licensed by a strict root condition through 'np-voc-adp
 
 
 [INTERJECTED +] makes anything modified by an interjection also [INTERJECTED +].
+
+2026-12-08: no longer a subtype of basic-scopal-adv-lex. Its MOD value is utt-scopal-mod
+(utt-scopal-mod-lex), so that it still attaches to a clause with no subject (对 ， 来 了);
+see SUBJLESS in zhong.tdl. [PAREN -] and [SPR < >] came from basic-scopal-adv-lex.
 """
   [ SYNSEM [ L-PERIPH +,
 	     INTERJECTED +,
-	     LOCAL.CAT [ HEAD.MOD < [ L-PERIPH -,
+	     PAREN -,
+	     LOCAL.CAT [ VAL.SPR < >,
+			 HEAD.MOD < [ L-PERIPH -,
 				      R-PERIPH +,
 				      INTERJECTED +,
 ; 				      PUNCTUATED na-or--,
@@ -2144,7 +2346,7 @@ subj-raise-aux := aux-lex & trans-first-arg-raising-lex-item & verb-no-spr-item 
              #comps &
              [ LOCAL.CAT [ VAL [ SUBJ < unexpressed >,
                                  COMPS < > ],
-                           HEAD verb ] ] > ].
+                           HEAD +vj ] ] > ].
 
 subj-raise-aux-with-pred := subj-raise-aux & norm-sem-lex-item & 
                             trans-first-arg-raising-lex-item-1.
@@ -2434,12 +2636,17 @@ aspect-markers := raise-sem-lex-item & no-icons-lex-item &
 
 
 this is used by 'comp-marker' to join aspect markers to verbs 
+
+2026-12-08: the complement is [LIGHT +] (was lex-synsem): the verb word, or the verb word
+in quotation marks, which passes LIGHT up (opener-comp-phrase, paren-close-phrase):
+已经 “ 缓解 ” 了 问题, 他 “ 走 ” 了.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD nonpot-marker & [ MOD <> ],
-			   VAL [ COMPS < lex-synsem & 
-					 [ MODIFIED notmod,
+			   VAL [ COMPS < canonical-synsem & 
+					 [ LIGHT +,
+					   MODIFIED notmod,
 					   LOCAL [ CAT [ HEAD +vp & [ AUX - ],
                                                          VAL.SUBJ < [] > ] ] ] >,
 				 SUBJ < >,
@@ -2452,32 +2659,46 @@ this is used by 'comp-marker' to join aspect markers to verbs
 
  
 part-lex-item := raise-sem-lex-item & basic-one-arg & no-icons-lex-item &
+"""
+2026-12-08: the complement was [MC +] here, for every particle. That is right for the
+question and mood particles, which close a main clause (root-part-lex-item), and wrong for
+了, 的 and 而已, which also close a subordinate clause: 因为 天 黑 了 ， …, 如果 他 不 来 了 ， …,
+但 天 黑 了 。 (a subordinating conjunction takes [MC sub-mc]). See crs_le in cmn/cmn.tdl.
+[POSTHEAD +]: the particle follows its clause (comp-marker); marker-comp, the rule for a
+marker in front, asks for na-or--. The value was open: 吗 他 来 parsed, and 了 and the mood
+particles were kept from the front only by their [R-PERIPH +].
+The clause has no mark at its end or ends in a closing quotation mark ([PUNCTUATED
+nonbracket], was -): 我 可以 叫 它 “ 毯子 云 ” 吗 ？
+"""
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL.CAT [ HEAD nonpot-marker & [ MOD < > ],
+			 POSTHEAD +,
 			 VAL [ SPR < >,
 			       SUBJ < >,
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp &
-             [ PUNCTUATED -,
+             [ PUNCTUATED nonbracket,
 	       INTERJECTED na-or--,
-	       LOCAL.CAT [ MC +,
-                           VAL [ SUBJ < >,
+	       LOCAL.CAT [ VAL [ SUBJ < >,
                                  COMPS < > ] ] ] > ].
+
+root-part-lex-item := part-lex-item &
+  [ ARG-ST < [ LOCAL.CAT.MC + ] > ].
 
 spart-lex-item := part-lex-item &
   [ ARG-ST < [ LOCAL.CAT.HEAD +vjp ] > ].
 
 
 ;; NE
-frag-qpart-lex-item := part-lex-item & nonque-item &
+frag-qpart-lex-item := root-part-lex-item & nonque-item &
 """
 <ex> 你 呢  ？
 """
   [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
                        CONT.HOOK.INDEX.SF ques ] ] > ].
 
-qpart-lex-item := spart-lex-item & nonque-item &
+qpart-lex-item := spart-lex-item & root-part-lex-item & nonque-item &
 """
 Subtype for question particles. Constrains SF to ques directly. MA.
 
@@ -2488,7 +2709,7 @@ Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before
   [ STYLE robust,
     SYNSEM [ SPART ma,
              PUNCTUATED -,
-	     LOCAL [ CAT.VAL [ COMPS < [ SPART not-ma,
+	     LOCAL [ CAT.VAL [ COMPS < [ SPART below-mood,
 					 LOCAL.CAT.VAL [SPR olist,
 							SUBJ < >],
 					 NON-LOCAL [QUE 0-dlist,
@@ -2641,6 +2862,7 @@ basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
              PUNCTUATED -,
              ASPECT-MARKING -,
              RSLT-COMP +,
+             RSLT-V1LEN one,
              DIR-COMP -,
              GOAL-COMP - ] ].
 
@@ -2666,6 +2888,35 @@ Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH 
 		       VAL [ COMPS < >,
 			     SPR < >,
 			     SUBJ < > ] ] ].
+
+cl-phrase-adj-lex := basic-int-mod-adj-lex & zero-arg-nonslash &
+"""
+A modifier of a numeral-classifier phrase (2026-12-08): 最后 一 次, 新 一 轮. The word says
+which one of a series the counted unit is (the last time, a new round); it stands before
+the numeral and forms one phrase with numeral and classifier, which then does whatever a
+numeral-classifier phrase does: modifies a noun (新 一 轮 谈判), stands alone (这 是 最后 一 次)
+or is a frequency adverbial (他 最后 一 次 参加 比赛). The mother keeps the head features of
+the classifier. The numeral must be there: *新 轮 谈判. A classifier that has lost its
+specifier by lexical rule is still a word ([LIGHT +]); numeral + classifier is a phrase.
+<ex>这 是 新 一 轮 谈判
+<ex>他 最后 一 次 来
+<nex>这 是 新 轮 谈判
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ POSTHEAD -,
+                           HEAD.MOD < [ LIGHT -,
+                                        LOCAL [ CAT [ HEAD classifier,
+                                                      VAL.SPR < > ],
+                                                CONT.HOOK.INDEX #index ] ] >,
+                           VAL [ COMPS < >,
+                                 SPR < >,
+                                 SUBJ < > ] ],
+                     CONT [ HOOK.INDEX #arg0,
+                            RELS <! #rel !>,
+                            ICONS <! !> ] ],
+             LKEYS.KEYREL #rel &
+                   [ ARG0 #arg0,
+                     ARG1 #index ] ] ].
 
 dir-name-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
 """
@@ -3034,6 +3285,11 @@ They have [HEAD num]. And the special head-feature [CARDINAL +].
 Their semantics is somewhat special, using CARG in a similar way as named relations.
 
 We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG1 on the relation it introduces. 
+
+2026-12-08: XARG is the ARG0 of the numeral's relation, the number itself. A numeral
+standing as a noun phrase names that number (np-num takes it from LKEYS.KEYREL.ARG0 of the
+word); a numeral with an approximator in front (约 41%, 近 5%) is a phrase and has no
+LKEYS, so the number is passed up through the hook for np-num-approx.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
@@ -3043,11 +3299,13 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 			   HEAD num & [ ; CARDINAL +,     ;TEST
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl, 
-				   INDEX #index ],
+				   INDEX #index,
+				   XARG #arg0 ],
 			    RELS <! #rel !>,
 			    HCONS <! !> ] ],
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
+						   ARG0 #arg0,
 						   ARG1 #index ] ] ].
 
 
@@ -3071,7 +3329,8 @@ the numeral is, so 第 二 个 is fine although *二 个 is not.
 							       INDEX #index ] ] ] >,
 				 SUBJ < >,
 				 SPR < > ],
-			   HEAD num & [ CARDINAL +,
+			   HEAD num & [ APPROX -,
+					CARDINAL +,
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl,
 				   INDEX #index ],
@@ -3641,37 +3900,6 @@ prep-nv-mod-lex := prep-mod-lex &
                        VAL [ COMPS < [ LOCAL.CAT.HEAD +nv ] >,
                              SUBJ < > ] ] ].
 
-prep-clause-mod-lex := prep-mod-lex &
-"""
-2026-12-09. A preposition whose object is a verb phrase or a clause, verbal or adjectival:
-对 [恢复 生物 多样性] 的 热情, 投资者 对 [Musk 重新 聚焦 公司] 的 信心, 对 [美国 政治 局势
-日益 不 稳定] 的 担忧, 他 对 [学习 中文] 很 感兴趣. 对 takes a noun phrase, a verb phrase or a
-clause as its object (Lü Shuxiang, 现代汉语八百词, 对, recalled, not looked up). Until now 对
-had only the noun-phrase entry (对_p, p_-_n-mod_le), so a verb after it was nominalized (恢复
-as a noun compounded with 生物 多样性) or 对 was read as a verb.
-Like prep-n-mod-lex, the phrase modifies a predicate (it is a coverbal phrase; before a noun
-it goes through 的_pp). The object is a verb or adjective phrase with its complements found,
-with or without its subject, not an attributive form (MOD < >), and with nothing extracted.
-A verb phrase whose subject is still to be found (对 [恢复 生物 多样性]) or a clause with
-its subject there (对 [Musk 重新 聚焦 公司]); not a clause whose subject was dropped or
-extracted ([SUBJK sc-overt]; SUBJK is open on a verb phrase), which repeated the verb
-phrase reading and, with the extracted-subject clause, built 的 phrases inside the object:
-on the 500 that cut the like-for-like edge cost of this entry from +1.6% to +1.0%. Most
-of what remains is 对 with a long verb phrase (它们 对 [曾经 与 船只 发生 过] …) and 对 that
-the lattice cuts out of an unknown word (反对者), each with several bracketings.
-关于_p_2 (prep-v-mod-lex) takes a verbal object only; this type is not used for it.
-<ex>他 对 学习 中文 很 感兴趣
-<ex>人们 对 恢复 生物 多样性 的 热情 很 高
-<nex>他 对 很 感兴趣
-"""
-  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
-		       POSTHEAD -,
-		       VAL [ COMPS < [ LOCAL.CAT [ HEAD +vj & [ MOD < >,
-							    SUBJK sc-overt ],
-						   VAL.COMPS < > ],
-				       NON-LOCAL.SLASH 0-dlist ] >,
-			     SUBJ < > ] ] ].
-
 prep-v-mod-lex := prep-mod-lex &
 """
 
@@ -3685,6 +3913,40 @@ lexicon.tdl:68785:犹如_p_1 := p_-_v-mod_le &
 
 
 
+
+;;; Prepositions whose complement is a verb phrase or a clause (2026-12-08): 为了 救 朋友, 通过
+;;; 强化 同盟, 对 恢复 生物 多样性 (的 热情); 随着 数量 逐年 增加. A verb phrase or clause stands
+;;; where the noun phrase of the preposition would (recalled: Zhu Dexi, 语法讲义, on predicates
+;;; as subjects and objects with no nominal marking; Lü Shuxiang, 八百词, 为了: "为了 + 动").
+;;; Nothing is extracted from the complement (the adjunct is an island), and the phrase
+;;; modifies a predicate before its subject is attached, as the noun-taking prepositions do.
+;;; Two kinds:
+;;; - the complement is a verb phrase whose subject is understood from the clause the
+;;;   preposition phrase modifies (为了, 为, 通过, 对): SUBJ < [ ] >, so there is one analysis
+;;;   and not also a dropped subject and a subject gap, and 为 [该 国 … 纪念日 默哀] is not
+;;;   built next to [为 该 国 … 纪念日] 默哀;
+;;; - the complement is a clause with its own subject (随着 经济 发展): SUBJ < >.
+basic-prep-pred-mod-lex := prep-mod-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+                       POSTHEAD -,
+                       VAL [ COMPS < [ LOCAL.CAT.HEAD verb,
+                                       NON-LOCAL.SLASH 0-dlist ] >,
+                             SUBJ < > ] ] ].
+
+prep-vp-mod-lex := basic-prep-pred-mod-lex &
+"""
+<ex>他 为了 救 朋友 来 了
+<ex>他 通过 学习 中文 了解 中国
+<nex>他 为了 是 学生 来 了
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT [ HEAD.COP -,
+                                               VAL.SUBJ < [ ] > ] ] > ].
+
+prep-clause-mod-lex := basic-prep-pred-mod-lex &
+"""
+<ex>随着 经济 发展 ， 生活 好 了
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SUBJ < > ] > ].
 
 ;;Below is for locative marker zai4
 ;; SSH 2015-04-16: Now it is regarded as a semantically empty
@@ -3890,6 +4152,38 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    DIR-COMP -,
                    GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
+
+;;; Lexical rule for result adjectives that follow a first verb of two or more syllables
+;;; (2026-12-09; see rslt-compound-phrase): 整理 好, 准备 好, 发酵 好. The marked form is the
+;;; second member of a compound only (COMP-MARKED +, never a head), and only after a first
+;;; verb of more than one syllable; after a one-syllable verb the unmarked adjective is the
+;;; one analysis.
+rslt-comp-adj-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ COMP-MARKED +,
+             RSLT-COMP +,
+             RSLT-V1LEN more-than-one,
+             RSLT-TRANS-SBJ -,
+             DIR-COMP -,
+             GOAL-COMP -,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR [ SYNSEM [ RSLT-COMP +,
+                   RSLT-V1LEN one,
+                   LOCAL.CAT.HEAD adj,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
                    INTERJECTED #interj,
@@ -4151,7 +4445,7 @@ Added SUBJ <[ ]> on the complement to block sentences such as: (他 很 高兴) 
 							  COMPS < > ] ],
 					      CONT.HOOK.INDEX #ind ] ] > ],
 		       VAL [ SUBJ < > ] ],
-    ARG-ST < [ LOCAL [ CAT [ HEAD +vjr & [ PRD + ],
+    ARG-ST < [ LOCAL [ CAT [ HEAD +jr & [ PRD + ],
 			     MC na-or--,
 			     VAL [ COMPS < >,
 				   SUBJ <[ ]> ] ],
@@ -4168,6 +4462,70 @@ adv_suffix_form_lex := adv_affix_form_lex &
 			 VAL [ SPR < >,   
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp > ].
+
+;;; 地 after an adverb (2026-12-08): 悄悄 地 走, 渐渐 地 明白, 不停 地 工作, 迫不及待 地 打开.
+;;; adv_suffix_form_lex asks its complement for a subject (an adjective or a verb phrase:
+;;; 高兴 地 说), and an adverb has none, so adverb + 地 had no analysis and 地 was read as the
+;;; noun "ground" (不停 地 工作 as a compound noun). Reduplicated forms and four-character
+;;; expressions are the usual adverbials with 地 (Yip & Rimmington 2004, 9.2, looked up),
+;;; and many of them are adverbs in the lexicon.
+;;; The phrase modifies what the adverb modifies (MOD is shared) and adds nothing to the
+;;; meaning. The adverb is a word of two or more characters that modifies a verb phrase:
+;;; *也 地, *都 地, *很 地.
+;;; 地 after a verb phrase (2026-12-08): 犹豫 地 说, 笑 着 地 说, 有 计划 地 工作, 不停 地 工作
+;;; (Yip & Rimmington 2004, 9.2: "more rarely, verbs or noun phrases" form descriptive
+;;; adverbials; looked up). adv_affix_form_lex identifies the XARG of its complement with
+;;; the event it modifies. That is the argument of an adjective used as a manner (慢慢 地
+;;; 走: slow(e)); the XARG of a verb is its subject, a thing, so a verb never unified: 犹豫
+;;; 地 说 had no analysis, and a verb got through only under a unary rule that does not pass
+;;; XARG up (opt-comp, extracted-comp: 关心 地 说). adv_affix_form_lex is now for adjectives
+;;; (+jr, was +vjr). Here the subject of the verb phrase is the subject of the verb it
+;;; modifies: 他 犹豫 地 说, he hesitates and he speaks. The verb phrase has no gap: 关心 地 说
+;;; is 关心 with its object left out, not with its object extracted.
+adv_suffix_verb_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv &
+			      [ MOD < [ LOCAL intersective-mod &
+					      [ CAT [ HEAD verb,
+						      VAL [ SUBJ < [ ] >,
+							    COMPS < > ] ],
+						CONT.HOOK.XARG #xarg ] ] > ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     MC na-or--,
+			     VAL [ SUBJ < [ ] >,
+				   COMPS < > ] ],
+		       CONT.HOOK.XARG #xarg ],
+	       NON-LOCAL.SLASH 0-dlist ] > ].
+
+adv_suffix_adv_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv & [ MOD #mod ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     lex-synsem &
+	     [ LOCAL.CAT [ HEAD adv &
+				[ CHAR.LENGTH more-than-one,
+				  MOD #mod &
+				      < [ LOCAL intersective-mod &
+						[ CAT [ HEAD +vj,
+							VAL [ SUBJ < [ ] >,
+							      COMPS < > ] ] ] ] > ],
+			   POSTHEAD -,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 COMPS < > ] ] ] > ].
 
 adv_prefix_form_lex := adv_affix_form_lex &
   [ SYNSEM.LOCAL.CAT [ POSTHEAD +,
@@ -4446,9 +4804,19 @@ v_pp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_exist-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 aux-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_suo_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
-v_bei_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+v_bei_base_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_bei_retobj_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_weather_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cop-verb-cpsubj-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cop-verb-cpcomp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 shi-emph-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+
+;;; 2026-12-08: lexical rules whose output left COORD open (see the note at ENCLOSED in
+;;; zhong.tdl). A word is [COORD -].
+tentative-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+v_aux_ell-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+anota-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+vp-aux-ellipsis-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].

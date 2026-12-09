@@ -963,6 +963,12 @@ Non-cardinal numbers are block from participating in specifier-head construction
 """.
 
 
+a_-_cl-pre_le := cl-phrase-adj-lex & nonque-item
+"""
+A modifier before a numeral-classifier phrase: 最后 一 次, 新 一 轮.
+<ex>这 是 新 一 轮 谈判
+""".
+
 a_-_att_le := attr-adj-lex & nonque-item
 """
 This type refers to adjectives that can directly modify a noun without a 
@@ -1057,6 +1063,12 @@ adv_-_num-pre_le := int-adv-num-pre & nonque-item
 """
 An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
+""".
+
+adv_-_numnp-pre_le := int-adv-numnp-pre & nonque-item
+"""
+An approximator before a number standing alone as a nominal: 近.
+<ex>股价 暴跌 近 20%
 """.
 
 adv_-_np-pre_le := int-adv-np-pre & nonque-item
@@ -1506,6 +1518,13 @@ name, then the thing affected, which is never in situ.
 <ex>雨点 把 阳光 分成 不同 的 颜色
 """.
 
+v_np-vp_goal_le := trans-vp-goal-verb-lex & nonque-item
+"""
+A transitive verb + 为 written as one word, followed by a verb phrase that says what the
+thing is taken to be doing. The thing itself is never in situ.
+<ex>此举 被 视为 蓄意 挑衅
+""".
+
 v_np-ap_goal_le := trans-ap-goal-verb-lex & nonque-item
 """
 2026-12-08. A transitive verb + 为/作/成 written as one word, followed by an adjective phrase
@@ -1752,6 +1771,20 @@ a noun phrase standing as an adverbial and not a 的 phrase.
 						 VAL.COMPS < > ],
 				     OPT - ] > ] ].
 
+v_sc_cop_le := v_sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a reason or purpose clause as its predicate.
+<ex>这 是 因为 他 病 了
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+<nex>这 是 因为   (the connective alone)
+""".
+
+v_s-sc_cop_le := v_s-sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a clause as subject and a reason clause as predicate.
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+""".
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.
@@ -1786,6 +1819,33 @@ conj_-_sub-pre_le := subord-conj-pre-lex & nonque-item.
 conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
+
+;;; Clausal conjunctions in the positions where they do not take the clause as a complement
+;;; (2026-12-08). Yip & Rimmington 22.2(c): a clausal conjunction stands before the subject or
+;;; before the predicate; 22.3.2: 那么 'then' opens the second clause and shortens to 那. The
+;;; syntax is that of the scopal and sentence modifiers these types share supertypes with; the
+;;; words are conjunctions (连词), and the type name says so.
+conj_-_scop_le := scop-adv-lex & nonque-item
+"""
+A clausal conjunction before the clause or before the predicate, or alone before a comma with
+the clause in the next chunk.
+<ex>然而 他 不 来
+<ex>他 因此 很 高兴
+<ex>然而 ，
+""".
+
+conj_-_scop-prehd_le := scop-adv-prehd-lex & nonque-item
+"""
+A subordinating conjunction after the subject of its clause.
+<ex>他 如果 不 来 ，
+<ex>他 虽然 很 累 ，
+""".
+
+conj_-_s-pre-rel_le := int-adv-s-pre-rel & nonque-item
+"""
+The conjunction that opens a consequent clause: 那么, 那.
+<ex>那么 我们 就 走 吧
+""".
 
 conj_-_sub-frame_le := subord-frame-lex
 """
@@ -1832,15 +1892,24 @@ d_-_prt_le := partitive-lex & nonque-item.
 ;;pp modifies np
 p_-_n-mod_le := prep-n-mod-lex & nonque-item.
 p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
-p_-_clause-mod_le := prep-clause-mod-lex & nonque-item
-"""
-A preposition with a verb phrase or clause as its object (2026-12-09).
-<ex>他 对 学习 中文 很 感兴趣
-""".
 
 ;;pp modifies verb
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
+
+p_-_vp-mod_le := prep-vp-mod-lex & nonque-item
+"""
+A preposition with a verb phrase as its complement; the subject of the verb phrase is
+understood.
+<ex>他 为了 救 朋友 来 了
+<ex>他 通过 学习 中文 了解 中国
+""".
+
+p_-_cl-mod_le := prep-clause-mod-lex & nonque-item
+"""
+A preposition with a clause as its complement.
+<ex>随着 经济 发展 ， 生活 好 了
+""".
 
 p_-_theme_le := prep-theme-lex & nonque-item
 """
@@ -1941,7 +2010,32 @@ It introduces no semantics, and links extracted arguments (SUBJ or COMPS).
 x_-_altobj-de_le := de-4shi-lex & nonque-item.
 
 x_bei_le := v_bei_type_lex & nonque-item.
+x_bei-agt_le := v_bei_agent_type_lex & nonque-item
+"""
+A colloquial passive marker, which needs its agent: 让, 叫.
+<ex>他 让 狗 咬 了
+<nex>他 让 咬 了
+""".
 x_ba_le := v_ba_type_lex & nonque-item.
+v_np-vp_pass_le := pass-verb-lex & verb-no-spr-item & nonque-item
+"""
+A verb of suffering or receiving, then the one who acts, then a verb whose object is the
+subject.
+<ex>他 遭 警方 逮捕
+<ex>他 遭到 两 党 批评
+""".
+v_np-vp_pass-spr_le := pass-verb-lex & verb-spr-item & nonque-item
+"""
+The same with a degree word before it.
+<ex>他 很 受 人们 尊敬
+<ex>最 受 游客 欢迎 的 城市
+""".
+x_bei-suo_le := v_bei_suo_type_lex & nonque-item
+"""
+为 as the passive marker of 为 … 所 V.
+<ex>他 为 人 所 知
+<nex>他 为 人 知
+""".
 x_bei-retobj_le := v_bei_retobj_type_lex & nonque-item
 """
 被 with a retained object and an affected subject.
@@ -1964,6 +2058,8 @@ x_-_pp-de_le := de-pp-lex
 x_suo_le := v_suo_lex & nonque-item.
 
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
+x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
+x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.
 x_-_pre-adv_le := adv_prefix_form_lex & nonque-item.
 
 
@@ -2080,6 +2176,7 @@ v_bap-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_inv-shide_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-ap_oequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-pp_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
@@ -2098,6 +2195,8 @@ v_pp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-pre_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_s-sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_prevpp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
@@ -2114,6 +2213,10 @@ v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-retobj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-suo_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-agt_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 
 ;;; NOBJ (zhong-lextypes.tdl): v_-_ser_le is built on intransitive-verb-lex directly and has
 ;;; to say its value itself (v_np_ser_le has + from transitive-verb-lex).

@@ -35,6 +35,11 @@ rslt-comp-至 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "至" ].
 rslt-comp-成 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
+;; 2026-12-09: 好 'done, ready' after a first verb of two or more syllables (整理 好, 准备 好,
+;; 发酵 好); picked out by its form, as the verbs are, and by its predicate.
+rslt-comp-好 := rslt-comp-adj-marking-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "好",
+                 LKEYS.KEYREL.PRED "_好_a_1_rel" ] ].
 rslt-comp-完 := rslt-comp-both-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
 rslt-comp-掉 := rslt-comp-both-marking-rule &

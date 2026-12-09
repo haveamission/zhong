@@ -18,9 +18,33 @@
 ;; these joins make one token of them before the cardinal patterns below apply; only
 ;; the untagged copy of each token is joined.
 num_magnitude_join_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^([0-9０-９]+(,[0-9０-９]{3})*[.．]?[0-9０-９]*)$, +CLASS #class & non_ne,
+[ +INPUT < [ +FORM ^([0-9０-９]+(,[0-9０-９]{3})*[.．]?[0-9０-９]*[十百千万亿兆]*)$, +CLASS #class & non_ne,
              +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
            [ +FORM ^([十百千万亿兆]+)$, +CLASS non_ne, +POS null_pos ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG "${I1:+FORM:1}${I2:+FORM:1}",
+              +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
+
+;; 2026-12-08: the first token of num_magnitude_join_tmr may already end in a magnitude, so
+;; the join repeats: |5 万 亿| -> |5万 亿| -> |5万亿|.
+;;
+;; approximate magnitudes in pieces: |数十 亿|, |几百 万|, |数 十亿|.  the segmenter mostly writes
+;; |数十亿| as one token, and the pipeline's lattice then also offers its pieces (数, 数十, 十,
+;; 亿), from which nothing made a numeral: 超出 预算 数十亿 美元 came out with 数 as a verb.
+;; a lone 数 or 几 is joined only to a magnitude of two or more characters (数 十亿); 数 十 is
+;; left alone (数 is also the verb 'count').
+approx_magnitude_join_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^([数几][十百千万亿兆]+)$, +CLASS #class & non_ne,
+             +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
+           [ +FORM ^([十百千万亿兆]+)$, +CLASS non_ne, +POS null_pos ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG "${I1:+FORM:1}${I2:+FORM:1}",
+              +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
+
+approx_magnitude_join_2_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^([数几])$, +CLASS #class & non_ne,
+             +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
+           [ +FORM ^([十百千万亿兆][十百千万亿兆]+)$, +CLASS non_ne, +POS null_pos ] >,
   +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
               +CARG "${I1:+FORM:1}${I2:+FORM:1}",
               +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
@@ -51,6 +75,16 @@ card_ne_9_tmr := ne_tmt &
 ;; a Chinese numeral with 多 / 余: |十多| |三百多| |二十余|
 card_ne_10_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[零〇一二两三四五六七八九十百千万亿兆]+[多余]$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
+;; a fraction, denominator 分之 numerator: |三分之二| |四分之三| |百分之六十五| (2026-12-08).
+;; a few are listed as nouns (三分之一, 五分之一, some 百分之 …); the others had no entry and
+;; the token was left to its pieces 三 + 分 + 之 + 二.  as a numeral it stands where a
+;; numeral does: 三分之二 多数, 三分之二 的 地区, 占 人口 的 四分之三.  the numeral token is
+;; added beside the plain one (add_ne_tmt), so a listed fraction keeps its entry and the
+;; generic numeral is removed there (generic_non_ne+native_lfr).
+card_ne_13_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[零〇一二两三四五六七八九十百千万]+分之[零〇一二两三四五六七八九十百千万点]+$, +POS null_pos ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
 ;;; email addresses

@@ -192,6 +192,15 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;; conjuncts). 而, 并, 又, 且, 而且, 既, 但是 and the event entries of 、 and ， join predicates
 ;;; (conj_-_e_le) and are no licence: after 又 in 亲切 又 犀利 的 老年人 角色 the adjective
 ;;; 犀利 was also kept as a noun.
+;;; 2026-12-08: C5, a closing quote or bracket precedes it: what stands before the mark is
+;;; quoted and the rule cannot see past the mark, so the nominal after it is kept: “ 隐形 ”
+;;; 保护, “ 反吸血鬼 ” 仪式 的 进行.
+;;; 2026-12-08/09: C6, an aspect marker (了, 过, 着 after a verb) precedes it: the nominalized
+;;; verb is the object of the verb that carries the marker, as under C3 without one (遭到 了
+;;; 抵制, 受到 了 表扬, 进行 了 交流, 发生 了 爆炸, 有 过 合作, 面临 着 破产). Without it 她 进行 了
+;;; 交流 had no reading with 交流 as the object; it parsed only while 交流 was also listed as
+;;; an adjective, as [她 进行 了] [交流] with 交流 the predicate. The marker is matched by its
+;;; type, so the verbs 过 and 着 and sentence-final 了 do not license the nominal.
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
@@ -199,11 +208,78 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
                [ SYNSEM [ LOCAL.CAT.HEAD conj,
-                          LKEYS.KEYREL.L-INDEX ref-ind ] ] >,
+                          LKEYS.KEYREL.L-INDEX ref-ind ] ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ],
+               [ SYNSEM.LOCAL.CAT [ HEAD nonpot-marker,
+                                    POSTHEAD +,
+                                    VAL.COMPS < lex-synsem & [ LOCAL.CAT.HEAD +vp ] > ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1" ].
+
+;;; 2026-12-08: one nominal per verb. Each entry of a verb is nominalized on its own, and the
+;;; nominal expresses no complement, so the nominals of 下降_v_1 and 下降_v_2, or of the
+;;; three entries of 喜欢, are one noun several times over (see NOMZ-COMPS in cmn.tdl). Where
+;;; two stand on the same word:
+;;;   - the nominal of a transitive entry goes if there is one of an intransitive entry;
+;;;   - the nominal of an entry whose first complement is not a noun phrase (a clause, a
+;;;     verb phrase, a preposition phrase) goes if there is one of an entry with exactly
+;;;     one noun phrase complement;
+;;;   - the nominal of an entry with two or more complements goes if there is one of an
+;;;     entry with exactly one noun phrase complement.
+;;; Two entries with the same frame (two senses) both stay.
+nominalized_v+same_verb_intr_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS cons,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
+nominalized_v+same_verb_nonnp_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < [ LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS < [ LOCAL.CAT.HEAD +vjrpcdmo ], ... >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
+nominalized_v+same_verb_two_comps_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < [ LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS < [ ], [ ], ... >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
+;;; 2026-12-08 (coverbs): a transitive verb directly after 被 is the passive predicate, not
+;;; the one who acts: 被 禁止 参加 活动, 被 认为 是 …, 被 设定 为 …, 被 推迟 到 2023 年. Under C3
+;;; above (a transitive verb precedes) 被 licensed the nominalized verb as its noun phrase,
+;;; and every such passive also had the reading "by the forbidding, … took part". In 260
+;;; corpus chunks with 被, 37 had that reading and in none was it right. A nominalized
+;;; intransitive verb is different: it cannot be the passive predicate (*被 爆炸), so after
+;;; 被 it is the one who acts (被 爆炸 惊醒, 被 到来 打断) and it is kept. So is a nominalized
+;;; transitive verb that opens a compound (C2: a noun entry follows it: 被 调查 人员 带走) or
+;;; has a determiner, classifier or 的 phrase before it (被 这 次 调查 困扰: then 被 is not the
+;;; word before it). Verbs that also name what they do have noun entries and are not
+;;; touched (被 批评 激怒, 被 袭击 惊醒).
+fw_bei+nomz_vt_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "被" >,
+                 SYNSEM.LOCAL.CAT.HEAD verb ],
+               [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, !C2>I1" ].
 
 ;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
 ;;; last word of its noun phrase and has something before it that marks it as a nominal:
@@ -264,13 +340,17 @@ nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
 ;;; 2026-12-09: the noun is a noun entry, not a nominalized verb or adjective: before a verb
 ;;; an adjective is a manner adverbial or a predicate (可以 用来 敲开 食物 had 可以 as the
 ;;; attribute of a nominalized 用来).
+;;; 2026-12-08: nor where a closing quote or bracket follows it (C2): the noun stands after
+;;; the mark, “ 对等 ” 关税, “ 脆弱 ” 人群.
 attr_derived_a+no_noun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
-                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ] >,
     +INPUT < [ ATTR-DERIVED +,
                SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1" ].
+    +POSITION "!C1>I1, !C2>I1" ].
 
 attr_derived_a+native_attr_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ ATTR-DERIVED -,
@@ -459,3 +539,197 @@ connective_er+no_adverbial_lfr := lexical_filtering_rule &
                         LKEYS.KEYREL.PRED "_而_r_1_rel" ] ] >,
     +OUTPUT < >,
     +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
+
+;; 地 after an adverb (地_r_adv, adv_suffix_adv_lex) is dropped where the word before it
+;; is also an adjective or a verb: 慢慢 地 走 is the adjective + 地_r, 不停 地 工作 the verb +
+;; 地_r_v, and the adverb entry of the same word would give the same analysis a second
+;; time. (2026-12-08)  The input is told from 地_r by the empty SUBJ of its complement.
+adv_di+adj_or_verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vj ] >,
+    +INPUT < [ SYNSEM [ BOUND +,
+                        POSTCOMP +,
+                        LOCAL.CAT [ HEAD adv,
+                                    VAL.COMPS < [ LOCAL.CAT [ HEAD adv,
+                                                              VAL.SUBJ < > ] ] > ] ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+;;; 2026-12-09: 和 with a verb phrase or clause as its complement (和_p, p_-_v-mod_le).
+;;; As a preposition 和 (like 跟, 同, 与) introduces a companion, the other party of an
+;;; action, or the standard of a comparison: 和 …… 一样 / 相同 / 不同 / 相比 / 差不多 (Lü
+;;; Shuxiang, 现代汉语八百词, 和 and 跟; recalled, not looked up). Only the standard of
+;;; comparison can be an action or a state of affairs (这 和 吃饭 一样 重要, 和 他 来 的 时候
+;;; 相比); companions and parties are people and things, and 和_p_2 takes those. In the
+;;; first readings of the full-corpus run c41 和_p was used 156 times and never in a
+;;; comparison: it made a modifier of whatever clause followed 和 (北京 大学 和 [清华 大学 都
+;;; 是 ……], 家庭 和 [企业 断电]), where 和 joins two noun phrases.
+;;; The rule removes 和_p unless a word of comparison follows it in the chunk. The input
+;;; is the preposition whose complement is a verb; 和_p_2 (noun complement) and the
+;;; conjunction do not match.
+he_p_comparison_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "一样" > ], [ STEM < "相同" > ], [ STEM < "不同" > ],
+               [ STEM < "相比" > ], [ STEM < "差不多" > ], [ STEM < "相似" > ],
+               [ STEM < "类似" > ], [ STEM < "有关" > ], [ STEM < "无关" > ] >,
+    +INPUT < [ STEM < "和" >,
+               SYNSEM.LOCAL.CAT [ HEAD prep,
+                                  VAL.COMPS < [ LOCAL.CAT.HEAD verb ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>>I1, !C2>>I1, !C3>>I1, !C4>>I1, !C5>>I1, !C6>>I1, !C7>>I1, !C8>>I1, !C9>>I1" ].
+
+;;; 2026-12-09: the answer words 是 "yes", 对 "right", 不 "no", 没有 "no" (是_ij, 对_ij, 不_ij,
+;;; s_没有_ij_1). As answers they are utterances of their own, set off from what follows by
+;;; a pause (是 ， 我 去 。 不 ！ 对 。): Chao 1968, 8.5, interjections "are always free" and
+;;; stand apart from the sentence; Li & Thompson 1981, 18.5, on answers (both recalled,
+;;; not looked up). The pipeline cuts a sentence at the comma, so in a chunk such a word is
+;;; followed by punctuation, by a sentence particle (是 啊, 对 吧) or by itself (对 对 对).
+;;; As scopal modifiers of anything saturated the entries were read into the middle of
+;;; clauses: 这 是 一 章 的 结束 with 是 "yes" on 一 章, 对 俄罗斯 天然气 的 依赖 with 对 "right"
+;;; on the noun phrase, 不 打算 辞职 as "no, (he) plans to resign", 没有 人 受伤 as "no,
+;;; someone was hurt". First readings of the full-corpus run c41: 是_ij 86 uses, 对_ij 60,
+;;; 不_ij 38, s_没有_ij_1 15; of the 199, three are the answer word (不 ！ twice, 不 ， once).
+;;; The answer-word edge is removed where a noun, verb, adjective, adverb, preposition,
+;;; determiner or numeral comes directly after it (not a conjunction: the comma has a
+;;; conjunction entry). The input is named by its
+;;; lexical type: 是, 对, 不 have other entries, none of them an interjection.
+ij_answer_shi_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM [ INTERJECTED na-or--,
+                          LOCAL.CAT.HEAD +nvjrpdm ] ] >,
+    +INPUT < interjection-lex & [ STEM < "是" > ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1" ].
+
+ij_answer_dui_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM [ INTERJECTED na-or--,
+                          LOCAL.CAT.HEAD +nvjrpdm ] ] >,
+    +INPUT < interjection-lex & [ STEM < "对" > ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1" ].
+
+ij_answer_bu_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM [ INTERJECTED na-or--,
+                          LOCAL.CAT.HEAD +nvjrpdm ] ] >,
+    +INPUT < interjection-lex & [ STEM < "不" > ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1" ].
+
+ij_answer_meiyou_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM [ INTERJECTED na-or--,
+                          LOCAL.CAT.HEAD +nvjrpdm ] ] >,
+    +INPUT < interjection-lex & [ STEM < "没", "有" > ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1" ].
+
+;;; 2026-12-09: verb entries of words that are far more often a classifier, an adverb or a
+;;; noun half. Each is a real verb and stays; the rule removes the verb edge in the one
+;;; position where the other word is certain.
+;;; 名 "be named" (名_v_1: 姓 张 名 三) directly after a numeral or determiner is the
+;;; classifier (一 名 受害者, 这 名 男子, 15 名 学生). There 一 was read as the adverb "once"
+;;; and 名 as a verb with the noun as its object. First readings of c41: 113 uses of
+;;; 名_v_1, of which 82 after 一 or a numeral (mod-head-int/head-comp, subj-head/head-comp).
+v_ming_after_num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +dm ] >,
+    +INPUT < [ STEM < "名" >,
+               SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+;;; 种 "plant, grow" (种_v_1) directly after a determiner is the classifier (这 种 变化,
+;;; 那 种 方式, 各 种 问题): 这 was read as a pronoun subject and 种 变化 as "plants change".
+;;; After a numeral the verb is left alone (一 种 就 活, with 一 the adverb).
+v_zhong_after_det_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD det ] >,
+    +INPUT < [ STEM < "种" >,
+               SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+;;; 就 "go with, move up to" (就_v_1, v_np_le: 就 着 灯光 看书, 花生 就 酒) has a noun or 着
+;;; after it. Directly before a verb or an adverb 就 is the adverb (她 就 走 了, 就 会 出现,
+;;; 就 已经 ……): there the verb entry made a compound with the next verb (就 + 会, 就 + 在)
+;;; or took the nominalized verb phrase as its object. 着 has a verb entry too (zháo); before
+;;; 着 the verb 就 is kept. First readings of c41: 113 uses of
+;;; 就_v_1, none with a noun object that 就 "go with" could take.
+v_jiu_before_verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vr ],
+               [ STEM < "着" > ] >,
+    +INPUT < [ STEM < "就" >,
+               SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2>I1" ].
+
+;;; 的 in 打 的 "take a taxi" (的_sep_n_1, the noun half of the separable verb
+;;; 打_的_sep_v_1) exists only with 打 before it in the chunk (打 的, 打 了 个 的, 打 不 到 的).
+;;; Without 打 it was taken as an object by other verbs and prepositions (是 的, 以南 的,
+;;; 来 的: 24 uses in the first readings of c41, none with 打).
+sep_n_di_without_da_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "打" >,
+                 SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ STEM < "的" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-empty ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<<I1" ].
+
+;;; 2026-12-08 (coverbs): two more nouns spelled like a function word, treated as 被, 会 and
+;;; 用 above (same contexts C2 to C5, the word matched by STEM).
+;;; 可能 `possibility' (可能_n_1) against 可能 `may, possibly' (adverb, adjective). 457 corpus
+;;; tokens; the word after it is 会 (112), 是 (33), a verb or a preposition in nearly all,
+;;; and there it is the adverb. The noun stands after 有 / 没有 (有 可能, 16 tokens), after 的
+;;; (4), after a determiner, classifier or adjective (这 种 可能, 一切 可能, 唯一 的 可能). The
+;;; noun edge is removed before a verb, adjective, adverb or preposition unless one of
+;;; those stands before it. Not caught: 这 可能 是 … (29 tokens), where 这 is the subject
+;;; and also a determiner, so the noun stays (`this possibility is …').
+;;; 约 `appointment' (约_n_1) and the name 约 (约_n_2) against 约 `about' before a numeral:
+;;; 141 corpus tokens, the next word a numeral in 111, 有 / 为 / 占 + numeral in 22; none is
+;;; the noun or the name. The noun and the name are removed directly before a numeral
+;;; (约 300 人) unless a determiner, classifier, adjective or 的 stands before it (这 个 约).
+;;; A verb before it is no exception here, as it is for the others: 约 + numeral follows a
+;;; verb in most tokens (损失 约 300 万, 下跌 约 3 %). Lost: the noun as a verb's object
+;;; directly before a numeral (赴 约 三 次), which the corpus does not have.
+
+fw_noun_keneng+pred_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vjr ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "可能" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_keneng+prep_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD prep ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "可能" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_yue+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "约" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C5>I1" ].
+
+fw_name_yue+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "约" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C5>I1" ].

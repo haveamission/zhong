@@ -35,6 +35,13 @@ ZZF FB 6-4-2016 taking out 'rp' so PP and ADVP won't be S
 2026-12-08: [R-PERIPH na-or-+], here and in root-sprobl. Only a vocative is R-PERIPH -
 (np-voc-adp); it is a preposition-headed phrase and passed for a sentence by itself
 (妈妈 ， as a root). A vocative needs the clause it addresses.
+
+2026-12-08: the HEAD is a verb, adjective or complementizer, no longer also a preposition,
+here and in root-sprobl (the 2016 note above says the preposition was to go; it had
+stayed). A preposition phrase or a time adverbial standing alone (在 周四 发布 的 一 份
+声明 中 ，; 关于 该 事件 ……) is a fragment: an adverbial with nothing to modify, which is
+what frag-vmod-int and frag-vmod-scop build. As a root it was a second analysis of every
+such chunk, the same tree without the fragment rule on top.
 """
   [ SYNSEM [ R-PERIPH na-or-+,
 	     LOCAL [ COORD -,
@@ -42,7 +49,7 @@ ZZF FB 6-4-2016 taking out 'rp' so PP and ADVP won't be S
 				 COMPS < > ],
 			   PCOORD na-or--,
 			   MC +,
-			   HEAD +vjpc &
+			   HEAD +vjc &
 				   [ FORM finite,
 				 SPR-OBLIG na-or-- ] ] ],
 	     NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],
@@ -62,7 +69,7 @@ Used for 有 in constructions like 很有力量.
 				 SPR < > ],
 			   PCOORD na-or--,
 			   MC +,
-			   HEAD +vjpc &
+			   HEAD +vjc &
 			       [ FORM finite,
 				 SPR-OBLIG + ] ] ],
 	     NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],

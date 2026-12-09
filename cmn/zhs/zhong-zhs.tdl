@@ -115,6 +115,7 @@ _公吨_x_rel := cl_x_rel.
 _公尺_x_rel := cl_x_rel.
 _公斤_x_rel := cl_x_rel.
 _公里_x_rel := cl_x_rel.
+_千米_x_rel := cl_x_rel.
 _公顷_x_rel := cl_x_rel.
 _具_x_rel := cl_x_rel.
 _具具_x_rel := cl_x_rel.
