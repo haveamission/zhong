@@ -1161,6 +1161,9 @@ Note: There is another entry for 得 with the meaning 'to obtain'.
     SYNSEM.LKEYS.KEYREL.PRED "_和_coord_rel",
     TRAITS native_token_list ].
 
+;; 和 before a verb phrase or clause that is the standard of a comparison (这 和 吃饭 一样
+;; 重要, 和 去年 同期 相比). A filtering rule (he_p_comparison_lfr, lfr.tdl) removes it where no
+;; word of comparison follows. 和_p_2 is 和 before a noun phrase.
 和_p := p_-_v-mod_le &
   [ STEM < "和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],

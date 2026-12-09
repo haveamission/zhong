@@ -459,3 +459,25 @@ connective_er+no_adverbial_lfr := lexical_filtering_rule &
                         LKEYS.KEYREL.PRED "_而_r_1_rel" ] ] >,
     +OUTPUT < >,
     +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
+
+;;; 2026-12-09: 和 with a verb phrase or clause as its complement (和_p, p_-_v-mod_le).
+;;; As a preposition 和 (like 跟, 同, 与) introduces a companion, the other party of an
+;;; action, or the standard of a comparison: 和 …… 一样 / 相同 / 不同 / 相比 / 差不多 (Lü
+;;; Shuxiang, 现代汉语八百词, 和 and 跟; recalled, not looked up). Only the standard of
+;;; comparison can be an action or a state of affairs (这 和 吃饭 一样 重要, 和 他 来 的 时候
+;;; 相比); companions and parties are people and things, and 和_p_2 takes those. In the
+;;; first readings of the full-corpus run c41 和_p was used 156 times and never in a
+;;; comparison: it made a modifier of whatever clause followed 和 (北京 大学 和 [清华 大学 都
+;;; 是 ……], 家庭 和 [企业 断电]), where 和 joins two noun phrases.
+;;; The rule removes 和_p unless a word of comparison follows it in the chunk. The input
+;;; is the preposition whose complement is a verb; 和_p_2 (noun complement) and the
+;;; conjunction do not match.
+he_p_comparison_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "一样" > ], [ STEM < "相同" > ], [ STEM < "不同" > ],
+               [ STEM < "相比" > ], [ STEM < "差不多" > ], [ STEM < "相似" > ],
+               [ STEM < "类似" > ], [ STEM < "有关" > ], [ STEM < "无关" > ] >,
+    +INPUT < [ STEM < "和" >,
+               SYNSEM.LOCAL.CAT [ HEAD prep,
+                                  VAL.COMPS < [ LOCAL.CAT.HEAD verb ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>>I1, !C2>>I1, !C3>>I1, !C4>>I1, !C5>>I1, !C6>>I1, !C7>>I1, !C8>>I1, !C9>>I1" ].

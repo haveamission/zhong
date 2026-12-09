@@ -55385,3 +55385,12 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_长满_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 应 "should", the auxiliary (政府 应 采取 措施). It was listed as an adverb
+;; (应_r_1, removed) and otherwise read as 应_v_1 "answer" with the verb phrase nominalized
+;; as its object.
+应_v_aux := v_vp_aux_le &
+  [ STEM < "应" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_应_v_aux_rel",
+    TRAITS native_token_list ].

@@ -37599,12 +37599,6 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_应_p_rel",
     TRAITS native_token_list ].
 
-应_r_1 := adv_-_vp-pre_le &
-  [ STEM < "应" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_应_a_1_rel",
-    TRAITS native_token_list ].
-
 应_v_1 := v_np_le &
   [ STEM < "应" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
@@ -37663,12 +37657,6 @@ nphr. small town
   [ STEM < "应该" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_应该_a_2_rel",
-    TRAITS native_token_list ].
-
-应该_r_1 := adv_-_vp-pre_le &
-  [ STEM < "应该" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_应该_a_1_rel",
     TRAITS native_token_list ].
 
 应邀_v_1 := v_vp_sequi_le &
@@ -78126,12 +78114,6 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_胸襟_n_1_rel",
     TRAITS native_token_list ].
 
-能_r_1 := adv_-_vp-pre_le &
-  [ STEM < "能" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_能_a_1_rel",
-    TRAITS native_token_list ].
-
 
 能不能_r_1 := adv_-_vp-pre_le &
   [ STEM < "能不能" >,
@@ -78149,12 +78131,6 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
   [ STEM < "能力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_能力_n_1_rel",
-    TRAITS native_token_list ].
-
-能够_r_1 := adv_-_vp-pre_le &
-  [ STEM < "能够" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_能够_a_1_rel",
     TRAITS native_token_list ].
 
 能屈能伸_j_1 := a_-_pred_le &
@@ -84977,12 +84953,6 @@ one of us, someone that's on one's own side
   [ STEM < "询问" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "询", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_询问_v_1_rel" ],
-    TRAITS native_token_list ].
-
-该_r_1 := adv_-_vp-pre_le &
-  [ STEM < "该" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_该_a_1_rel",
     TRAITS native_token_list ].
 
 该队_n_1 := n_-_le &
