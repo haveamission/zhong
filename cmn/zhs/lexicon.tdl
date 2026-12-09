@@ -13534,7 +13534,10 @@ s_不是_sc := conj_-_sub-pre_le &
 
 
 
-其实_r_1 := adv_-_vp-pre_le &
+;; 2026-12-08: retyped from adv_-_vp-pre_le. 其实 is a movable adverb: before the subject
+;; or after it (其实 我 觉得 …, 我 其实 很 累). (Li & Thompson 1981, 8.1, movable adverbs of
+;; attitude; recalled, not looked up.)
+其实_r_1 := adv_-_s-pre-rel_le &
   [ STEM < "其实" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_其实_a_1_rel",
