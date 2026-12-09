@@ -614,7 +614,7 @@
     SYNSEM.LKEYS.KEYREL.PRED "_上面_p_rel",
     TRAITS native_token_list ].
 
-下_p  := p_loc_post_le &
+下_p := p_loc_post_le &
   [ STEM < "下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_下_p_rel",
@@ -1656,13 +1656,13 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一起_j_1 := a_-_pred_le &
-  [ STEM < "一起" >,
+  [ STEM < "一", "起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_2_rel",
     TRAITS native_token_list ].
 
 一起_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一起" >,
+  [ STEM < "一", "起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_1_rel",
     TRAITS native_token_list ].
@@ -1692,7 +1692,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一道_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一道" >,
+  [ STEM < "一", "道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一道_a_1_rel",
     TRAITS native_token_list ].
@@ -7975,7 +7975,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-从_p_1  := p_-_v-pre_le &
+从_p_1 := p_-_v-pre_le &
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
@@ -48779,7 +48779,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_攻读_v_1_rel" ],
     TRAITS native_token_list ].
 
-放_v_1  := v_np-pp_le &
+放_v_1 := v_np-pp_le &
   [ STEM < "放" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_放_v_1_rel" ],
@@ -91898,7 +91898,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "邓启福",
     TRAITS native_token_list ].
 
-那_r_1 := adv_-_s-pre-rel_le &
+那_r_1 := conj_-_s-pre-rel_le &
   [ STEM < "那" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_那_a_1_rel",
@@ -91910,7 +91910,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_那么_a_1_rel",
     TRAITS native_token_list ].
 
-那么_r_2 := adv_-_s-pre-rel_le &
+那么_r_2 := conj_-_s-pre-rel_le &
   [ STEM < "那么" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_那么_a_2_rel",
@@ -105176,7 +105176,7 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_连累_v_1_rel" ], 
     TRAITS native_token_list ].
 
-进_v_1  := v_np-vp_sequi_le &
+进_v_1 := v_np-vp_sequi_le &
 """
 """
   [ STEM < "进" >,

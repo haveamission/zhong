@@ -963,6 +963,12 @@ Non-cardinal numbers are block from participating in specifier-head construction
 """.
 
 
+a_-_cl-pre_le := cl-phrase-adj-lex & nonque-item
+"""
+A modifier before a numeral-classifier phrase: 最后 一 次, 新 一 轮.
+<ex>这 是 新 一 轮 谈判
+""".
+
 a_-_att_le := attr-adj-lex & nonque-item
 """
 This type refers to adjectives that can directly modify a noun without a 
@@ -1057,6 +1063,12 @@ adv_-_num-pre_le := int-adv-num-pre & nonque-item
 """
 An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
+""".
+
+adv_-_numnp-pre_le := int-adv-numnp-pre & nonque-item
+"""
+An approximator before a number standing alone as a nominal: 近.
+<ex>股价 暴跌 近 20%
 """.
 
 adv_-_np-pre_le := int-adv-np-pre & nonque-item
@@ -1787,6 +1799,33 @@ conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
 
+;;; Clausal conjunctions in the positions where they do not take the clause as a complement
+;;; (2026-12-08). Yip & Rimmington 22.2(c): a clausal conjunction stands before the subject or
+;;; before the predicate; 22.3.2: 那么 'then' opens the second clause and shortens to 那. The
+;;; syntax is that of the scopal and sentence modifiers these types share supertypes with; the
+;;; words are conjunctions (连词), and the type name says so.
+conj_-_scop_le := scop-adv-lex & nonque-item
+"""
+A clausal conjunction before the clause or before the predicate, or alone before a comma with
+the clause in the next chunk.
+<ex>然而 他 不 来
+<ex>他 因此 很 高兴
+<ex>然而 ，
+""".
+
+conj_-_scop-prehd_le := scop-adv-prehd-lex & nonque-item
+"""
+A subordinating conjunction after the subject of its clause.
+<ex>他 如果 不 来 ，
+<ex>他 虽然 很 累 ，
+""".
+
+conj_-_s-pre-rel_le := int-adv-s-pre-rel & nonque-item
+"""
+The conjunction that opens a consequent clause: 那么, 那.
+<ex>那么 我们 就 走 吧
+""".
+
 conj_-_sub-frame_le := subord-frame-lex
 """
 The preposition that opens a temporal clause closed by 时, 后, 前, 以后 and the like.
@@ -1836,6 +1875,20 @@ p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 ;;pp modifies verb
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
+
+p_-_vp-mod_le := prep-vp-mod-lex & nonque-item
+"""
+A preposition with a verb phrase as its complement; the subject of the verb phrase is
+understood.
+<ex>他 为了 救 朋友 来 了
+<ex>他 通过 学习 中文 了解 中国
+""".
+
+p_-_cl-mod_le := prep-clause-mod-lex & nonque-item
+"""
+A preposition with a clause as its complement.
+<ex>随着 经济 发展 ， 生活 好 了
+""".
 
 p_-_theme_le := prep-theme-lex & nonque-item
 """

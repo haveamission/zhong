@@ -52121,13 +52121,13 @@ rdquot-marker-ascii := rquote &
 ;;; 山顶 如果 已经 到达 云朵 之上 ，). The clause-initial use is 虽然_sc / 如果_sc. These
 ;;; replace 虽然_sc_2 and 但_sc_2, which were typed as clause-final subordinators (the
 ;;; type of 时 and 以后) and so never applied; 但 does not follow its subject.
-虽然_r_1 := adv_-_scop-prehd_le &
+虽然_r_1 := conj_-_scop-prehd_le &
   [ STEM < "虽然" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "虽", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_虽然_a_1_rel",
     TRAITS native_token_list ].
 
-如果_r_1 := adv_-_scop-prehd_le &
+如果_r_1 := conj_-_scop-prehd_le &
   [ STEM < "如果" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "如", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_如果_a_1_rel",
@@ -52135,19 +52135,19 @@ rdquot-marker-ascii := rquote &
 
 ;;; 因此, 然而, 此外 and 在此之前 also stand before a comma with the clause following
 ;;; (因此 ， …), which the comma-splitting pipeline sees as a chunk of their own.
-因此_r_1 := adv_-_scop_le &
+因此_r_1 := conj_-_scop_le &
   [ STEM < "因此" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因此_a_1_rel",
     TRAITS native_token_list ].
 
-然而_r_1 := adv_-_scop_le &
+然而_r_1 := conj_-_scop_le &
   [ STEM < "然而" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然而_a_1_rel",
     TRAITS native_token_list ].
 
-此外_r_1 := adv_-_scop_le &
+此外_r_1 := conj_-_scop_le &
   [ STEM < "此外" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_此外_a_1_rel",
@@ -54579,6 +54579,68 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
     TRAITS native_token_list ].
 
+;;; 于是 after the subject (警员 于是 去 询问 …). Yip & Rimmington 22.2(c): a clausal
+;;; conjunction stands before the subject or before the predicate. 于是_sc takes the whole
+;;; clause as its complement and so covers only the first position.
+于是_c_prehd := conj_-_scop-prehd_le &
+  [ STEM < "于是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_于是_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; Modifiers of a numeral-classifier phrase (see cl-phrase-adj-lex).
+新_j_cl := a_-_cl-pre_le &
+  [ STEM < "新" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_新_a_1_rel",
+    TRAITS native_token_list ].
+
+最后_j_cl := a_-_cl-pre_le &
+  [ STEM < "最后" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最后_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 又 一 个 / 又 一 次 + noun: 'yet another'. 又 here adds one more to what there already is
+;;; and stands before the numeral, as the approximators do.
+又_r_num := adv_-_num-pre_le &
+  [ STEM < "又" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "又", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_1_rel",
+    TRAITS native_token_list ].
+
+发明_n_1 := n_-_le &
+  [ STEM < "发明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发明_n_1_rel",
+    TRAITS native_token_list ].
+
+;;; Prepositions with a verb phrase or clause as complement (p_-_vp-mod_le, p_-_cl-mod_le):
+;;; 为了 救 朋友, 为 确保 和平, 通过 强化 同盟; 随着 数量 逐年 增加.
+为了_p_vp := p_-_vp-mod_le &
+  [ STEM < "为", "了" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为了_p_rel",
+    TRAITS native_token_list ].
+
+为_p_vp := p_-_vp-mod_le &
+  [ STEM < "为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为_p_rel",
+    TRAITS native_token_list ].
+
+通过_p_vp := p_-_vp-mod_le &
+  [ STEM < "通", "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_通过_p_rel",
+    TRAITS native_token_list ].
+
+随着_p_s := p_-_cl-mod_le &
+  [ STEM < "随着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "随", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_随着_p_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 的 after a clause with an adjectival predicate and its subject (我 饿 的 时候).
 ;; See de-assoc-a-lex. Tested on: 阿聪 ： 我 饿 的 时候 判断力 不 好 嘛 ！  世界 上 最 大 的 冰山 A23a ，
 的_assoc_a := x_-_assoc-de-a_le &
@@ -54905,6 +54967,99 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 特别是 "especially" before a verb phrase, as 尤其是_r_1 (特别是 开发 了 … 神经 网络). Two
 ;; tokens: REPP writes 特别是 as 特别 是 (vanilla.rpp).
+;;; 2026-12-09: frames and categories that were missing; each tested on the chunk named.
+;; 应 "should", the short form of 应该 (该 法案 应 在 明年 1 月份 进行 表决 。); it had only an adverb entry.
+应_v_aux := v_vp_aux_le &
+  [ STEM < "应" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_应_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 怎么办 after a modal (我 该 怎么办 ？): a verb phrase, 怎么 + 办; the adjective entry cannot follow 该.
+怎么办_v_1 := v_-_le &
+  [ STEM < "怎么办" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怎", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_怎么办_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 暴跌 + amount (Netflix 股价 暴跌 近 20% ，), as 上涨_v_2 and 下跌_v_2.
+暴跌_v_2 := v_np_le &
+  [ STEM < "暴跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴跌_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 检测 + clause (以 检测 是否 存在 砷 中毒 。).
+检测_v_2 := v_s_le &
+  [ STEM < "检测" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "检", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_检测_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 起源 as a verb, with 于 after it (它 通常 被 认为 起源于 19 世纪 的 中国 ，); it had only the noun.
+起源_v_1 := v_-_le &
+  [ STEM < "起源" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起源_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 提出 + clause (在 Elon Musk 提出 希望 以 430 亿 美元 收购 Twitter 的 第二 天 ，).
+提出_v_2 := v_s_le &
+  [ STEM < "提出" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_提出_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 鼓励 + noun phrase (一系列 鼓励 生育 的 家庭 友好 政策); it had only the pivot frame.
+鼓励_v_2 := v_np_le &
+  [ STEM < "鼓励" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鼓", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_鼓励_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 要求 + verb phrase with no object before it (并 要求 对 受害者 进行 尸检 和 医疗 记录 保存 。).
+要求_v_3 := v_s_le &
+  [ STEM < "要求" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_3_rel",
+    TRAITS native_token_list ].
+
+;; 确保 + noun phrase (她 为 确保 世界 的 和平 做出 了 …); it had only the clause frame, so 世界 的 和平 was read as a clause with 和平 as predicate.
+确保_v_2 := v_np_le &
+  [ STEM < "确保" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_确保_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 特别是 'in particular' before a noun phrase, as 尤其是_r_2. (尤其是 also has entries for
+;; the position before a predicate and before a preposition phrase; for 特别是 those wait
+;; for a corpus chunk that needs them.) REPP writes it as 特别 是 (vanilla.rpp, "(特别)是"), so the entries
+;; have two-token stems and the compositional 特别 + 是 (他 特别 是 一 个 好 人) stays possible.
+;; Tested on: 特别是 以色列 士兵 要求 更 高 的 价格 。
+特别是_r_2 := adv_-_np-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
+;; Approximators before a bare number (see int-adv-numnp-pre). Tested on: Netflix 股价 暴跌 近
+;; 20 % ， ; corpus: Nasdaq 综合 指数 较 11 月 的 历史 新高 下跌 了 近 12% 。
+近_r_numnp := adv_-_numnp-pre_le &
+  [ STEM < "近" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "近", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_近_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 类似于 'be similar to' + noun phrase, as 相当于_v_1 and 等于_v_1 (类似于 大脑 工作 的
+;; 神经 网络). The token has no entry and was divided into 类似 + 于, from which no relative
+;; clause came. 特别是 before a predicate (特别是_r_1, as 尤其是_r_1).
+;; Tested on: 特别是 开发 了 类似于 大脑 工作 的 神经 网络 ，
+类似于_v_1 := v_np_le &
+  [ STEM < "类似于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "类", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_类似于_v_1_rel",
+    TRAITS native_token_list ].
+
 特别是_r_1 := adv_-_vp-pre_le &
   [ STEM < "特别", "是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
