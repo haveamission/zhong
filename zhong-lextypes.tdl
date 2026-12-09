@@ -3404,7 +3404,7 @@ Lik this, this prep can only modify things that have SUBJ.
 There are currently more than 170 prepositions that inherit from this type.
 
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
                              SUBJ < > ] ] ].
