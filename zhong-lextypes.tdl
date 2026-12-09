@@ -1440,11 +1440,14 @@ But links things incorrectly.
 					     LARG #ltop ] !> ] ] ] ].
 
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
+;; 2026-12-08: 所 names itself in HEAD.PRED-KEY (it has no relation, so the value was open):
+;; the passive marker 为 takes only a verb phrase that 所 heads (v_bei_suo_type_lex).
 v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
                           RELS <!!> ],
                    CAT [ MC +,
-                         HEAD.SPR-OBLIG -,
+                         HEAD [ SPR-OBLIG -,
+                                PRED-KEY "suo_marker_rel" ],
                          VAL [  SUBJ < [ LOCAL [ CAT [ HEAD noun,
 						       VAL [ SPR <>, 
 							    COMPS <> ] ],
@@ -1503,6 +1506,19 @@ v_bei_base_type_lex := v_npvpslash_type_lex &
 
 v_bei_type_lex := v_bei_base_type_lex &
 [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT + ], [ ] > ].
+
+;;; 为 … 所 V, the classical variant of the passive: 他 的 讲话 为 掌声 所 淹没, 这位 老师 为 学生
+;;; 所 爱戴, 他 为 人 所 知 (Yip & Rimmington, Comprehensive Grammar, 13.3.5, read: 为 "like 被, is
+;;; followed by the initiator of the action in the verb, while 所 precedes the verb itself").
+;;; 为 needs the one who acts and needs 所: without 所 the string 为 + noun + verb is 为 `for'
+;;; and its phrase (他 为 我 买 了), and the passive survives only in set phrases, which are
+;;; words (广为人知, 不为人知).
+v_bei_suo_type_lex := v_bei_base_type_lex &
+"""
+<ex>他 为 人 所 知
+<nex>他 为 人 知
+"""
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ], [ LOCAL.CAT.HEAD.PRED-KEY "suo_marker_rel" ] > ].
 
 ;;; 让 and 叫 as passive markers in speech: 那个 警察 让 流氓 打伤 了, 杯子 叫 他 打破 了. The one
 ;;; who acts is always named, if only as 人 (Yip & Rimmington, Comprehensive Grammar, 13.3.1,

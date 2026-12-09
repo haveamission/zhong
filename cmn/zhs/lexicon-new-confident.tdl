@@ -55356,3 +55356,24 @@ tilde-marker := punctuation-end &
   [ STEM < "给" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "给", LENGTH one ],
     TRAITS native_token_list ].
+
+;;; 2026-12-08 coverbs. 知 `know' with a noun phrase object, in 所 知, 被 人 所 知, 为 人 所 知
+;;; (因 其 观点 而 被 人 所 知); 知_v_1 takes a clause.
+知_v_2 := v_np_le &
+  [ STEM < "知" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "知", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_知_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; 为 … 所 V (see v_bei_suo_type_lex).
+为_bei := x_bei-suo_le &
+  [ STEM < "为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH one ],
+    TRAITS native_token_list ].
+
+;;; 期间 closing a clause, as 时 and 后 do: 在 访问 釜山 期间, 在 被 警方 拘留 期间.
+期间_sc := conj_-_sub-post_le &
+  [ STEM < "期间" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "期", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_期间_x_subord_rel",
+    TRAITS native_token_list ].

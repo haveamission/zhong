@@ -1963,6 +1963,12 @@ The same with a degree word before it.
 <ex>他 很 受 人们 尊敬
 <ex>最 受 游客 欢迎 的 城市
 """.
+x_bei-suo_le := v_bei_suo_type_lex & nonque-item
+"""
+为 as the passive marker of 为 … 所 V.
+<ex>他 为 人 所 知
+<nex>他 为 人 知
+""".
 x_bei-retobj_le := v_bei_retobj_type_lex & nonque-item
 """
 被 with a retained object and an affected subject.
@@ -2135,6 +2141,7 @@ v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-retobj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-suo_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-vp_pass_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-vp_pass-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-agt_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
