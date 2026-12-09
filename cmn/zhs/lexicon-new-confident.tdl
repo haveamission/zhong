@@ -5651,7 +5651,7 @@
     TRAITS native_token_list ].
 
 ; 逃 - to flee/escape, intransitive verb (而逃, 逃之夭夭, 在逃)
-逃_v_1 := v_-_le &
+逃_v_1 := v_-_path_le &
   [ STEM < "逃" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "逃", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_逃_v_1_rel" ],
@@ -55627,7 +55627,7 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_丢_v_2_rel",
     TRAITS native_token_list ].
 
-开_v_2 := v_-_le &
+开_v_2 := v_-_path_le &
   [ STEM < "开" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_开_v_2_rel",

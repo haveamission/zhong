@@ -14315,7 +14315,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_冰鱼_n_1_rel",
     TRAITS native_token_list ].
 
-冲_v_1 := v_np_le &
+冲_v_1 := v_np_path_le &
   [ STEM < "冲" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "冲", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_冲_v_1_rel" ],
@@ -23160,7 +23160,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_吸管_n_1_rel",
     TRAITS native_token_list ].
 
-吹_v_1 := v_np_le &
+吹_v_1 := v_np_path_le &
   [ STEM < "吹" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吹", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_吹_v_1_rel" ],
@@ -36445,7 +36445,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "帝王队",
     TRAITS native_token_list ].
 
-带_v_1 := v_np_le &
+带_v_1 := v_np_path_le &
   [ STEM < "带" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "带", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_带_v_1_rel" ],
@@ -38066,7 +38066,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_廿六日_n_1_rel",
     TRAITS native_token_list ].
 
-开_v_1 := v_np_le &
+开_v_1 := v_np_path_le &
   [ STEM < "开" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_开_v_1_rel" ],
@@ -43444,7 +43444,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_扎营_v_1_rel" ],
     TRAITS native_token_list ].
 
-扑_v_1 := v_np_le &
+扑_v_1 := v_np_path_le &
   [ STEM < "扑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扑", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_扑_v_1_rel" ],
@@ -43984,7 +43984,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_扬长而去_v_1_rel" ],
     TRAITS native_token_list ].
 
-扭_v_1 := v_np_le &
+扭_v_1 := v_np_path_le &
   [ STEM < "扭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "扭", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_扭_v_1_rel" ],
@@ -44654,7 +44654,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_抠_v_1_rel" ], 
     TRAITS native_token_list ].
 
-抢_v_1 := v_np-np_le &
+抢_v_1 := v_np-np_path_le &
   [ STEM < "抢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抢", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_抢_v_1_rel" ],
@@ -45120,7 +45120,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "拇指山",
     TRAITS native_token_list ].
 
-拉_v_1 := v_np_le &
+拉_v_1 := v_np_path_le &
   [ STEM < "拉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拉", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_拉_v_1_rel" ],
@@ -45684,7 +45684,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_拿_p_rel",
     TRAITS native_token_list ].
 
-拿_v_1 := v_np_le &
+拿_v_1 := v_np_path_le &
   [ STEM < "拿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拿", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_拿_v_1_rel" ],
@@ -46834,7 +46834,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_掣肘_v_1_rel" ],
     TRAITS native_token_list ].
 
-接_v_1 := v_np_le &
+接_v_1 := v_np_path_le &
   [ STEM < "接" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "接", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_接_v_1_rel" ],
@@ -46991,7 +46991,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_控球_v_1_rel" ],
     TRAITS native_token_list ].
 
-推_v_1 := v_np_le &
+推_v_1 := v_np_path_le &
   [ STEM < "推" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "推", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_推_v_1_rel" ],
@@ -47482,7 +47482,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_搧熄_v_1_rel" ],
     TRAITS native_token_list ].
 
-搬_v_1 := v_np_le &
+搬_v_1 := v_np_path_le &
   [ STEM < "搬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搬", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_搬_v_1_rel" ],
@@ -60341,13 +60341,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_流_n_1_rel",
     TRAITS native_token_list ].
 
-流_v_1 := v_-_le &
+流_v_1 := v_-_path_le &
   [ STEM < "流" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_流_v_1_rel" ],
     TRAITS native_token_list ].
 
-流_v_2 := v_np_le &
+流_v_2 := v_np_path_le &
   [ STEM < "流" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_流_v_2_rel" ],
@@ -61803,7 +61803,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_渗透_v_1_rel" ],
     TRAITS native_token_list ].
 
-渡_v_1 := v_np_le &
+渡_v_1 := v_np_path_le &
   [ STEM < "渡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渡", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_渡_v_1_rel" ],
@@ -61943,13 +61943,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_渴望_v_1_rel",
     TRAITS native_token_list ].
 
-游_v_1 := v_-_le &
+游_v_1 := v_-_path_le &
   [ STEM < "游" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_游_v_1_rel" ],
     TRAITS native_token_list ].
 
-游_v_2 := v_np_le &
+游_v_2 := v_np_path_le &
   [ STEM < "游" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_游_v_2_rel" ],
@@ -62280,7 +62280,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_滋润_v_1_rel" ],
     TRAITS native_token_list ].
 
-滑_v_1 := v_-_le &
+滑_v_1 := v_-_path_le &
   [ STEM < "滑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "滑", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_滑_v_1_rel" ],
@@ -62466,7 +62466,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_滴答滴_a_1_rel",
     TRAITS native_token_list ].
 
-漂_v_1 := v_-_le &
+漂_v_1 := v_-_path_le &
   [ STEM < "漂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "漂", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_漂_v_1_rel" ],
@@ -63965,13 +63965,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_爪子_n_1_rel",
     TRAITS native_token_list ].
 
-爬_v_1 := v_np_le &
+爬_v_1 := v_np_path_le &
   [ STEM < "爬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爬", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_爬_v_1_rel" ],
     TRAITS native_token_list ].
 
-爬_v_2 := v_-_le &
+爬_v_2 := v_-_path_le &
   [ STEM < "爬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爬", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_爬_v_2_rel" ],
@@ -72146,7 +72146,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_空难_n_1_rel",
     TRAITS native_token_list ].
 
-穿_v_1 := v_np_ser_le &
+穿_v_1 := v_np_ser-path_le &
   [ STEM < "穿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "穿", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_穿_v_1_rel" ],
@@ -75125,7 +75125,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_结识_v_1_rel" ],
     TRAITS native_token_list ].
 
-绕_v_1 := v_-_le &
+绕_v_1 := v_-_path_le &
   [ STEM < "绕" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绕", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_绕_v_1_rel" ],
@@ -76508,7 +76508,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_翩翩_a_1_rel",
     TRAITS native_token_list ].
 
-翻_v_1 := v_np_le &
+翻_v_1 := v_np_path_le &
   [ STEM < "翻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "翻", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_翻_v_1_rel" ],
@@ -77835,7 +77835,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_背_n_1_rel",
     TRAITS native_token_list ].
 
-背_v_1 := v_np_le &
+背_v_1 := v_np_path_le &
   [ STEM < "背" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "背", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_背_v_1_rel" ],
@@ -86879,7 +86879,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.CARG "赫德森",
     TRAITS native_token_list ].
 
-走_v_1 := v_-_le &
+走_v_1 := v_-_path_le &
   [ STEM < "走" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_走_v_1_rel" ],
@@ -87605,7 +87605,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_跌落_v_1_rel" ],
     TRAITS native_token_list ].
 
-跑_v_1 := v_-_le &
+跑_v_1 := v_-_path_le &
   [ STEM < "跑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跑", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_跑_v_1_rel" ],
@@ -87768,7 +87768,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_跟随_v_1_rel" ],
     TRAITS native_token_list ].
 
-跨_v_1 := v_np_le &
+跨_v_1 := v_np_path_le &
   [ STEM < "跨" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跨", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_跨_v_1_rel" ],
@@ -87888,7 +87888,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.CARG "跳",
     TRAITS native_token_list ].
 
-跳_v_1 := v_-_le &
+跳_v_1 := v_-_path_le &
   [ STEM < "跳" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跳", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_跳_v_1_rel" ],
@@ -88296,13 +88296,13 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.CARG "轩尼士",
     TRAITS native_token_list ].
 
-转_v_1 := v_-_le &
+转_v_1 := v_-_path_le &
   [ STEM < "转" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_转_v_1_rel" ],
     TRAITS native_token_list ].
 
-转_v_2 := v_np_le &
+转_v_2 := v_np_path_le &
   [ STEM < "转" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_转_v_2_rel" ],
@@ -90205,7 +90205,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_迹象_n_1_rel",
     TRAITS native_token_list ].
 
-追_v_1 := v_np_le &
+追_v_1 := v_np_path_le &
   [ STEM < "追" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "追", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_追_v_1_rel" ],
@@ -90339,7 +90339,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_退除役_a_1_rel",
     TRAITS native_token_list ].
 
-送_v_1 := v_np-np_le &
+送_v_1 := v_np-np_path_le &
   [ STEM < "送" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_送_v_1_rel" ],
@@ -90719,7 +90719,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_逐渐_a_1_rel",
     TRAITS native_token_list ].
 
-递_v_1 := v_np_le &
+递_v_1 := v_np_path_le &
   [ STEM < "递" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "递", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_递_v_1_rel" ],
@@ -92913,7 +92913,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_钵_n_1_rel",
     TRAITS native_token_list ].
 
-钻_v_1 := v_np_le &
+钻_v_1 := v_np_path_le &
   [ STEM < "钻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "钻", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_钻_v_1_rel" ],
@@ -97231,7 +97231,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_飕飕飕飕_a_1_rel",
     TRAITS native_token_list ].
 
-飘_v_1 := v_-_le &
+飘_v_1 := v_-_path_le &
   [ STEM < "飘" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飘", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_飘_v_1_rel" ],
@@ -97286,7 +97286,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_飙涨_a_1_rel",
     TRAITS native_token_list ].
 
-飞_v_1 := v_-_le &
+飞_v_1 := v_-_path_le &
   [ STEM < "飞" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飞", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_飞_v_1_rel" ],
@@ -104836,7 +104836,7 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_防止_v_1_rel" ],
     TRAITS native_token_list ].
 
-闯_v_1 := v_np_le &
+闯_v_1 := v_np_path_le &
 """
 """
   [ STEM < "闯" >,
@@ -105657,7 +105657,7 @@ i.e.
              LKEYS.KEYREL.PRED "_回_v_4_rel" ],
     TRAITS native_token_list ].
 
-回_v_1 := v_np_le &
+回_v_1 := v_np_path_le &
 """
 """
   [ STEM < "回" >,

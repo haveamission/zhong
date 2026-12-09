@@ -163,111 +163,12 @@ dir-comp-出 := dir-comp-marking-rule &
 dir-comp-回 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回" ].
 ;; 2026-12-09: directional 过 only after a verb of motion along a path, of turning, or of
-;; handing over. 过 as a directional second verb means "across, past, over" (走 过 马路, 跑 过
-;; 桥, 飞 过 城市, 绕 过 封锁), "round, to face the other way" (转 过 身, 回 过 头, 背 过 身 去) or
-;; "over to" (接 过 书, 递 过 一 杯 水); Lü Shuxiang, 现代汉语八百词, 过 as a directional verb
-;; (recalled, not looked up). After any other verb 过 is the experiential suffix (去 过 北京, 见
-;; 过 他, 发生 过). The single rule dir-comp-过 applied to any first verb; it never fired while
-;; 过 had no verb entry, and with 过_v_1 it gave every V 过 a compound reading (我 去 过 北京:
-;; 1 -> 6 readings). One rule per first verb: the first verb is the INFIX-HOST of the marked
-;; 过 (dir-compound-phrase identifies them), and its word is named there. (A filtering rule
-;; cannot do it: a position constraint names at most nine contexts, and a regular expression
-;; on a context's STEM or token form is not matched in lexical filtering.)
-dir-comp-过-走 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "走",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-跑 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "跑",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-飞 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "飞",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-游 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "游",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-爬 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "爬",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-跳 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "跳",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-冲 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "冲",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-闯 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "闯",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-穿 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "穿",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-越 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "越",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-跨 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "跨",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-渡 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "渡",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-绕 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "绕",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-驶 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "驶",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-开 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "开",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-漂 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "漂",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-流 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "流",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-滑 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "滑",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-掠 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "掠",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-吹 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "吹",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-飘 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "飘",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-转 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "转",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-回 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "回",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-扭 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "扭",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-侧 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "侧",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-背 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "背",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-翻 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "翻",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-接 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "接",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-递 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "递",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-拿 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "拿",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-抢 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "抢",
-    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
-dir-comp-过-夺 := dir-comp-marking-rule &
-  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.CHAR.WCHAR "夺",
+;; handing over (走 过 马路, 转 过 身, 接 过 书): the first verb is the INFIX-HOST of the marked 过
+;; (dir-compound-phrase identifies them) and is [HEAD.PATHV +] (the class is lexical, see
+;; PATHV in zhong-letypes.tdl). After any other verb 过 is the experiential suffix (去 过
+;; 北京); with no limit the rule gave every V 过 a compound reading once 过_v_1 existed.
+dir-comp-过 := dir-comp-marking-rule &
+  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.PATHV +,
     DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
 dir-comp-过来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过来" ].

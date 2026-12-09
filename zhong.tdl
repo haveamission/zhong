@@ -952,6 +952,13 @@ head :+ [ NKIND nkind,
 ;;; SVC (2026-12-08): + on a verb that can be the first verb of a serial verb phrase
 ;;; (serial-vp-phrase); na-or-- on every other verb type (zhong-letypes.tdl).
 head :+ [ SVC luk ].
+;;; PATHV (2026-12-09): + on a verb of motion along a path, of turning or of handing over,
+;;; the verbs after which 过 is a directional complement (走 过 马路, 转 过 身, 接 过 书; see
+;;; dir-comp-过 in cmn/zhs/lrules.tdl). Fixed in the lexicon: the four lexical types
+;;; v_-_path_le, v_np_path_le, v_np-np_path_le, v_np_ser-path_le say +, every other verb type
+;;; says na-or-- (zhong-letypes.tdl), and every head that is not a verb is na-or-- here.
+head :+ [ PATHV luk ].
++njrpcdmo :+ [ PATHV na-or-- ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
 ;;; 2026-12-09: DEATTR, + on the head of a 的 phrase after which a possessor before it may
 ;;; drop its own 的 (possessor-de-noun-phrase): 的 after a preposition phrase (de-pp-lex),
