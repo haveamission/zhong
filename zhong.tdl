@@ -3387,7 +3387,7 @@ clause reading "September is the 28th, 3 p.m.").
 		      PAREN nonbracket,
 		      LPAREN nonbracket,
 		      LOCAL [ CAT [ HEAD #head & noun & [ EMPTY -,
-							  TUNIT nondate-u ],
+							  TUNIT nondate-u & nondayperiod-u ],
 				    VAL #val & [ COMPS < > ],
 				    MC #mc,
 				    MKG #mkg,
@@ -3967,6 +3967,69 @@ As date-seq otherwise: of_p_rel links the left part to the time, a quantifier bi
 					  POSTHEAD - ],
 				    CONT.HOOK [ LTOP #larg,
 						INDEX #nhind ] ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+             RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #nhind,
+					RSTR #harg ],
+                      arg12-ev-relation & [ LBL #ltop,
+                                            PRED of_p_rel,
+                                            ARG1 #hind, 
+				            ARG2 #nhind ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+	     ICONS <! !> ] ].
+
+dayperiod-seq-phrase := head-final &
+"""
+2026-12-09. A part of the day and, to its left, the day it belongs to: 今天 下午, 周五
+下午, 第二 天 早上, 9 月 28 日 下午, 昨天 晚上 (Yip & Rimmington 7.1, looked up: day, part of
+the day, hour, in that order). The day is a time expression ([SORT time-s]); a noun that
+is not one (当地 时间) is not the day of a part of the day, and the compound rules no longer
+take a part of the day as head (nondayperiod-u), so [当地 时间 下午] is not built. The
+phrase is still a part of the day (the head's HEAD, TUNIT dayperiod-u), so a clock time
+follows it: [[9 月 28 日 下午] 3 点]. As date-seq: of_p_rel links the day to the part of
+the day, a quantifier binds it. The head is a part of the day ([TLAST dayperiod-u], set
+in the entries of 上午, 下午 …, and [SORT timepoint-s]); the left part ends in a day
+([TLAST day-u]: 今天, 周五, 9 月 28 日), so 下午 茶 and 昨天 今天 are not built; it is a noun
+with its specifier still open, as in date-seq, so 今天 and [bare-np 今天] do not give two
+derivations.
+<ex>今天 下午
+<ex>第二 天 早上
+<ex>9 月 28 日 下午 3 点
+<nex>当地 时间 下午 (as one phrase)
+"""
+  [ SYNSEM [ LIGHT -,
+	     PUNCTUATED #punct,
+	     LOCAL.CAT [ POSTHEAD #ph,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 VAL #val ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR word-or-lexrule &
+	     [ SYNSEM [ INTERJECTED na-or--,
+			PUNCTUATED #punct,
+			LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+						    TUNIT dayperiod-u ],
+				      POSTHEAD #ph,
+				      TLAST #tlast & dayperiod-u,
+				      VAL #val & [ SUBJ < >,
+						   COMPS < > ] ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind & [ SORT timepoint-s ] ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM [ INTERJECTED na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					  TLAST day-u,
+					  TNOTBEFORE #tnb,
+					  VAL [ SUBJ < >,
+						COMPS < >,
+						SPR < synsem & [ OPT + ] > ],
+					  POSTHEAD - ],
+				    CONT.HOOK [ LTOP #larg,
+						INDEX #nhind & [ SORT time-s ] ] ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,

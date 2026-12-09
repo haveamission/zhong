@@ -443,13 +443,19 @@ unit-u := tunit.
 ;;; prp-n-compound (two derivations, one MRS), since that rule no longer tests the head's
 ;;; first relation.
 nondesig-u := tunit.
-desig-u := nondate-u.
-nounit-u := nondate-u & nondesig-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
-free-unit-u := nondate-u & nondesig-u & unit-u & not-year-u & not-month-u & not-day-u.
+;;; 2026-12-09: nondayperiod-u, everything but dayperiod-u (上午, 下午, 晚上 …). The noun-noun
+;;; compound rules ask it of their head: a part of the day takes the day it belongs to on
+;;; its left by its own rule, dayperiod-seq (今天 下午, 9 月 28 日 下午, 第二 天 早上), and
+;;; not any noun (当地 时间 下午 was a compound, and so a part of the day).
+nondayperiod-u := tunit.
+desig-u := nondate-u & nondayperiod-u.
+nounit-u := nondate-u & nondesig-u & nondayperiod-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nondate-u & nondesig-u & nondayperiod-u & unit-u & not-year-u & not-month-u & not-day-u.
 free-month-u := free-unit-u & prev-month-u.
 free-year-u := free-unit-u & prev-year-u.
-dayperiod-u := nondate-u & nondesig-u & not-year-u & not-month-u.
-date-u := unit-u & nondesig-u.
+;;; 2026-12-09: a part of the day may stand before the hour (prev-day-u: 下午 4 点).
+dayperiod-u := nondate-u & nondesig-u & prev-day-u & not-year-u & not-month-u.
+date-u := unit-u & nondesig-u & nondayperiod-u.
 century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
 year-u := date-u & prev-year-u & not-month-u & not-day-u.
 month-u := date-u & prev-month-u & not-year-u & not-day-u.
