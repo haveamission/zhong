@@ -3647,6 +3647,9 @@ the headless use (0-nom-p) works as for a relative clause.
 <ex>非法 的 活动
 <ex>这 是 非法 的
 <nex>很 红 的 书   (a predicative adjective goes through 的_comp)
+2026-12-09: the adjective is one that modifies a noun (MOD HEAD noun). A word before a
+numeral-classifier phrase (新_j_cl, 最后_j_cl: 新 一 轮) took 的 too, and 新 的 高度 was built
+with 新_j_cl and again with 新_j_2, one MRS.
 """
   [ SYNSEM [ PAREN -,
              LOCAL.CAT [ HEAD postp-comp &
@@ -3655,7 +3658,8 @@ the headless use (0-nom-p) works as for a relative clause.
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
 					 LOCAL [ CAT [ HEAD adj &
-							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+							    [ MOD < [ LOCAL [ CAT.HEAD noun,
+									      CONT.HOOK.INDEX #ind ] ] > ],
 						       VAL [ SUBJ < >,
 							     COMPS < > ] ],
 						 CONT.HOOK.LTOP #ltop ],
