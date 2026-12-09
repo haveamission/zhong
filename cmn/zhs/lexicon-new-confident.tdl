@@ -56366,6 +56366,11 @@ tilde-marker := punctuation-end &
 
 ;; 来看 closing a preposition phrase (从 科学 角度 来看), as 来说; beside 来看_p
 来看_post := p_pp_post_le &
+  [ STEM < "来看" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来看_p_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 而言 and 来看 closing a preposition phrase into a framing adverbial, as 来说_p_2
 ;; does: 对于 印度 沿海 的 养殖 社区 而言 ， 就 此 而言 ， 从 科学 角度 来看 ， 从 长期 来看 ，
 ;; (Lü Shuxiang, 现代汉语八百词: 对/就 … 而言 "as far as … is concerned", 从 … 来看/看 "judging
@@ -56379,11 +56384,7 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_而言_p_rel",
     TRAITS native_token_list ].
 
-来看_p_2 := p_pp_post_le &
-  [ STEM < "来看" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_来看_p_rel",
-    TRAITS native_token_list ].
+;; (来看 in this use is 来看_post, above.)
 
 ;; 一方面 standing alone before a comma, as 然而_r_1; beside 一方面_sc
 一方面_r_1 := adv_-_scop_le &
