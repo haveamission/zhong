@@ -55247,3 +55247,112 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_通过_p_means_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-08 coverbs. The colloquial passive markers (Yip & Rimmington 13.3.1, read: in
+;;; speech 被 "may be replaced by 让, 叫 / 教, 给 or 让 … 给, 叫 … 给"). 让 and 叫 need the agent;
+;;; 给 does not (房子 给 烧 了). 让_p (lexicon.tdl) is a preposition whose phrase modifies the
+;;; verb and leaves the verb's object unbound; these entries bind it to the subject as 被 does.
+
+
+
+;;; 2026-12-08 coverbs. Verbs of receiving and suffering before the one who acts and a verb
+;;; (pass-verb-lex in zhong-lextypes.tdl): 受 人 尊敬, 遭 警方 逮捕, 遭到 两 党 批评, 遭受 一 名
+;;; 袭击者 攻击, 深受 人们 喜爱. They stand beside the prepositions 受_p, 遭_p, 遭受_p, 深受_p.
+
+受_v_pass := v_np-vp_pass-spr_le &
+  [ STEM < "受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_受_v_pass_rel",
+    TRAITS native_token_list ].
+
+遭_v_pass := v_np-vp_pass_le &
+  [ STEM < "遭" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遭_v_pass_rel",
+    TRAITS native_token_list ].
+
+遭到_v_pass := v_np-vp_pass_le &
+  [ STEM < "遭到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遭到_v_pass_rel",
+    TRAITS native_token_list ].
+
+受到_v_pass := v_np-vp_pass_le &
+  [ STEM < "受到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_受到_v_pass_rel",
+    TRAITS native_token_list ].
+
+遭受_v_pass := v_np-vp_pass_le &
+  [ STEM < "遭受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_遭受_v_pass_rel",
+    TRAITS native_token_list ].
+
+深受_v_pass := v_np-vp_pass_le &
+  [ STEM < "深受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_深受_v_pass_rel",
+    TRAITS native_token_list ].
+
+;;; 喜爱 with a noun phrase object (人们 喜爱 他, 深受 人们 喜爱); 喜爱_v_1 takes a verb phrase.
+喜爱_v_2 := v_np_le &
+  [ STEM < "喜爱" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_喜爱_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; 备受 `receive in full measure' is a verb with a nominal object (备受 关注, 备受 争议, 备受
+;;; 瞩目); 备受_r_1 is an adverb entry.
+备受_v_1 := v_np_le &
+  [ STEM < "备受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "备", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_备受_v_1_rel",
+    TRAITS native_token_list ].
+
+;;; 广 `widely' and 大 `greatly' before a verb: 广 受 欢迎, 大 受 欢迎, 大 获 启发 (Lü Shuxiang,
+;;; 八百词, 大, adverb: 大 + verb, 大 笑, 大 吃 一 惊; recalled).
+广_r_1 := adv_-_vp-pre_le &
+  [ STEM < "广" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广_r_1_rel",
+    TRAITS native_token_list ].
+
+大_r_1 := adv_-_vp-pre_le &
+  [ STEM < "大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大_r_1_rel",
+    TRAITS native_token_list ].
+
+;;; 广为 `widely' before a verb: 广为 流传, 广为 传播.
+广为_r_1 := adv_-_vp-pre_le &
+  [ STEM < "广为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广为_r_1_rel",
+    TRAITS native_token_list ].
+
+;;; 流传 `circulate, be handed down' without an object (该 手势 广为 流传); 流传_v_1 takes a clause.
+流传_v_2 := v_-_le &
+  [ STEM < "流传" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_流传_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; 2026-12-08 coverbs. The colloquial passive markers (Yip & Rimmington 13.3.1, read: in
+;;; speech 被 "may be replaced by 让, 叫 / 教, 给 or 让 … 给, 叫 … 给"). 让 and 叫 need the agent;
+;;; 给 does not (房子 给 烧 了). 让_p (lexicon.tdl) is a preposition whose phrase modifies the
+;;; verb and leaves the verb's object unbound; these entries bind it to the subject as 被 does.
+让_bei := x_bei-agt_le &
+  [ STEM < "让" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "让", LENGTH one ],
+    TRAITS native_token_list ].
+
+叫_bei := x_bei-agt_le &
+  [ STEM < "叫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "叫", LENGTH one ],
+    TRAITS native_token_list ].
+
+给_bei := x_bei_le &
+  [ STEM < "给" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "给", LENGTH one ],
+    TRAITS native_token_list ].

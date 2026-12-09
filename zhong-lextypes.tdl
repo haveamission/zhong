@@ -1491,13 +1491,87 @@ v_npvpslash_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item
 	   NON-LOCAL.SLASH #slash ] ].
   
   
-v_bei_type_lex := v_npvpslash_type_lex &
-[ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CONT.HOOK.INDEX #ind1 ],
-				   OPT +],
+;;; 2026-12-08: the passive marker's frame without a word on whether the agent may be left
+;;; out. 被 and 给 may stand directly before the verb (v_bei_type_lex); the colloquial
+;;; markers 让 and 叫 need their agent (v_bei_agent_type_lex), see below.
+v_bei_base_type_lex := v_npvpslash_type_lex &
+[ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL [ CONT.HOOK.INDEX #ind1 ] ],
 				 [ LOCAL [ CAT [ VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #ind1 ] > ] ] ],
 				   OPT -,
 				   NON-LOCAL.SLASH <! [CONT.HOOK.INDEX #ind2] !>]>,
 			 SUBJ < [ LOCAL [ CONT.HOOK.INDEX #ind2 ] ] > ] ].
+
+v_bei_type_lex := v_bei_base_type_lex &
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT + ], [ ] > ].
+
+;;; 让 and 叫 as passive markers in speech: 那个 警察 让 流氓 打伤 了, 杯子 叫 他 打破 了. The one
+;;; who acts is always named, if only as 人 (Yip & Rimmington, Comprehensive Grammar, 13.3.1,
+;;; read: with 让, 叫, 给 "the initiator is either identified precisely or vaguely"; Li &
+;;; Thompson 1981, ch. 16, recalled: 被 alone may drop its agent). Without the agent the
+;;; string is the causative or the verb `call': 他 让 打 了 is no passive.
+v_bei_agent_type_lex := v_bei_base_type_lex &
+"""
+<ex>他 让 狗 咬 了
+<ex>杯子 叫 他 打破 了
+<nex>杯子 让 打破 了
+"""
+[ SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ], [ ] > ].
+
+;;; 2026-12-08: verbs of receiving and suffering with the one who acts and a bare verb after
+;;; them: 受 人 尊敬, 受 法律 保护, 深受 人们 喜爱, 遭 警方 逮捕, 遭到 两 党 批评, 遭受 一 名
+;;; 袭击者 攻击. The subject is what the lower verb acts on. With 的 the object is a noun
+;;; phrase whose head is a nominalized verb and whose attributive is the one who acts (受到
+;;; 老师 的 表扬; Yip & Rimmington, Comprehensive Grammar, 13.4 "the lexical passive", read:
+;;; "receiver + verb + initiator (as an attributive) + nominalised verb"), and that is the
+;;; verb's ordinary noun phrase object (受_v_1, 受到_v_1, 遭到_v_1). Without 的 the one who
+;;; acts can be a phrase that is no attributive of a noun (人们, 两 党, 一 名 袭击者) and the
+;;; verb can have an adverbial of its own (遭 警方 当场 逮捕): the object is a clause with its
+;;; object missing (Lü Shuxiang, 八百词, 受: takes noun, verb and clause objects, 受 大家 欢迎;
+;;; recalled, not looked up). The frame is that of 让 and 叫 as passive markers
+;;; (v_bei_agent_type_lex): the one who acts, then a verb phrase lacking its object, which
+;;; is the subject. Unlike 被 the verb has its own relation (affected, event), as
+;;; v_bei_retobj_type_lex has. Without the one who acts (受 欢迎, 遭 批评, 遭到 袭击) the
+;;; ordinary entries apply.
+;;; The prepositions 受_p, 遭_p, 遭受_p, 深受_p gave 受 人 尊敬 as a preposition phrase before
+;;; 尊敬, whose object was then dropped and bound to nothing.
+pass-verb-lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
+"""
+<ex>他 受 人 尊敬
+<ex>他 遭 警方 逮捕
+<nex>他 受 人 来
+"""
+[ SYNSEM [ LOCAL [ CAT [ POSTHEAD +,
+			 HEAD [ SPR-OBLIG -,
+				AUX +,
+				NOBJ - ],
+			 VAL [ COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD noun,
+						       VAL [ SPR < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.INDEX #agent ],
+					 NON-LOCAL.SLASH <! !> ],
+				       [ OPT -,
+					 LOCAL [ CAT [ HEAD verb & [ COP - ],
+						       VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #agent,
+								      NON-LOCAL.SLASH <! !> ] >,
+							     COMPS < > ] ],
+						 CONT.HOOK #hook & [ LTOP #ltop,
+								     INDEX #event ] ],
+					 NON-LOCAL.SLASH <! [ CAT [ HEAD noun,
+								    VAL [ SPR < >,
+									  COMPS < > ] ],
+							      CONT.HOOK.INDEX #aff ] !> ] >,
+			       SUBJ < [ LOCAL [ CAT [ HEAD noun,
+						      VAL [ SPR < >,
+							    COMPS < > ] ],
+						CONT.HOOK.INDEX #aff ],
+					NON-LOCAL.SLASH #slash ] > ] ],
+		   CONT [ HOOK #hook,
+			  RELS <! #rel !> ] ],
+	   LKEYS.KEYREL #rel & arg12-ev-relation & [ LBL #ltop,
+						     ARG1 #aff,
+						     ARG2 #event ],
+	   NON-LOCAL.SLASH #slash ] ].
 
 v_bei_retobj_type_lex := basic-two-arg-no-hcons & verb-lex & basic-icons-lex-item &
 """
@@ -4430,7 +4504,7 @@ v_pp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_exist-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 aux-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_suo_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
-v_bei_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+v_bei_base_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_bei_retobj_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 v_weather_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cop-verb-cpsubj-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].

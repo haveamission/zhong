@@ -1943,7 +1943,26 @@ It introduces no semantics, and links extracted arguments (SUBJ or COMPS).
 x_-_altobj-de_le := de-4shi-lex & nonque-item.
 
 x_bei_le := v_bei_type_lex & nonque-item.
+x_bei-agt_le := v_bei_agent_type_lex & nonque-item
+"""
+A colloquial passive marker, which needs its agent: 让, 叫.
+<ex>他 让 狗 咬 了
+<nex>他 让 咬 了
+""".
 x_ba_le := v_ba_type_lex & nonque-item.
+v_np-vp_pass_le := pass-verb-lex & verb-no-spr-item & nonque-item
+"""
+A verb of suffering or receiving, then the one who acts, then a verb whose object is the
+subject.
+<ex>他 遭 警方 逮捕
+<ex>他 遭到 两 党 批评
+""".
+v_np-vp_pass-spr_le := pass-verb-lex & verb-spr-item & nonque-item
+"""
+The same with a degree word before it.
+<ex>他 很 受 人们 尊敬
+<ex>最 受 游客 欢迎 的 城市
+""".
 x_bei-retobj_le := v_bei_retobj_type_lex & nonque-item
 """
 被 with a retained object and an affected subject.
@@ -2116,6 +2135,9 @@ v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-retobj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_pass-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-agt_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 
 ;;; NOBJ (zhong-lextypes.tdl): v_-_ser_le is built on intransitive-verb-lex directly and has
 ;;; to say its value itself (v_np_ser_le has + from transitive-verb-lex).
