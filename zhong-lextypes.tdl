@@ -3652,6 +3652,13 @@ as a noun compounded with 生物 多样性) or 对 was read as a verb.
 Like prep-n-mod-lex, the phrase modifies a predicate (it is a coverbal phrase; before a noun
 it goes through 的_pp). The object is a verb or adjective phrase with its complements found,
 with or without its subject, not an attributive form (MOD < >), and with nothing extracted.
+A verb phrase whose subject is still to be found (对 [恢复 生物 多样性]) or a clause with
+its subject there (对 [Musk 重新 聚焦 公司]); not a clause whose subject was dropped or
+extracted ([SUBJK sc-overt]; SUBJK is open on a verb phrase), which repeated the verb
+phrase reading and, with the extracted-subject clause, built 的 phrases inside the object:
+on the 500 that cut the like-for-like edge cost of this entry from +1.6% to +1.0%. Most
+of what remains is 对 with a long verb phrase (它们 对 [曾经 与 船只 发生 过] …) and 对 that
+the lattice cuts out of an unknown word (反对者), each with several bracketings.
 关于_p_2 (prep-v-mod-lex) takes a verbal object only; this type is not used for it.
 <ex>他 对 学习 中文 很 感兴趣
 <ex>人们 对 恢复 生物 多样性 的 热情 很 高
@@ -3659,7 +3666,8 @@ with or without its subject, not an attributive form (MOD < >), and with nothing
 """
   [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
 		       POSTHEAD -,
-		       VAL [ COMPS < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+		       VAL [ COMPS < [ LOCAL.CAT [ HEAD +vj & [ MOD < >,
+							    SUBJK sc-overt ],
 						   VAL.COMPS < > ],
 				       NON-LOCAL.SLASH 0-dlist ] >,
 			     SUBJ < > ] ] ].
