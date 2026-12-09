@@ -3175,7 +3175,7 @@
     TRAITS native_token_list ].
 
 ; 起身 "stand up/get up" - intransitive verb (起身准备, 起身离开, 站起身)
-起身_v_1 := v_-_le &
+起身_v_1 := v_-_ser_le &
   [ STEM < "起身" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_起身_v_1_rel" ],
@@ -10062,7 +10062,7 @@
     TRAITS native_token_list ].
 
 ; Intransitive verb meaning "to wave (hand)" — 向你们挥手, 挥手道别
-挥手_v_1 := v_-_le &
+挥手_v_1 := v_-_ser_le &
   [ STEM < "挥手" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挥", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_挥手_v_1_rel" ],
@@ -16194,7 +16194,7 @@
     TRAITS native_token_list ].
 
 ; 弯腰 = bend down/stoop, intransitive verb (弯腰摘花, 弯腰把它捡了出来)
-弯腰_v_1 := v_-_le &
+弯腰_v_1 := v_-_ser_le &
   [ STEM < "弯腰" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "弯", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_弯腰_v_1_rel" ],
@@ -53724,6 +53724,25 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.CARG "——",
     TRAITS native_token_list ].
 
+;; 2026-12-08: 的 after a preposition phrase that qualifies a noun (对 北京 的 访问); see
+;; de-pp-lex. Tested on: 以及 她 这 段 时间 对 自己 的 照顾 。  关于 该 事件 的 讨论 很快 成为 …
+的_pp := x_-_pp-de_le &
+  [ STEM < "的" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: nouns that so far had only an adjective entry. Each heads a compound after a
+;; noun or stands before another noun, where the adjective-to-noun rule (a-nominalization)
+;; does not apply. Tested on: 称 此举 是 出于 国家 安全 考虑 。 / 法案 还 增加 了 国防 和 边境
+;; 安全 的 支出 ， (安全); Musk 紧张 的 工作 日程 和 心理 健康 问题 ， (健康); 她 为 确保 世界
+;; 的 和平 做出 了 巨大 的 努力 和 贡献 。 / 习近平 在 讲话 中 强调 和平 、 主权 和 中国 的 全球
+;; 愿景 ， (和平).
+安全_n_1 := n_-_le &
+  [ STEM < "安全" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安全_n_1_rel",
+    TRAITS native_token_list ].
+
 ;; 瓦解 is also transitive (瓦解 哈马斯 的 重要 一 步).
 瓦解_v_2 := v_np_le &
   [ STEM < "瓦解" >,
@@ -53909,25 +53928,6 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 健康 'health' as a noun (心理 健康 问题).
-;; 2026-12-08: 的 after a preposition phrase that qualifies a noun (对 北京 的 访问); see
-;; de-pp-lex. Tested on: 以及 她 这 段 时间 对 自己 的 照顾 。  关于 该 事件 的 讨论 很快 成为 …
-的_pp := x_-_pp-de_le &
-  [ STEM < "的" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
-    TRAITS native_token_list ].
-
-;; 2026-12-08: nouns that so far had only an adjective entry. Each heads a compound after a
-;; noun or stands before another noun, where the adjective-to-noun rule (a-nominalization)
-;; does not apply. Tested on: 称 此举 是 出于 国家 安全 考虑 。 / 法案 还 增加 了 国防 和 边境
-;; 安全 的 支出 ， (安全); Musk 紧张 的 工作 日程 和 心理 健康 问题 ， (健康); 她 为 确保 世界
-;; 的 和平 做出 了 巨大 的 努力 和 贡献 。 / 习近平 在 讲话 中 强调 和平 、 主权 和 中国 的 全球
-;; 愿景 ， (和平).
-安全_n_1 := n_-_le &
-  [ STEM < "安全" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_安全_n_1_rel",
-    TRAITS native_token_list ].
-
 健康_n_1 := n_-_le &
   [ STEM < "健康" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "健", LENGTH two ],
@@ -54349,4 +54349,99 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "科莫", "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科莫多",
+;; 2026-12-08: 与, 跟, 及 and 以及 are conjunctions of the same class as 和 (Yip & Rimmington
+;; 2004, 22.1.1, read: 和, 跟, 同, 与 "join nouns or nominal expressions ... the difference
+;; between them being one of style"; 以及 is given there as the two-syllable variant of 和).
+;; They were conj_-_le, which joins anything anywhere (他 唱歌 与 跳舞 as a sentence). Now, as
+;; for 和: the _c entry joins nominals (conj_-_x_le, strategy 1), and the _c_2 entry joins
+;; predicates and clauses under the conditions of strategy 1v (zhong.tdl): one object, or
+;; a coordination that something stands over. 以及_c_2 may open a chunk (a last conjunct after
+;; a comma: ， 以及 ……), as 以及_c could; the one-syllable ones do not ([NO-CONJ-FRAG +]).
+;; <ex>他 还 对 老百姓 征收 重税 以及 强迫 劳动
+;; <ex>包括 拒绝 提供 文件 以及 拒绝 提供 证词
+
+与_c_2 := conj_-_e_le &
+  [ STEM < "与" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_与_coord_rel",
+    TRAITS native_token_list ].
+
+以及_c_2 := conj_-_e_le &
+  [ STEM < "以及" >,
+    CFORM "1v",
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以及_coord_rel",
+    TRAITS native_token_list ].
+
+及_c_2 := conj_-_e_le &
+  [ STEM < "及" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "及", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_及_coord_rel",
+    TRAITS native_token_list ].
+
+跟_c_2 := conj_-_e_le &
+  [ STEM < "跟" >,
+    CFORM "1v",
+    NO-CONJ-FRAG +,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跟", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跟_coord_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 尤其是 before a noun phrase or a preposition phrase (尤其是 在 本 周三 和 周四,
+;; 尤其是 少女, 尤其是 对 未 成年 少女 心理 健康 的 伤害). 尤其是_r_1 is the pre-VP adverb.
+尤其是_r_2 := adv_-_np-pre_le &
+  [ STEM < "尤其是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_尤其是_a_1_rel",
+    TRAITS native_token_list ].
+
+尤其是_r_3 := adv_-_pp-pre_le &
+  [ STEM < "尤其是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_尤其是_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: adverbs that form one phrase with a preposition phrase (adv_-_pp-pre_le, the
+;; type made for 尤其是 在 ……): 就 在 这时 "right at that moment", 早 在 2011 年 "as early as
+;; 2011", 仅 在 …… 前 "only … before", 尤其 在 …… 之际. (就: 加强肯定, 就 在 这儿; 早 在 + time:
+;; recalled from Lü Shuxiang, 八百词, 就 and 早; not looked up.) Without them the preposition
+;; phrase standing alone as a chunk had only the reading with 在 as the verb "be at" and the
+;; adverb on it. The predicates are those of the words' pre-verbal entries.
+
+就_r_pp := adv_-_pp-pre_le &
+  [ STEM < "就" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_就_a_1_rel",
+    TRAITS native_token_list ].
+
+早_r_pp := adv_-_pp-pre_le &
+  [ STEM < "早" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_早_a_1_rel",
+    TRAITS native_token_list ].
+
+仅_r_pp := adv_-_pp-pre_le &
+  [ STEM < "仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仅", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_仅_a_1_rel",
+    TRAITS native_token_list ].
+
+尤其_r_pp := adv_-_pp-pre_le &
+  [ STEM < "尤其" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_尤其_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 出门 opening a serial verb phrase (他 今天 出门 带回 了 一个 大 水桶). REPP writes
+;; 出门 as 出 门 (vanilla.rpp: ! (出)门), so the one-token entries 出门_v_1 and 出门_v_2 are
+;; never reached; this entry has the two tokens. (出_v_1 itself is not of the serial class:
+;; 出 is far more often the second half of 反映 出, 做 出, 提 出.)
+出_门_v_ser := v_-_ser_le &
+  [ STEM < "出", "门" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
     TRAITS native_token_list ].

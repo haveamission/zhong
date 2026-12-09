@@ -189,6 +189,11 @@ vp1c-top-coord := vp1c-top-coord-rule & [ STYLE robust ].
 
 v1v-top-coord := v1v-top-coord-rule.
 
+;; 2026-12-08: 和 between complete verb phrases, adjectives and clauses, see zhong.tdl.
+vp1v-top-coord := vp1v-top-coord-rule.
+j1v-top-coord := j1v-top-coord-rule.
+s1v-top-coord := s1v-top-coord-rule.
+
 s1c-top-coord := s1c-top-coord-rule & [ STYLE robust ].
 
 n1c-top-coord := n1c-top-coord-rule & [ STYLE robust ].
@@ -395,6 +400,9 @@ Rule to pump numbers nouns.
 np-time-adp := np-time-adp-phrase.
 
 vp-extent := vp-extent-phrase.
+
+;; 2026-12-08: serial verb phrases, see zhong.tdl.
+serial-vp := serial-vp-phrase.
 
 v-extent := v-extent-phrase.
 

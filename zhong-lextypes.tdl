@@ -16,8 +16,10 @@ non-human-lex-item := lex-item &
 inanimate-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ]. 
 
+;; 2026-12-08: a place word is [LOC na-or-+] (was +), so that its value unifies with a
+;; non-place conjunct's na-or-- to na in a mixed coordination; see coord-phrase in matrix.tdl.
 loc-lex-item := lex-item & 
- [ SYNSEM.LOCAL.CAT.HEAD.LOC + ]. 
+ [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-+ ]. 
 non-loc-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-- ].
 
@@ -248,7 +250,7 @@ However this would also block certain nonsensical senteces such as:
 <nex> 她 在 上边 上边 学习 汉语 。
 [FIXME] This is, in principle, not a bit problem, but not necessarily impossible (???)
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
+  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC na-or-+],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
 					       CONT.HOOK.INDEX.SORT common-s ] ] > ] ] ].
 
@@ -269,7 +271,7 @@ However this would also block certain nonsensical senteces such as:
 2026-12-07: the complement is [SORT thing-or-extent-s], common-s or extent-s: 一 个 星期 里,
 两 个 小时 里, 三 年 中. Unit nouns of time are extent-s now, not common nouns.
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
+  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC na-or-+],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
 					       CONT.HOOK.INDEX.SORT thing-or-extent-s ] ] > ] ] ].
 
@@ -730,7 +732,7 @@ This is the subtype for generic, it is assumed that it CANNOT be pumped to a pla
 
 [LOC -] blocking these from being pumped into place locatives, without the use of a preposition or locative noun. 
 """
-  [ SYNSEM.LOCAL.CAT.HEAD [ LOC -,
+  [ SYNSEM.LOCAL.CAT.HEAD [ LOC na-or--,
 			    NKIND nk-wh ] ].
 
 loc-wh-pronoun := super-wh-pronoun &
@@ -739,7 +741,7 @@ This type is for locative interrogative pronouns, such as 哪里 and 哪儿.
 
 [LOC +] allowing these to be pumped into place locatives, without the use of a preposition or locative noun.  
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.LOC + ].
+  [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-+ ].
 
 
 

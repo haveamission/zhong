@@ -843,6 +843,9 @@ sc-other := sc-nonpron.
 head :+ [ NKIND nkind,
 	  SUBJK sclass,
 	  DROPC luk ].
+;;; SVC (2026-12-08): + on a verb that can be the first verb of a serial verb phrase
+;;; (serial-vp-phrase); na-or-- on every other verb type (zhong-letypes.tdl).
+head :+ [ SVC luk ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
 lex-item :+ 
  [ STEM.FIRST #str,
@@ -1806,19 +1809,71 @@ s1-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
 ;                    COORD-REL.PRED "_and_coord_rel" ] ].
 ; |#
 
-;;; Coordination Strategy 1v (和 between verbs that share a complement), 2026-12-07.
-;;; 和 joins nominals (和_c, strategy 1). Between verbs it is possible only when the verbs have
-;;; a complement or adverbial in common: 讨论 和 通过 了 预算, 调查 和 了解 情况 (Lü Shuxiang,
-;;; 现代汉语八百词, 和; recalled, not looked up). This rule covers the shared complement: the
-;;; conjuncts' VAL is one (coord-phrase), and COMPS is not empty, so the verbs take the same
-;;; object, which follows the coordination. Two full predicates joined by 和 stay out.
+;;; Coordination Strategy 1v: 和 between predicates and clauses (2026-12-07, 2026-12-08).
+;;;
+;;; 和 joins nominals (和_c, strategy 1; Yip & Rimmington 2004, 22.1.1, read: 和, 跟, 同, 与
+;;; "join nouns or nominal expressions"). It also stands between verbs, adjectives and
+;;; clauses, on one condition (Lü Shuxiang, 现代汉语八百词, 和: joined verbs or adjectives that
+;;; are the predicate must have a modifier or a complement in common; recalled, not looked
+;;; up). The corpus agrees. Of 62 cases of 和 before a verb in test_sentences_spacy.txt that
+;;; join predicates (2026-12-08): 24 stand where a nominal does (subject, object, after
+;;; 包括 / 例如, before 等, head after 的), 12 modify a noun (受伤 和 去世 的 人, 社交 和 聊天 的
+;;; 地方), 13 are verbs with one object (检测 和 区分 ……, 塑造 和 奠定 了 ……), 9 are the
+;;; complement of a verb or auxiliary (可以 读书 和 写字, 继续 传播 和 演变, 去 远足 和 野餐), 5
+;;; are under one adverbial (不停 挣扎 和 尖叫), 3 are clauses under one subordinator (由于
+;;; 基础 设施 老化 和 维护 不足). None is two independent predicates of a main clause with
+;;; nothing in common (他 唱歌 和 跳舞).
+;;;
+;;; Four rules, all for 和_c_2 (CFORM "1v"):
+;;;   v1v-top-coord   verbs with one object: COMPS is not empty and is the conjuncts' one
+;;;                   VAL, so the object follows the coordination. No condition on where
+;;;                   the result stands.
+;;;   vp1v-top-coord  complete verb phrases (COMPS < >).
+;;;   j1v-top-coord   adjectives and adjectival predicates.
+;;;   s1v-top-coord   clauses.
+;;; The last three give [PCOORD +]: a coordination that still needs something over it. The
+;;; value goes up from the head through the rules that only complete a clause (subject,
+;;; dropped subject, topic, particle, punctuation), and a root is [PCOORD na-or--]. Any
+;;; other rule leaves the value of its mother open, which is the licence: a head that takes
+;;; the coordination as its complement (auxiliary, verb, preposition, subordinator, 的), an
+;;; adverbial over both conjuncts, a predicate of which it is the subject.
 ;;; <ex>他 买 和 卖 书
 ;;; <ex>在 中国 创建 和 交易 数字 货币 一直 是 非法 的
+;;; <ex>他 可以 读书 和 写字
+;;; <ex>他 不停 挣扎 和 尖叫
+;;; <ex>导致 多 人 被捕 和 受伤
+;;; <ex>因为 天气 恶劣 和 能见度 差 ， 他 没 来
+;;; <ex>受伤 和 去世 的 人 很 多
 ;;; <nex>他 唱歌 和 跳舞
-;;; <nex>他 来 和 买 书   (来 has no object to share)
+;;; <nex>天气 恶劣 和 能见度 差
+cat :+ [ PCOORD luk ].
+
 v1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
   [ SYNSEM.LOCAL [ COORD-STRAT "1v",
 		   CAT.VAL.COMPS < [ ], ... > ] ].
+
+vp1v-top-coord-rule := basic-vp-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL.COMPS < > ] ] ].
+
+;;; Adjectives below the clause (the subject is still to come); adjectival clauses are
+;;; joined by the clause rule.
+j1v-top-coord-rule := basic-adj-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL [ SUBJ < [ ] >,
+			       COMPS < > ] ] ] ].
+
+;;; Clauses. The first has its subject ([SUBJK sc-overt]); the second may lack one (设计
+;;; 不当 和 使用 劣质 材料). Two subjectless predicates are the verb-phrase or adjective rule.
+s1v-top-coord-rule := basic-s-top-coord-rule & monopoly-top-coord-rule &
+  [ SYNSEM.LOCAL [ COORD-STRAT "1v",
+		   CAT [ PCOORD +,
+			 VAL.COMPS < > ] ],
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK sc-overt ].
+
+;;; (The rules that pass PCOORD up are listed at the end of this file.)
 
 ;;; Coordination Strategy 1c (clause-boundary commas)
 
@@ -4578,6 +4633,105 @@ v-extent-phrase := v-extent-type
 <nex>我 学 了 昨天 中文
 """.
 
+;;; Serial verb phrases (连动式), 2026-12-08.
+;;; Two verb phrases side by side with one subject and no mark between them: 上门 寻求
+;;; 帮助, 转身 看到 一 只 大灰狼, 来到 空间站 进行 调查, 请 了 假 回家 探望 父母, 鼓掌 表示 欢迎.
+;;; Yip & Rimmington 2004, ch. 14 "Chain constructions" (read): bare verbs "strung together
+;;; in a series of two or three to form the predicate ... arranged in accordance with an
+;;; intrinsic time sequence"; the second verb is the purpose of the first (14.2: 我 买 了 一
+;;; 个 礼物 送 给 她, 大家 一起 鼓掌 表示 欢迎, 我 请 了 几 天 假 回家 探望 我 父母), or the first
+;;; is the reason (14.3), the accompanying circumstance (14.4), or the earlier of two
+;;; consecutive actions (14.5). Li & Thompson 1981, ch. 21 (recalled): the form is one, V(P)
+;;; V(P), and whether it is read as consecutive, purpose, alternating or circumstance is
+;;; not marked. So: one structure, and the relation between the two events left to one
+;;; underspecified link (ICONS serial), as rslt and dir are for verb compounds.
+;;; Not this rule: a coverb phrase before the verb (14.1: a preposition phrase modifier),
+;;; V 着 (14.4: the 着 clause rule), 一 …… 就 and 一边 …… 一边 (14.5, 14.6: adverbs), the pivot
+;;; construction (14.8: lexical, v_np-vp_oequi_le).
+;;; What makes two adjacent verb phrases this construction and nothing wider:
+;;; - both are complete verb phrases still looking for their subject, and it is one
+;;;   subject (the indices are identified);
+;;; - the first is headed by a verb whose lexical type says it opens a series ([SVC +]:
+;;;   v_-_ser_le, v_np_ser_le): a movement of the body or a change of place after which
+;;;   something is done (转身, 弯腰, 挥手, 上门, 来到, 前往, 回到), or an act that is the means
+;;;   of the next (花费, 利用, 乘坐, 发表, 投票). The rule without this condition was measured
+;;;   on the 50-sentence subset: +21% edges on the chunks parsed before, with [知道 他] [来]
+;;;   and [说 她] [来] among its readings; a verb with a noun phrase object followed by a
+;;;   verb is far more often a verb with a clause. So the class is lexical, each member
+;;;   retyped on a corpus chunk. The construction itself is productive (买 票 进去, 请 假
+;;;   回家); those wait for their verbs to be typed.
+;;; - the first verb phrase is as it comes from the lexicon with its complements: not an
+;;;   auxiliary, the copula or 有, no adverbial inside ([MODIFIED notmod],
+;;;   so an adverb is over the whole series: 今天 [出门 带回 了 ……]), no object left out
+;;;   ([DROPC na-or--]: the shared object stands with the first verb, 买 了 一 本 书 看), no
+;;;   coordination, no punctuation after it;
+;;; - the second is a verb phrase, not the copula (把 and 被 phrases are in: 弯腰 把 它 捡 了
+;;;   出来); it may have its own
+;;;   adverbials (弯腰 [把 它 捡 了 出来]) and may itself be a series, so a chain of three
+;;;   branches to the right and has one bracketing (the mother is [MODIFIED rmod], which
+;;;   the first position refuses);
+;;; - neither is a complement-marked verb form (the second verb of a compound);
+;;; - the result is a verb phrase with the head and event of the first verb; a gap in
+;;;   either part is the gap of the whole (他 上门 寻求 的 帮助, 把 窗户 打开 透透 气).
+;;; <ex>他 上门 寻求 帮助
+;;; <ex>小 红帽 转身 看到 一 只 大灰狼
+;;; <ex>他 请 了 假 回家 探望 父母
+;;; <nex>他 是 学生 喜欢 书
+;;; <nex>他 很 高兴 看 书
+serial := pred-pred.
+
+serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH [ LIST #first,
+			       LAST #last ],
+	     INTERJECTED #interj,
+	     MODIFIED rmod,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+		      LOCAL [ CAT [ HEAD verb & [ SVC +,
+						  AUX -,
+						  COP -,
+						  EXISTV na-or--,
+						  DROPC na-or-- ],
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      COORD -,
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #e1 ] ],
+		      NON-LOCAL.SLASH 0-dlist & [ LIST #first,
+						  LAST #mid ],
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      PUNCTUATED na-or--,
+		      R-PERIPH na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+			  LOCAL [ CAT [ HEAD verb & [ COP - ],
+					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					      COMPS < > ] ],
+				  COORD -,
+				  CONT.HOOK [ LTOP #ltop,
+					      INDEX #e2 ] ],
+			  NON-LOCAL.SLASH [ LIST #mid,
+					    LAST #last ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! serial & [ IARG1 #e1,
+				 IARG2 #e2 ] !> ] ].
+
 ;;; Measure phrases with adjectives (2026-12-07).
 ;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
 ;;; 厘米, 他 比 我 大 三 岁, 这 件 贵 十 块. Before a dimension adjective it is the amount
@@ -5631,3 +5785,25 @@ np-adp-phrase :+ inner-unary-phrase.
 np-time-adp-phrase :+ unmarked-unary-phrase.
 np-num-phrase :+ unmarked-unary-phrase.
 unary-bottom-coord-rule :+ unmarked-unary-phrase.
+
+;;; PCOORD goes up through the rules that complete a clause without adding a licenser
+;;; (see Coordination Strategy 1v).
+subj-head-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+any-force-head-opt-subj-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+basic-filler-head-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+basic-gapless-topic-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+base-comp-marker-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+question-phrase :+
+  [ SYNSEM.LOCAL.CAT.PCOORD #pc,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+

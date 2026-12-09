@@ -3334,16 +3334,26 @@ nosem-conj-lex := basic-conj-lex &
 ; Coordination phrases and rules
 coord-phrase := binary-phrase &
 """
-[HEAD.LOC -], LMC making sure coordinated clauses can't be pumped into place adjuncts.
+2026-12-08: LOC is one value on the mother and both conjuncts. It was [LOC -] on the mother,
+written when a rule turned any [LOC +] noun phrase into a place adjunct; that rule is gone,
+and two places coordinated are still a place (北京 和 上海 有 ……). A place word is
+[LOC na-or-+], any other nominal [LOC na-or--] (zhong-lextypes.tdl, loc-lex-item), so that
+the two unify. Unifying the conjuncts' values gives the
+coordination its own: place words only -> na-or-+ (a place: 北京 和 上海 有 ……), none ->
+na-or-- (桌子 和 椅子 上), mixed -> na (中国 和 其他 国家: neither what a localizer takes
+nor a place expression by itself). What asks for a place says [LOC +], what asks for a
+non-place says [LOC -].
 """
   [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                    CAT [ HEAD [MOD #mod,
-			       LOC -],
+			       LOC #loc],
                          VAL #val ]],
-    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD.MOD #mod,
+    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD [ MOD #mod,
+							    LOC #loc ],
                                                      VAL #val ]]],
     RCOORD-DTR #rdtr & sign & [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
-                                               CAT [ HEAD.MOD #mod,
+                                               CAT [ HEAD [ MOD #mod,
+							    LOC #loc ],
                                                      VAL #val ]]],
     ARGS < #ldtr, #rdtr > ].
 
@@ -3375,8 +3385,8 @@ bottom-coord-phrase := phrase &
 conjunction + conjunct phrase the HEAD of the conjunct, so with LOC - here no place name
 (loc-name-lex is [LOC +]) could be a second or later conjunct: 西班牙 和 葡萄牙, 巴西 和
 喀麦隆, 我 喜欢 西班牙 和 葡萄牙 had no analysis, and 老师 和 西班牙 none while 西班牙 和 老师
-had one. The whole coordination is still [LOC -] (coord-phrase), and a conjunction +
-conjunct phrase is [COORD +], which no headed rule takes as a daughter.
+had one. A conjunction + conjunct phrase is [COORD +], which no headed rule takes as a
+daughter. The whole coordination takes its LOC from its conjuncts (coord-phrase).
 """
   [ CONJ-DTR sign,
     NONCONJ-DTR sign ].
