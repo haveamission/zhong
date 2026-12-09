@@ -839,8 +839,11 @@ nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain ].
 ;;; 2026-12-09: nk-possessor, the nominals that can be the possessor without 的 before a
 ;;; noun with a 的 attributive (possessor-de-noun-phrase): every kind of nk-nominal except
 ;;; time and place nouns, which stand there as adverbials or locate the noun
-;;; (loc-n-compound).
-nk-possessor := nk-nominal & [ POSSDE na-or-- ].
+;;; (loc-n-compound), and the nouns made from verbs (nk-nomz-v, with both its subtypes):
+;;; an event is the possessor of its effect or role as a thing is ([经济 发展] 对 环境 的 影响,
+;;; [他 的 离开] 对 球队 的 打击). Not the nouns made from adjectives (nk-nomz-a), which
+;;; end their noun phrase (他 的 聪明).
+nk-possessor := nk-nominal-or-nomz-v & [ POSSDE na-or-- ].
 nk-far := nk-nominal.
 nk-name-or-indef := nk-far & nk-possessor.
 nk-pron := nk-far & nk-possessor & [ SCLASS sc-pron ].
@@ -853,7 +856,7 @@ nk-loc := nk-far & [ SCLASS sc-other ].
 nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
-nk-nomz-v := nk-nomz & nk-nominal-or-nomz-v & nk-not-nomz-a.
+nk-nomz-v := nk-nomz & nk-possessor & nk-not-nomz-a.
 ;;; 2026-12-08 (coverbs): the noun made from an intransitive verb (爆炸, 到来) and the one
 ;;; made from a transitive verb (调查, 设定) are told apart: directly after 被 only the first
 ;;; can be the one who acts (see fw_bei+nomz_vt_lfr in lfr.tdl).
