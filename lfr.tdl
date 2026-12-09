@@ -234,7 +234,8 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;; closing quote or bracket, the end of a quoted title or name, which is a nominal whatever
 ;;; its inside (“ 地球 升起 ” 照片) (C6); and before 等, which closes a list of the kinds a
 ;;; following noun names: the verbs listed are names of acts (盗窃 、 抢劫 等 行为, 涉嫌 欺诈
-;;; 等 罪名) (C7).
+;;; 等 罪名) (C7); and before 商 'dealer, firm', which like 者 makes a noun of the one who
+;;; does what the verb says (提供 商, 开发 商, 制造 商: words the segmenter splits) (C8).
 ;;; An intransitive verb is kept before any noun (nominalized_vi+not_vnoun_lfr, whose C4 is
 ;;; every noun entry): an intransitive verb directly before a noun cannot take it as its object, and is
 ;;; its attributive, 滞留 旅客, 取暖 季节, 就职 演讲, 退休 生活 (Y&R 5.1.2.1, looked up: "if a
@@ -250,12 +251,13 @@ nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
                [ STEM < "者" > ],
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
-               [ STEM < "等" > ] >,
+               [ STEM < "等" > ],
+               [ STEM < "商" > ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
 
 nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
@@ -266,12 +268,13 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
                [ STEM < "者" > ],
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
-               [ STEM < "等" > ] >,
+               [ STEM < "等" > ],
+               [ STEM < "商" > ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vi ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
 
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
