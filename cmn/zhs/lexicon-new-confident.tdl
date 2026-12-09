@@ -56539,6 +56539,8 @@ tilde-marker := punctuation-end &
     SYNSEM [ COMP-MARKED +,
              LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
     SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
+    TRAITS native_token_list ].
+
 
 ;; 2026-12-09: 这 / 那 directly before a noun, with no measure word: 这 人, 这 城市, 这 孩子,
 ;; 那 时候, 这 风声. Written register: "in more formal writing, demonstratives may be used as
