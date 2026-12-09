@@ -2474,7 +2474,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM.LKEYS.KEYREL.PRED "_上钩_a_1_rel",
     TRAITS native_token_list ].
 
-上门_v_1 := v_-_le &
+上门_v_1 := v_-_ser_le &
   [ STEM < "上门" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_上门_v_1_rel" ],
@@ -2690,7 +2690,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM.LKEYS.KEYREL.PRED "_下跌_a_1_rel",
     TRAITS native_token_list ].
 
-下车_v_1 := v_-_le &
+下车_v_1 := v_-_ser_le &
   [ STEM < "下车" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_下车_v_1_rel" ],
@@ -5716,7 +5716,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_乘势_a_1_rel",
     TRAITS native_token_list ].
 
-乘坐_v_1 := v_np_le &
+乘坐_v_1 := v_np_ser_le &
   [ STEM < "乘坐" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乘", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_乘坐_v_1_rel" ],
@@ -9403,7 +9403,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_伸张_v_1_rel" ],
     TRAITS native_token_list ].
 
-伸手_v_1 := v_-_le &
+伸手_v_1 := v_-_ser_le &
   [ STEM < "伸手" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伸", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_伸手_v_1_rel",
@@ -14911,7 +14911,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_凸显_v_1_rel",
     TRAITS native_token_list ].
 
-出_v_1 := v_np_le &
+出_v_1 := v_np_ser_le &
   [ STEM < "出" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_出_v_1_rel" ],
@@ -16168,7 +16168,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_利率_n_1_rel",
     TRAITS native_token_list ].
 
-利用_v_1 := v_np_le &
+利用_v_1 := v_np_ser_le &
   [ STEM < "利用" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "利", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_利用_v_1_rel" ],
@@ -16577,7 +16577,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_前年_n_1_rel",
     TRAITS native_token_list ].
 
-前往_v_1 := v_np_le &
+前往_v_1 := v_np_ser_le &
   [ STEM < "前往" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_前往_v_1_rel" ],
@@ -20608,7 +20608,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 
 
-发表_v_1 := v_np_le &
+发表_v_1 := v_np_ser_le &
   [ STEM < "发表" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_发表_v_1_rel" ],
@@ -25009,7 +25009,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_回不来_v_1_rel" ],
     TRAITS native_token_list ].
 
-回到_v_1 := v_np_le &
+回到_v_1 := v_np_ser_le &
   [ STEM < "回到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_回到_v_1_rel" ],
@@ -25057,7 +25057,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_回头_a_1_rel",
     TRAITS native_token_list ].
 
-回头_v_1 := v_-_le &
+回头_v_1 := v_-_ser_le &
   [ STEM < "回头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_回头_v_1_rel" ],
@@ -44746,7 +44746,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_投注_v_1_rel" ],
     TRAITS native_token_list ].
 
-投票_v_1 := v_-_le &
+投票_v_1 := v_-_ser_le &
   [ STEM < "投票" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "投", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_投票_v_1_rel" ],
@@ -45180,7 +45180,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_抬到_v_1_rel" ],
     TRAITS native_token_list ].
 
-抬头_v_1 := v_-_le &
+抬头_v_1 := v_-_ser_le &
   [ STEM < "抬头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抬", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_抬头_v_1_rel" ],
@@ -45259,7 +45259,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_抵抗_v_1_rel" ],
     TRAITS native_token_list ].
 
-抵达_v_1 := v_np_le &
+抵达_v_1 := v_np_ser_le &
   [ STEM < "抵达" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抵", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_抵达_v_1_rel" ],
@@ -46009,7 +46009,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_拿来_v_1_rel" ],
     TRAITS native_token_list ].
 
-拿起_v_1 := v_np_le &
+拿起_v_1 := v_np_ser_le &
   [ STEM < "拿起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拿", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_拿起_v_1_rel" ],
@@ -54617,7 +54617,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_来信_n_1_rel",
     TRAITS native_token_list ].
 
-来到_v_1 := v_np_le &
+来到_v_1 := v_np_ser_le &
   [ STEM < "来到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_来到_v_1_rel" ],
@@ -63633,7 +63633,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_点出_v_1_rel" ],
     TRAITS native_token_list ].
 
-点头_v_1 := v_-_le &
+点头_v_1 := v_-_ser_le &
   [ STEM < "点头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "点", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_点头_v_1_rel" ],
@@ -80052,7 +80052,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_花费_n_1_rel",
     TRAITS native_token_list ].
 
-花费_v_1 := v_np_le &
+花费_v_1 := v_np_ser_le &
   [ STEM < "花费" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "花", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_花费_v_1_rel" ],
@@ -88972,7 +88972,7 @@ one of us, someone that's on one's own side
              LKEYS.KEYREL.PRED "_转让_v_1_rel" ],
     TRAITS native_token_list ].
 
-转身_v_1 := v_-_le &
+转身_v_1 := v_-_ser_le &
   [ STEM < "转身" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_转身_v_1_rel" ],
@@ -89978,7 +89978,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_返台_v_1_rel" ],
     TRAITS native_token_list ].
 
-返回_v_1 := v_np_le &
+返回_v_1 := v_np_ser_le &
   [ STEM < "返回" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "返", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_返回_v_1_rel" ],
@@ -90206,7 +90206,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_进修_v_1_rel" ],
     TRAITS native_token_list ].
 
-进入_v_1 := v_np_le &
+进入_v_1 := v_np_ser_le &
   [ STEM < "进入" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "进", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_进入_v_1_rel" ],
@@ -100521,7 +100521,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_鼓手_n_1_rel",
     TRAITS native_token_list ].
 
-鼓掌_v_1 := v_-_le &
+鼓掌_v_1 := v_-_ser_le &
   [ STEM < "鼓掌" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鼓", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_鼓掌_v_1_rel" ],
@@ -104632,7 +104632,7 @@ v. have one's eye on (e.g. a goal), to have something in mind
              LKEYS.KEYREL.PRED "_离婚_v_1_rel" ], 
     TRAITS native_token_list ].
 
-离开_v_1 := v_np_le &
+离开_v_1 := v_np_ser_le &
 """
 """
   [ STEM < "离开" >,

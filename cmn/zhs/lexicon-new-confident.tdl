@@ -3175,7 +3175,7 @@
     TRAITS native_token_list ].
 
 ; 起身 "stand up/get up" - intransitive verb (起身准备, 起身离开, 站起身)
-起身_v_1 := v_-_le &
+起身_v_1 := v_-_ser_le &
   [ STEM < "起身" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_起身_v_1_rel" ],
@@ -10062,7 +10062,7 @@
     TRAITS native_token_list ].
 
 ; Intransitive verb meaning "to wave (hand)" — 向你们挥手, 挥手道别
-挥手_v_1 := v_-_le &
+挥手_v_1 := v_-_ser_le &
   [ STEM < "挥手" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挥", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_挥手_v_1_rel" ],
@@ -16194,7 +16194,7 @@
     TRAITS native_token_list ].
 
 ; 弯腰 = bend down/stoop, intransitive verb (弯腰摘花, 弯腰把它捡了出来)
-弯腰_v_1 := v_-_le &
+弯腰_v_1 := v_-_ser_le &
   [ STEM < "弯腰" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "弯", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_弯腰_v_1_rel" ],

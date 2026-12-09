@@ -399,6 +399,9 @@ np-time-adp := np-time-adp-phrase.
 
 vp-extent := vp-extent-phrase.
 
+;; 2026-12-08: serial verb phrases, see zhong.tdl.
+serial-vp := serial-vp-phrase.
+
 v-extent := v-extent-phrase.
 
 ap-extent := ap-extent-phrase.

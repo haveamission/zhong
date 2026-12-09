@@ -841,6 +841,9 @@ sc-other := sc-nonpron.
 head :+ [ NKIND nkind,
 	  SUBJK sclass,
 	  DROPC luk ].
+;;; SVC (2026-12-08): + on a verb that can be the first verb of a serial verb phrase
+;;; (serial-vp-phrase); na-or-- on every other verb type (zhong-letypes.tdl).
+head :+ [ SVC luk ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
 lex-item :+ 
  [ STEM.FIRST #str,
@@ -4548,6 +4551,105 @@ v-extent-phrase := v-extent-type
 <ex>我 每 天 看 两 个 小时 书
 <nex>我 学 了 昨天 中文
 """.
+
+;;; Serial verb phrases (连动式), 2026-12-08.
+;;; Two verb phrases side by side with one subject and no mark between them: 上门 寻求
+;;; 帮助, 转身 看到 一 只 大灰狼, 来到 空间站 进行 调查, 请 了 假 回家 探望 父母, 鼓掌 表示 欢迎.
+;;; Yip & Rimmington 2004, ch. 14 "Chain constructions" (read): bare verbs "strung together
+;;; in a series of two or three to form the predicate ... arranged in accordance with an
+;;; intrinsic time sequence"; the second verb is the purpose of the first (14.2: 我 买 了 一
+;;; 个 礼物 送 给 她, 大家 一起 鼓掌 表示 欢迎, 我 请 了 几 天 假 回家 探望 我 父母), or the first
+;;; is the reason (14.3), the accompanying circumstance (14.4), or the earlier of two
+;;; consecutive actions (14.5). Li & Thompson 1981, ch. 21 (recalled): the form is one, V(P)
+;;; V(P), and whether it is read as consecutive, purpose, alternating or circumstance is
+;;; not marked. So: one structure, and the relation between the two events left to one
+;;; underspecified link (ICONS serial), as rslt and dir are for verb compounds.
+;;; Not this rule: a coverb phrase before the verb (14.1: a preposition phrase modifier),
+;;; V 着 (14.4: the 着 clause rule), 一 …… 就 and 一边 …… 一边 (14.5, 14.6: adverbs), the pivot
+;;; construction (14.8: lexical, v_np-vp_oequi_le).
+;;; What makes two adjacent verb phrases this construction and nothing wider:
+;;; - both are complete verb phrases still looking for their subject, and it is one
+;;;   subject (the indices are identified);
+;;; - the first is headed by a verb whose lexical type says it opens a series ([SVC +]:
+;;;   v_-_ser_le, v_np_ser_le): a movement of the body or a change of place after which
+;;;   something is done (转身, 弯腰, 挥手, 上门, 来到, 前往, 回到), or an act that is the means
+;;;   of the next (花费, 利用, 乘坐, 发表, 投票). The rule without this condition was measured
+;;;   on the 50-sentence subset: +21% edges on the chunks parsed before, with [知道 他] [来]
+;;;   and [说 她] [来] among its readings; a verb with a noun phrase object followed by a
+;;;   verb is far more often a verb with a clause. So the class is lexical, each member
+;;;   retyped on a corpus chunk. The construction itself is productive (买 票 进去, 请 假
+;;;   回家); those wait for their verbs to be typed.
+;;; - the first verb phrase is as it comes from the lexicon with its complements: not an
+;;;   auxiliary, the copula or 有, no adverbial inside ([MODIFIED notmod],
+;;;   so an adverb is over the whole series: 今天 [出门 带回 了 ……]), no object left out
+;;;   ([DROPC na-or--]: the shared object stands with the first verb, 买 了 一 本 书 看), no
+;;;   coordination, no punctuation after it;
+;;; - the second is a verb phrase, not the copula (把 and 被 phrases are in: 弯腰 把 它 捡 了
+;;;   出来); it may have its own
+;;;   adverbials (弯腰 [把 它 捡 了 出来]) and may itself be a series, so a chain of three
+;;;   branches to the right and has one bracketing (the mother is [MODIFIED rmod], which
+;;;   the first position refuses);
+;;; - neither is a complement-marked verb form (the second verb of a compound);
+;;; - the result is a verb phrase with the head and event of the first verb; a gap in
+;;;   either part is the gap of the whole (他 上门 寻求 的 帮助, 把 窗户 打开 透透 气).
+;;; <ex>他 上门 寻求 帮助
+;;; <ex>小 红帽 转身 看到 一 只 大灰狼
+;;; <ex>他 请 了 假 回家 探望 父母
+;;; <nex>他 是 学生 喜欢 书
+;;; <nex>他 很 高兴 看 书
+serial := pred-pred.
+
+serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg ],
+	     NON-LOCAL.SLASH [ LIST #first,
+			       LAST #last ],
+	     INTERJECTED #interj,
+	     MODIFIED rmod,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+		      LOCAL [ CAT [ HEAD verb & [ SVC +,
+						  AUX -,
+						  COP -,
+						  EXISTV na-or--,
+						  DROPC na-or-- ],
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      COORD -,
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #e1 ] ],
+		      NON-LOCAL.SLASH 0-dlist & [ LIST #first,
+						  LAST #mid ],
+		      INTERJECTED #interj,
+		      MODIFIED notmod,
+		      PUNCTUATED na-or--,
+		      R-PERIPH na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+			  LOCAL [ CAT [ HEAD verb & [ COP - ],
+					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					      COMPS < > ] ],
+				  COORD -,
+				  CONT.HOOK [ LTOP #ltop,
+					      INDEX #e2 ] ],
+			  NON-LOCAL.SLASH [ LIST #mid,
+					    LAST #last ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! serial & [ IARG1 #e1,
+				 IARG2 #e2 ] !> ] ].
 
 ;;; Measure phrases with adjectives (2026-12-07).
 ;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
