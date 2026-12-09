@@ -46,21 +46,28 @@ generic_non_ne+native_lfr := lexical_filtering_rule &
 ;;   token of class redup_le and does not count: 乐乐 is a name far more often than
 ;;   `happy, happy';
 ;; - where the syllable is a verb (看看, 试试, 聊聊) or a classifier (户户, 个个).
+;; The input is named by its token class as well as its trait.  The trait alone does not
+;; pick it out: every other generic token (a PoS-tagged token, a number, a name) carries
+;; the supertype generic_trait, which unifies with redup_generic_trait, so these rules
+;; removed any generic entry that had a verb or a classifier within its span: with PoS
+;; tags the noun made from generic_vv by nominalization (吃梨 对 牙齿 好, 双手合十 说), and
+;; without tags a number over several lattice vertices (数十亿 over the verb 数).  A token
+;; class is always one specific class, so +CLASS redup_name_ne matches that name only.
 redup_name+native_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ TRAITS native_token_list & < [ +CLASS non_ne ], ... > ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1, C1@I1" ].
 
 redup_name+verb_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
 
 redup_name+cls_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
 
