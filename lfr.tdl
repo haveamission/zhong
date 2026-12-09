@@ -275,13 +275,13 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
 
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
-;;; - after a unit of a date or clock time (TUNIT date-u: 9 点, 18 日, 2025 年): the time
-;;;   phrase is the adverbial of the verb (上午 9 点 开始), and the classifier 点_cl over the
-;;;   same word is no licence;
+;;; - after the clock-time unit 点 (9 点 开始: the time phrase is the adverbial of the verb,
+;;;   and the classifier 点_cl over the same word is no licence). The word is selected by its
+;;;   STEM: a context [TUNIT date-u] alone unifies with every noun that leaves TUNIT open;
 ;;; - after 其中 'among them' (其中 包括 …, 其中 有 …): 其中 is typed as a determiner because it
 ;;;   stands before a numeral (其中 一 人), but it determines no verb.
 nominalized_v+after_time_unit_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ NOMINALIZED -,
+  [ +CONTEXT < [ STEM < "点" >,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ TUNIT date-u ] ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,

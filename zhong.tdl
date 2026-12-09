@@ -7031,7 +7031,10 @@ question-phrase :+
 ;;; does not get a verb phrase through this rule. The coordination rules and the subject
 ;;; rule do not ask, and a coordination is a new phrase that is not [VPNOM +], so the
 ;;; coordinated noun phrase can be a complement (以 [皮肤 和 [缺乏 背鳍]]).
-nk-vpnom := nk-not-nomz-a & [ SCLASS sc-clause, SETTING -, POSSDE na-or-- ].
+;;; Its subject class is sc-vpnom, outside sc-overt: a clause with such a subject takes no
+;;; topic before it (filler-head asks for sc-overt), so [他] [[知道 价格]NP [上涨 _]] is not built.
+sc-vpnom := sc-notextr.
+nk-vpnom := nk-not-nomz-a & [ SCLASS sc-vpnom, SETTING -, POSSDE na-or-- ].
 head :+ [ VPNOM luk ].
 basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.VPNOM na-or-- ].
