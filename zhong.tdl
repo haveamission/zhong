@@ -312,6 +312,19 @@ bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 ;;; this every 来, 去, 到, 完, 见, 走 … had a second, marked edge that could be the main
 ;;; verb, doubling the analyses of any clause it was in.
 headed-phrase :+ [ HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+;;; 2026-12-09: nor is it the non-head of any phrase but the compounds. The marked word
+;;; stood as a clause of its own before 就 (corr-zero over dir-comp-来 in 他 一 来 就 走), as
+;;; the verb phrase after an auxiliary (会 [来] with the marked 来), as a modifier and as a
+;;; subject: a second edge for every 来, 去, 到, 完, 见, 走 … in those positions, with the
+;;; same meaning as the unmarked verb's. The places a marked word is taken are the second
+;;; daughter of vv-compound-phrase and its subtypes (head-initial), of
+;;; potential-compl-phrase and of pfv-dir-compl-phrase (neither is headed). Every phrase
+;;; with its head last is closed here; the head-initial phrases other than the compounds
+;;; are closed one by one at the end of this file (head-comp-phrase, head-2nd-comp-phrase, head-adj-phrase,
+;;; basic-head-extent-phrase; serial-vp-phrase says it where it is defined): a new head-initial
+;;; phrase type with a verb or adjective as its second daughter must say it too.
+basic-head-final :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+head-adj-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; 2026-12-04: the output of a lexical rule is a word, and a word carries no punctuation.
 ;;; Rules that did not copy PUNCTUATED and PAREN left them open, so a clause headed by
 ;;; such a word (笑了々, a reduplicated verb) passed for one that already ends in a quote.
@@ -649,6 +662,7 @@ The reason for this was that the lexical entries were specifying inanimate in th
 	   PUNCTUATED -,
 	   LOCAL [CAT [HEAD noun & [ LOC -,
 				     NKIND nk-empty,
+				     TUNIT nounit-u,
 				     MODIFIABLE - ],
 		       NONSUBJ +,
 		       VAL [ COMPS < >,
@@ -954,10 +968,18 @@ nk-far := nk-nominal.
 nk-name-or-indef := nk-far & nk-possessor.
 nk-pron := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
-nk-common := nk-far & nk-possessor & [ SCLASS sc-plain ].
-nk-rel := nk-far & nk-possessor & [ SCLASS sc-rel ].
-nk-kin := nk-nominal & nk-possessor & [ SCLASS sc-kin ].
-nk-time := nk-far & [ SCLASS sc-other, SETTING + ].
+;;; 2026-12-09: nk-noun, the kinds of noun that are noun headwords in the plain sense: common,
+;;; relational, kin and time nouns (not names, numbers standing as nouns, pronouns,
+;;; quantifying or interrogative nominals, 的-nominals, place words). A demonstrative with no
+;;; classifier stands only before one of these (这_d_nocl, 那_d_nocl: "demonstratives may be
+;;; used as attributives on their own without measure words, placed directly in front of noun
+;;; headwords", Yip & Rimmington 2004, 5.1.5.3, looked up); 这 两 名 男孩 was also [这 [两]]
+;;; with the number 两 as a noun.
+nk-noun := nkind.
+nk-common := nk-far & nk-possessor & nk-noun & [ SCLASS sc-plain ].
+nk-rel := nk-far & nk-possessor & nk-noun & [ SCLASS sc-rel ].
+nk-kin := nk-nominal & nk-possessor & nk-noun & [ SCLASS sc-kin ].
+nk-time := nk-far & nk-noun & [ SCLASS sc-other, SETTING + ].
 nk-loc := nk-far & [ SCLASS sc-other, SETTING + ].
 nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
 nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
@@ -3368,7 +3390,8 @@ And [ EMPTY + ] on parent node to signal this NP has no head noun.
 LMC: Why was this forced as [INDEX.SORT nontime-s] ?
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ EMPTY +,
-                                         NKIND nk-headless ],
+                                         NKIND nk-headless,
+                                         TUNIT nounit-u ],
                            VAL [ SUBJ < >,
                                  COMPS < > ],
                            POSTHEAD +,
@@ -5558,6 +5581,7 @@ a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, 
   [ ; ARG-ST < #spr >,
     SYNSEM [ LOCAL [ CAT [ HEAD noun & [EMPTY +,
 					NKIND nk-name,
+					TUNIT nounit-u,
 					LOC -],
 ;			   VAL [ SPR < #spr & synsem &
 			   VAL [ SPR < synsem &
@@ -7334,6 +7358,8 @@ vp-nominal-phrase := unary-phrase & inner-unary-phrase &
              ICONS <! !>,
              HOOK [ LTOP #ltop,
                     INDEX #x ] ] ].
+;; Not a time unit (TUNIT is closed on nouns since 2026-12-09; see nounit-or-free-u).
+vp-nominal-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-u ].
 
 ;;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun: “ 停止 石油 ” 组织
 ;;; 'the "Just Stop Oil" organisation', “ 拯救 地球 ” 运动. A quoted adjective already stands
@@ -7395,3 +7421,9 @@ quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.L
 ;;; verb phrases is vp-coord, whose result can then be the noun phrase.
 n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+
+;;; COMP-MARKED on the second daughter of head-initial phrases (2026-12-09; see the note
+;;; on COMP-MARKED near the top of this file).
+head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+head-2nd-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+basic-head-extent-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
