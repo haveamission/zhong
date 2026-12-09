@@ -204,6 +204,14 @@
 ; 2026-12-04: 有人 is 有 + 人 as well as a word ("someone"). Split here; the word entry
 ; 有人_n has the two-token stem, so both analyses are available (总是 有 人 说 …).
 ! 有人 							 有 人 
+; 2026-12-08: three more tokens that are a word and also two words. Whole tokens only (a
+; space on both sides); the word keeps a two-token stem in the lexicon.
+;   一块   一 + 块 (一块 大 石头)        and the adverb "together"
+;   很快   很 + 快 (跑 得 很快)          and the adverb "soon"
+;   的话   的 + 话 (同样 的话)           and the conditional particle
+! 一块 							 一 块 
+! 很快 							 很 快 
+! 的话 							 的 话 
 
 ! (新)车 							 \1 车 
 
