@@ -10627,11 +10627,7 @@
     TRAITS native_token_list ].
 
 ; Interjection "ah!" — sentence-initial and sentence-final positions
-啊_r_1 := adv_-_ij_le &
-  [ STEM < "啊" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啊", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_啊_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 啊_r_1 removed: the same entry as 啊_ij (lex-base.tdl: adv_-_ij_le, stem 啊) under another relation name.
 
 ; Human noun "Minister of Defense" — person by title/role
 国防部长_n_1 := n_-_h_le &
@@ -51230,11 +51226,7 @@
     TRAITS native_token_list ].
 
 ;; 刑事 - "criminal" attributive adj (2 sentences)
-刑事_j := a_-_att_le &
-  [ STEM < "刑事" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刑", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_刑事_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 刑事_j removed: an exact copy (type, stem, relation) of 刑事_j_1.
 
 ;; 并称 - "called together as" verb (1 sentence but common)
 并称_v := v_np_le &
@@ -51271,11 +51263,7 @@
     TRAITS native_token_list ].
 
 ;; 意味 - "imply/mean" (used as "意味 而 引发")
-意味_n := n_-_le &
-  [ STEM < "意味" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_意味_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 意味_n removed: 意味_n_1 (lexicon.tdl) is the same entry (n_-_le, _意味_n_1_rel).
 
 ;;; spaCy merge fixes - tokens merged by spaCy that grammar expects split
 
@@ -51525,11 +51513,7 @@
     TRAITS native_token_list ].
 
 ;; 新款 - "new model/style" attributive adj
-新款_j := a_-_att_le &
-  [ STEM < "新款" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_新款_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 新款_j removed: an exact copy (type, stem, relation) of 新款_j_1.
 
 ;; 来说 - spaCy merge "来说" as in "对...来说"
 来说_v := v_-_le &

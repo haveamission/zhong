@@ -2056,10 +2056,12 @@ Department Store
 """
 [FIXME] This technically should require a conjuncted NP.
 e.g. in between MARY and JOHN. 
+2026-12-09: the stem, first character and relation were those of 对面 (a copy of 对面_n), so
+every 对面 was built twice and 中间 had no relational place-noun entry; now 中间's own.
 """
-  [ STEM < "对面" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_对面_n_rel",
+  [ STEM < "中间" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_中间_n_rel",
     TRAITS native_token_list ].
 
 中_n_loc := n-rel-loc_le &
@@ -3912,10 +3914,12 @@ The feature EXISTV was already being used in A-NOT-A constructions, to block int
 """
 [dìng] to subscribe; to order; to bind/stable; to book (i.e. a table);
 <ex> 我 家 订 了 三 份 报纸 。
+2026-12-09: the stem, first character and relation were those of 填 (a copy of 填_v_1 with
+this name and documentation), so 订 had no entry and every 填 was built twice; now 订's own.
 """
-  [ STEM < "填" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "填", LENGTH one ],
-    SYNSEM [ LKEYS.KEYREL.PRED "_填_v_1_rel" ],
+  [ STEM < "订" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "订", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_订_v_1_rel" ],
     TRAITS native_token_list ].
 
 
