@@ -7122,6 +7122,7 @@
 ; before this - pre-head subordinating conjunction (在此之前)
 在此之前_sc := conj_-_sub-pre_le &
   [ STEM < "在此之前" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在此之前_subord_rel",
     TRAITS native_token_list ].
@@ -57781,3 +57782,16 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "既", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_既_a_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: words that are both a clause connective (conj_-_sub-pre_le, the clause as its
+;; complement) and an adverb of the same meaning (scopal or pre-predicate), and that link
+;; their clause to what went before: 一方面, 于是, 因此, 此外, 然后, 然而, 可是, 首先, 甚至, 另外,
+;; 在此之前. A clausal conjunction stands before the subject or before the predicate according
+;; to its scope (Yip & Rimmington 2004, 22.2(c), looked up). Before the predicate the adverb
+;; entry is the analysis; the connective entry now takes only a clause with its subject
+;; ([SUBJLESS na-or--] on its complement, set in the entries themselves), so 然而 来 了 and
+;; 首先 ， are no longer analysed twice. Not for the subordinators 一旦, 如果, 虽然, 不仅: after the
+;; subject their connective entry with a subjectless clause is a different structure, a
+;; subordinate clause over the next predicate (航班 [一旦 离开 美国 领空] [就 不 受 法院 管辖]),
+;; which their adverb entry does not give. Words whose two entries differ in meaning keep
+;; both as they are: 并 (并 不 'not at all' / 并 'and'), 且, 而, 只是, 只有, 连, 另, 好, 不是.

@@ -1343,6 +1343,7 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
 
 一方面_sc := conj_-_sub-pre_le &
   [ STEM < "一方面" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一方面_coord_rel",
     TRAITS native_token_list ].
@@ -6490,6 +6491,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 于是_sc := conj_-_sub-pre_le &
   [ STEM < "于是" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_于是_coord_rel",
     TRAITS native_token_list ].
@@ -21091,6 +21093,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 另外_sc := conj_-_sub-pre_le &
   [ STEM < "另外" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "另", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_另外_coord_rel",
     TRAITS native_token_list ].
@@ -25080,6 +25083,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 因此_sc := conj_-_sub-pre_le &
   [ STEM < "因此" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因此_coord_rel",
     TRAITS native_token_list ].
@@ -57052,6 +57056,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 此外_sc := conj_-_sub-pre_le &
   [ STEM < "此外" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_此外_coord_rel",
     TRAITS native_token_list ].
@@ -63705,12 +63710,14 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 然后_sc := conj_-_sub-pre_le &
   [ STEM < "然后" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
      SYNSEM.LKEYS.KEYREL.PRED "_然后_coord_rel",
     TRAITS native_token_list ].
 
 然而_sc := conj_-_sub-pre_le &
   [ STEM < "然而" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然而_coord_rel",
     TRAITS native_token_list ].
@@ -66300,6 +66307,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 甚至_sc := conj_-_sub-pre_le &
   [ STEM < "甚至" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "甚", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_甚至_coord_rel",
     TRAITS native_token_list ].
@@ -97781,6 +97789,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
 
 首先_sc := conj_-_sub-pre_le &
   [ STEM < "首先" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_首先_coord_rel",
     TRAITS native_token_list ].

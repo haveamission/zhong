@@ -6910,6 +6910,10 @@ keeps its relation and the clause it is about is not there (its argument is unbo
 Only with the comma, and only a word that has no complement at all: nothing else in the
 chunk. A connective that stands before its clause ([POSTCOMP -]), not one that closes it
 (以来, 之后, 时 with the comma after them close a clause in the same chunk).
+2026-12-09: and not one that also has an adverb entry for the position before the
+predicate: such a word stands alone through that entry (frag-vmod-*: 然而 ，, 首先 ，), and
+its clause-connective entry takes only a clause with its subject ([SUBJLESS na-or--] on the
+complement, see the entries); here the complement must allow a subjectless clause.
 <ex>但是 ，
 <ex>而且 ，
 <nex>但是 。   (no comma)
@@ -6919,6 +6923,7 @@ chunk. A connective that stands before its clause ([POSTCOMP -]), not one that c
 		     LOCAL [ CAT [ HEAD adv,
 				   VAL.COMPS < [ OPT -,
 						 LOCAL.CAT [ HEAD +vj,
+							     SUBJLESS +,
 							     MC - ] ] > ],
 			     CONT.HOOK [ LTOP #ltop,
 					 INDEX #index ] ] ] ],
