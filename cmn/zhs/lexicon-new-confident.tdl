@@ -55190,3 +55190,22 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鼓", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_鼓励_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 世 after a numeral and a ruler's name, the ordinal of a monarch: 秦 二 世,
+;; 查尔斯 三 世, 伊丽莎白 二 世 (现代汉语词典, 世: 用于帝王, 第几代, recalled, not looked up).
+;; Built as 号 in 阿波罗 11 号 (designator-noun-lex, rule name-desig). 世_cl (a generation as a
+;; classifier) stays. Tested on: 直到 他 的 儿子 继承 成为 秦朝 第二 位 皇帝 —— 秦 二 世 。 /
+;; 她 的 公公 查尔斯 三 世 国王 也 正在 接受 癌症 治疗 。
+世_n_desig := n_num_desig_le &
+  [ STEM < "世" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_世_n_ordinal_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 与会者 "participant (in a meeting)", a common noun with no entry; the lattice
+;; divided it into 与 + 会 + 者. Tested on: 这 起 事件 造成 两 名 与会者 重伤 、 一 人 死亡 。
+与会者_n_1 := n_-_le &
+  [ STEM < "与会者" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_与会者_n_1_rel",
+    TRAITS native_token_list ].
