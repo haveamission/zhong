@@ -54308,3 +54308,13 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_尤其_a_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 出门 opening a serial verb phrase (他 今天 出门 带回 了 一个 大 水桶). REPP writes
+;; 出门 as 出 门 (vanilla.rpp: ! (出)门), so the one-token entries 出门_v_1 and 出门_v_2 are
+;; never reached; this entry has the two tokens. (出_v_1 itself is not of the serial class:
+;; 出 is far more often the second half of 反映 出, 做 出, 提 出.)
+出_门_v_ser := v_-_ser_le &
+  [ STEM < "出", "门" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
+    TRAITS native_token_list ].

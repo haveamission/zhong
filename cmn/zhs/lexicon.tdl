@@ -14911,7 +14911,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_凸显_v_1_rel",
     TRAITS native_token_list ].
 
-出_v_1 := v_np_ser_le &
+出_v_1 := v_np_le &
   [ STEM < "出" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_出_v_1_rel" ],
