@@ -3367,19 +3367,41 @@ coordination its own: place words only -> na-or-+ (a place: 北京 和 上海 �
 na-or-- (桌子 和 椅子 上), mixed -> na (中国 和 其他 国家: neither what a localizer takes
 nor a place expression by itself). What asks for a place says [LOC +], what asks for a
 non-place says [LOC -].
+
+2026-12-09: the conjuncts share SUBJ, COMPS and SPEC with the mother, and SPR only where the
+coordination says so (spr-shared-coord-phrase: nouns, noun phrases, numerals, adjectives,
+adverbs, verb phrases). VAL was one value, so a conjunct still open for a degree word (an
+adjective without one, SPR < [ OPT bool ] >) could not be coordinated with a verb phrase or
+a verb clause (SPR < >): 道路 受阻 、 天气 恶劣, 签证 逾期 或 未 获 许可 had no coordination. A
+clause has no specifier left to find, and a coordination of predicates of unlike category
+has none either (s-coord-phrase, pred-coord-phrase in zhong.tdl).
 """
   [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                    CAT [ HEAD [MOD #mod,
 			       LOC #loc],
-                         VAL #val ]],
+                         VAL [ SUBJ #subj,
+			       COMPS #comps,
+			       SPEC #spec,
+			       --KEYCOMP #kc ] ]],
     LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD [ MOD #mod,
 							    LOC #loc ],
-                                                     VAL #val ]]],
+                                                     VAL [ SUBJ #subj,
+							   COMPS #comps,
+							   SPEC #spec,
+							   --KEYCOMP #kc ] ]]],
     RCOORD-DTR #rdtr & sign & [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                                                CAT [ HEAD [ MOD #mod,
 							    LOC #loc ],
-                                                     VAL #val ]]],
+                                                     VAL [ SUBJ #subj,
+							   COMPS #comps,
+							   SPEC #spec,
+							   --KEYCOMP #kc ] ]]],
     ARGS < #ldtr, #rdtr > ].
+
+spr-shared-coord-phrase := coord-phrase &
+  [ SYNSEM.LOCAL.CAT.VAL.SPR #spr,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.VAL.SPR #spr ].
 
 topormid-coord-phrase := coord-phrase &
   [ C-CONT.HOOK [ LTOP #lbl, INDEX #carg ],
@@ -3583,7 +3605,7 @@ infl-left-coord-rule := omni-left-coord-rule &
     C-CONT [ RELS <! #crel !>,
              HCONS <! !> ]].
 
-omni-coord-phrase := coord-phrase &
+omni-coord-phrase := spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.COORD-STRAT #cstrat,
     C-CONT.HOOK [ LTOP #lbl, INDEX #carg ],
     LCOORD-DTR omni-left-coord-rule &
@@ -3605,7 +3627,7 @@ omni-mid-coord-rule := omni-coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; N Coordination rules
 
-n-coord-phrase := coord-phrase &
+n-coord-phrase := spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ ] >,
     SYNSEM.LOCAL.CAT.HEAD noun,
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD noun,
@@ -3630,7 +3652,7 @@ n-bottom-coord-phrase := bottom-coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; NP Coordination rules
 
-np-coord-phrase := coord-phrase &
+np-coord-phrase := spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SPR < >,
     SYNSEM.LOCAL.CAT.HEAD noun,
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD noun,
@@ -3673,7 +3695,7 @@ event-coord-phrase := coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; ADJ Coordination rules
 
-adj-coord-phrase := event-coord-phrase &
+adj-coord-phrase := event-coord-phrase & spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT [ POSTHEAD #ph,
                        HEAD adj ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD #ph,
@@ -3697,7 +3719,7 @@ adj-bottom-coord-phrase := bottom-coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; ADV Coordination rules
 
-adv-coord-phrase := event-coord-phrase &
+adv-coord-phrase := event-coord-phrase & spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT [ POSTHEAD #ph,
                        HEAD adv ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT [ POSTHEAD #ph,
@@ -3721,7 +3743,7 @@ adv-bottom-coord-phrase := bottom-coord-phrase &
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; VP Coordination rules
 
-vp-coord-phrase := event-coord-phrase &
+vp-coord-phrase := event-coord-phrase & spr-shared-coord-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ ] >,
     SYNSEM.LOCAL.CAT.HEAD verb,
     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb,
