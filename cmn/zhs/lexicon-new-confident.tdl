@@ -55209,3 +55209,13 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_与会者_n_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 对 with a verb phrase or a clause as its object (see prep-clause-mod-lex).
+;; 对_p (a noun phrase) stays. Tested on: 尽管 复活 灭绝 物种 引发 了 人们 对 恢复 生物 多样性
+;; 的 热情 ， / 显示 投资者 对 Musk 重新 聚焦 公司 的 信心 ， / 引发 社会 各界 对 美国 政治 局势
+;; 日益 不 稳定 的 深切 担忧 。
+对_p_2 := p_-_clause-mod_le &
+  [ STEM < "对" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对_p_rel",
+    TRAITS native_token_list ].

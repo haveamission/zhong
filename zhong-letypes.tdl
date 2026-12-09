@@ -1832,6 +1832,11 @@ d_-_prt_le := partitive-lex & nonque-item.
 ;;pp modifies np
 p_-_n-mod_le := prep-n-mod-lex & nonque-item.
 p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
+p_-_clause-mod_le := prep-clause-mod-lex & nonque-item
+"""
+A preposition with a verb phrase or clause as its object (2026-12-09).
+<ex>他 对 学习 中文 很 感兴趣
+""".
 
 ;;pp modifies verb
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
