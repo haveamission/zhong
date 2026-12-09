@@ -57531,12 +57531,10 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_可谓_v_1_rel",
     TRAITS native_token_list ].
 
-;; 600d L1343: 暴风雪 条件 导致 能见度 极 低. 导致 NP + adjective 'cause NP to be (very low)', object control as 使_v_3 (recalled: Lü Shuxiang 八百词 导致; 导致_v_pivot takes NP + VP only)
-导致_v_ap := v_np-ap_oequi_le &
-  [ STEM < "导致" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 (nomz3): 导致_v_ap (v_np-ap_oequi_le: 导致 + NP + adjective, object control)
+;; removed, as 导致_v_pivot was: 导致 takes the result as a clause (导致_v_s), and 暴风雪 条件
+;; 导致 [能见度 极 低] (600d L1343), 导致 [情况 更 严重] parse through it with the same
+;; meaning; the object-control entry gave each a second reading.
 
 
 ;; 600d L1180: Ronin 的 训练员 称 他 为 “ 珍贵 的 伙伴 ”. 训练员 'trainer' (of an animal) was not in the lexicon, so the token divided into 训练 + 员 (训练 [员 来]) (recalled: 现代汉语词典 训练员; typed as 送货员_n_1, a human noun)

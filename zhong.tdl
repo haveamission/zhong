@@ -7395,3 +7395,21 @@ quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.L
 ;;; verb phrases is vp-coord, whose result can then be the noun phrase.
 n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+
+;;; 2026-12-09 (nomz3): the subject made of a verb phrase (vp-np) goes with its own subject
+;;; rule (rules.tdl: vp-subj-head); subj-head takes only [VPNOM na-or--]. The predicate
+;;; after such a subject is evaluative: Y&R 19.3 (looked up) places the verb-phrase topic in
+;;; the "evaluative sentence"; their examples have a modal or degree word (可以 增进 见闻,
+;;; 没有 什么 意思). The predicate has a modifier before it ([MODIFIED lmod]: 可能 面临, 并不
+;;; 是, 都 离 不 开). (An auxiliary or the copula alone, 会 受到, 是 犯罪, are not taken: AUX
+;;; and COP are open on most verbs and would let every verb through.) A bare action verb
+;;; after it is not: [导致 超过 400 人] [死亡], [超过
+;;; 41,000 人] [受伤], [出 加拿大] [在 …] were readings of this kind, and on the 402 chunks
+;;; with the most readings vp-np was in 21% of the wrong-reading weight.
+vp-subj-head-phrase := subj-head-phrase &
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM + ].
+;;; For that test the predicate's MODIFIED value must be closed: a verb word is [MODIFIED
+;;; notmod] (verb-lex, zhong-lextypes.tdl) and a head-complement phrase has its head's value
+;;; (head-comp-phrase below), so 在 + NP or a bare verb is not taken for a modified predicate.
+head-comp-phrase :+ [ SYNSEM.MODIFIED #mod,
+                      HEAD-DTR.SYNSEM.MODIFIED #mod ].

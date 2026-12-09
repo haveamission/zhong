@@ -3,7 +3,12 @@
 head-comp := head-comp-phrase.
 
 ;; SSH 2015-04-21: The subject cannot be indefinite. 
-subj-head := subj-head-phrase & [ STYLE robust ].
+subj-head := subj-head-phrase & [ STYLE robust,
+                                 NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+;; 2026-12-09 (nomz3): a verb phrase as subject (vp-np, zhong.tdl) before an evaluative
+;; predicate: one with a modifier before it (see vp-subj-head-phrase in zhong.tdl).
+vp-subj-head := vp-subj-head-phrase & [ STYLE robust,
+                                       HEAD-DTR.SYNSEM.MODIFIED lmod ].
 
 ;;; 2026-12-08: [PAREN nonbracket] on the head of spr-head, mod-head-int and the noun
 ;;; compounds: a noun phrase with a bracketed gloss (bracket-appos-np) is not specified,

@@ -310,6 +310,22 @@ nominalized_v+after_ba_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1<I1" ].
 
+;;; 2026-12-09 (nomz3): the generic verb (generic_vv, cmn/gle.tdl) is not made a noun. It
+;;; stands for a word that is not in the lexicon and that the tagger (spaCy zh_core_web_trf,
+;;; CTB tags) took for a verb in this sentence; where the tagger takes a verb as a noun it
+;;; tags it NN and the generic noun is there. In the 9,752-sentence corpus 1,555 tokens not in
+;;; the lexicon are tagged VV; 16 of them stand after 的, a determiner or a classifier, and
+;;; none of those is a noun (马带 着, 洞补 好, 将 其 炸至 …: verbs, or words the segmenter
+;;; split wrongly). Every parse of the 500 sample in tagged mode that went through the noun of
+;;; a generic verb was wrong (太太 [双手合十]N, [吃梨]N 对_cl 牙齿, [帮王]N 爷爷).
+;;; The input is matched by its token list (TRAITS), which the lexical rule shares with the
+;;; generic entry.
+nominalized_v+generic_lfr := lexical_filtering_rule &
+  [ +INPUT < [ NOMINALIZED +,
+               TRAITS generic_token_list,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < > ].
+
 nominalized_v+after_qizhong_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "其中" > ] >,
     +INPUT < [ NOMINALIZED +,
