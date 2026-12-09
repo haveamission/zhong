@@ -56482,3 +56482,578 @@ tilde-marker := punctuation-end &
              LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
     SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
     TRAITS native_token_list ].
+
+;; 600d L108: 她 与 … 的 关系 可能 对 Twitter 有利. 有利 "favourable, beneficial" is an adjective taking a 对-phrase (对 X 有利); 有利_v_1 takes a clause only (recalled: Lü Shuxiang 八百词 has 有利 as 形; not looked up)
+有利_j_1 := a_-_pred_le &
+  [ STEM < "有利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有利_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L95: 侏儒 河马 是 西非 特有 的 濒危 物种. 特有 "peculiar to, found only in" with its holder as subject ([西非 特有] 的 物种); 特有_j_1 is attributive only (recalled: 现代汉语词典 特有 形)
+特有_j_2 := a_-_pred_le &
+  [ STEM < "特有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特有_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L161: 左右 完全 对称. 左右 "the left and right sides" as a noun subject; the grammar had 左右 only as a verb (to control) and a postposition (about) (recalled: 现代汉语词典 左右 名 ①)
+左右_n_1 := n_-_le &
+  [ STEM < "左右" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "左", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_左右_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L6: 并非 所有 机构 都 接受 数字 货币. 并非 "it is not (the case) that" = 并 不 是, taking a clause as 是_v_cop_s does; 并非_v_1 takes a noun phrase only (recalled: 现代汉语词典 并非 动)
+并非_v_s := v_s_le &
+  [ STEM < "并非" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_并非_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L176: 并 保持 门窗 关闭. 保持 NP + predicate "keep X (in a state)", the object controlling the predicate as with 使_v_1 (recalled: Lü Shuxiang 八百词 保持; not looked up)
+保持_v_2 := v_np-vp_oequi_le &
+  [ STEM < "保持" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保持_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L180, L725: 俄罗斯 与 欧盟 之间 的 能源 对峙 / 他们 之间 的 关系. 之间 "between, among" after a pronoun or names, as 中间_p; 之间_n_loc takes only common nouns (SORT common-s), so 他们 之间 and 中 美 之间 had no reading (recalled: Li & Thompson 1981 ch. 11 locative particles; not looked up)
+之间_p := p_loc_post_le &
+  [ STEM < "之间" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_之间_p_rel",
+    TRAITS native_token_list ].
+
+;; 600d L262: 正值 Harry 赴 英 进行 多日 访问. 赴 X + VP "go to X to do", as 去_v_4 (recalled: Lü Shuxiang 八百词 去 ③; 赴 is its written counterpart)
+赴_v_2 := v_np-vp_sequi_le &
+  [ STEM < "赴" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赴", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_赴_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L342: 只要 设备 兼容 并 满足 最低 要求. 兼容 "be compatible" as a verb, coordinated with 满足 by 并 (recalled: 现代汉语词典 兼容 动)
+兼容_v_1 := v_-_le &
+  [ STEM < "兼容" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "兼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_兼容_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L369: 为什么 车 里 全 是 零食. 全 "all, entirely" before a verb (全 是, 全 来 了) (recalled: Lü Shuxiang 八百词 全 副)
+全_r_1 := adv_-_vp-pre_le &
+  [ STEM < "全" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_全_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L379: 救援 工作 面临 极 大 困难. 极大 "enormous" written 极 大 by the segmenter; attributive (极大 困难); 极大_j_1 is the one-token predicative entry (recalled: 现代汉语词典 极大 形)
+极大_j_2 := a_-_att_le &
+  [ STEM < "极", "大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_极大_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L426: 深入 打击 伊朗 境内 的 防空 系统. 深入 "deep(ly), thoroughly" before a verb (深入 研究, 深入 打击) (recalled: 现代汉语词典 深入 形 ②)
+深入_r_1 := adv_-_vp-pre_le &
+  [ STEM < "深入" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_深入_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L436: 他 放下 空 杯子. 空 kōng "empty" attributive; the only entry was a proper name (recalled: 现代汉语词典 空 形 ①)
+空_j_1 := a_-_att_le &
+  [ STEM < "空" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "空", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_空_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L519: 请 注意 ，. 注意 "pay attention (to)" with a noun phrase or none (注意 安全; 请 注意); 注意_v_1 takes only a clause (recalled: 现代汉语词典 注意 动)
+注意_v_2 := v_np_le &
+  [ STEM < "注意" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "注", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_注意_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L569: Randy 惊讶 地 环顾 四周. 四周 "the surroundings" as the object of 环顾; the grammar had only the postposition (recalled: 现代汉语词典 四周 名)
+四周_n_1 := n_-_le &
+  [ STEM < "四周" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "四", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_四周_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L598: 里面 铺满 了 闪亮 的 珠宝. 铺 pū "spread, lay, pave" had only a noun entry (store); 铺 满 then goes through rslt-comp-满 (recalled: 现代汉语词典 铺 pū 动)
+铺_v_1 := v_np_le &
+  [ STEM < "铺" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "铺", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_铺_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L618: 事件 疑似 是 为了 勒索 其子 拥有 的 数字 资产. 疑似 "suspected to be, apparently" before a verb phrase, as 似乎_r_1; 疑似_j_1 is the attributive (疑似 病例) (recalled: 现代汉语词典 疑似)
+疑似_r_1 := adv_-_vp-pre_le &
+  [ STEM < "疑似" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "疑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_疑似_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L666: 戏剧性 地 战胜 了 意大利 选手. 戏剧性 "dramatic" as an adjective, so that 戏剧性 地 is a manner adverbial (recalled: 现代汉语词典 戏剧性 形)
+戏剧性_j_1 := a_-_pred_le &
+  [ STEM < "戏剧性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "戏", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_戏剧性_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L170: 宪法 法院 正在 审议 是否 永久 罢免 其 职务. 审议 "deliberate (whether)" + embedded question; 审议_v_1 takes a noun phrase only (recalled: 现代汉语词典 审议 动)
+审议_v_2 := v_s_le &
+  [ STEM < "审议" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "审", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_审议_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L334: 吸引 了 大量 游客 前来 打卡. 前来 + VP "come (to do)", as 来_v_3 (recalled: Lü Shuxiang 八百词 来 ③)
+前来_v_2 := v_vp_sequi_le &
+  [ STEM < "前来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前来_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L555, L598: 这就 像 是 … 游戏 / 就 像 是 童话 故事 一样. 像 + VP "seem to, look as if" (像 是, 像 在 做梦) (recalled: Lü Shuxiang 八百词 像 ③)
+像_v_2 := v_vp_sequi_le &
+  [ STEM < "像" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_像_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L475: 必须 坚持 开放 的 地区主义. 坚持 "uphold, persist in" + noun phrase (坚持 原则); 坚持_v_1 takes
+;; only a clause, so 坚持 原则 had no verb reading (recalled: 现代汉语词典 坚持 动)
+坚持_v_2 := v_np_le &
+  [ STEM < "坚持" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "坚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_坚持_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L607: 这 一 访问 权限 只是 为了 提高 效率 (also 600d L7 这 只是 一个 传说, L552 这 只是 虚构 作品).
+;; 只是 written as one token is 只 "only" + the copula 是; the grammar had 只是 only as an adverb
+;; ("merely") and a clause connective ("but"), so 只是 + noun phrase or + 为了-phrase had no
+;; predicate. Typed as 是_v_cop_1 and 是_v_cop_pp (recalled: Lü Shuxiang 八百词 只是).
+只是_v_cop := v_np_cop_le &
+  [ STEM < "只是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "_只是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+只是_v_cop_pp := v_pp_cop_le &
+  [ STEM < "只是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "_只是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+;; 600d L197: 而是 一 种 她 从未 见 过 的 表情. 而是 "but rather (is)" + noun phrase, the second half of
+;; 不是 …… 而是 ……; 而是_sc takes only a clause (recalled: Lü Shuxiang 八百词 不是……而是……).
+;; Typed as 是_v_cop_1.
+而是_v_cop := v_np_cop_le &
+  [ STEM < "而是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH two ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "_而是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+;; 600d L775: 她 早年 以 笔名 “ 琼瑶 ” 开始 写作 ， -- 写作 "write (as an activity)", intransitive verb beside the noun 写作_n_1 (recalled: 现代汉语词典 verb and noun)
+写作_v_1 := v_-_le &
+  [ STEM < "写作" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "写", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_写作_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L784: 于 2011 年 开通 。 -- 开通 "open (a line, a service)", a verb; only an adjective entry existed (recalled)
+开通_v_1 := v_np_le &
+  [ STEM < "开通" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开通_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L799: 要 证明 犯罪 组织 的 存在 非常 困难 。 -- 证明 + NP "prove (the existence of)"; only a clausal entry existed (recalled)
+证明_v_np := v_np_le &
+  [ STEM < "证明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "证", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_证明_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L801: 比喻 没有 真才实学 的 人 ， -- 比喻 + NP "is a figure for (people who ...)"; only a clausal entry existed (recalled: 现代汉语词典)
+比喻_v_np := v_np_le &
+  [ STEM < "比喻" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比喻_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L809: 那里 的 村庄 被 整个 冲毁 。 -- adverbial 整个 "entirely" before a verb (recalled: 现代汉语词典, 整个 used adverbially)
+整个_r_1 := adv_-_vp-pre_le &
+  [ STEM < "整个" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "整", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_整个_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L870: 向 国家 广场 上 的 数千 民众 带来 惊喜 并 挥手 致意 ， -- noun "pleasant surprise" (带来 惊喜) beside the adjective (recalled)
+惊喜_n_1 := n_-_le &
+  [ STEM < "惊喜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "惊", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_惊喜_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L874: 并 长期 活跃 于 网络 的 隐秘 角落 。 -- adverbial 长期 "for a long time" before a predicate (recalled)
+长期_r_1 := adv_-_vp-pre_le &
+  [ STEM < "长期" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长期_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L896: 以 抗衡 俄罗斯 的 侵略 。 -- 抗衡 + NP "counterbalance X" (recalled); only an intransitive entry existed
+抗衡_v_2 := v_np_le &
+  [ STEM < "抗衡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "抗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_抗衡_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L897: Samantha 因为 Ethan 开始 与 她 搭话 而 感到 无比 激动 ， -- degree adverb 无比 "extremely" before an adjective, as 十分_r_1 (recalled)
+无比_r_1 := adv_-_deg-pre_le &
+  [ STEM < "无比" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "无", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_无比_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L912: 一 架 Bering Air Cessna Caravan 客机 在 阿拉斯加 Nome 附近 的 海冰 上 坠毁 ， -- 坠毁 "crash (of aircraft)" is a verb (recalled: 现代汉语词典 verb); only an adjective entry existed
+坠毁_v_1 := v_-_le &
+  [ STEM < "坠毁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "坠", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_坠毁_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L913: 机上 10 人 全部 遇难 。 -- adverbial 全部 "all, without exception" before a predicate (recalled)
+全部_r_1 := adv_-_vp-pre_le &
+  [ STEM < "全部" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_全部_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L916: 但 这 并没有 阻止 她 在 听到 邮递员 敲门 时 匆匆 跑去 开门 ， -- manner adverb 匆匆 "hurriedly" (recalled)
+匆匆_r_1 := adv_-_vp-pre_le &
+  [ STEM < "匆匆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "匆", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_匆匆_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L916: ... 匆匆 跑去 开门 -- 跑去 + VP "run off to do", typed as 去_v_3 is
+跑去_v_2 := v_vp_sequi_le &
+  [ STEM < "跑去" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跑", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跑去_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L932: 只见 天花板 上 挂 着 一个 灯泡 。 -- 只见 "(one) sees", a verb taking a clause (recalled: 现代汉语词典 verb)
+只见_v_1 := v_s_le &
+  [ STEM < "只见" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_只见_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1162: 因为 其 大量 依赖 进口 零部件 。 -- adverbial 大量 "heavily, in large quantity" (大量 生产) (recalled)
+大量_r_1 := adv_-_vp-pre_le &
+  [ STEM < "大量" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大量_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1181: 突显 了 老鼠 与 人类 搭档 之间 的 紧密 合作 。 -- noun "cooperation" beside the verb (recalled)
+合作_n_1 := n_-_le &
+  [ STEM < "合作" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_合作_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1294: 他 犹豫 到底 该 怎么办 。 -- 犹豫 + embedded question (recalled)
+犹豫_v_2 := v_s_le &
+  [ STEM < "犹豫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "犹", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_犹豫_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1309, L1414: 日子 一天天 过去 ， -- reduplicated 一天天 "day by day" as an adverbial (recalled)
+一天天_r_1 := adv_-_vp-pre_le &
+  [ STEM < "一天天" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一天天_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1374: 让 他们 在 不 工作 的 情况 下 显得 在 工作 。 -- 显得 + predicate "appear (to be)", typed as 变得_v_1; 显得_v_1 (v_-_le) is left as is
+显得_v_2 := v_vp_sequi_le &
+  [ STEM < "显得" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "显", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_显得_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1207: 而是 转向 强调 严格 的 核查 机制 。 -- 转向 + VP "turn to (doing)" (recalled)
+转向_v_2 := v_vp_sequi_le &
+  [ STEM < "转向" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_转向_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1242: 而且 它 无法 保护 经济 免受 未能 按时 偿还 债务 的 影响 。 -- 保护 X 免受 Y "protect X from Y", the object controls the VP (recalled)
+保护_v_2 := v_np-vp_oequi_le &
+  [ STEM < "保护" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保护_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1256: 国际 领导人 敦促 以色列 不要 对 Rafah 发动 全面 袭击 ， -- noun "attack" (发动 袭击) beside the verb (recalled)
+袭击_n_1 := n_-_le &
+  [ STEM < "袭击" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "袭", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_袭击_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1003: 将 他 的 全名 从 Kanye West 改为 他 长期 以来 的 两 个 字母 昵称 Ye 。 -- 改为 "change X into Y" with the 将/把 object as X, typed as 列为_v_1 and 定为_v_1 are; 改为_v_1 (改为 Y alone) is kept
+改为_v_2 := v_np-np_goal_le &
+  [ STEM < "改为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "改", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_改为_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L746: 尽管 此次 世博会 力争 吸引 约 2800 万 参观者 ， -- 世博会 "world expo" is a common noun that takes determiners and modifiers (此次/本届/2025 年 世博会); 世博会_n_1 is typed as a proper name (n_-_pn_le), which takes none
+世博会_n_2 := n_-_le &
+  [ STEM < "世博会" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_世博会_n_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1231: 视频 中 使用 了 带有 历史性 歧视 含义 的 形象 影射 Barack Obama 和 Michelle Obama ， -- noun "discrimination" (种族 歧视, 歧视 含义) beside the verb (recalled)
+歧视_n_1 := n_-_le &
+  [ STEM < "歧视" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "歧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_歧视_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1098: 并 在 被 直升机 送往 墨西哥城 途中 身亡 。 -- 途中 closing a clause inside 在 …, "on the way while …", as 期间_sc and 之际_sc; beside the noun 途中_n_1 (recalled: 现代汉语词典, 在 … 途中)
+途中_sc := conj_-_sub-post_le &
+  [ STEM < "途中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "途", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_途中_subord_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1128: 而 尽管 第一 场 Messi 带领 的 Argentina 输给 了 Saudi Arabia ， -- 带领 + NP "lead (a team)" without a following VP; only the object-control entry existed (recalled)
+带领_v_2 := v_np_le &
+  [ STEM < "带领" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "带", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_带领_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1236: 搜索 从 6 月 2 日 开始 ， -- noun "search (operation)" as subject (recalled)
+搜索_n_1 := n_-_le &
+  [ STEM < "搜索" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_搜索_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1231: 视频 中 使用 了 带有 历史性 歧视 含义 的 形象 影射 Barack Obama 和 Michelle Obama ， -- attributive 历史性 "historical" directly before a noun (历史性 时刻, 历史性 歧视); 历史性_j is predicative only (recalled)
+历史性_j_att := a_-_att_le &
+  [ STEM < "历史性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "历", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_历史性_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L971: 传说 古时候 一 位 姓叶 的 公子 十分 喜欢 龙 。 -- 传说 + clause "legend has it that …" (recalled: 现代汉语词典 verb and noun)
+传说_v_1 := v_s_le &
+  [ STEM < "传说" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "传", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_传说_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L33: 政府 内部 对 Johnson 强烈 不满 ; 不满 "dissatisfied" as a predicate with a 对-phrase, as 满意_j (对 X 满意); 不满_v_1 takes only a clause. Recalled: Lü Shuxiang 八百词 (对 … 不满).
+不满_j_1 := a_-_pred_le &
+  [ STEM < "不满" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不满_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L90: 如果 有 进一步 的 挑衅 行动 ; 进一步 "further" before a noun (进一步的行动); 进一步_r_1 is only the adverb. Recalled: Xiandai Hanyu Cidian.
+进一步_j_1 := a_-_att_le &
+  [ STEM < "进一步" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "进", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_进一步_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L135: 目前 对 普通 公众 的 风险 很 低 ; 公众 "the public" is a noun; only an attributive adjective existed. Recalled: Xiandai Hanyu Cidian.
+公众_n_1 := n_-_le &
+  [ STEM < "公众" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_公众_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L211: 他 成功 登顶 后 在 下山 途中 因 高山 反应 和 丢失 冰爪 被困 ; L695. 困 "trap, hem in" is transitive (被困 = 被 + 困); 困_v_1 is intransitive. Recalled: Xiandai Hanyu Cidian.
+困_v_2 := v_np_le &
+  [ STEM < "困" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "困", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_困_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L286: 绝望 的 她 在 心中 呼唤 着 Simon ; 心中 "in one's heart" as a locative noun after 在, typed as 心里_n_loc.
+心中_n_loc := n-opt-rel-loc_le &
+  [ STEM < "心中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "心", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_心中_n_rel",
+    TRAITS native_token_list ].
+
+;; 600d L331: 所以 我 不 怪 你 不 知道 麝鼠 是 什么 ; 怪 "blame" with a clause (怪 [你 不 知道 …]). Recalled: Lü Shuxiang 八百词, 怪.
+怪_v_1 := v_s_le &
+  [ STEM < "怪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怪", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_怪_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L384: 以至于 没 有 注意 到 朝 他们 靠近 的 危险 ; L460. 以至于 opens the second clause ("so much so that"); 以至于_sc is only clause-final. Recalled: Lü Shuxiang 八百词, 以至 (连词, 用在下半句开头).
+以至于_sc_2 := conj_-_sub-pre_le &
+  [ STEM < "以至于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以至于_subord_rel",
+    TRAITS native_token_list ].
+
+;; 600d L405: Anne 成功 地 说服 了 双方 领导人 ; 说服 with only an object; 说服_v_1 requires a following VP.
+说服_v_2 := v_np_le &
+  [ STEM < "说服" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "说", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_说服_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L501: 美联储 的 目标 是 到 2026 年 将 通胀率 降至 2% ; 降至 with a moved object and a goal, typed as 送到_v_1.
+降至_v_2 := v_np-np_goal_le &
+  [ STEM < "降至" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_降至_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L512: 尽管 俄方 宣布 为 纪念日 单方面 停火 72 小时 ; 停火 "cease fire" as a verb; only a noun existed.
+停火_v_1 := v_-_le &
+  [ STEM < "停火" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停火_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L547: 把 一 个 不好意思 的 笑容 藏 在 稀疏 的 灰 胡子 里 ; 灰 "grey" directly before a noun.
+灰_j_2 := a_-_att_le &
+  [ STEM < "灰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灰", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灰_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L588: 井底 的 生活 根本 不 能 与 之 相比 ; 相比 "compare (with 与 X)" as a predicate, typed as 竞争_v_1. Recalled: Xiandai Hanyu Cidian.
+相比_v_1 := v_-_le &
+  [ STEM < "相比" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "相", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_相比_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L783: 矗立 在 Tagus 河 上 ; 矗立 "stand tall" with a 在-phrase, typed as 站_v_pploc.
+矗立_v_pploc := v_pp-pre_le &
+  [ STEM < "矗立" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "矗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_矗立_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L827: 还 获得 了 和 其他 乐师 一样 的 优厚 赏赐 ; 赏赐 "reward" as a noun; only the verb existed.
+赏赐_n_1 := n_-_le &
+  [ STEM < "赏赐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赏", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_赏赐_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L794: 联邦 调查局 （ FBI ） 将 此 事件 视为 恐怖 袭击 调查 ; 恐怖 "terrorist" directly before a noun (恐怖袭击).
+恐怖_j_2 := a_-_att_le &
+  [ STEM < "恐怖" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恐", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恐怖_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L919: 许多 广告 聘请 了 顶级 巨星 ; 聘请 with only an object; 聘请_v_1 requires a following VP.
+聘请_v_2 := v_np_le &
+  [ STEM < "聘请" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "聘", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_聘请_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L935: 复活节 当天 早上 还 与 美国 副总统 JD Vance 简短 会面 ; 简短 "briefly" as a manner adverbial, as 严厉_r_adj.
+简短_r_adj := adv_-_vp-pre_le &
+  [ STEM < "简短" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "简", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_简短_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L957: 他 特别 强调 了 对话 的 重要性 ; 特别 "specially, in particular" before any verb; 特别_r_deg is the degree adverb (before adjectives and degree verbs only). Recalled: Lü Shuxiang 八百词, 特别.
+特别_r_vp := adv_-_vp-pre_le &
+  [ STEM < "特别" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L976: 光动 嘴 不 动 腿 ; 动 "move (a body part), use" with an object (动嘴, 动手); 动_v_1 is intransitive.
+动_v_2 := v_np_le &
+  [ STEM < "动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_动_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 600d L988: 深 吸 一口气 ; 一口气 "a breath" as a noun phrase; 一口气_r_1 is the adverb "in one go".
+一口气_n_1 := n_-_le &
+  [ STEM < "一口气" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一口气_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L999: 他们 的 父母 将 小猫 送去 了 流浪猫 福利院 ; 送去 with a moved object and a goal, typed as 送到_v_1.
+送去_v_2 := v_np-np_goal_le &
+  [ STEM < "送去" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送去_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L699: 有点 意外 。 ; 意外 "surprised, unexpected" as an adjective (有点意外, 很意外). Recalled: Xiandai Hanyu Cidian.
+意外_j_1 := a_-_pred_le &
+  [ STEM < "意外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_意外_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L630: 她 把 看起来 很 不 自在 的 陌生人 带进 房间 ; 带进 with a moved object and a goal, typed as 送到_v_1.
+带进_v_2 := v_np-np_goal_le &
+  [ STEM < "带进" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "带", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_带进_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1245: 适合 喜欢 淡雅口感 的 人 ; 适合 "suit, be suitable for" with an object; only the adjective existed. Recalled: Lü Shuxiang 八百词, 适合 (动词, 带宾语).
+适合_v_1 := v_np_le &
+  [ STEM < "适合" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "适", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_适合_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L78: 直到 2020 年 开始 向 北 漂移 ; 北 "the north" as a bare place word after 向/往 (向北); 北_n_loc needs a preceding noun (X 北).
+北_n_dir := n_-_loc_le &
+  [ STEM < "北" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北_n_dir_rel",
+    TRAITS native_token_list ].
+
+;; 600d L994: 他们 说 他们 无法 提供 奶昔 、 软蛋卷 和 McFlurry ; 软 "soft" directly before a noun (软蛋卷).
+软_j_2 := a_-_att_le &
+  [ STEM < "软" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "软", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_软_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 600d L1166: 继续 低 头 吃草 ; 低头 written as two tokens by the segmenter; beside 低头_v_1.
+低头_v_2 := v_-_ser_le &
+  [ STEM < "低", "头" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "低", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_低头_v_1_rel",
+    TRAITS native_token_list ].
