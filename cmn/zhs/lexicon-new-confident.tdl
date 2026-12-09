@@ -57558,3 +57558,15 @@ T恤_n_1 := n_-_le &
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
     TRAITS native_token_list ].
+
+;; 2026-12-09: the ellipsis at the start of an utterance, a pause or silence before the
+;; speaker goes on (可心 ： …… 我 无话可说 。, 可心 ： （ 沉默 两 秒 ） …… 可以 。). GB/T 15834-2011
+;; gives the ellipsis for speech that breaks off or hesitates, and for silence (recalled, not
+;; looked up). At the start of an utterance it stands where a hesitation word does (嗯 我
+;; 无话可说), and has the type of the utterance-initial interjections. The ellipsis at the
+;; end of a clause keeps its entry as a closing mark (ellipsis-marker).
+……_ij := adv_-_ij-prehd_le &
+  [ STEM < "……" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "…", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_ellipsis_x_rel",
+    TRAITS native_token_list ].

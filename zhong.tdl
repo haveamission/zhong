@@ -641,6 +641,8 @@ colon_id_rel := predsort.
 appos_rel := predsort.
 ;;; a clause and the bracketed clause that comments on it (bracket-aside-phrase)
 aside_rel := predsort.
+;;; a clause and the clause after a colon that spells it out (colon-expl-phrase)
+colon_rel := predsort.
 
 ;;; kinds of [PUNCTUATED +]: the mark at the right edge. See `symbol' in zhong-lextypes.tdl.
 ;;;   colon+                    a colon
@@ -3697,6 +3699,59 @@ dash-appos-phrase := head-initial & c-cont-1 &
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
 
+;;; 2026-12-09: a clause, a colon, and the clause that spells out what it announces.
+;;;   他们 用 了 一个 很 有意思 的 方法 ： 把 蜂蜜 和 可可 外壳 放在 一起
+;;;   白衣 女人 的 话 一直 在 他 的 脑海 中 回荡 ： 你 一直 都 在 梦里 见 我
+;;; The colon after a statement that announces what follows (总说 before 分说, or the words
+;;; that 回荡 in someone's mind) introduces the clause that gives it (GB/T 15834-2011 on the
+;;; colon; recalled, not looked up). The first clause carries the colon (comp-marker, as for
+;;; the dash in dash-appos-phrase) and is complete: its subject is there ([SUBJK sc-overt]),
+;;; it has no gap and no complement left out ([DROPC na-or--]). The last two conditions keep
+;;; the speech verbs to their own analysis: in 他 问 ： 你 好 吗 the clause after the colon is
+;;; the complement of 问, not a second clause after a 问 without one, and 他 说 is not 他 as
+;;; the fronted object of 说 (a comment without a subject). What follows the colon
+;;; is a clause that does not open with a quotation mark or bracket (a quotation after a
+;;; colon is the complement of the verb of saying before it, 他 说 ： “ …… ”).
+;;; Semantics as bracket-aside-phrase: colon_rel(first clause, second clause).
+colon-expl-phrase := head-initial & c-cont-1 &
+"""
+<ex>他们 用 了 一个 方法 ： 把 蜂蜜 放在 一起 。
+<nex>他 问 ： 你 好 吗 ？   (by this rule)
+<nex>他 说 ： “ 你 好 。 ”   (by this rule)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     INTERJECTED #interj ],
+    HEAD-DTR.SYNSEM [ INTERJECTED #interj & na-or--,
+		      PUNCTUATED colon+,
+		      LOCAL [ COORD -,
+			      CAT #cat & [ HEAD +vj & [ DROPC na-or--,
+							SUBJK sc-overt,
+							MOD < > ],
+					   VAL [ SUBJ < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
+			  PUNCTUATED na-or--,
+			  INTERJECTED na-or--,
+			  LOCAL [ CAT [ HEAD +vj & [ MOD < > ],
+					VAL [ SUBJ < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED colon_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
 ;;; 2026-12-08: a clause and a bracketed clause that comments on it.
 ;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
 ;;; The clausal counterpart of the bracketed gloss: brackets mark a note on what stands
@@ -3736,6 +3791,65 @@ bracket-aside-phrase := head-initial & c-cont-1 &
 					VAL [ SUBJ < >,
 					      COMPS < > ] ],
 				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED aside_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-09: a noun phrase and a bracketed predicate that comments on it.
+;;;   约 9000 名 居民 （ 占 全 岛 人口 三分之一 以上 ） 已 撤离
+;;;   嫌疑人 （ 仍 在逃 ） 出于 政治 动机 行凶      Facebook （ 现名 为 Meta Platforms ）
+;;; The nominal counterpart of bracket-aside-phrase: the brackets enclose a note on what
+;;; stands directly before them (GB/T 15834-2011 on brackets; recalled, not looked up), and
+;;; here the note is a predicate whose subject is that noun phrase. A non-restrictive
+;;; comment, not a relative clause: no 的, and the noun phrase is complete before it
+;;; (SPR < >), as for the bracketed gloss on a noun phrase (bracket-appos-np-phrase), whose
+;;; attachment conditions it shares: the head is not a coordination (the note belongs to
+;;; the last conjunct), the result is [PAREN bracket+] and so is not the head of a
+;;; specifier, modifier or compound rule.
+;;; Semantics: the predicate's subject is the noun phrase's index, its label the noun
+;;; phrase's, and aside_rel(noun phrase, predicate) records that it is a bracketed note.
+;;; Until now the bracketed predicate had no attachment to a noun phrase: such chunks had
+;;; no analysis, or one with the bracketed phrase as the predicate of the clause.
+bracket-pred-aside-phrase := head-initial & c-cont-1 &
+"""
+<ex>约 9000 名 居民 （ 占 全 岛 人口 三分之一 以上 ） 已 撤离 。
+<ex>他 （ 仍 在 北京 ） 很 好 。
+<nex>居民 （ 他 来 了 ） 已 撤离 。   (a clause with a subject of its own: bracket-aside on a clause only)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     LIGHT #light,
+	     INTERJECTED #interj ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ INTERJECTED #interj & na-or--,
+			PUNCTUATED na-or--,
+			LIGHT #light,
+			LOCAL [ COORD -,
+				CAT #cat & [ HEAD noun & [ EMPTY - ],
+					     VAL [ SPR < >,
+						   COMPS < > ] ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind & non-coord-ref-ind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
+			  PUNCTUATED bracket+,
+			  PAREN #paren & +,
+			  ENCLOSED +,
+			  LOCAL [ CAT [ HEAD +vj & [ MOD < > ],
+					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #hind ] >,
+					      SPR olist,
+					      COMPS < > ] ],
+				  CONT.HOOK [ LTOP #ltop,
+					      INDEX #nhind ] ],
 			  NON-LOCAL [ REL <! !>,
 				      QUE <! !>,
 				      SLASH <! !> ] ],
@@ -5326,9 +5440,15 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 [INTERJECTED na-or--] should prevent things that have been interjected from being pumped further
 [PUNCTUATED na-or--] should prevent the pumping for already punctuated phrases (i.e. pump first)
 
+2026-12-09: the daughter may end in a closing bracket when it does not begin with one
+([PUNCTUATED unmarked-or-bracket, LPAREN na-or--]): a time noun phrase with its bracketed
+gloss, 下周二 （ 6 月 13 日 ）, 2月 19日 （ 星期四 ） (bracket-appos-np), is a time adverbial
+as the time noun phrase is. A phrase that is all in brackets is still not taken (the
+bracketed date alone is a time adverbial inside its brackets, as before).
 """
   [ ARGS < [ SYNSEM [ INTERJECTED na-or--,
-		      PUNCTUATED na-or--,
+		      PUNCTUATED unmarked-or-bracket,
+		      LPAREN na-or--,
 		      LOCAL [ CONT.HOOK.INDEX [ SORT time-s,
 						SPECI - ] ],
 		      BOUND - ] ] >,

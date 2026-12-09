@@ -331,6 +331,10 @@ dash-appos := dash-appos-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;;; a clause and the bracketed clause that comments on it (2026-12-08)
 bracket-aside := bracket-aside-phrase.
+;;; a noun phrase and the bracketed predicate that comments on it (2026-12-09)
+bracket-pred-aside := bracket-pred-aside-phrase.
+;;; a clause, a colon and the clause that spells it out (2026-12-09)
+colon-expl := colon-expl-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
