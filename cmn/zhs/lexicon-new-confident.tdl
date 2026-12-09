@@ -54251,3 +54251,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_北_a_dir_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: categories that were missing.
+;; 交流 had an adjective entry only (交流_j_1); it is a verb (交流 经验, 互相 交流), and as a
+;; verb it nominalizes (交流 方式). Tested on: 但 它们 有 自己 的 交流 方式 。
+交流_v_1 := v_np_le &
+  [ STEM < "交流" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
+    TRAITS native_token_list ].
