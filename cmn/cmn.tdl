@@ -354,7 +354,7 @@ TEST
 ; LE TYPES
 ;
 ;================================================================================
-crs_le := spart-lex-item & nonque-item &
+crs-part-lex-item := spart-lex-item & nonque-item &
 """
 CRS stands for 'Currently Relevant State', as proposed by Li & Thompson (1981).
 It refers to the uses of 了 (LE) and it broadly encompasses multiple uses:
@@ -372,18 +372,34 @@ we can encode the possible combinations of sent-final-particles.
 紧张_j_2, 非法) has no subject, so it met [SUBJ < >] and took 的_crs or 了_crs as if it were
 a clause, and then still modified the next noun: every attributive adjective + 的 + noun
 had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作_n_1)).
+
+2026-12-08: split in two, as the note above asks.
+- crs_le: 了, 的, 而已. The clause may be subordinate: MC is passed up from the clause, not
+  required to be + (因为 天 黑 了 ， …; 但 他 不 来 了 。). The clause has no particle yet.
+- x_-_mood_le: 吧, 啊, 呀, 啦, 呢. A main clause ([MC +]), which may already end in 了 or 的
+  (他 不 来 了 吧, 他 是 昨天 来 的 呢). See the SPART layers in zhong.tdl.
+  It is the right edge of the utterance ([R-PERIPH +], which a complement, a subject and a
+  relative clause may not be). crs_le had this too, so a clause in 了 was no complement of
+  a conjunction or of a verb (我 知道 他 不 来 了 only with 了 over the whole sentence).
 """
   [ STYLE robust,
-    SYNSEM [ R-PERIPH +,
-	     SPART crs,
-	     LOCAL.CAT [ VAL [ COMPS < [ SPART not-crs-not-ma,
-					 LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+    SYNSEM [ SPART crs,
+	     LOCAL.CAT [ VAL [ COMPS < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
 						     VAL [ SUBJ < >,
 							   COMPS < > ],
 						     MC #mc ],
 					 NON-LOCAL.SLASH 0-dlist ] >,
 			       SPEC < >],
 			 MC #mc ] ] ].
+
+crs_le := crs-part-lex-item &
+  [ SYNSEM [ SPART crs-inner,
+	     LOCAL.CAT.VAL.COMPS < [ SPART not-crs-not-ma ] > ] ].
+
+x_-_mood_le := crs-part-lex-item & root-part-lex-item &
+  [ SYNSEM [ R-PERIPH +,
+	     SPART crs-mood,
+	     LOCAL.CAT.VAL.COMPS < [ SPART below-mood ] > ] ].
 
 
 ;; SSH 2015-04-16: In Mandarin Chinese, classifiers must co-occur with

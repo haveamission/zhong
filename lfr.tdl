@@ -192,6 +192,9 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;; conjuncts). 而, 并, 又, 且, 而且, 既, 但是 and the event entries of 、 and ， join predicates
 ;;; (conj_-_e_le) and are no licence: after 又 in 亲切 又 犀利 的 老年人 角色 the adjective
 ;;; 犀利 was also kept as a noun.
+;;; 2026-12-08: C5, a closing quote or bracket precedes it: what stands before the mark is
+;;; quoted and the rule cannot see past the mark, so the nominal after it is kept: “ 隐形 ”
+;;; 保护, “ 反吸血鬼 ” 仪式 的 进行.
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
@@ -199,11 +202,13 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
                [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
                [ SYNSEM [ LOCAL.CAT.HEAD conj,
-                          LKEYS.KEYREL.L-INDEX ref-ind ] ] >,
+                          LKEYS.KEYREL.L-INDEX ref-ind ] ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1" ].
 
 ;;; 2026-12-08: one nominal per verb. Each entry of a verb is nominalized on its own, and the
 ;;; nominal expresses no complement, so the nominals of 下降_v_1 and 下降_v_2, or of the
@@ -305,13 +310,17 @@ nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
 ;;; 2026-12-09: the noun is a noun entry, not a nominalized verb or adjective: before a verb
 ;;; an adjective is a manner adverbial or a predicate (可以 用来 敲开 食物 had 可以 as the
 ;;; attribute of a nominalized 用来).
+;;; 2026-12-08: nor where a closing quote or bracket follows it (C2): the noun stands after
+;;; the mark, “ 对等 ” 关税, “ 脆弱 ” 人群.
 attr_derived_a+no_noun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
-                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ] >,
     +INPUT < [ ATTR-DERIVED +,
                SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1" ].
+    +POSITION "!C1>I1, !C2>I1" ].
 
 attr_derived_a+native_attr_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ ATTR-DERIVED -,
@@ -500,3 +509,17 @@ connective_er+no_adverbial_lfr := lexical_filtering_rule &
                         LKEYS.KEYREL.PRED "_而_r_1_rel" ] ] >,
     +OUTPUT < >,
     +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
+
+;; 地 after an adverb (地_r_adv, adv_suffix_adv_lex) is dropped where the word before it
+;; is also an adjective or a verb: 慢慢 地 走 is the adjective + 地_r, 不停 地 工作 the verb +
+;; 地_r_v, and the adverb entry of the same word would give the same analysis a second
+;; time. (2026-12-08)  The input is told from 地_r by the empty SUBJ of its complement.
+adv_di+adj_or_verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vj ] >,
+    +INPUT < [ SYNSEM [ BOUND +,
+                        POSTCOMP +,
+                        LOCAL.CAT [ HEAD adv,
+                                    VAL.COMPS < [ LOCAL.CAT [ HEAD adv,
+                                                              VAL.SUBJ < > ] ] > ] ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].

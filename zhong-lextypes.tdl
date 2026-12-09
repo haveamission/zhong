@@ -1450,6 +1450,69 @@ But links things incorrectly.
 			    HCONS <! qeq & [ HARG #ind2,
 					     LARG #ltop ] !> ] ] ] ].
 
+;;; The copula with a reason or purpose clause as its predicate (2026-12-08): 这 是 因为 他
+;;; 病 了, 他 离开 俱乐部 是 因为 俱乐部 没 钱, 这 是 由于 气候 变 了. The complement is the phrase
+;;; a clause connective builds with its clause (subord-conj-lex: a scopal adverbial headed
+;;; by the connective), not the connective alone and not an adverb ([phr-synsem]). It has
+;;; no gap. The copula's ARG2 is that clause phrase (through a qeq, as for a clause
+;;; complement); the connective's own first argument, the clause it would otherwise
+;;; modify, stays open: the subject names it (这; a nominal). The copula entries for a
+;;; noun phrase, a clause and a preposition phrase (v_np_cop_le, v_s_le, v_pp_cop_le) gave
+;;; 这 是 因为 他 病 了 only as 这 是 with the 因为 clause as a modifier after it, or with
+;;; 因为 他 as a preposition phrase. (Lü Shuxiang, 现代汉语八百词, 是: 是 + 因为 / 由于 / 为了
+;;; giving the reason; Li & Thompson 1981 ch. 23 on 因为 clauses; both recalled.)
+v_sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
+		       CONT.HOOK.INDEX #ind ] ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #ind,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
+;;; The same with a clause as subject: 他 离开 俱乐部 是 因为 俱乐部 没 钱, 蜂蜜 能 保存 这么 久
+;;; 是 因为 它 几乎 没有 水. What is explained is a state of affairs, said as a full clause
+;;; with its own subject in place (not a verb phrase with a dropped subject: 离开 俱乐部 是
+;;; 因为 … is the nominal reading). Both arguments are clauses: ARG1 and ARG2 are handles.
+v_s-sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < canonical-synsem &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     VAL [ SUBJ < >,
+				   COMPS < > ] ],
+		       CONT.HOOK.LTOP #sltop ],
+	       MODIFIED notmod-or-lmod,
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #sharg,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #sharg,
+					   LARG #sltop ],
+				   qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
 v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
@@ -1670,7 +1733,7 @@ int-adv-num-pre := basic-int-adv-lex &
 <ex>至少 50 人 受伤
 <ex>大约 三 个 人 来 了
 """
-  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num ] >,
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.HEAD num & [ APPROX + ] ] >,
 			 VAL [ COMPS < >,
 			       SPEC < >,
 			       SPR < > ],
@@ -2470,12 +2533,17 @@ aspect-markers := raise-sem-lex-item & no-icons-lex-item &
 
 
 this is used by 'comp-marker' to join aspect markers to verbs 
+
+2026-12-08: the complement is [LIGHT +] (was lex-synsem): the verb word, or the verb word
+in quotation marks, which passes LIGHT up (opener-comp-phrase, paren-close-phrase):
+已经 “ 缓解 ” 了 问题, 他 “ 走 ” 了.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD nonpot-marker & [ MOD <> ],
-			   VAL [ COMPS < lex-synsem & 
-					 [ MODIFIED notmod,
+			   VAL [ COMPS < canonical-synsem & 
+					 [ LIGHT +,
+					   MODIFIED notmod,
 					   LOCAL [ CAT [ HEAD +vp & [ AUX - ],
                                                          VAL.SUBJ < [] > ] ] ] >,
 				 SUBJ < >,
@@ -2488,32 +2556,46 @@ this is used by 'comp-marker' to join aspect markers to verbs
 
  
 part-lex-item := raise-sem-lex-item & basic-one-arg & no-icons-lex-item &
+"""
+2026-12-08: the complement was [MC +] here, for every particle. That is right for the
+question and mood particles, which close a main clause (root-part-lex-item), and wrong for
+了, 的 and 而已, which also close a subordinate clause: 因为 天 黑 了 ， …, 如果 他 不 来 了 ， …,
+但 天 黑 了 。 (a subordinating conjunction takes [MC sub-mc]). See crs_le in cmn/cmn.tdl.
+[POSTHEAD +]: the particle follows its clause (comp-marker); marker-comp, the rule for a
+marker in front, asks for na-or--. The value was open: 吗 他 来 parsed, and 了 and the mood
+particles were kept from the front only by their [R-PERIPH +].
+The clause has no mark at its end or ends in a closing quotation mark ([PUNCTUATED
+nonbracket], was -): 我 可以 叫 它 “ 毯子 云 ” 吗 ？
+"""
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL.CAT [ HEAD nonpot-marker & [ MOD < > ],
+			 POSTHEAD +,
 			 VAL [ SPR < >,
 			       SUBJ < >,
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp &
-             [ PUNCTUATED -,
+             [ PUNCTUATED nonbracket,
 	       INTERJECTED na-or--,
-	       LOCAL.CAT [ MC +,
-                           VAL [ SUBJ < >,
+	       LOCAL.CAT [ VAL [ SUBJ < >,
                                  COMPS < > ] ] ] > ].
+
+root-part-lex-item := part-lex-item &
+  [ ARG-ST < [ LOCAL.CAT.MC + ] > ].
 
 spart-lex-item := part-lex-item &
   [ ARG-ST < [ LOCAL.CAT.HEAD +vjp ] > ].
 
 
 ;; NE
-frag-qpart-lex-item := part-lex-item & nonque-item &
+frag-qpart-lex-item := root-part-lex-item & nonque-item &
 """
 <ex> 你 呢  ？
 """
   [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
                        CONT.HOOK.INDEX.SF ques ] ] > ].
 
-qpart-lex-item := spart-lex-item & nonque-item &
+qpart-lex-item := spart-lex-item & root-part-lex-item & nonque-item &
 """
 Subtype for question particles. Constrains SF to ques directly. MA.
 
@@ -2524,7 +2606,7 @@ Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before
   [ STYLE robust,
     SYNSEM [ SPART ma,
              PUNCTUATED -,
-	     LOCAL [ CAT.VAL [ COMPS < [ SPART not-ma,
+	     LOCAL [ CAT.VAL [ COMPS < [ SPART below-mood,
 					 LOCAL.CAT.VAL [SPR olist,
 							SUBJ < >],
 					 NON-LOCAL [QUE 0-dlist,
@@ -3098,6 +3180,11 @@ They have [HEAD num]. And the special head-feature [CARDINAL +].
 Their semantics is somewhat special, using CARG in a similar way as named relations.
 
 We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG1 on the relation it introduces. 
+
+2026-12-08: XARG is the ARG0 of the numeral's relation, the number itself. A numeral
+standing as a noun phrase names that number (np-num takes it from LKEYS.KEYREL.ARG0 of the
+word); a numeral with an approximator in front (约 41%, 近 5%) is a phrase and has no
+LKEYS, so the number is passed up through the hook for np-num-approx.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
@@ -3107,11 +3194,13 @@ We want: the ARG0 of the thing it will specify over (SPEC) to be the same as ARG
 			   HEAD num & [ ; CARDINAL +,     ;TEST
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl, 
-				   INDEX #index ],
+				   INDEX #index,
+				   XARG #arg0 ],
 			    RELS <! #rel !>,
 			    HCONS <! !> ] ],
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL card-relation & #rel & [ LBL #lbl,
+						   ARG0 #arg0,
 						   ARG1 #index ] ] ].
 
 
@@ -3135,7 +3224,8 @@ the numeral is, so 第 二 个 is fine although *二 个 is not.
 							       INDEX #index ] ] ] >,
 				 SUBJ < >,
 				 SPR < > ],
-			   HEAD num & [ CARDINAL +,
+			   HEAD num & [ APPROX -,
+					CARDINAL +,
 					MOD < > ] ],
 		     CONT [ HOOK [ LTOP #lbl,
 				   INDEX #index ],
@@ -4245,7 +4335,7 @@ Added SUBJ <[ ]> on the complement to block sentences such as: (他 很 高兴) 
 							  COMPS < > ] ],
 					      CONT.HOOK.INDEX #ind ] ] > ],
 		       VAL [ SUBJ < > ] ],
-    ARG-ST < [ LOCAL [ CAT [ HEAD +vjr & [ PRD + ],
+    ARG-ST < [ LOCAL [ CAT [ HEAD +jr & [ PRD + ],
 			     MC na-or--,
 			     VAL [ COMPS < >,
 				   SUBJ <[ ]> ] ],
@@ -4262,6 +4352,70 @@ adv_suffix_form_lex := adv_affix_form_lex &
 			 VAL [ SPR < >,   
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp > ].
+
+;;; 地 after an adverb (2026-12-08): 悄悄 地 走, 渐渐 地 明白, 不停 地 工作, 迫不及待 地 打开.
+;;; adv_suffix_form_lex asks its complement for a subject (an adjective or a verb phrase:
+;;; 高兴 地 说), and an adverb has none, so adverb + 地 had no analysis and 地 was read as the
+;;; noun "ground" (不停 地 工作 as a compound noun). Reduplicated forms and four-character
+;;; expressions are the usual adverbials with 地 (Yip & Rimmington 2004, 9.2, looked up),
+;;; and many of them are adverbs in the lexicon.
+;;; The phrase modifies what the adverb modifies (MOD is shared) and adds nothing to the
+;;; meaning. The adverb is a word of two or more characters that modifies a verb phrase:
+;;; *也 地, *都 地, *很 地.
+;;; 地 after a verb phrase (2026-12-08): 犹豫 地 说, 笑 着 地 说, 有 计划 地 工作, 不停 地 工作
+;;; (Yip & Rimmington 2004, 9.2: "more rarely, verbs or noun phrases" form descriptive
+;;; adverbials; looked up). adv_affix_form_lex identifies the XARG of its complement with
+;;; the event it modifies. That is the argument of an adjective used as a manner (慢慢 地
+;;; 走: slow(e)); the XARG of a verb is its subject, a thing, so a verb never unified: 犹豫
+;;; 地 说 had no analysis, and a verb got through only under a unary rule that does not pass
+;;; XARG up (opt-comp, extracted-comp: 关心 地 说). adv_affix_form_lex is now for adjectives
+;;; (+jr, was +vjr). Here the subject of the verb phrase is the subject of the verb it
+;;; modifies: 他 犹豫 地 说, he hesitates and he speaks. The verb phrase has no gap: 关心 地 说
+;;; is 关心 with its object left out, not with its object extracted.
+adv_suffix_verb_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv &
+			      [ MOD < [ LOCAL intersective-mod &
+					      [ CAT [ HEAD verb,
+						      VAL [ SUBJ < [ ] >,
+							    COMPS < > ] ],
+						CONT.HOOK.XARG #xarg ] ] > ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     MC na-or--,
+			     VAL [ SUBJ < [ ] >,
+				   COMPS < > ] ],
+		       CONT.HOOK.XARG #xarg ],
+	       NON-LOCAL.SLASH 0-dlist ] > ].
+
+adv_suffix_adv_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv & [ MOD #mod ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     lex-synsem &
+	     [ LOCAL.CAT [ HEAD adv &
+				[ CHAR.LENGTH more-than-one,
+				  MOD #mod &
+				      < [ LOCAL intersective-mod &
+						[ CAT [ HEAD +vj,
+							VAL [ SUBJ < [ ] >,
+							      COMPS < > ] ] ] ] > ],
+			   POSTHEAD -,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 COMPS < > ] ] ] > ].
 
 adv_prefix_form_lex := adv_affix_form_lex &
   [ SYNSEM.LOCAL.CAT [ POSTHEAD +,

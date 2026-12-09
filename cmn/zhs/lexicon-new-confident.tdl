@@ -55334,3 +55334,61 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 数 "several" as an indefinite numeral, like 几: 数 年, 数 小时 前, 数 家 工厂.
+;; The only entries for 数 were the noun "number" and the verb "to count", so 数 年 的
+;; 牢狱 之 灾 was "to count years". (Lü Shuxiang, 现代汉语八百词, 数 shù: 几, 几个; recalled, not
+;; looked up.)
+数_j := a_-_num_le &
+  [ STEM < "数" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "数",
+    TRAITS native_token_list ].
+
+;; 数 百 "several hundred" (REPP writes 数百 as two tokens), like 几百_j.
+数百_j2 := a_-_num_le & [ STEM < "数", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+
+;; 2026-12-08: 首次 as a noun, "a first": 创下 了 多 个 “ 首次 ”, 实现 了 三 个 首次. 首次_r_1
+;; is the adverb (首次 提出). Tested on: 此次 世界杯 创下 了 多 个 “ 首次 ” 。
+首次_n_1 := n_-_le &
+  [ STEM < "首次" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_首次_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: the copula with a reason clause as predicate (这 是 因为 他 病 了); see
+;; v_sc_cop-lex. Beside 是_v_cop_1 (noun phrase), 是_v_cop_s (clause), 是_v_cop_pp
+;; (preposition phrase). Tested on: 这 是 因为 中国 通过 “ 一带 一路 ” 倡议 多年 向 这些 国家
+;; 提供 贷款 ， and 他 离开 俱乐部 是 因为 … .
+是_v_cop_sc := v_sc_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+;; the same with a clause as subject (他 离开 俱乐部 是 因为 …); see v_s-sc_cop-lex.
+是_v_cop_s_sc := v_s-sc_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 溜 "to slip, to sneak (somewhere)", intransitive motion verb; 溜 had only a
+;; classifier entry. With the directional second verbs it gives 溜 进 了 驾驶舱, 溜 走, 溜 出去.
+;; Tested on: 发现 一 条 5 英尺 长 的 毒 眼镜蛇 溜进 了 他 的 驾驶舱 ，
+溜_v_1 := v_-_le &
+  [ STEM < "溜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "溜", LENGTH one ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_溜_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 一带 一路 "the Belt and Road", a name; the segmenter writes it as two tokens,
+;; which had only the entries 一带 (localizer "the area of") and 一路 (adverb "all the way").
+;; Tested on: 这 是 因为 中国 通过 “ 一带 一路 ” 倡议 多年 向 这些 国家 提供 贷款 ，
+一带一路_n_1 := n_-_pn_le &
+  [ STEM < "一带", "一路" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "一带一路",
+    TRAITS native_token_list ].
