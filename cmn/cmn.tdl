@@ -459,12 +459,15 @@ _ting_x_rel := intensifier_x_rel.
 ;;; open (the rules build a new noun HEAD), so name-desig (阿波罗 11 号), which asks for
 ;;; [TUNIT desig-u], took any nominalized verb as its head and doubled every name +
 ;;; nominalized verb that prp-n-compound builds (中非 合作): two derivations, one MRS.
+;;; 2026-12-09: a word that is only ever the second member of a compound ([COMP-MARKED +] in
+;;; its entry: 着_v_zhao) is not used as a noun either (着 zháo became a noun in 领导 着 …).
 v-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
     NOMZ-COMPS < >,
-    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb,
+    DTR lex-item & [ SYNSEM.COMP-MARKED na-or--,
+                     SYNSEM.LOCAL [ CAT [ HEAD verb,
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,

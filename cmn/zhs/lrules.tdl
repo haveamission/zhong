@@ -35,27 +35,108 @@ rslt-comp-至 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "至" ].
 rslt-comp-成 := rslt-comp-goal-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "成" ].
-;; 2026-12-09: 好 'done, ready' after a first verb of two or more syllables (整理 好, 准备 好,
-;; 发酵 好); picked out by its form, as the verbs are, and by its predicate.
-rslt-comp-好 := rslt-comp-adj-marking-rule &
+;; 2026-12-09: 好 'done, ready, well' after a verb of any length (做 好, 整理 好, 准备 好); picked
+;; out by its form, as the verbs are, and by its predicate.
+rslt-comp-好 := rslt-comp-adj-theme-free-rule &
   [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "好",
                  LKEYS.KEYREL.PRED "_好_a_1_rel" ] ].
-rslt-comp-完 := rslt-comp-both-marking-rule &
+;; 2026-12-09: 完 has only an adjective entry, so as a verb rule this never applied; 吃 完
+;; was built from the unmarked adjective, with an inverted reading ("the barbecue ate me
+;; finished"). It is the phase complement of completion and follows verbs of any length
+;; (吃 完, 讨论 完).
+rslt-comp-完 := rslt-comp-adj-theme-free-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "完" ].
-rslt-comp-掉 := rslt-comp-both-marking-rule &
+;; 2026-12-09: the result verbs Yip & Rimmington 10.1 names (looked up: "a specific set of
+;; verbs ... which indicates the end-result of an action rather than the action itself,
+;; e.g. 破 'break', 倒 'topple'"; 打 破 了 一 只 盘子, 吹 倒 了 那 棵 大 树): theme. 倒 only as
+;; 'fall' (倒_v_1, not 倒_v_2 'pour').
+rslt-comp-破 := rslt-comp-obj-marking-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "破" ].
+rslt-comp-倒 := rslt-comp-obj-marking-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "倒",
+                 LKEYS.KEYREL.PRED "_倒_v_1_rel" ] ].
+;; 2026-12-09: 会 'know how to, have mastered' after 学 (学 会 中文): agent, as 懂 is; only
+;; 会_v_2, not the modal 会.
+rslt-comp-会 := rslt-comp-sbj-marking-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "会",
+                 LKEYS.KEYREL.PRED "_会_v_2_rel" ] ].
+;; 2026-12-09: 着 zháo 'reach (the aim)': 睡 不 着, 找 得 着 (Y&R 10.2.2, looked up: 睡 不 着
+;; "could not go to sleep"). Only in the potential form (RSLT-POT +, see zhong.tdl): outside
+;; it, V 着 is the durative 着 zhe.
+rslt-comp-着 := rslt-comp-obj-marking-rule &
+  [ SYNSEM.RSLT-POT +,
+    DTR.SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel" ].
+rslt-comp-掉 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "掉" ].
-rslt-comp-住 := rslt-comp-both-marking-rule &
+rslt-comp-住 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "住" ].
-rslt-comp-走 := rslt-comp-both-marking-rule &
+rslt-comp-走 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "走" ].
-rslt-comp-开 := rslt-comp-both-marking-rule &
+rslt-comp-开 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "开" ].
 ;; 2026-12-07: the unit potential complements 不 了 and 得 了 (去 不 了, 受 得 了), picked out
 ;; by their predicate since their first token is shared with other words.
-rslt-comp-不了 := rslt-comp-both-marking-rule &
+rslt-comp-不了 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LKEYS.KEYREL.PRED "_不了_v_pot_rel" ].
-rslt-comp-得了 := rslt-comp-both-marking-rule &
+rslt-comp-得了 := rslt-comp-obj-marking-rule &
   [ DTR.SYNSEM.LKEYS.KEYREL.PRED "_得了_v_pot_rel" ].
+;; 2026-12-09: the result adjectives (see rslt-comp-adj-marking-rule in zhong-lextypes.tdl).
+;; Chosen from Yip & Rimmington 10.1.1 (looked up: 好 坏 清楚 错 亮 红 干净 饱 醉 对) and from the
+;; verb + adjective pairs of the corpus that are compounds (吃 完, 吃 多, 说 对, 吃 饱, 弄 清楚,
+;; 包 好, 烧 热, 擦 干净, 写 满, 煮 熟, 放 多 …); 明白 and 累 are the standard examples of the
+;; source and of the orientation literature.
+rslt-comp-清楚 := rslt-comp-adj-theme-free-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "清楚" ].   ; 弄 清楚 问题, 解释 清楚
+rslt-comp-明白 := rslt-comp-adj-theme-free-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "明白" ].   ; 弄 明白, 讲 明白
+rslt-comp-干净 := rslt-comp-adj-theme-free-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "干净" ].   ; 擦 干净, 打扫 干净
+rslt-comp-错 := rslt-comp-adj-theme-free-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "错" ].   ; 算 错 题, 写 错 字, 翻译 错
+rslt-comp-坏 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "坏" ].   ; 撞 坏 汽车, 弄 坏
+rslt-comp-对 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "对" ].   ; 说 对, 猜 对
+rslt-comp-亮 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "亮" ].   ; 照 亮, 擦 亮
+rslt-comp-红 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "红" ].   ; 染 红, 哭 红 了 眼睛
+rslt-comp-满 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "满" ].   ; 写 满, 装 满
+rslt-comp-熟 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "熟" ].   ; 煮 熟
+rslt-comp-热 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "热" ].   ; 烧 热
+rslt-comp-多 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM [ LOCAL.CAT.HEAD.CHAR.WCHAR "多",
+                 LKEYS.KEYREL.PRED "_多_a_2_rel" ] ].   ; 吃 多 了, 放 多 了
+rslt-comp-慢 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "慢" ].   ; 变 慢 (地球 自转 逐渐 变慢), 钟 走 慢 了
+;; 2026-12-09: the adjectives of size and extent. Each is the state the affected thing ends
+;; up in (theme): the subject of an intransitive first verb (长 大, 变 小), the object of a
+;; transitive one (放 大 照片, 拉 大 差距, 剪 短 头发, 压 低 声音). Yip & Rimmington 10.2.1
+;; (looked up) has 放 得 大 / 放 不 大 "can (not) be enlarged"; the others recalled (Li &
+;; Thompson 1981 ch. 3). A compound with these and a bare noun after it, 拉 大 差距, is not
+;; told apart from an adjective modifying the noun, 爬 [大 山], by any form (both take a bare
+;; noun, neither needs 了): the two analyses stay.
+rslt-comp-大 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "大" ].   ; 长 大, 放 大, 变 大
+rslt-comp-小 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "小" ].   ; 缩 小, 变 小, 调 小
+rslt-comp-高 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "高" ].   ; 升 高, 抬 高, 调 高
+rslt-comp-低 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "低" ].   ; 降 低, 压 低, 调 低
+rslt-comp-长 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "长" ].   ; 拉 长, 变 长
+rslt-comp-短 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "短" ].   ; 剪 短, 缩 短
+rslt-comp-饱 := rslt-comp-adj-agent-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "饱" ].   ; 吃 饱
+rslt-comp-醉 := rslt-comp-adj-agent-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "醉" ].   ; 喝 醉
+rslt-comp-累 := rslt-comp-adj-theme-agent-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "累" ].   ; 走 累, 追 累 李四
 
 dir-comp-来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "来" ].

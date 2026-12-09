@@ -307,6 +307,11 @@ loc-n-compound := loc-noun-compound-phrase.
 num-unit := num-unit-phrase.
 date-seq := date-seq-phrase.
 date-seq-np := date-seq-np-phrase.
+;;; 2026-12-09: the clock time and what locates it, the time zone (zhong.tdl)
+clock-seq := clock-seq-phrase.
+time-frame := time-frame-phrase.
+;;; 2026-12-09: the day and its part of the day (zhong.tdl)
+dayperiod-seq := dayperiod-seq-phrase.
 name-desig := name-desig-phrase.
 
 ;;; a noun and the bracketed noun phrase that glosses it (2026-12-08)

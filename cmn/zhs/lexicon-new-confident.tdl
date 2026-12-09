@@ -56464,3 +56464,21 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.CARG "布兰妮斯皮尔斯",
     TRAITS native_token_list ].
 
+;;; 长 "grow", intransitive (孩子 长 大 了, 草 长 得 很 快); 长_v_1 is the transitive "grow (a
+;;; beard, leaves)". Without it 长 大 was 长_v_1 with its object left out and 大 said of that
+;;; object.
+长_v_2 := v_-_le &
+  [ STEM < "长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长_v_2_rel",
+    TRAITS native_token_list ].
+
+;;; 着 zháo "reach, attain", the result verb of 睡 不 着 and 找 得 着 (Yip & Rimmington 10.2.2,
+;;; looked up). [COMP-MARKED +]: it is only the second member of a compound, through
+;;; rslt-comp-着, and never heads a phrase; elsewhere 着 is the durative marker zhe.
+着_v_zhao := v_-_le &
+  [ STEM < "着" >,
+    SYNSEM [ COMP-MARKED +,
+             LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
+    SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
+    TRAITS native_token_list ].
