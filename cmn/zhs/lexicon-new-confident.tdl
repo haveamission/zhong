@@ -54631,3 +54631,19 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_近_a_1_rel",
     TRAITS native_token_list ].
 
+;; 类似于 'be similar to' + noun phrase, as 相当于_v_1 and 等于_v_1 (类似于 大脑 工作 的
+;; 神经 网络). The token has no entry and was divided into 类似 + 于, from which no relative
+;; clause came. 特别是 before a predicate (特别是_r_1, as 尤其是_r_1).
+;; Tested on: 特别是 开发 了 类似于 大脑 工作 的 神经 网络 ，
+类似于_v_1 := v_np_le &
+  [ STEM < "类似于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "类", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_类似于_v_1_rel",
+    TRAITS native_token_list ].
+
+特别是_r_1 := adv_-_vp-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
