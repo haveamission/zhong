@@ -54002,13 +54002,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_存在_v_2_rel",
     TRAITS native_token_list ].
 
-;; 有关 with its 与 phrase before it (与 维修 改造 项目 有关)
-有关_v_2 := v_-_le &
-  [ STEM < "有关" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_有关_v_2_rel",
-    TRAITS native_token_list ].
-
 ;; 要求 with a noun phrase (他们 要求 的 40%)
 要求_v_2 := v_np_le &
   [ STEM < "要求" >,
