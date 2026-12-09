@@ -914,6 +914,9 @@ postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.
 postp-nominalizable := postp.
 postp-comp := postp-nominalizable.
+;; 2026-12-08: the head of 来说, 相比, 而言 closing a preposition phrase (pp-postp-lex). Not
+;; nominalizable: 对 他 来说 is never a noun phrase.
+postp-circum := postp.
 
 
 ;; SSH 2014-09-02: Gender is necessary to distinguish he and she. 

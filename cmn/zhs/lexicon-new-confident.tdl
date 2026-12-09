@@ -54875,6 +54875,38 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_假_a_1_rel",
     TRAITS native_token_list ].
 
+;; 来说 and 相比 closing a preposition phrase (pp-postp-lex): 对于 三月份 的 英国 来说 很 不
+;; 寻常, 与 上次 选举 相比 大幅 增加 了 得票率. The older entries (来说_p before a noun phrase,
+;; 来说_v, 相比_p) gave [背景 对于 … 来说] as a clause of its own or no parse. 而言 is the same
+;; kind of word (就 此 而言); no entry is added for it until a corpus chunk needs it.
+来说_p_2 := p_pp_post_le &
+  [ STEM < "来说" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来说_p_rel",
+    TRAITS native_token_list ].
+
+相比_p_2 := p_pp_post_le &
+  [ STEM < "相比" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "相", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_相比_p_rel",
+    TRAITS native_token_list ].
+
+;; 起 "from … on" closing a point of time: 4 月 9 日 起, 2006 年 起, usually after 从 or 自
+;; (从 4 月 9 日 起, 自 2006 年 起). (Lü Shuxiang, 八百词, 起: 从/自/由 … 起; recalled.)
+起_p := p_loc_post_le &
+  [ STEM < "起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起_p_rel",
+    TRAITS native_token_list ].
+
+;; 自 "from, since" as a preposition (自 2006 年 起, 自 去年 以来); 自 had only the conjunction
+;; and the clause-framing entry.
+自_p := p_-_n-mod_le &
+  [ STEM < "自" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_自_p_rel",
+    TRAITS native_token_list ].
+
 ;; 减让 "concession, reduction" (一 项 为期 90 天 的 临时 关税 减让 协议).
 减让_n_1 := n_-_le &
   [ STEM < "减让" >,
