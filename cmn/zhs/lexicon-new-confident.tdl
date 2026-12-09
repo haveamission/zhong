@@ -55484,10 +55484,10 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 要求 + verb phrase, the person asked left out (要求 将 自己 的 全名 … 改为 Ye); beside 要求_v_1, 要求_v_2
-要求_v_3 := v_vp_sequi_le &
+要求_v_vp := v_vp_sequi_le &
   [ STEM < "要求" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_3_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_vp_rel",
     TRAITS native_token_list ].
 
 ;; 梦想 + verb phrase (梦想 统治 糖果 世界); beside 梦想_n_1
