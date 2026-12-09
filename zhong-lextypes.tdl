@@ -480,10 +480,16 @@ A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日
 - [MEASURE -] keeps it out of the numeral + noun rule (rbst-meas-np).
 - [HC-LIGHT +]: numeral + unit is [LIGHT +], which date-seq asks of its head, so a date
   has one bracketing.
+- 2026-12-08: [NKIND nk-time]. The type did not say its NKIND, and an open value passes
+  every test: 2020年 and 1 月 were the first member of a compound as a name (prp-n-compound),
+  as a relational place noun (loc-n-compound) and as a pronoun possessor
+  (prn-n-compound-ns) at once, three derivations with one MRS for 1 月 6 日 事件 and
+  2020年 6月 30日 第二 季度.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD noun & [ TUNIT date-u,
+					 NKIND nk-time,
 					 EMPTY -,
 					 MEASURE - ],
 			   HC-LIGHT +,
