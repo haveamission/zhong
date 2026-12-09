@@ -358,6 +358,38 @@ dur-marker_le := dur-marker &
 TEST
 """
  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CAT.HEAD.LZG zhe-mei-asp ] > ] ].
+
+;;; 2026-12-09 (nomz2): 中 after a verb phrase, "in the course of": 在 [继续 扩展] 中, 在 [不断
+;;; 发展] 中, 正在 [接受 调查] 中. 中_dur (dur-marker_le, an aspect marker) attaches to the verb
+;;; word only (its complement is [LIGHT +]), so a verb phrase before 中 had no analysis
+;;; except as a noun (继续 as a noun modifying 扩展). This marker takes the whole verb
+;;; phrase, [LIGHT -] (a phrase, so the one-word case stays with 中_dur and is not built
+;;; twice), with its subject still to find, and marks its event durative as 中_dur does.
+;;; The phrase is a verb with its complement in place ([DROPC na-or--]: a verb whose object
+;;; is left out is the one-word case) and no modifier ([MODIFIED notmod]: adverbs such as
+;;; 在, 仍, 不断 attach outside, [仍 在 [[继续 扩展] 中]]), as the aspect markers ask, and no gap.
+;;; Lü Shuxiang, 八百词, 中: verb + 中 "expresses a continuing state", usually with 在 / 正在
+;;; before the verb (recalled).
+vp-dur-marker_le := raise-sem-lex-item & no-icons-lex-item &
+  [ SYNSEM [ PAREN -,
+             PUNCTUATED -,
+             LOCAL [ CAT [ HEAD nonpot-marker & [ MOD < > ],
+                           VAL [ COMPS < canonical-synsem &
+                                         [ LIGHT -,
+                                           MODIFIED notmod,
+                                           NON-LOCAL.SLASH 0-dlist,
+                                           LOCAL [ CAT [ HEAD verb & [ AUX -,
+                                                                       DROPC na-or-- ],
+                                                         VAL [ SUBJ < [ ] >,
+                                                               COMPS < > ] ],
+                                                   CONT.HOOK.INDEX.E.ASPECT durative ] ] >,
+                                 SUBJ < >,
+                                 SPEC < >,
+                                 SPR < > ],
+                           POSTHEAD + ] ],
+             NON-LOCAL [ SLASH 0-dlist & <! !>,
+                         REL 0-dlist & <! !>,
+                         QUE 0-dlist & <! !> ] ] ].
 ;  [ SYNSEM.LOCAL.CAT.VAL [ COMPS < [ LOCAL.CAT.HEAD.LZG zhe-asp ] > ] ].
 
 

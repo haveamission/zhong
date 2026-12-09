@@ -550,3 +550,8 @@ subconj-alone-frag := subconj-alone-fragment-phrase.
 
 
 
+
+;; 2026-12-09 (nomz2): a verb phrase with its subject left out as a noun phrase (zhong.tdl).
+vp-np := vp-nominal-phrase.
+;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun (zhong.tdl).
+quote-n-compound := quote-vp-noun-compound-phrase.
