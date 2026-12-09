@@ -3327,16 +3327,27 @@ nosem-conj-lex := basic-conj-lex &
 ; Coordination phrases and rules
 coord-phrase := binary-phrase &
 """
-[HEAD.LOC -], LMC making sure coordinated clauses can't be pumped into place adjuncts.
+2026-12-08: LOC is one value on the mother and both conjuncts. It was [LOC -] on the mother
+(and on bottom-coord-phrase, which shares its HEAD with the conjunct after the conjunction),
+written when a rule turned any [LOC +] noun phrase into a place adjunct; that rule is gone,
+and the - kept every place name out of non-first conjunct position (泰国 和 中国, 北京 、
+上海 和 广州 had no coordination at all). A place word is [LOC na-or-+], any other nominal
+[LOC na-or--] (zhong-lextypes.tdl, loc-lex-item). Unifying the conjuncts' values gives the
+coordination its own: place words only -> na-or-+ (a place: 北京 和 上海 有 ……), none ->
+na-or-- (桌子 和 椅子 上), mixed -> na (中国 和 其他 国家: neither what a localizer takes
+nor a place expression by itself). What asks for a place says [LOC +], what asks for a
+non-place says [LOC -].
 """
   [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
                    CAT [ HEAD [MOD #mod,
-			       LOC -],
+			       LOC #loc],
                          VAL #val ]],
-    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD.MOD #mod,
+    LCOORD-DTR #ldtr & sign & [ SYNSEM.LOCAL [ CAT [ HEAD [ MOD #mod,
+							    LOC #loc ],
                                                      VAL #val ]]],
     RCOORD-DTR #rdtr & sign & [ SYNSEM.LOCAL [ COORD-STRAT #cstrat,
-                                               CAT [ HEAD.MOD #mod,
+                                               CAT [ HEAD [ MOD #mod,
+							    LOC #loc ],
                                                      VAL #val ]]],
     ARGS < #ldtr, #rdtr > ].
 
@@ -3361,11 +3372,9 @@ top-coord-rule := topormid-coord-phrase &
 
 bottom-coord-phrase := phrase &
 """
-
-[SYNSEM.LOCAL.CAT.HEAD.LOC -] to ensure none of these coordinated clauses gets pumped into locative adjuncts
+2026-12-08: no longer [HEAD.LOC -]; see coord-phrase.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD.LOC -] ],
-    CONJ-DTR sign,
+  [ CONJ-DTR sign,
     NONCONJ-DTR sign ].
 
 unary-bottom-coord-rule := bottom-coord-phrase & unary-phrase &
