@@ -231,3 +231,43 @@ fw_noun_yong+det_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
     +OUTPUT < >,
     +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+;;; 2026-12-08: 中 'China' (中_n_2, a place name) is a bound short form. It stands next to
+;;; another name: 中 美 关系, 美 中 关系, 中 日, 中 越 两 国. (After a verb or preposition
+;;; the short form of China is 华: 访 华, 驻 华, 在 华; 中 方 is one word and has its own
+;;; entry.) Everywhere else 中 after a noun is the place word (一 次 民意测验 中, 声明 中),
+;;; where the name was read as an apposition to the noun before it or as the subject of
+;;; what follows. The name edge is removed unless a name stands directly before or after
+;;; it. In the corpus (726 tokens of 中) every 中 'China' found is next to a name
+;;; (context search for 中 beside 美, 日, 俄, 越, 印, 韩, 法, 德, 英, 欧 … and after 对, 访,
+;;; 驻, 在, 赴; hits read).
+fw_name_zhong_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +INPUT < [ STEM < "中" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>I1, !C2<I1" ].
+
+;;; 2026-12-08: the surname 于 before a date. 于 'at, on, in' takes a time or a place (于
+;;; 2025 年, 于 周日, 于 北京); the surname is followed by a given name or a title (于 先生).
+;;; A numeral or a time word directly after it is the complement of the preposition, never
+;;; part of a name, unless 老 or 小 stands before (老 于 今天 来). In the corpus (261 tokens
+;;; of 于) none is the surname (the words before and after each were listed and read).
+;;; Before a place name the two cannot be told apart by position (于 北京 / 于 丹), and the
+;;; surname edge stays.
+fw_name_yu+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ] >,
+    +INPUT < [ STEM < "于" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1" ].
+
+fw_name_yu+time_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-time ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ] >,
+    +INPUT < [ STEM < "于" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1" ].

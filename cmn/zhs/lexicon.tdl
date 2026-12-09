@@ -4262,11 +4262,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_个股_n_1_rel",
     TRAITS native_token_list ].
 
-中_n_1 := n_-_le &
-  [ STEM < "中" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_中_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 中_n_1 (n_-_le) removed. 中 is not a free common noun. After a noun it is the
+;; place word (活动 中, 研究 中: 中_n_loc, 中_p); in 中 美, 中 日 it is the name (中_n_2); as
+;; "middle" it lives in words (中间, 中心, 中部, 其中), which have their own entries.
 
 中_n_2 := n_-_l_pn_le &
   [ STEM < "中" >,
@@ -6512,7 +6510,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "二０岛",
     TRAITS native_token_list ].
 
-于_n_1 := n_-_pn_le &
+;; 2026-12-08: a surname (was n_-_pn_le, the unsorted proper names).
+于_n_1 := n_-_s_pn_le &
   [ STEM < "于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "于",

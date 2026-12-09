@@ -53839,3 +53839,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-one ],
     SYNSEM.LKEYS.KEYREL.PRED "_大面积_r_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 中 after a verb, "in progress" (该 事件 正在 调查 中 。 调查 仍 在 进行 中 ，). The verb
+;; stays a verb; 中 marks the action as going on, as 着 does. Lü Shuxiang, 八百词, 中: verb + 中
+;; "expresses a continuing state", often after 在 (recalled, not looked up).
+中_dur := dur-marker_le &
+  [ STEM < "中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
+    TRAITS native_token_list ].
