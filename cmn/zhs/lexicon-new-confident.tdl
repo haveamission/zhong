@@ -55058,3 +55058,16 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一块_x_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 数 "several" as an indefinite numeral, like 几: 数 年, 数 小时 前, 数 家 工厂.
+;; The only entries for 数 were the noun "number" and the verb "to count", so 数 年 的
+;; 牢狱 之 灾 was "to count years". (Lü Shuxiang, 现代汉语八百词, 数 shù: 几, 几个; recalled, not
+;; looked up.)
+数_j := a_-_num_le &
+  [ STEM < "数" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "数",
+    TRAITS native_token_list ].
+
+;; 数 百 "several hundred" (REPP writes 数百 as two tokens), like 几百_j.
+数百_j2 := a_-_num_le & [ STEM < "数", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].

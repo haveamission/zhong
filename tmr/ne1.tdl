@@ -53,6 +53,16 @@ card_ne_10_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^[零〇一二两三四五六七八九十百千万亿兆]+[多余]$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
+;; a fraction, denominator 分之 numerator: |三分之二| |四分之三| |百分之六十五| (2026-12-08).
+;; a few are listed as nouns (三分之一, 五分之一, some 百分之 …); the others had no entry and
+;; the token was left to its pieces 三 + 分 + 之 + 二.  as a numeral it stands where a
+;; numeral does: 三分之二 多数, 三分之二 的 地区, 占 人口 的 四分之三.  the numeral token is
+;; added beside the plain one (add_ne_tmt), so a listed fraction keeps its entry and the
+;; generic numeral is removed there (generic_non_ne+native_lfr).
+card_ne_13_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[零〇一二两三四五六七八九十百千万]+分之[零〇一二两三四五六七八九十百千万点]+$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
 ;;; email addresses
 ;;;
 

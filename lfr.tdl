@@ -46,21 +46,27 @@ generic_non_ne+native_lfr := lexical_filtering_rule &
 ;;   token of class redup_le and does not count: 乐乐 is a name far more often than
 ;;   `happy, happy';
 ;; - where the syllable is a verb (看看, 试试, 聊聊) or a classifier (户户, 个个).
+;; 2026-12-08: the input is also asked for its class.  +TRAIT alone did not single out the
+;; reduplicated name: a token that a number or name pattern classified keeps the general
+;; generic_trait, which unifies with redup_generic_trait, so the two rules below removed
+;; every generic entry over a token with a verb or a classifier among its pieces: the
+;; numeral 数十亿 (数 is a verb), 数亿, 数十万 lost generic_num_ne and were left with 数 `to
+;; count' + 十亿.
 redup_name+native_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ TRAITS native_token_list & < [ +CLASS non_ne ], ... > ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1, C1@I1" ].
 
 redup_name+verb_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
 
 redup_name+cls_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
-   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
 
