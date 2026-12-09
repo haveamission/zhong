@@ -158,11 +158,14 @@ generic_jj := attr-adj-lex & nonque-item &
 			    < [ +POS.+TAGS < "JJ" >,
 				+PRED #pred ] > ].
 
+;; 2026-12-08: the tag was "VA" (copied from generic_va above), so every unlisted word
+;; tagged as a predicative adjective was also an interjection and no unlisted word tagged
+;; IJ had an entry.  IJ is the interjection tag of the tagger's tag set (Chinese Treebank).
 generic_ij := interjection-lex &
  [ SYNSEM.LKEYS.KEYREL.PRED #pred,
    STEM < "_generic_ij_" >,
-   TOKENS.+LIST generic_token_list & 
-			    < [ +POS.+TAGS < "VA" >,
+   TOKENS.+LIST generic_token_list &
+			    < [ +POS.+TAGS < "IJ" >,
 				+PRED #pred ] > ].
 
 generic_pu := symbol &
