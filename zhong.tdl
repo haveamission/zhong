@@ -5485,6 +5485,18 @@ v-extent-phrase := v-extent-type
 ;;; <nex>他 很 高兴 看 书
 serial := pred-pred.
 
+;;; 2026-12-09: the understood subject of the second verb phrase is coindexed with the first
+;;; one's (INDEX #sind) and is never realized by a rule, so nothing closed its NON-LOCAL
+;;; values, and a verb gathers SLASH from all its arguments: the second VP, and with it the
+;;; serial VP, had an open SLASH. The relative 的 (de-comp-lex, SLASH 1-dlist) then took the
+;;; whole serial VP as a relative clause with nothing extracted: 来到 学校 吃 饭 的 地方 as
+;;; "the place that came to school and ate" with the noun linked to nothing, beside the
+;;; gapless clause with 的_assoc_v. That subject is a gap of nothing ([SLASH 0-dlist]).
+;;; The first verb phrase's SLASH was 0-dlist, which also kept its subject from being a gap,
+;;; so the serial verb phrase had no relative clause on its subject (来到 学校 吃 饭 的 人 "the
+;;; people who came to school to eat"); the open SLASH above had stood in for it with nothing
+;;; linked. The first verb phrase's SLASH is now that of its subject: empty, or the subject
+;;; itself when extracted-subj makes it the gap; an object gap there stays excluded.
 serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
   [ SYNSEM [ LOCAL.CAT [ VAL #val,
 			 MC #mc,
@@ -5503,7 +5515,8 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 						  COP -,
 						  EXISTV na-or--,
 						  DROPC na-or-- ],
-				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+							  NON-LOCAL.SLASH #hsl ] >,
 						 COMPS < > ],
 				    MC #mc,
 				    POSTHEAD #ph,
@@ -5513,8 +5526,8 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 			      COORD -,
 			      CONT.HOOK #hook & [ LTOP #ltop,
 						  INDEX #e1 ] ],
-		      NON-LOCAL.SLASH 0-dlist & [ LIST #first,
-						  LAST #mid ],
+		      NON-LOCAL.SLASH #hsl & [ LIST #first,
+					       LAST #mid ],
 		      INTERJECTED #interj,
 		      MODIFIED notmod,
 		      PUNCTUATED na-or--,
@@ -5522,7 +5535,10 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 		      BOUND na-or-- ],
     NON-HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
 			  LOCAL [ CAT [ HEAD verb & [ COP - ],
-					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+						       NON-LOCAL [ SLASH 0-dlist,
+								   REL 0-dlist,
+								   QUE 0-dlist ] ] >,
 					      COMPS < > ] ],
 				  COORD -,
 				  CONT.HOOK [ LTOP #ltop,

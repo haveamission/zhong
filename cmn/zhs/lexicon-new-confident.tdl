@@ -10627,11 +10627,7 @@
     TRAITS native_token_list ].
 
 ; Interjection "ah!" — sentence-initial and sentence-final positions
-啊_r_1 := adv_-_ij_le &
-  [ STEM < "啊" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啊", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_啊_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 啊_r_1 removed: the same entry as 啊_ij (lex-base.tdl: adv_-_ij_le, stem 啊) under another relation name.
 
 ; Human noun "Minister of Defense" — person by title/role
 国防部长_n_1 := n_-_h_le &
@@ -49783,14 +49779,17 @@
 ;;;   _这次_q_rel := q_rel.
 ;;; ====================================================================
 
+;;; 2026-12-09: SPEC < [ OPT - ] >: not a noun phrase on its own (see 其_d in lex-base.tdl).
 该_d_1 := d_-_nocls_le &
   [ STEM < "该" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _该_q_rel,
     TRAITS native_token_list ].
 
 各_d_1 := d_-_nocls_le &
   [ STEM < "各" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _各_q_rel,
     TRAITS native_token_list ].
@@ -49882,13 +49881,12 @@
     SYNSEM.LKEYS.KEYREL.PRED "_呀_a_1_rel",
     TRAITS native_token_list ].
 
-; 吧 — sentence-final particle for suggestion/uncertainty, missing from lexicon.
-; Used for: "走吧" (let's go), "好吧" (fine then), "是吧" (right?).
-吧_r_1 := adv_-_ij-posthd_le &
-  [ STEM < "吧" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吧", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_吧_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 吧_r_1 (adv_-_ij-posthd_le, a post-head adverb) removed. 吧 is "the end-of-sentence
+;; particle" (Yip & Rimmington 2004, imperatives: 进来 吧, 你 先 走 吧, 好 吧; looked up), which
+;; 吧_crs (lex-base.tdl) already is: every chunk 吧_r_1 parsed (走 吧, 好 吧,
+;; 是 吧, 你 是 学生 吧) 吧_crs parsed with the same bracketing, and as an adverb it let 了
+;; follow it (他 来 吧 了) and stood alone as a fragment. Sentence-final particles close the
+;; sentence; 了 comes before 吧, not after (Li & Thompson 1981, ch. 7, recalled).
 
 ; 显示 "show/display/indicate" — existing entry is v_s_le (sentential complement).
 ; Missing transitive use: "显示数据", "显示结果". Also intransitive: "数据显示".
@@ -51228,11 +51226,7 @@
     TRAITS native_token_list ].
 
 ;; 刑事 - "criminal" attributive adj (2 sentences)
-刑事_j := a_-_att_le &
-  [ STEM < "刑事" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刑", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_刑事_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 刑事_j removed: an exact copy (type, stem, relation) of 刑事_j_1.
 
 ;; 并称 - "called together as" verb (1 sentence but common)
 并称_v := v_np_le &
@@ -51269,11 +51263,7 @@
     TRAITS native_token_list ].
 
 ;; 意味 - "imply/mean" (used as "意味 而 引发")
-意味_n := n_-_le &
-  [ STEM < "意味" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_意味_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 意味_n removed: 意味_n_1 (lexicon.tdl) is the same entry (n_-_le, _意味_n_1_rel).
 
 ;;; spaCy merge fixes - tokens merged by spaCy that grammar expects split
 
@@ -51523,11 +51513,7 @@
     TRAITS native_token_list ].
 
 ;; 新款 - "new model/style" attributive adj
-新款_j := a_-_att_le &
-  [ STEM < "新款" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_新款_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 新款_j removed: an exact copy (type, stem, relation) of 新款_j_1.
 
 ;; 来说 - spaCy merge "来说" as in "对...来说"
 来说_v := v_-_le &
@@ -52654,20 +52640,25 @@ rdquot-marker-ascii := rquote &
 ;;; Quantifiers that stand directly before a noun, with no classifier (2026-12-04):
 ;;; 各种 问题, 所有 用户, 许多 人, 更 多 人, 大量 游客, 其他 违规 行为. Same type as 很多_d and
 ;;; 不少_d. Each made a failing corpus chunk parse.
+;;; 2026-12-09: SPEC < [ OPT - ] > on all but s_更多_d: alone, each is its noun entry or
+;;; nothing (see 其_d in lex-base.tdl).
 各种_d_nocls := d_-_nocls_le &
   [ STEM < "各种" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _各种_q_rel,
     TRAITS native_token_list ].
 
 所有_d_nocls := d_-_nocls_le &
   [ STEM < "所有" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "所", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 许多_d := d_-_nocls_le &
   [ STEM < "许多" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "许", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
@@ -52680,24 +52671,28 @@ s_更多_d := d_-_nocls_le &
 
 大量_d := d_-_nocls_le &
   [ STEM < "大量" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
 
 任何_d := d_-_nocls_le &
   [ STEM < "任何" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "任", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 一切_d := d_-_nocls_le &
   [ STEM < "一切" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED every_q_rel,
     TRAITS native_token_list ].
 
 其他_d := d_-_nocls_le &
   [ STEM < "其他" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _其它_q_rel,
     TRAITS native_token_list ].
@@ -52942,6 +52937,7 @@ s_更多_d := d_-_nocls_le &
 ;;; Formal written Chinese.
 这一_d := d_-_d-prox-nocls_le &
   [ STEM < "这", "一" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED prox_dem_q_rel,
     TRAITS native_token_list ].
@@ -53154,6 +53150,7 @@ s_更多_d := d_-_nocls_le &
 
 本_d_nocls := d_-_nocls_le &
   [ STEM < "本" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _本_q_rel,
     TRAITS native_token_list ].
@@ -56539,6 +56536,20 @@ tilde-marker := punctuation-end &
     SYNSEM [ COMP-MARKED +,
              LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
     SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
+    TRAITS native_token_list ].
+
+;;; 2026-12-09: 有 with an object and a verb phrase whose understood subject is 有's own subject
+;;; (subject control): 科学家们 将 有 机会 近 距离 观察 它, 我 有 钱 买 书, 他 有 能力 完成 任务.
+;;; The existential 有_v_1 (v_exist-lex) has a place or time as subject and the noun phrase
+;;; as the subject of the verb phrase (学校 里 有 狗 叫); with a person as subject the
+;;; sentence had parsed only by making the subject a topic that filled the unclosed SLASH of
+;;; the verb phrase's understood subject, which v_exist-lex now closes. Relation of the
+;;; possessive 有 (有_v_2). Lü Shuxiang, 现代汉语八百词, 有 (有 + noun + verb: 我 有 话 要 说),
+;;; recalled, not looked up.
+有_v_4 := v_np-vp_sequi_le &
+  [ STEM < "有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_2_rel",
     TRAITS native_token_list ].
 
 ;; 600d L108: 她 与 … 的 关系 可能 对 Twitter 有利. 有利 "favourable, beneficial" is an adjective taking a 对-phrase (对 X 有利); 有利_v_1 takes a clause only (recalled: Lü Shuxiang 八百词 has 有利 as 形; not looked up)
