@@ -2591,6 +2591,29 @@ Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH 
 			     SPR < >,
 			     SUBJ < > ] ] ].
 
+dir-name-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
+"""
+2026-12-09. A compass word before a place name: the eastern, southern or northern part of
+the place, itself a place. 东 耶路撒冷, 南 加州, 北 太平洋, 南 大西洋, 南 佛罗里达州.
+The compass words were relational place nouns only (东_n_loc: 学校 的 东, with the place
+before them), so a name after one had no analysis, and the segmenter's single tokens
+(东耶路撒冷, 南加州, 南太平洋), which the lattice divides into the two words, failed too.
+(Compass words used attributively before a noun, 东 城, 南 门, 北 岸: Lü Shuxiang,
+现代汉语八百词, 方位词, recalled and not looked up.)
+The word modifies a place name ([NKIND nk-name, LOC +]) that has no specifier to find, as
+a name has none, and adds its relation over the name's variable.
+<ex>他 去 了 南 加州
+<nex>南 张三 来 了
+"""
+  [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
+		       HEAD.MOD < [ LIGHT +,
+				    LOCAL.CAT [ HEAD noun & [ NKIND nk-name,
+							      LOC + ],
+						VAL.SPR < > ] ] >,
+		       VAL [ COMPS < >,
+			     SPR < >,
+			     SUBJ < > ] ] ].
+
 attr-adj-posthd-lex := basic-attr-adj-lex &
 """
 There was a constraint making bare-np or other SPR releasing rules
