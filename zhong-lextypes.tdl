@@ -290,6 +290,27 @@ nonloc-common-noun-lex := common-noun-lex &
 Inheriting from 'non-loc-lex-item' (i.e. [LOC na-or--]) ensures that a NP headed by 'common-noun-lex' can't be pumped into a locative adjunct.  
 """.
 
+inalienable-noun-lex := noun-lex & non-loc-lex-item &
+"""
+2026-12-08. A common noun for a part or an attribute that is named relative to its whole:
+body parts (头, 腿, 眼睛), attributes of a person (脾气, 年纪, 运气), attributes of a thing
+(颜色, 封面). [NKIND nk-rel], otherwise as nonloc-common-noun-lex. See sp-predicate-phrase
+in zhong.tdl.
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-rel,
+		   CONT.HOOK.INDEX.SORT common-s ] ].
+
+kin-noun-lex := noun-lex & non-loc-lex-item &
+"""
+2026-12-08. Kin terms, personal relations and the institutions one belongs to (妈妈, 丈夫,
+朋友; 高中): [NKIND nk-kin]. After a pronoun without 的 they make a noun phrase that stands
+anywhere, as a subject too (他 妻子 笑 了, 他们 高中 新来 的 转学生); see
+pronoun-noun-compound-phrase in zhong.tdl. Otherwise as nonloc-common-noun-lex; the entries
+that were n_-_h_le say [ANIMACY human] themselves.
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-kin,
+		   CONT.HOOK.INDEX.SORT common-s ] ].
+
 count-noun-lex := nonloc-common-noun-lex &
   [ SYNSEM [ BARE -,
 	     LOCAL.CONT.HOOK.INDEX.SPECI + ] ].
@@ -1951,6 +1972,11 @@ This takes a sentence (with empty satisfied) as complement. And expects to modif
 LMC: Changed this to +vj (at least), let's see how bad it gets in ambiguity.
 
 [FIXME] conj_-_sub-pre_le  can take both punctuated and non-punctuated things, if we block taking punctuated things, we can force punctuation to attach after, seems reasoable and saves spurious ambiguity
+2026-12-08: done for every binary phrase (plain-binary-phrase in zhong.tdl): the comma
+attaches to the conjunction's phrase, not to the clause inside it. The complement is
+[MC sub-mc], was [MC -]: a clause with a topic is taken too (see topic+ in zhong.tdl).
+It has no gap ([SLASH 0-dlist]). [MC -] kept gapped clauses out, since a phrase with an
+extracted complement is [MC na-or-+]; sub-mc would let them in as topic+.
 
 """
   [ ARG-ST < #comps >,
@@ -1961,7 +1987,8 @@ LMC: Changed this to +vj (at least), let's see how bad it gets in ambiguity.
                                         [ LOCAL.CAT [ HEAD +vj,
                                                       VAL [ SUBJ < >,
                                                             COMPS < > ],
-                                                      MC - ],
+                                                      MC sub-mc ],
+                                          NON-LOCAL.SLASH 0-dlist,
                                           OPT - ] >,
                                  SPR < >,
                                  SPEC < > ],
@@ -4111,11 +4138,14 @@ lparen-super := paren &
   [ SYNSEM [ LOCAL [ CAT [ POSTHEAD - ] ] ] ].
 
 ;;ZZF 2016-12-06 parenthesis strategy: always combine with rparen first
+;; 2026-12-08: the opening mark first (zhong.tdl, `Quotes and brackets'). The closing mark
+;; attaches to the phrase the opening mark built, whose PAREN is the opening mark's, so the
+;; closing marks no longer ask for [PAREN na-or--] of what they close.
+;; PAREN (and with it LPAREN) on an opening mark is lbracket+ or lquote+: not closed yet.
 rparen-super := paren &
-  [ SYNSEM [ LOCAL [ CAT [ VAL.COMPS < [ PAREN na-or-- ] >,
-			   POSTHEAD + ] ] ] ].
+  [ SYNSEM [ LOCAL [ CAT [ POSTHEAD + ] ] ] ].
 
-lparen := lparen-super & [ SYNSEM [ PAREN bracket+, PUNCTUATED bracket+ ] ].
+lparen := lparen-super & [ SYNSEM [ PAREN lbracket+, PUNCTUATED bracket+ ] ].
 ;;; A closing bracket closes a complete phrase: not a noun that still lacks its determiner
 ;;; ([朋友 ）] before bare-np). The noun phrase is built first, then closed. This leaves
 ;;; one bracketing for （ 朋友 ） and lets bare-np take a noun that ends in a gloss.
@@ -4123,7 +4153,7 @@ rparen := rparen-super &
   [ SYNSEM [ PAREN bracket+,
 	     PUNCTUATED bracket+,
 	     LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SPR nondet-spr ] > ] ].
-lquote := lparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
+lquote := lparen-super & [ SYNSEM [ PAREN lquote+, PUNCTUATED quote+ ] ].
 rquote := rparen-super & [ SYNSEM [ PAREN quote+, PUNCTUATED quote+ ] ].
 bullet := symbol &
   [ SYNSEM [ PUNCTUATED noncomma+,
@@ -4136,3 +4166,22 @@ bullet := symbol &
 appositive-dash := comma-or-colon &
   [ SYNSEM.PUNCTUATED dash+ ].
 
+
+;;; 2026-12-08: PAREN closed on the lexical types that left it open. PAREN and LPAREN are one
+;;; value on a word (lex-item in zhong.tdl), and the rules that close a quote or bracket ask
+;;; for an unclosed opening mark at the left edge of what they close ([LPAREN lquote+]). A
+;;; word with PAREN open passed for one: 那 一定 很 好玩 ！ ” had the closing quote
+;;; attached as if 那 were an opening quote. Only the marks are not [PAREN -].
+int-adv-vp-pre-no-rel :+ [ SYNSEM.PAREN - ].
+int-adv-s-pre-no-rel :+ [ SYNSEM.PAREN - ].
+int-adv-s-pre-rel :+ [ SYNSEM.PAREN - ].
+scop-adv-posthd-lex :+ [ SYNSEM.PAREN - ].
+conj-lex :+ [ SYNSEM.PAREN - ].
+subord-conj-lex :+ [ SYNSEM.PAREN - ].
+shi-mod-int-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-mod-scop-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-aux-dep-lex :+ [ SYNSEM.PAREN - ].
+shi-subj-dep-lex :+ [ SYNSEM.PAREN - ].
+de-4shi-lex :+ [ SYNSEM.PAREN - ].
+adv_suffix_form_lex :+ [ SYNSEM.PAREN - ].
+symbol :+ [ SYNSEM.PAREN - ].
