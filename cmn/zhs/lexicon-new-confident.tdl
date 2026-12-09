@@ -55179,3 +55179,14 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 鼓励 with a noun phrase object, "encourage (something)": 鼓励 生育, 鼓励 创新,
+;; 鼓励 消费 (现代汉语词典, 鼓励, recalled, not looked up: 激发, 勉励, with a thing or a person as
+;; object). 鼓励_v_1 is the object-control verb (鼓励 年轻人 勇敢 面对 …), and with only that
+;; entry 鼓励 生育 的 家庭 友好 政策 had no relative clause [鼓励 生育] 的 …: 鼓励 was
+;; nominalized into a compound instead. Tested on: 并 正 推动 一系列 鼓励 生育 的 家庭 友好 政策 ，
+鼓励_v_2 := v_np_le &
+  [ STEM < "鼓励" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鼓", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_鼓励_v_1_rel",
+    TRAITS native_token_list ].
