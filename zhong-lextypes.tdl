@@ -3685,7 +3685,7 @@ Must have fully satisfied COMPS.
 
 It links the index of its MOD value with its own XARG and of its ARG1. (Is this how modification works ???)
 """
-  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod &
+  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min &
 					    [ CAT [ HEAD +vj,
 						    VAL.COMPS < > ],
 					      CONT.HOOK [ LTOP #ltop,
@@ -3770,7 +3770,12 @@ It has no complement of its own and modifies nothing: the verb selects it by PFO
 						      ARG0 #index ] ],
     ARG-ST < > ].
 
-prep-n-mod-lex := prep-mod-lex &
+;;; 2026-12-09: prep-mod-lex says intersective-mod-min; its subtypes say which kind
+;;; (see prep-n-topic-lex for the other).
+ordinary-prep-mod-lex := lex-item &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod ] > ].
+
+prep-n-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """
 A preposition with a noun phrase as its complement. Its phrase modifies a predicate that
 still wants its subject: it stands between the subject and the predicate (他 比 我 高, 他 跟
@@ -3819,13 +3824,44 @@ also stand before the subject: 在, 从, 自, 当, 到, 截至, 对, 对于, 根
 """
   [ SYNSEM.LOCAL.CAT.HEAD.FRONT + ].
 
-prep-nv-mod-lex := prep-mod-lex &
+;;; 关于 and 至于 (2026-12-09). Their phrase stands only before the subject, never between
+;;; subject and predicate: 关于 这 个 问题 我 没有 意见, *我 关于 这 个 问题 没有 意见; 至于 其他
+;;; 问题 以后 再 说 (Yip & Rimmington 2004, 11.2.5.4, looked up: both "usually as a sentence
+;;; beginner", all examples sentence-initial; Lü Shuxiang, 现代汉语八百词, 关于: as an
+;;; adverbial only before the subject, unlike 对于; recalled, not looked up). 至于 introduces
+;;; a further topic. So the phrase modifies a whole clause:
+;;; - with its subject there, by pp-frame ([FRONT +]), like the other fronting prepositions;
+;;; - with its subject dropped, by itself: the clause is [SUBJLESS +], which an ordinary
+;;;   modifier does not take, so its MOD is clause-intersective-mod, which has no SUBJLESS
+;;;   condition, and asks for a clause with no subject ([SUBJK sc-none, SUBJLESS +]; SUBJLESS
+;;;   is open on a clause with its subject, SUBJK is not); the clause with its subject is
+;;;   pp-frame's.
+;;; It never modifies a predicate (MOD SUBJ < >), so there is one attachment in each case.
+prep-n-topic-lex := prep-mod-lex &
+"""
+<ex>关于 这 个 问题 我 没有 意见
+<ex>关于 这 个 问题 还 没有 决定
+<ex>关于 该 事件 的 讨论 很 多
+<nex>我 关于 这 个 问题 没有 意见
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ FRONT +,
+			      MOD < [ NON-LOCAL.SLASH 0-dlist,
+				      LOCAL clause-intersective-mod &
+					    [ CAT [ HEAD [ MOD < >,
+							   SUBJK sc-none ],
+						    SUBJLESS +,
+						    VAL.SUBJ < > ] ] ] > ],
+		       POSTHEAD -,
+		       VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
+			     SUBJ < > ] ] ].
+
+prep-nv-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD +nv ] >,
                              SUBJ < > ] ] ].
 
-prep-v-mod-lex := prep-mod-lex &
+prep-v-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """
 
 There are only 3 prepositions that inherit from this type:
@@ -3854,7 +3890,7 @@ lexicon.tdl:68785:犹如_p_1 := p_-_v-mod_le &
 ;;;   and not also a dropped subject and a subject gap, and 为 [该 国 … 纪念日 默哀] is not
 ;;;   built next to [为 该 国 … 纪念日] 默哀;
 ;;; - the complement is a clause with its own subject (随着 经济 发展): SUBJ < >.
-basic-prep-pred-mod-lex := prep-mod-lex &
+basic-prep-pred-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD [ MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
                               FRONT + ],
                        POSTHEAD -,

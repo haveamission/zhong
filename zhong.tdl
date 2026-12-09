@@ -5851,7 +5851,7 @@ frag-vmod-scop-rule := frag-vmod-rule &
 	     ICONS <! !> ] ].
 
 frag-vmod-int-rule := frag-vmod-rule &
-  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod ] >,
+  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min ] >,
 			    CONT.HOOK [ LTOP #klbl,
 					XARG #arg ] ] ] >,
     SYNSEM.LOCAL.CONT.HOOK [ LTOP #klbl,

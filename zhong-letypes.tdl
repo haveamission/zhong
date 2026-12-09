@@ -1898,6 +1898,12 @@ cause, purpose, role, exception).
 <ex>根据 最近 的 研究 记忆 的 好坏 跟 年龄 无关
 <nex>比 我 他 高
 """.
+p_-_n-topic_le := prep-n-topic-lex & nonque-item
+"""
+关于, 至于: the phrase stands only before the subject.
+<ex>关于 这 个 问题 我 没有 意见
+<nex>我 关于 这 个 问题 没有 意见
+""".
 p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 
 ;;pp modifies verb
