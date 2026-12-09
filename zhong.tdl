@@ -2221,6 +2221,12 @@ headed by one could be a root or take a subject but could not take a topic.
 2026-12-08: [MC topic+], was +: a subordinating conjunction takes a topic-comment clause
 (see topic+).
 <ex>虽然 这 本 书 我 看 过 ， 我 不 喜欢 。
+
+2026-12-08: the topic is a noun phrase ([SPR < >]). Nothing said so, and a noun that still
+lacks its quantifier was also a topic when its specifier is optional (a compound, a
+numbered date unit, 都_n_1): [采取 措施] …, [2 月] … as topic with bare-np and without,
+the second with the noun's variable bound by no quantifier. The same on the outer subject
+of sp-predicate-phrase.
 """
   [ SYNSEM [ L-PERIPH +,
 	     LOCAL.CAT [ VAL [ SUBJ < >,
@@ -2239,6 +2245,7 @@ headed by one could be a root or take a subject but could not take a topic.
 						  CLAUSE-KEY #clause ] ] ],    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun,
+					VAL.SPR < >,
 					NONSUBJ - ],
 				  CONT.HOOK.INDEX #index & [ COG-ST uniq-or-more ] ],
 			  NON-LOCAL.QUE 0-dlist ],
@@ -2450,7 +2457,7 @@ basic-sp-predicate-phrase := head-nexus-phrase & head-final &
 						      NONSUBJ -,
 						      VAL [ SUBJ olist,
 							    COMPS olist,
-							    SPR olist ] ],
+							    SPR < > ] ],
 						CONT.HOOK.INDEX #whole & ref-ind ] ] >,
 			       COMPS < >,
 			       SPR #spr,
