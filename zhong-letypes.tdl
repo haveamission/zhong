@@ -1506,6 +1506,13 @@ name, then the thing affected, which is never in situ.
 <ex>雨点 把 阳光 分成 不同 的 颜色
 """.
 
+v_np-vp_goal_le := trans-vp-goal-verb-lex & nonque-item
+"""
+A transitive verb + 为 written as one word, followed by a verb phrase that says what the
+thing is taken to be doing. The thing itself is never in situ.
+<ex>此举 被 视为 蓄意 挑衅
+""".
+
 v_np-ap_goal_le := trans-ap-goal-verb-lex & nonque-item
 """
 2026-12-08. A transitive verb + 为/作/成 written as one word, followed by an adjective phrase
@@ -2107,6 +2114,7 @@ v_bap-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_inv-shide_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-ap_oequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-pp_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_np-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].

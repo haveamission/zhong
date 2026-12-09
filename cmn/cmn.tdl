@@ -452,6 +452,22 @@ v-nominalization-lex-rule := const-lex-rule &
 ;;; 2026-12-07: transitive verbs of two or more syllables nominalize too: 此 次 袭击,
 ;;; 进行 调查, 他 的 选择, 环境 保护. The object is not expressed inside the nominal. One-syllable
 ;;; transitive verbs are left out; they do not stand as nouns (*此 次 买).
+;;; 2026-12-08 (coverbs): not a verb that has a complement built into it. 称为, 视为, 分成,
+;;; 带到, 用于, 列入 (the goal verbs, basic-trans-goal-verb-lex) are a verb + 为 / 成 / 到 / 于
+;;; written as one word; what they name or reach must follow, and what is named or taken
+;;; never does. They are not names of actions: *这 次 称为, *进行 视为, and 被 称为 X 塔 的
+;;; 大楼 had 称为 as a noun in a compound with what followed. "The formal object of the
+;;; `receive' verb is always a nominalised verb. It cannot therefore incorporate a
+;;; complement" (Yip & Rimmington, Comprehensive Grammar, 13.4, read). The rule tells them
+;;; by the complement that is never in place: every complement of the input is canonical
+;;; (canon-cons); the goal verbs' second complement is non-canonical. 排除_v_2 (排除 … 在外)
+;;; is of that type; 排除_v_1 nominalizes as before.
+canon-list := list.
+canon-cons := canon-list & cons &
+  [ FIRST canonical-synsem,
+    REST canon-list ].
+canon-null := canon-list & null.
+
 v-nominalization-tr-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
@@ -459,7 +475,7 @@ v-nominalization-tr-lex-rule := const-lex-rule &
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
                                                        CHAR.LENGTH more-than-one ],
-                                          VAL [ COMPS cons,
+                                          VAL [ COMPS canon-cons,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],

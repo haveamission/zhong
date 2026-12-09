@@ -1274,6 +1274,19 @@ after a verb, has both a noun and an adjective after V + 为 (recalled, not look
 				      SUBJ < synsem > ] ],
 		    NON-LOCAL.SLASH 0-dlist ], [ ] > ].
 
+trans-vp-goal-verb-lex := basic-trans-goal-verb-lex &
+"""
+2026-12-08 (coverbs). 视为 with a verb phrase that says what the thing is taken to be doing:
+被 视为 蓄意 挑衅, 被 视为 在 资金 方面 小幅 前进. As trans-ap-goal-verb-lex, for a verbal
+predicate: a verb phrase without its subject, nothing extracted, not the copula.
+<ex>此举 被 视为 蓄意 挑衅
+<nex>他 视为 此举 挑衅
+"""
+  [ ARG-ST < [ ], [ LOCAL.CAT [ HEAD verb & [ COP -, AUX - ],
+				VAL [ SPR olist,
+				      SUBJ < synsem > ] ],
+		    NON-LOCAL.SLASH 0-dlist ], [ ] > ].
+
 v_intrans-verb-lex := intransitive-verb-lex & verb-no-spr-item
 """
 

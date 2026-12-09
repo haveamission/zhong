@@ -55377,3 +55377,11 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "期", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_期间_x_subord_rel",
     TRAITS native_token_list ].
+
+;;; 视为 before a verb phrase (此举 被 视为 蓄意 挑衅); 视为_v_1 takes a noun phrase, 视为_v_2 an
+;;; adjective phrase.
+视为_v_3 := v_np-vp_goal_le &
+  [ STEM < "视为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
+    TRAITS native_token_list ].
