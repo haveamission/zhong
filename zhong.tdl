@@ -226,6 +226,14 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
 ;;; the two subtypes scopal-mod and utt-scopal-mod; the scopal modifier rules ask for
 ;;; scopal-mod-min).
 cat :+ [ SUBJLESS luk ].
+;;; CORR (2026-12-09), a feature of CAT: + on a coordination whose conjunction is the second
+;;; member of a correlative pair (又 … 又, 一边 … 一边, 或者 … 或者, 要么 … 要么, 不但/不仅 …
+;;; 而且). The first member is an adverb inside the first conjunct ([他 [[又 高] [又 帅]]]); it
+;;; does not also modify the whole coordination (又 [高 又 帅]), which was a second analysis of
+;;; every correlative. The first members say [MOD < [CAT.CORR na-or--] >]; the bottom
+;;; coordination rule takes CORR from its conjunction and the coordination from its last
+;;; conjunct (event-coord-phrase).
+cat :+ [ CORR luk ].
 intersective-mod :+ [ CAT.SUBJLESS na-or-- ].
 scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
 
@@ -805,6 +813,10 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;; (聪明 、 勇敢, 又 高 又 帅). This was on the conjunction + conjunct rule
 ;;; (bottom-coord-rule) until today; see there.
 event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
+;;; 2026-12-09: a coordination of predicates or clauses is correlative (CORR) if its last
+;;; conjunction is the second member of a pair; see CORR.
+event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.CORR #corr,
+			RCOORD-DTR.SYNSEM.LOCAL.CAT.CORR #corr ].
 ;;; 2026-12-09: a coordination of predicates or clauses has the subject kind (SUBJK) of its
 ;;; first conjunct. The mother's head is not a daughter's, so SUBJK was open on every
 ;;; coordination and passed both "has its subject" and "has none": 聪明 、 勇敢 的 人 had the
@@ -1930,12 +1942,14 @@ of a noun conjunct `unexpressed', so coordinated nouns could never take a determ
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
 			   SUBJLESS #subjless,
+			   CORR #corr,
 			   MC - ],
 		     COORD + ],
 	     BOUND #bound,
              NON-LOCAL #nonloc ],
     C-CONT.HOOK.LTOP #ltop,
-    CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD conj,
+    CONJ-DTR.SYNSEM.LOCAL.CAT [ HEAD conj,
+				CORR #corr ],
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
 			 INTERJECTED na-or--,
 			 BOUND #bound,
@@ -2900,6 +2914,7 @@ basic-head-mod-phrase-simple := head-mod-phrase & binary-headed-phrase &
 Added [NONSUBJ] feature to the copying.
 Added [INTERJECTED] feature to the copying.
 2026-12-08: SUBJLESS of the head is what the modifier's MOD value sees (see SUBJLESS above).
+2026-12-09: CORR too (see CORR above).
 """
   [ SYNSEM [ INTERJECTED #interjected,
 	     LOCAL.CAT.MKG #mkg,
@@ -2913,6 +2928,7 @@ Added [INTERJECTED] feature to the copying.
 			   POSTHEAD #ph,
 			   MC #hmc,
 			   SUBJLESS #subjless,
+			   CORR #corr,
 			   HC-LIGHT - ],
 		     CONT.HOOK #hdhook & [ ICONS-KEY.IARG1 #clause,
 					   CLAUSE-KEY #clause ],  
@@ -2930,7 +2946,8 @@ Added [INTERJECTED] feature to the copying.
 							VAL #val,
 							POSTHEAD #ph,
 							MC #hmc,
-							SUBJLESS #subjless ],
+							SUBJLESS #subjless,
+							CORR #corr ],
 						  AGR #agr,
 						  CONT.HOOK #hdhook ],
 					  NON-LOCAL #nonloc,

@@ -8536,6 +8536,7 @@
 ; 要么 means "either...or"; used as a conjunction presenting alternatives
 要么_c_1 := conj_-_le &
   [ STEM < "要么" >,
+    SYNSEM.LOCAL.CAT.CORR +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_要么_c_rel",
     TRAITS native_token_list ].
@@ -55161,6 +55162,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 不仅 after the subject, like 虽然_r_1 (此次 座谈 不仅 旨在 …); 不仅_sc is clause-initial.
 不仅_r_1 := adv_-_scop-prehd_le &
   [ STEM < "不仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不仅_a_1_rel",
     TRAITS native_token_list ].
@@ -56446,6 +56448,7 @@ tilde-marker := punctuation-end &
 ;; predicates and the first is the adverb 一边_r_1.
 一边_c := conj_-_e_le &
   [ STEM < "一边" >,
+    SYNSEM.LOCAL.CAT.CORR +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一边_coord_rel",
     TRAITS native_token_list,
@@ -57746,4 +57749,35 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ LOCAL.CAT.HEAD.CHAR.WCHAR "为" ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_称_v_3_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: first members of correlative pairs (Yip & Rimmington 2004, 22.2 and 22.4,
+;; looked up: 不但 … 而且 a pair, before the subject or before the predicate according to
+;; scope; 一边 … 一边, 要么 … 要么, 或者 … 或者, 又 … 又 as correlatives). The first member is an
+;; adverb inside the first conjunct, the second the conjunction (又_c, 一边_c, 或者_c,
+;; 要么_c_1, 而且_c), and the subject before the first member is the subject of the
+;; coordinated predicates: 他 [[不但 聪明] [而且 勇敢]], 你 [[要么 来] [要么 走]],
+;; 他 [[既 聪明] [又 勇敢]]. The first member does not modify the whole coordination
+;; (CORR, zhong.tdl). 不但 had only the clause-connective entry (不但_sc), 要么 and 既 no
+;; adverb entry: 他 不但 聪明 而且 勇敢 had no parse, 你 要么 来 要么 走 only a coordination of
+;; nominalized verbs with 你, 他 既 聪明 又 勇敢 only 既_sc.
+不但_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "不但" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不但_a_1_rel",
+    TRAITS native_token_list ].
+
+要么_r_1 := adv_-_vp-pre_le &
+  [ STEM < "要么" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要么_a_1_rel",
+    TRAITS native_token_list ].
+
+既_r_1 := adv_-_vp-pre_le &
+  [ STEM < "既" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "既", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_既_a_1_rel",
     TRAITS native_token_list ].
