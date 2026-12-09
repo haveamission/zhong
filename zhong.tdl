@@ -4597,6 +4597,7 @@ nominal-pred-phrase (周三 as subject of the predicate 和 周四).
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD prep & 
 			      [ EMPTY +,
+				FRONT -,
 				MOD < [ LOCAL intersective-mod &
 					      [ CAT [ HEAD +vj,
 						      VAL [ COMPS < > ] ],
@@ -4730,6 +4731,80 @@ This is a specific case of 'np-adp-phrase'. It transforms temporal nouns into pr
 						SPECI - ] ],
 		      BOUND - ] ] >,
     C-CONT.RELS <! [ PRED time_p_rel ] !> ].
+
+;;; A preposition phrase before the subject (2026-12-09). See prep-n-frame-lex in
+;;; zhong-lextypes.tdl for the analysis and its source (Yip & Rimmington 2004, 11).
+;;; The daughter is a complete preposition phrase whose preposition allows the position
+;;; ([FRONT +]); the mother modifies a clause:
+;;; - the clause has its subject ([SUBJ < >], and [SUBJLESS na-or--] by intersective-mod: a
+;;;   clause with a dropped subject takes the phrase on its predicate, so 在 学校 学习 中文 has
+;;;   one analysis);
+;;; - the clause is a predication, not an attributive adjective ([HEAD.MOD < >]: an attributive
+;;;   adjective has an empty SUBJ list too, and the phrase took 新 in 根据 一 项 新 研究);
+;;; - the clause is marked [HEAD.FRONTED +] (see FRONTED below).
+;;; The semantics is the daughter's: the preposition's ARG1 (its XARG) is the event of the
+;;; clause, as it is the event of the predicate when the phrase stands after the subject.
+;;; The mother's head is frame-adv, not prep: it is no complement of a verb, of 来说 or of 的,
+;;; not modified by 就, and not a fragment; all of those take the daughter.
+frame-adv := head.
+head :+ [ FRONTED luk ].
+
+pp-frame-phrase := unary-phrase &
+"""
+<ex>在 学校 他 学习 中文
+<ex>对 这 个 问题 我 没有 意见
+<ex>就 在 这时 他 找到 了 猴爪
+<nex>比 我 他 高
+<nex>在 学校 学习 中文   (by this rule)
+"""
+  [ SYNSEM [ LOCAL [ CAT [ HEAD frame-adv &
+				[ FRONT na,
+				  MOD < [ NON-LOCAL.SLASH 0-dlist,
+					  LOCAL intersective-mod &
+						[ CAT [ HEAD +vj & [ MOD < >,
+								     FRONTED + ],
+							VAL [ SUBJ < >,
+							      COMPS < > ] ],
+						  CONT.HOOK [ LTOP #ltop,
+							      INDEX #ind ] ] ] > ],
+			   POSTHEAD -,
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < >,
+				 SPEC < > ] ],
+		     CONT.HOOK [ LTOP #ltop,
+				 INDEX #pind,
+				 XARG #ind ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE #que ] ],
+    ARGS < [ SYNSEM [ LOCAL [ COORD -,
+			      CAT [ HEAD prep & [ FRONT +,
+						  MOD < [ ] > ],
+				    VAL [ SPR < >,
+					  SUBJ < >,
+					  COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #pind,
+					  XARG #ind ] ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist,
+				  QUE #que ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #pind,
+		    XARG #ind ],
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; FRONTED (2026-12-09): + on a clause that has a preposition phrase before its subject
+;;; (set by pp-frame); open on every other sign. Such a clause is not the comment of a topic:
+;;; the phrase stands "at the beginning of the sentence before the subject" (Yip & Rimmington
+;;; 2004, 11, looked up), and no order topic + phrase + subject is described there. Without
+;;; this every subject followed by a preposition phrase was also a topic over the phrase and
+;;; a clause cut out of what follows (它们 [在 特别] [寒冷 的 水域 中 生存]).
+basic-gapless-topic-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.FRONTED na-or-- ].
+basic-filler-head-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.FRONTED na-or-- ].
 
 
 ;;; Duration and frequency complements (时量补语, 动量补语), 2026-12-07.
@@ -6039,6 +6114,7 @@ basic-bare-nominal-phrase :+ unmarked-unary-phrase.
 nominal-pred-phrase :+ unmarked-unary-phrase.
 np-adp-phrase :+ inner-unary-phrase.
 np-time-adp-phrase :+ unmarked-unary-phrase.
+pp-frame-phrase :+ unmarked-unary-phrase.
 basic-np-num-phrase :+ unmarked-unary-phrase.
 unary-bottom-coord-rule :+ unmarked-unary-phrase.
 

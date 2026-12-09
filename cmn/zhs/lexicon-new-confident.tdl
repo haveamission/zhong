@@ -55045,7 +55045,7 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 每逢 "on every (occasion of)" takes a noun phrase, like 逢_p and 每当_p (每逢 佳节); it had only an adverb entry.
-每逢_p := p_-_n-mod_le &
+每逢_p := p_-_n-frame_le &
   [ STEM < "每逢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "每", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_每逢_p_rel",
