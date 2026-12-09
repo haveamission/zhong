@@ -616,6 +616,19 @@ yi_p_v_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>>I1, !C2>>I1, !C3>>I1" ].
 
+;;; 2026-12-09: 可能_v_deg (the modal 可能 with an obligatory degree word, subj-raise-aux-spr)
+;;; is removed unless a degree word stands right before it. Its degree word is checked only
+;;; when the specifier is attached or at the root, so without this the entry built a verb
+;;; phrase over every 可能 + VP that the adverb 可能_r_1 already covers (+16,000 edges on
+;;; the 500 sample, most of them in one chunk).
+keneng_deg_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "很" > ], [ STEM < "太" > ], [ STEM < "最" > ], [ STEM < "更" > ], [ STEM < "极" > ], [ STEM < "十分" > ], [ STEM < "非常" > ], [ STEM < "比较" > ], [ STEM < "挺" > ] >,
+    +INPUT < [ STEM < "可能" >,
+               SYNSEM.LOCAL.CAT.HEAD [ AUX +,
+                                       SPR-OBLIG + ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1, !C7<I1, !C8<I1, !C9<I1" ].
+
 ;;; 2026-12-09: the answer words 是 "yes", 对 "right", 不 "no", 没有 "no" (是_ij, 对_ij, 不_ij,
 ;;; s_没有_ij_1). As answers they are utterances of their own, set off from what follows by
 ;;; a pause (是 ， 我 去 。 不 ！ 对 。): Chao 1968, 8.5, interjections "are always free" and
