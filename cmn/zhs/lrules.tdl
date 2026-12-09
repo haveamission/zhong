@@ -201,12 +201,16 @@ dir-comp-过去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过去" ].
 
 ;; 2026-12-07: second verbs of goal compounds that are not also resultative or directional
+;; (2026-12-09: 为 and 作 only after a verb of naming, judging, setting or changing, ASV in
+;; zhong.tdl and zhong-letypes.tdl)
 ;; second verbs (命名 为, 看 作, 塞 在, 递 给, 放 入). 到 and 成 are marked by rslt-comp-到 and
 ;; rslt-comp-成.
 goal-comp-为 := goal-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "为" ].
+  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.ASV +,
+    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "为" ].
 goal-comp-作 := goal-comp-marking-rule &
-  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "作" ].
+  [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.ASV +,
+    DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "作" ].
 goal-comp-在 := goal-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "在" ].
 goal-comp-给 := goal-comp-marking-rule &

@@ -407,7 +407,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb "appoint" — 被任命为总理, 任命为代理总理
-任命_v_1 := v_np_le &
+任命_v_1 := v_np_as_le &
   [ STEM < "任命" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "任", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_任命_v_1_rel" ],
@@ -737,7 +737,8 @@
 
 ; Predicative adjective "unanimous/consistent" — 一致认为, 一致而强烈的回应
 一致_j_1 := a_-_pred_le &
-  [ STEM < "一致" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.RELADJ +,
+    STEM < "一致" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一致_a_1_rel",
     TRAITS native_token_list ].
@@ -3049,7 +3050,7 @@
     TRAITS native_token_list ].
 
 ; 分解 "decompose/break down" - transitive verb (分解形成, 加速分解反应)
-分解_v_1 := v_np_le &
+分解_v_1 := v_np_as_le &
   [ STEM < "分解" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_分解_v_1_rel" ],
@@ -4377,7 +4378,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb - "rename" takes NP object (将公司更名为, 推动正式更名)
-更名_v_1 := v_np_le &
+更名_v_1 := v_np_as_le &
   [ STEM < "更名" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "更", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_更名_v_1_rel" ],
@@ -11767,7 +11768,7 @@
     TRAITS native_token_list ].
 
 ; 降级 (downgrade) - transitive verb, takes NP object (被降级为...)
-降级_v_1 := v_np_le &
+降级_v_1 := v_np_as_le &
   [ STEM < "降级" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_降级_v_1_rel" ],
@@ -12355,7 +12356,7 @@
     TRAITS native_token_list ].
 
 ; 定性 "characterize/classify" - transitive verb, 将此定性为 "characterize this as"
-定性_v_1 := v_np_le &
+定性_v_1 := v_np_as_le &
   [ STEM < "定性" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "定", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_定性_v_1_rel" ],
@@ -12663,7 +12664,7 @@
     TRAITS native_token_list ].
 
 ; 标记 "mark/label" - transitive verb (用它标记自己的领地, 标记的地点)
-标记_v_1 := v_np_le &
+标记_v_1 := v_np_as_le &
   [ STEM < "标记" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "标", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_标记_v_1_rel" ],
@@ -13062,7 +13063,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb meaning "to determine/identify"; 被认定为 shows transitive use
-认定_v_1 := v_np_le &
+认定_v_1 := v_np_as_le &
   [ STEM < "认定" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "认", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_认定_v_1_rel" ],
@@ -25856,7 +25857,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb meaning "to classify/categorize" (将其归类为)
-归类_v_1 := v_np_le &
+归类_v_1 := v_np_as_le &
   [ STEM < "归类" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "归", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_归类_v_1_rel" ],
@@ -46808,7 +46809,7 @@
     TRAITS native_token_list ].
 
 ; "boil down to/attribute to" - transitive verb (把它归结为)
-归结_v_1 := v_np_le &
+归结_v_1 := v_np_as_le &
   [ STEM < "归结" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "归", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_归结_v_1_rel" ],
@@ -47011,7 +47012,7 @@
     TRAITS native_token_list ].
 
 ; "support/endorse" - transitive verb (被人们拥戴为)
-拥戴_v_1 := v_np_le &
+拥戴_v_1 := v_np_as_le &
   [ STEM < "拥戴" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拥", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_拥戴_v_1_rel" ],
@@ -49392,7 +49393,7 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_看到_v_2_rel" ],
     TRAITS native_token_list ].
 
-确认_v_2 := v_np_le &
+确认_v_2 := v_np_as_le &
   [ STEM < "确认" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_确认_v_2_rel" ],
@@ -49924,7 +49925,7 @@
 
 ; 证实 "confirm/verify" — existing entry is v_s_le (sentential complement).
 ; Missing transitive use: "证实他", "证实消息".
-证实_v_2 := v_np_le &
+证实_v_2 := v_np_as_le &
   [ STEM < "证实" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "证", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_证实_v_2_rel",
@@ -50432,7 +50433,7 @@
 
 ; 报道 — existing entries: v_s_le, n_-_le.
 ; Transitive: "报道 事件" (report on).
-报道_v_2 := v_np_le &
+报道_v_2 := v_np_as_le &
   [ STEM < "报道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "报", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_报道_v_2_rel",
@@ -50677,7 +50678,7 @@
     TRAITS native_token_list ].
 
 ; 升级 — "upgrade" as transitive verb: "升级 了 系统"
-升级_v_2 := v_np_le &
+升级_v_2 := v_np_as_le &
   [ STEM < "升级" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "升", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_升级_v_2_rel",
@@ -51232,7 +51233,7 @@
 ;; 2026-12-09: 刑事_j removed: an exact copy (type, stem, relation) of 刑事_j_1.
 
 ;; 并称 - "called together as" verb (1 sentence but common)
-并称_v := v_np_le &
+并称_v := v_np_as_le &
   [ STEM < "并称" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "并", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_并称_v_1_rel",
@@ -52078,12 +52079,14 @@ rdquot-marker-ascii := rquote &
 ;;; type of 时 and 以后) and so never applied; 但 does not follow its subject.
 虽然_r_1 := conj_-_scop-prehd_le &
   [ STEM < "虽然" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "虽", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_虽然_a_1_rel",
     TRAITS native_token_list ].
 
 如果_r_1 := conj_-_scop-prehd_le &
   [ STEM < "如果" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "如", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_如果_a_1_rel",
     TRAITS native_token_list ].
@@ -53160,7 +53163,7 @@ s_更多_d := d_-_nocls_le &
 ;;; predicate of the verb's clause-taking entry and was kept because a failing corpus chunk
 ;;; then parsed with the verb heading an NP object (or with that object relativized or
 ;;; passivized).
-限制_v_np := v_np_le &
+限制_v_np := v_np_as_le &
   [ STEM < "限制" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "限", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_限制_v_1_rel" ],
@@ -53639,7 +53642,7 @@ comma_c_2 := conj_-_x_le &
     TRAITS native_token_list ].
 
 ;; 2026-12-08: 当选 with what one is elected as (当选 总统, 当选 人权 理事会 成员).
-当选_v_2 := v_np_le &
+当选_v_2 := v_np_as_le &
   [ STEM < "当选" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_当选_v_2_rel" ],
@@ -54037,6 +54040,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 一旦 after the subject (该 休战 协议 一旦 获得 各方 批准), as 如果_r_1 and 虽然_r_1.
 一旦_r_1 := adv_-_scop-prehd_le &
   [ STEM < "一旦" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一旦_r_1_rel",
     TRAITS native_token_list ].
@@ -55164,6 +55168,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 不仅 after the subject, like 虽然_r_1 (此次 座谈 不仅 旨在 …); 不仅_sc is clause-initial.
 不仅_r_1 := adv_-_scop-prehd_le &
   [ STEM < "不仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不仅_a_1_rel",
@@ -57765,6 +57770,7 @@ T恤_n_1 := n_-_le &
 ;; nominalized verbs with 你, 他 既 聪明 又 勇敢 only 既_sc.
 不但_r_1 := adv_-_scop-prehd_le &
   [ STEM < "不但" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不但_a_1_rel",
@@ -57827,4 +57833,66 @@ T恤_n_1 := n_-_le &
   [ STEM < "仿佛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_仿佛_a_num_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 广受 'be widely given, receive widely' (广 'widely' + 受 'receive') takes a noun
+;; phrase object: 广受 好评 'was widely acclaimed' (600d: 一经 出版 便 广受 好评 。). The entry
+;; 广受_r_1 (adverb) has no object and does not reach 好评.
+广受_v_1 := v_np_le &
+  [ STEM < "广受" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_广受_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 一样 'equally, alike' as an adverb before an adjective or verb, with no
+;; standard of comparison in the clause: the things compared are the subject (两 个 都 一样
+;; 重要, 大家 一样 努力). Lü Shuxiang, 现代汉语八百词, 一样 (recalled): 一样 also stands before
+;; an adjective or verb as an adverbial. 一样_j_1 (predicate 'the same') cannot be the first
+;; conjunct of an asyndetic adjective pair (RELADJ, zhong.tdl), which was the only analysis
+;; of 一样 重要 (j1a-top-coord). Corpus: Alpha 也 一样 毫不 退缩 ，. A preposition phrase of
+;; equal comparison does not modify its predicate (yy-link, zhong.tdl).
+一样_r_1 := adv_-_vp-yy_le &
+  [ STEM < "一样" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一样_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: attributive 之, the literary counterpart of 的 (Lü Shuxiang, 现代汉语八百词,
+;; 之; recalled: 之 between an attribute and its noun, equivalent to 的). 之_ASSOC_d covered a
+;; noun before 之; these two take a verb phrase or predicative adjective (relative, as
+;; 的_comp: 将 死 之 人 (57 corpus chunks), 奇怪 之 处, 奇特 之 处) and an attributive-only
+;; adjective (as 的_att: 跨年 之 夜). [HEAD.ZHI +]: the phrase never stands without its noun
+;; (zhong.tdl, ZHI). Also 之_n, the pronoun 'it', is an object only (称 之 为, 总 之), never a
+;; subject: [NONSUBJ +] there.
+之_comp := x_-_rel-de_le &
+  [ SYNSEM.LOCAL.CAT.HEAD.ZHI +,
+    STEM < "之" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH one ],
+    TRAITS native_token_list ].
+
+之_att := x_-_att-de_le &
+  [ SYNSEM.LOCAL.CAT.HEAD.ZHI +,
+    STEM < "之" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 定位 'position (as)', a verb of the ASV class (定位 为 X 'present as X'); had
+;; only a classifier entry. Corpus: 他 将 自己 定位 为 比 前 总统 … 更 年轻 … 的 人选 。
+定位_v_1 := v_np_as_le &
+  [ STEM < "定位" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "定", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_定位_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 之所以 'the reason why' after the subject, before the predicate, as 虽然_r_1 and
+;; 如果_r_1 are (conj_-_scop-prehd_le): the first clause of 之所以 … 是 因为 …, which the
+;; comma usually ends (他 之所以 来到 这里 ， / 是 因为 …). 之所以_sc took only a predicate
+;; with a main clause after it in the same chunk. Corpus: 他 之所以 来到 这里 ，; 这些 误解
+;; 之所以 流传 ，. (Lü Shuxiang, 现代汉语八百词, 之所以; recalled: used in the first clause,
+;; with 是因为 / 是由于 in the second.)
+之所以_r_1 := conj_-_scop-prehd_le &
+  [ STEM < "之所以" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_之所以_a_1_rel",
     TRAITS native_token_list ].

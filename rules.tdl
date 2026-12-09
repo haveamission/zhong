@@ -435,6 +435,7 @@ serial-vp := serial-vp-phrase.
 ;; 2026-12-09: correlative subordination (一 … 就, 越 … 越), see zhong.tdl.
 corr-yi-jiu := corr-yi-jiu-phrase.
 corr-yue-yue := corr-yue-yue-phrase.
+corr-zero := corr-zero-phrase.
 
 v-extent := v-extent-phrase.
 

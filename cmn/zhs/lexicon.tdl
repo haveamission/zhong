@@ -1428,7 +1428,8 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
     TRAITS native_token_list ].
 
 一样_j_1 := a_-_pred_le &
-  [ STEM < "一样" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.RELADJ +,
+    STEM < "一样" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一样_a_1_rel",
     TRAITS native_token_list ].
@@ -1452,7 +1453,8 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
     TRAITS native_token_list ].
 
 一模一样_j_1 := a_-_pred_le &
-  [ STEM < "一模一样" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.RELADJ +,
+    STEM < "一模一样" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一模一样_a_1_rel",
     TRAITS native_token_list ].
@@ -2856,7 +2858,8 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 不同_j_1 := a_-_pred_le &
-  [ STEM < "不同" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.RELADJ +,
+    STEM < "不同" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不同_a_1_rel",
     TRAITS native_token_list ].
@@ -14687,13 +14690,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_减免_v_1_rel" ],
     TRAITS native_token_list ].
 
-减少_v_1 := v_np_le &
+减少_v_1 := v_np_as_le &
   [ STEM < "减少" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "减", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_减少_v_1_rel",
     TRAITS native_token_list ].
 
-减弱_v_1 := v_np_le &
+减弱_v_1 := v_np_as_le &
   [ STEM < "减弱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "减", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_减弱_v_1_rel",
@@ -15250,7 +15253,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分_a_1_rel",
     TRAITS native_token_list ].
 
-分_v_1 := v_np_le &
+分_v_1 := v_np_as_le &
   [ STEM < "分" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_分_v_1_rel" ],
@@ -17700,7 +17703,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_化_a_1_rel",
     TRAITS native_token_list ].
 
-化_v_1 := v_np_le &
+化_v_1 := v_np_as_le &
   [ STEM < "化" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "化", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_化_v_1_rel" ],
@@ -20311,7 +20314,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "发射站",
     TRAITS native_token_list ].
 
-发展_v_1 := v_np_le &
+发展_v_1 := v_np_as_le &
   [ STEM < "发展" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_发展_v_1_rel" ],
@@ -20751,7 +20754,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_受雇_v_1_rel",
     TRAITS native_token_list ].
 
-变_v_1 := v_np_le &
+变_v_1 := v_np_as_le &
   [ STEM < "变" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_变_v_1_rel" ],
@@ -21136,6 +21139,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 只有_r_1 := adv_-_vp-pre_le &
   [ STEM < "只有" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_只有_a_1_rel",
     TRAITS native_token_list ].
@@ -23563,7 +23567,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_命令_v_1_rel" ],
     TRAITS native_token_list ].
 
-命名_v_1 := v_np_le &
+命名_v_1 := v_np_as_le &
   [ STEM < "命名" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "命", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_命名_v_1_rel" ],
@@ -26998,7 +27002,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_塑胶_n_1_rel",
     TRAITS native_token_list ].
 
-塑造_v_1 := v_np_le &
+塑造_v_1 := v_np_as_le &
   [ STEM < "塑造" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "塑", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_塑造_v_1_rel" ],
@@ -27155,7 +27159,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_增多_v_1_rel",
     TRAITS native_token_list ].
 
-增强_v_1 := v_np_le &
+增强_v_1 := v_np_as_le &
   [ STEM < "增强" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_增强_v_1_rel",
@@ -28267,7 +28271,8 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 大不相同_j_1 := a_-_pred_le &
-  [ STEM < "大不相同" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.RELADJ +,
+    STEM < "大不相同" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大不相同_a_1_rel",
     TRAITS native_token_list ].
@@ -32324,7 +32329,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "官邸",
     TRAITS native_token_list ].
 
-定_v_1 := v_np_le &
+定_v_1 := v_np_as_le &
   [ STEM < "定" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "定", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_定_v_1_rel" ],
@@ -43414,7 +43419,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_手镯_n_1_rel",
     TRAITS native_token_list ].
 
-才_r_1 := adv_-_vp-pre_le &
+才_r_1 := adv_-_vp-cai_le &
   [ STEM < "才" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "才", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_才_a_1_rel",
@@ -43780,7 +43785,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_打通_v_1_rel" ],
     TRAITS native_token_list ].
 
-打造_v_1 := v_np_le &
+打造_v_1 := v_np_as_le &
   [ STEM < "打造" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "打", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_打造_v_1_rel" ],
@@ -47212,7 +47217,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_描述_n_1_rel",
     TRAITS native_token_list ].
 
-描述_v_1 := v_np_le &
+描述_v_1 := v_np_as_le &
   [ STEM < "描述" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "描", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_描述_v_1_rel" ],
@@ -48308,7 +48313,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_收黑_a_1_rel",
     TRAITS native_token_list ].
 
-改_v_1 := v_np_le &
+改_v_1 := v_np_as_le &
   [ STEM < "改" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "改", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_改_v_1_rel" ],
@@ -48392,7 +48397,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_改穿_v_1_rel" ],
     TRAITS native_token_list ].
 
-改编_v_1 := v_np_le &
+改编_v_1 := v_np_as_le &
   [ STEM < "改编" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "改", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_改编_v_1_rel" ],
@@ -71703,7 +71708,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_称_v_1_rel" ],
     TRAITS native_token_list ].
 
-称_v_2 := v_np_le &
+称_v_2 := v_np_as_le &
   [ STEM < "称" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_称_v_2_rel" ],
@@ -75766,7 +75771,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_缩影_n_1_rel",
     TRAITS native_token_list ].
 
-缩短_v_1 := v_np_le &
+缩短_v_1 := v_np_as_le &
   [ STEM < "缩短" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缩", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_缩短_v_1_rel" ],
@@ -84164,7 +84169,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_记录_n_1_rel",
     TRAITS native_token_list ].
 
-记录_v_1 := v_np_le &
+记录_v_1 := v_np_as_le &
   [ STEM < "记录" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "记", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_记录_v_1_rel" ],
@@ -84421,7 +84426,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_设备_n_1_rel",
     TRAITS native_token_list ].
 
-设定_v_1 := v_np_le &
+设定_v_1 := v_np_as_le &
   [ STEM < "设定" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "设", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_设定_v_1_rel" ],
@@ -84463,7 +84468,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_设立_v_1_rel" ],
     TRAITS native_token_list ].
 
-设置_v_1 := v_np_le &
+设置_v_1 := v_np_as_le &
   [ STEM < "设置" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "设", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_设置_v_1_rel" ],
@@ -84565,7 +84570,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.CARG "证管会",
     TRAITS native_token_list ].
 
-评_v_1 := v_np_le &
+评_v_1 := v_np_as_le &
   [ STEM < "评" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "评", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_评_v_1_rel" ],
@@ -88376,7 +88381,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_转化成_v_1_rel" ],
     TRAITS native_token_list ].
 
-转变_v_1 := v_np_le &
+转变_v_1 := v_np_as_le &
   [ STEM < "转变" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_转变_v_1_rel",
@@ -90533,7 +90538,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_逆转_v_1_rel" ],
     TRAITS native_token_list ].
 
-选_v_1 := v_np_le &
+选_v_1 := v_np_as_le &
   [ STEM < "选" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "选", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_选_v_1_rel" ],

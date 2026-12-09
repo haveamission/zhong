@@ -185,7 +185,8 @@ This is the normal perfective marker LE.
     TRAITS native_token_list ].
 
 之_n := n_-_pr-3sg_le &
-  [ STEM < "之" >,
+  [ SYNSEM.LOCAL.CAT.NONSUBJ +,
+    STEM < "之" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH one ],
     SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY non-human,
     TRAITS native_token_list ].
@@ -869,7 +870,8 @@ Being a bit more strict with 在 since it competes a lot with other entries.
     TRAITS native_token_list ].
 
 之_ASSOC_d := x_-_assoc-de-n_le &
- [ STEM < "之" >,
+ [ SYNSEM.LOCAL.CAT.HEAD.ZHI +,
+   STEM < "之" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _zhi_dem_q_rel,
     TRAITS native_token_list ].

@@ -257,10 +257,23 @@ scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
 ;;; everything else and pass any test; here every word says nolink and every headed phrase
 ;;; computes the value.
 link := sort.
-nolink := link.
-corr-link := link.
+non-yy-link := link.
+no-cd-link := link.
+nolink := non-yy-link & no-cd-link.
+corr-link := non-yy-link & no-cd-link.
+;;; corr-done: a phrase built by a correlative rule (corr-subord-phrase). It is not the
+;;; clause of a subordinating conjunction (如果 [你 来 我 就 去] is not 'if you come I go';
+;;; the conjunction's clause is 你 来), and the subordinators that are adverbs (一旦, 如果,
+;;; 虽然, 只有, 不仅, 不但) do not modify it.
+corr-done := non-yy-link.
+;;; yy-link: after the adverb 一样 'equally' (一样_r_1); a preposition phrase of equal
+;;; comparison (像 X, 跟 X, 和 X) does not modify such a predicate: with the standard
+;;; expressed, 一样 closes the preposition phrase (像 X 一样, p_pp-equal_post_le).
+yy-link := link & no-cd-link.
 yi-link := corr-link.
-jiu-link := corr-link.
+jiu-cai-link := corr-link.
+jiu-link := jiu-cai-link.
+cai-link := jiu-cai-link.
 yue-link := corr-link.
 cat :+ [ LINKED link, LINKOUT link ].
 word-or-lexrule :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
@@ -1026,6 +1039,13 @@ head :+ [ SVC luk ].
 ;;; says na-or-- (zhong-letypes.tdl), and every head that is not a verb is na-or-- here.
 head :+ [ PATHV luk ].
 +njrpcdmo :+ [ PATHV na-or-- ].
+;;; ASV (2026-12-09): + on a verb whose object can end up 'as' something named, judged, set
+;;; or changed into, given by 为 or 作 after the verb (命名 为, 认定 为, 设定 为, 列 为, 变 为,
+;;; 看 作); the class of first verbs of goal-comp-为 and goal-comp-作 (cmn/zhs/lrules.tdl).
+;;; Fixed in the lexicon as PATHV is: the lexical type v_np_as_le says +, every other verb
+;;; type says na-or-- (zhong-letypes.tdl), and every head that is not a verb is na-or-- here.
+head :+ [ ASV luk ].
++njrpcdmo :+ [ ASV na-or-- ].
 +vjrpcdmo :+ [ NKIND nk-notnoun ].
 ;;; 2026-12-09: DEATTR, + on the head of a 的 phrase after which a possessor before it may
 ;;; drop its own 的 (possessor-de-noun-phrase): 的 after a preposition phrase (de-pp-lex),
@@ -1133,10 +1153,22 @@ postp-comp := postp-nominalizable.
 ;; 2026-12-08: the head of 来说, 相比, 而言 closing a preposition phrase (pp-postp-lex). Not
 ;; nominalizable: 对 他 来说 is never a noun phrase.
 postp-circum := postp.
+;;; ZHI (2026-12-09), a head feature of postpositions: + on the attributive 之 (之_ASSOC_d,
+;;; 之_comp, 之_att), the literary counterpart of 的 between a modifier and its noun (Lü
+;;; Shuxiang, 现代汉语八百词, 之; recalled: 之 'used between an attribute and the head noun,
+;;; equivalent to 的'). Unlike 的 it never stands without its noun: 山水 之, 奇怪 之 is not a
+;;; noun phrase (bare-nominal-postp-phrase asks for ZHI na-or--). Open on 的.
+postp :+ [ ZHI luk ].
 ;;; 2026-12-09: DEATTR values (see the note at head :+ [ DEATTR ]).
 noun :+ [ DEATTR - ].
 verb :+ [ DEATTR - ].
 adj :+ [ DEATTR - ].
+;;; RELADJ (2026-12-09), a head feature of adjectives: + on the relational adjectives 一样,
+;;; 一模一样, 相同, 一致, 不同, which say that two things are alike or differ (Lü Shuxiang,
+;;; 现代汉语八百词, 一样; recalled). They take part in no asyndetic coordination of adjective
+;;; words (j1a): 一样 重要 is 'equally important', the adverb 一样_r_1 before the adjective,
+;;; never 'same and important'. Open on every other adjective (the rule asks na-or--).
+adj :+ [ RELADJ luk ].
 adv :+ [ DEATTR - ].
 det :+ [ DEATTR - ].
 num :+ [ DEATTR - ].
@@ -2078,6 +2110,7 @@ j1a-bottom-coord-rule := unary-bottom-coord-rule & adj-bottom-coord-phrase &
 	     ICONS <! !> ],
     ARGS < word-or-lexrule &
 	   [ SYNSEM [ LOCAL [ CAT.HEAD adj & [ MOD < >,
+					       RELADJ na-or--,
 					       CHAR.LENGTH more-than-one ],
 			      CONT.HOOK.LTOP #ltop ],
 		      NON-LOCAL #nonloc,
@@ -2088,6 +2121,7 @@ j1a-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
     C-CONT.ICONS <! !>,
     LCOORD-DTR word-or-lexrule &
 	       [ SYNSEM [ LOCAL.CAT.HEAD adj & [ MOD < >,
+						 RELADJ na-or--,
 						 CHAR.LENGTH more-than-one ],
 			  PUNCTUATED na-or-- ] ] ].
 
@@ -3390,7 +3424,8 @@ As such, we want to add SYNSEM.LOCAL.CAT.HEAD.LOC na-or--  to the NPs produced b
 				   OPT + ] > ],
 		   CONT.HOOK.INDEX.SORT nontime-s ],
     ARGS < [ SYNSEM.LOCAL.CAT [ HEAD postp-nominalizable &
-                                     [ MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
+                                     [ ZHI na-or--,
+                                       MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					                         INDEX #index ] ] > ],
                                 VAL.COMPS < > ] ] >,
     C-CONT.HOOK [ LTOP #ltop,
@@ -5363,12 +5398,15 @@ as a 把 clause.
 goal-compound-phrase := vv-compound-phrase &
 """
 V2 gated by GOAL-COMP + (到, 成, 为, 作, 在, 给, 入).
+2026-12-09: V1 is V2's INFIX-HOST, as in dir-compound-phrase, so that 为 and 作 can say what
+their first verb is (ASV, see goal-comp-为).
 """
   [ SYNSEM [ RSLT-COMP -,
 	     DIR-COMP - ],
-    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
-				      INDEX #arg1 ],
+    HEAD-DTR.SYNSEM #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
+					        INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
+			  INFIX-HOST #host,
 			  LOCAL [ CAT.HEAD verb,
 				  CONT.HOOK.INDEX #arg2 ] ],
     C-CONT [ HOOK [ LTOP #ltop,
@@ -5902,7 +5940,7 @@ subordinating conjunctions have (basic-subord-conjunction-lex); its PRED is the 
 			   NONSUBJ #ns,
 			   NONCOMP #nc,
 			   MKG #mkg,
-			   LINKED nolink,
+			   LINKED corr-done,
 			   SUBJLESS na-or-- ] ],
 	     NON-LOCAL.SLASH [ LIST #first,
 			       LAST #last ],
@@ -5957,6 +5995,25 @@ corr-yi-jiu-phrase := corr-subord-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED jiu-link,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yi-link,
     C-CONT.RELS <! [ PRED "_一_就_x_subord_rel" ] !> ].
+
+corr-zero-phrase := corr-subord-phrase &
+"""
+A verb phrase or clause with no first member, subordinate to a predicate marked by 就, 便
+or 才: the first clause gives the condition or the earlier event (Yip & Rimmington 2004,
+22.5 'zero connectives': clauses "set in apposition", the second "in some way sequential on"
+the first; 22.3.7(c) and 14.5: 就, 便, 才 are the conjunctives of the second clause; looked
+up). The first part is headed by a verb: an adjective or adverbial phrase before 就 (很快 就,
+早 就) is a modifier of the predicate, not a clause.
+<ex>拿 这些 就 好
+<ex>细菌 没有 水 就 活 不 了
+<ex>我 找遍 了 全城 才 找到 它
+<ex>他 需要 完成 三 项 挑战 才 能 打破 咒语
+<nex>他 很快 就 来   (with this rule)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED jiu-cai-link,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ LINKED nolink,
+				    HEAD verb ],
+    C-CONT.RELS <! [ PRED "_zero_x_subord_rel" ] !> ].
 
 corr-yue-yue-phrase := corr-subord-phrase &
 """

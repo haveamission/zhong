@@ -786,3 +786,14 @@ fw_name_yue+num_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
     +OUTPUT < >,
     +POSITION "C1>I1, !C2<I1, !C3<I1, !C5>I1" ].
+
+;;; 2026-12-09: the attributive 之 (之_ASSOC_d, 之_comp, 之_att: a postposition) is removed
+;;; right after 分: 分 之 is the fraction (三 分 之 二 'two thirds', 百 分 之 六十), never a
+;;; modifier and its noun. When the lattice divides a fraction token (三分之二) the parts
+;;; otherwise gave [获得 三 分] 之 二 as a relative clause over the numeral.
+zhi_fraction_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "分" > ] >,
+    +INPUT < [ STEM < "之" >,
+               SYNSEM.LOCAL.CAT.HEAD postp ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].

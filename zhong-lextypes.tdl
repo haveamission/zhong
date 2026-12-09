@@ -2439,7 +2439,8 @@ extracted complement is [MC na-or-+]; sub-mc would let them in as topic+.
                                         [ LOCAL.CAT [ HEAD +vj,
                                                       VAL [ SUBJ < >,
                                                             COMPS < > ],
-                                                      MC sub-mc ],
+                                                      MC sub-mc,
+                                                      LINKED no-cd-link ],
                                           NON-LOCAL.SLASH 0-dlist,
                                           OPT - ] >,
                                  SPR < >,
@@ -2653,7 +2654,8 @@ shi-emph-lex := no-rels-hcons-lex-item & verb-no-spr-item &
             LOCAL.CAT [ HEAD verb & [ COP + ], 
                         VAL [ SPR < >,
                               COMPS < [ OPT - ],
-                                      [ LOCAL.CAT [ HEAD postp-comp & [ MOD < synsem > ],
+                                      [ LOCAL.CAT [ HEAD postp-comp & [ MOD < synsem >,
+                                                                        ZHI na-or-- ],
                                                     VAL.COMPS < > ],
                                         OPT - ] > ] ] ] ].
 
