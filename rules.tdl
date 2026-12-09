@@ -254,10 +254,19 @@ opt-subj-decl := opt-subj-declarative-phrase & [ STYLE robust ].
 comp-head-final := comp-head-final-phrase & [ STYLE robust ].
 
 filler-head := filler-head-phrase & [ STYLE robust ].
+filler-head-ns := filler-head-ns-phrase & [ STYLE robust ].
+;; 2026-12-08: a topic before a full clause, with no gap (see basic-gapless-topic-phrase).
+topic-clause := gapless-topic-phrase.
+topic-mod-clause := gapless-topic-mod-phrase.
+topic-prn-clause := gapless-topic-prn-phrase.
 
 extracted-comp := extracted-comp-phrase.
 
 extracted-subj := extracted-subj-phrase.
+
+;; 2026-12-08: 他 头 疼, 大象 鼻子 长 (subject-predicate predicate; see sp-predicate-phrase).
+sp-pred := sp-predicate-phrase.
+sp-pred-mod := sp-predicate-mod-phrase.
 
 
 
@@ -267,6 +276,8 @@ extracted-subj := extracted-subj-phrase.
 n-n-compound := noun-noun-compound-phrase.
 nom-n-compound := nom-noun-compound-phrase.
 prn-n-compound := pronoun-noun-compound-phrase.
+;; 2026-12-08: pronoun possessor before an ordinary noun; not a subject or topic.
+prn-n-compound-ns := pronoun-noun-ns-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
@@ -384,14 +395,15 @@ measure-pred := measure-pred-phrase.
 
 comp-marker := comp-marker-phrase.
 
-paren-after-punct := paren-after-punct-phrase.
+paren-close := paren-close-phrase.
+
+paren-unmatched := paren-unmatched-phrase.
 
 punct-after-paren := punct-after-paren-phrase.
 
 ;;; 2026-12-08: PUNCTUATED of the marker and of the head stated here (it came from
 ;;; base-comp-marker-phrase). A marker that is not a mark shares it with what it marks, as
-;;; before. An opening quote or bracket has two rules: punct-comp when what it opens ends
-;;; in a closing quote or bracket (“ 好 ”  “ 好 。 ”  （ LaLiga ）), punct-comp-open otherwise.
+;;; before.
 marker-comp := marker-comp-phrase &
   [ SYNSEM.PUNCTUATED #punc,
     NON-HEAD-DTR.SYNSEM [ PUNCTUATED #punc,
@@ -399,32 +411,45 @@ marker-comp := marker-comp-phrase &
 			  R-PERIPH na-or--,
 			  LOCAL.CAT [ HEAD marker ] ] ].
 
-punct-comp := marker-comp-phrase &
-  [ HEAD-DTR.SYNSEM.PUNCTUATED paren+,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD punct ] ].
+;;; An opening quote or bracket and what it opens (opener-comp-phrase in zhong.tdl). Two
+;;; rules, by what stands at the end of what is opened:
+;;; punct-comp: no mark, or a closing quote or bracket (“ 好, “ 他 说 ‘ 好 ’). L-PERIPH and
+;;; R-PERIPH are those of what is opened.
+;;; punct-comp-open: a comma, full stop or other mark (“ 好 。, “ 我 来 了 ，). L-PERIPH and
+;;; R-PERIPH are not passed up: the full stop ends the quoted sentence, not the sentence
+;;; that contains the quotation, so the quotation can be a complement (他 说 ： “ 好 。 ”).
+;;; Until 2026-12-08 punct-comp took a phrase that already ended in the closing mark, and
+;;; punct-comp-open only an unclosed one. Both now come before the closing mark
+;;; (paren-close), and both give [OPEN +]; a phrase that is never closed stays so.
+;;; The mother of punct-comp is [PUNCTUATED unclosed+]: it is closed by paren-close or it
+;;; is the whole chunk (“ 我 来 了), and it is not a second daughter. Without this every
+;;; stretch after an opening mark was built as an unclosed quotation and then combined
+;;; with everything to its left (edges on chunks with quotes or brackets +20% instead of
+;;; -10% against c38_9856067). The mother of punct-comp-open has the opening mark's
+;;; value (quote+, bracket+) and is a second daughter like a closed quotation: a chunk
+;;; ends in a mark, so an unclosed quotation inside a larger phrase ends in one
+;;; (他 说 ： “ 我 来 了 ，). Not covered, as before: 他 说 ： “ 我 来 了 with no mark at all.
+punct-comp := opener-comp-phrase &
+  [ SYNSEM [ PUNCTUATED unclosed+,
+	     L-PERIPH #lperiph,
+	     R-PERIPH #rperiph ],
+    HEAD-DTR.SYNSEM [ PUNCTUATED unmarked-or-paren,
+		      L-PERIPH #lperiph,
+		      R-PERIPH #rperiph ],
+    NON-HEAD-DTR.SYNSEM [ L-PERIPH #lperiph,
+			  R-PERIPH #rperiph ] ].
 
-punct-comp-open := marker-comp-phrase &
+punct-comp-open := opener-comp-phrase &
 """
-2026-12-08. An opening quote or bracket that is not closed in what it opens: the closing
-mark is in a later chunk, or missing. What it opens ends in a comma, full stop or other
-mark that is not a closing quote or bracket.
 <ex>“ 我 来 了 ，
 <ex>他 说 ： “ 我 来 了 ，
-The result is [OPEN +]: what an unclosed quote opens runs to the end, and nothing attaches
-after an [OPEN +] phrase (basic-binary-phrase in zhong.tdl).
+<ex>他 说 ： “ 好 。 ”
 <nex>“ 张三 ， 你 来 了   (with the quote opening 张三 ， only)
 <nex>“ 我 来 了 ，       (with the comma outside the quote)
-Until 2026-12-08 punct-comp covered the case with a mark (“ 我 来 了 ，), without the bar on
-what follows. The case without any mark at the right edge (“ 我 来 了) has no rule: it was
-built and tested, moves like-for-like edges on the 50 from -10.8% to -3.9%, and no failing
-chunk of the corpus needs it (chunks end in a mark). The rule is kept outside the grammar
-in agent_scratch/punct/punct-comp-open-bare.tdl.
-<nex>“ 我 来 了
 """
-  [ SYNSEM.OPEN +,
-    HEAD-DTR.SYNSEM.PUNCTUATED plain+,
-    NON-HEAD-DTR.SYNSEM [ PAREN +,
-			  LOCAL.CAT [ HEAD punct ] ] ].
+  [ SYNSEM.PUNCTUATED #punc,
+    NON-HEAD-DTR.SYNSEM.PUNCTUATED #punc,
+    HEAD-DTR.SYNSEM.PUNCTUATED plain+ ].
 
 head-2nd-comp := head-2nd-comp-phrase
 """
