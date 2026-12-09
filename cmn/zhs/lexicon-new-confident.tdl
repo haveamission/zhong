@@ -54612,25 +54612,22 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_确保_v_2_rel",
     TRAITS native_token_list ].
 
-;; 特别是 'in particular' before a predicate, a noun phrase or a preposition phrase, as 尤其是
-;; (尤其是_r_1 to _r_3). REPP writes it as 特别 是 (vanilla.rpp, "(特别)是"), so the entries
+;; 特别是 'in particular' before a noun phrase, as 尤其是_r_2. (尤其是 also has entries for
+;; the position before a predicate and before a preposition phrase; for 特别是 those wait
+;; for a corpus chunk that needs them.) REPP writes it as 特别 是 (vanilla.rpp, "(特别)是"), so the entries
 ;; have two-token stems and the compositional 特别 + 是 (他 特别 是 一 个 好 人) stays possible.
 ;; Tested on: 特别是 以色列 士兵 要求 更 高 的 价格 。
-特别是_r_1 := adv_-_vp-pre_le &
-  [ STEM < "特别", "是" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
-    TRAITS native_token_list ].
-
 特别是_r_2 := adv_-_np-pre_le &
   [ STEM < "特别", "是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
     TRAITS native_token_list ].
 
-特别是_r_3 := adv_-_pp-pre_le &
-  [ STEM < "特别", "是" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+;; Approximators before a bare number (see int-adv-numnp-pre). Tested on: Netflix 股价 暴跌 近
+;; 20 % ， ; corpus: Nasdaq 综合 指数 较 11 月 的 历史 新高 下跌 了 近 12% 。
+近_r_numnp := adv_-_numnp-pre_le &
+  [ STEM < "近" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "近", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_近_a_1_rel",
     TRAITS native_token_list ].
 

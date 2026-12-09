@@ -1623,6 +1623,25 @@ int-adv-num-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;; An approximator before a number that stands alone as a nominal (2026-12-09): 暴跌 近 20%,
+;; 上涨 约 12.5%, 占 约 一半. With a classifier or noun after the numeral the approximator
+;; modifies the numeral (int-adv-num-pre: 近 20 人). A bare number becomes a nominal by
+;; np-num, which takes the numeral word itself, so the approximator comes on top of that
+;; nominal: a noun that is a pumped number ([EMPTY +, NKIND nk-name]) and has not yet been
+;; made a full noun phrase.
+int-adv-numnp-pre := basic-int-adv-lex &
+"""
+<ex>股价 暴跌 近 20%
+<nex>近 学生 来 了
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD noun & [ EMPTY +,
+								NKIND nk-name ],
+						  VAL.SPR < [ ] > ] ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
 ;; Focus adverbs before a noun phrase or a preposition phrase (2026-12-08): 尤其是 苹果,
 ;; 尤其是 在 本 周三 和 周四. 尤其(是) picks out one member of what was just said; what follows
 ;; it is a nominal or a preposition phrase as well as a predicate (recalled: Lü Shuxiang,

@@ -1065,6 +1065,12 @@ An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
 """.
 
+adv_-_numnp-pre_le := int-adv-numnp-pre & nonque-item
+"""
+An approximator before a number standing alone as a nominal: 近.
+<ex>股价 暴跌 近 20%
+""".
+
 adv_-_np-pre_le := int-adv-np-pre & nonque-item
 """
 A focus adverb before a noun phrase: 尤其是.
