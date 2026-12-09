@@ -49411,8 +49411,11 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_计划_v_2_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 调查_v_3, and
+;; opt-comp over this entry gave a second analysis of the same use.
 调查_v_2 := v_np_le &
   [ STEM < "调查" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_调查_v_2_rel" ],
     TRAITS native_token_list ].
@@ -49917,8 +49920,11 @@
     TRAITS native_token_list ].
 
 ; 出现 "appear" — also used in unaccusative pattern "出现了问题" where NP follows.
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 出现_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 出现_v_2 := v_np_le &
   [ STEM < "出现" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_出现_v_2_rel",
     TRAITS native_token_list ].
@@ -51042,22 +51048,31 @@
     TRAITS native_token_list ].
 
 ; 下降 — transitive: "下降 了 5 ％", "收入 下降 了 10 个 百分点"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 下降_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 下降_v_2 := v_np_le &
   [ STEM < "下降" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_下降_v_1_rel",
     TRAITS native_token_list ].
 
 ; 上升 — transitive: "温度 上升 了 5 度"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 上升_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 上升_v_2 := v_np_le &
   [ STEM < "上升" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上升_v_1_rel",
     TRAITS native_token_list ].
 
 ; 增长 — transitive: "收入 增长 了 10 ％"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 增长_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 增长_v_2 := v_np_le &
   [ STEM < "增长" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_增长_v_1_rel",
     TRAITS native_token_list ].
@@ -51070,8 +51085,11 @@
     TRAITS native_token_list ].
 
 ; 下跌 — transitive verb: "股价 下跌 了 10 ％"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 下跌_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 下跌_v_2 := v_np_le &
   [ STEM < "下跌" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_下跌_v_2_rel",
     TRAITS native_token_list ].
@@ -51084,22 +51102,31 @@
     TRAITS native_token_list ].
 
 ; 上涨 — transitive verb: "价格 上涨 了 5 ％"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 上涨_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 上涨_v_2 := v_np_le &
   [ STEM < "上涨" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上涨_v_2_rel",
     TRAITS native_token_list ].
 
 ; 飙升 — transitive verb: "价格 飙升 了 50 ％"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 飙升_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 飙升_v_2 := v_np_le &
   [ STEM < "飙升" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飙", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_飙升_v_2_rel",
     TRAITS native_token_list ].
 
 ; 暴发 — "break out/erupt" transitive: "暴发 了 疫情"
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 暴发_v_2, and
+;; opt-comp over this entry gave a second analysis of the same use.
 暴发_v := v_np_le &
   [ STEM < "暴发" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_暴发_v_1_rel",
     TRAITS native_token_list ].
@@ -52048,8 +52075,11 @@
     SYNSEM.LKEYS.KEYREL.PRED "_对视_v_2_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 拍照_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 拍照_v_2 := v_np_le &
   [ STEM < "拍照" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拍", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_拍照_v_2_rel",
     TRAITS native_token_list ].
@@ -53499,8 +53529,11 @@ s_更多_d := d_-_nocls_le &
     TRAITS native_token_list ].
 
 ;; 2026-12-07: transitive 交易 (交易 数字 货币, 交易 股票). 交易_v_1 is intransitive.
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 交易_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 交易_v_2 := v_np_le &
   [ STEM < "交易" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_交易_v_2_rel" ],
     TRAITS native_token_list ].
@@ -53987,8 +54020,11 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 存在 with the thing that exists after it (大楼 存在 严重 的 结构 缺陷)
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 存在_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 存在_v_2 := v_np_le &
   [ STEM < "存在" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "存", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_存在_v_2_rel",
     TRAITS native_token_list ].
@@ -54918,8 +54954,11 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 暴跌 + amount (Netflix 股价 暴跌 近 20% ，), as 上涨_v_2 and 下跌_v_2.
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 暴跌_v, and
+;; opt-comp over this entry gave a second analysis of the same use.
 暴跌_v_2 := v_np_le &
   [ STEM < "暴跌" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_暴跌_v_2_rel",
     TRAITS native_token_list ].
@@ -55850,8 +55889,11 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 试 with a noun phrase object (试 了 很多 办法); beside 试_v_1, 试_v_2
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 试_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 试_v_3 := v_np_le &
   [ STEM < "试" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "试", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_试_v_3_rel",
     TRAITS native_token_list ].
@@ -55913,15 +55955,21 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 蒸发 with the amount lost (市值 蒸发 近 1000 亿 美元); beside 蒸发_v_1
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 蒸发_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 蒸发_v_2 := v_np_le &
   [ STEM < "蒸发" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "蒸", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_蒸发_v_2_rel",
     TRAITS native_token_list ].
 
 ;; 对阵 with the opponent (阿根廷 对阵 哥伦比亚); beside 对阵_v_1
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 对阵_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 对阵_v_2 := v_np_le &
   [ STEM < "对阵" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_对阵_v_2_rel",
     TRAITS native_token_list ].

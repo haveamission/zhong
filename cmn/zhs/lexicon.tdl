@@ -2224,8 +2224,11 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_上_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 上_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 上_v_2 := v_np_le &
   [ STEM < "上" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_上_v_2_rel" ],
     TRAITS native_token_list ].
@@ -77221,8 +77224,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_聊_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 聊_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 聊_v_2 := v_np_le &
   [ STEM < "聊" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "聊", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_聊_v_2_rel" ],
     TRAITS native_token_list ].
@@ -85450,8 +85456,11 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_谈_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 谈_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 谈_v_2 := v_np_le &
   [ STEM < "谈" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "谈", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_谈_v_2_rel" ],
     TRAITS native_token_list ].
@@ -103767,10 +103776,13 @@ originally 'no lzg' but there is plenty of evidence otherwise.
              LKEYS.KEYREL.PRED "_来_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 来_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 来_v_2 := v_np_le &
 """
 """
   [ STEM < "来" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_来_v_2_rel" ],
