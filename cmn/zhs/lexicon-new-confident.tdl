@@ -57949,3 +57949,23 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_之所以_a_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 那里 after a noun phrase: the place where that person or thing is (see
+;; n-rel-loc-dem_le). Tested on: 她 从 已故 的 叔叔 那里 继承 了 一大 片 与世隔绝 的 庄园 。 (600d), 让 三
+;; 个 不同 的 人 每人 可以 从 它 那里 实现 三 个 愿望 。 这里, 这儿 and 那儿 are used the same way (到 我
+;; 这儿 来) but no failing corpus chunk needs them yet, so they have no entry.
+那里_n_loc := n-rel-loc-dem_le &
+  [ STEM < "那里" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_那里_n_loc_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 计划 'plan' with a clause of its own subject as complement: 计划 [从 2024 年 起 所有
+;; 设备 都 使用 自家 操作 系统] (the planner dropped, the devices the subject of the plan's
+;; content); 计划_v_1 takes a verb phrase whose subject is the planner, 计划_v_2 a noun phrase.
+;; Tested on: 计划 从 2024 年起 所有 设备 都 使用 自家 操作 系统 。 (400c)
+计划_v_3 := v_s_le &
+  [ STEM < "计划" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "计", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_计划_v_1_rel",
+    TRAITS native_token_list ].

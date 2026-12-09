@@ -7934,12 +7934,6 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-从_p_1 := p_-_v-pre_le &
-  [ STEM < "从" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
-    TRAITS native_token_list ].
-
 从_p_2 := p_-_n-frame_le &
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
