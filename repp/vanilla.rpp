@@ -519,7 +519,11 @@
 ;;; 
 
 ; 你 吃 吃 看
-! ([^. …]+) ?\1 ?看 						 \1々看 
+;; 2026-12-08: no longer rewritten here. A rewrite replaces the tokens, and the pattern is
+;; also a reduplicated name before the verb 看 (乐乐 看 了 看 他 became 乐々看 了 看 他 and
+;; had no lexical entry). Token mapping now adds the reading beside the tokens
+;; (tmr/redup.tdl, redup_aa_kan and the two rules after it).
+;; ! ([^. …]+) ?\1 ?看 						 \1々看 
 
 
 ;;;

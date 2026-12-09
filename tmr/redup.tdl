@@ -128,3 +128,44 @@ This rule is mostly indented for verbal types.
                 +CLASS redup_le,
 	        +FROM #from, +TO #to ] >,
   +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+
+;;; A A 看 (2026-12-08): 吃 吃 看, 试试 看, 想想看 `try doing'.  Until now a REPP rewrite
+;;; (repp/vanilla.rpp), which replaced the tokens, so a reduplicated name before the verb
+;;; 看 was lost (乐乐 看 了 看 他).  Here the tentative form A々看 is added beside the
+;;; tokens, as the rules above do for A々AA; tentative-x-olr (irules.tdl) takes it.
+redup_aa_kan := token_mapping_rule &
+"""
+<ex>你 试试 看 。
+"""
+ [ +CONTEXT < [ +FORM ^(.+)\1$, +FROM #from ],
+              [ +FORM ^看$, +TO #to ] >,
+   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+redup_a_a_kan := token_mapping_rule &
+"""
+<ex>你 吃 吃 看 。
+"""
+ [ +CONTEXT < [ +FORM #form & ^(.+)$, +FROM #from ],
+              [ +FORM #form ],
+              [ +FORM ^看$, +TO #to ] >,
+   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, C2<C3, O1@C1, O1@C2, O1@C3" ].
+
+redup_aakan := token_mapping_rule &
+"""
+<ex>你 想想看 。
+"""
+ [ +CONTEXT < [ +FORM ^(.+)\1看$, +FROM #from, +TO #to ] >,
+   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
+                +TRAIT native_trait,
+                +CLASS redup_le,
+                +FROM #from, +TO #to ] >,
+   +POSITION "O1@C1" ].
