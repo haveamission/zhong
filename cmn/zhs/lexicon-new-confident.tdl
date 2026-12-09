@@ -11645,7 +11645,8 @@
     TRAITS native_token_list ].
 
 ; Transitive verb - takes NP object (纵火烧毁了一个邮箱), also intransitive (投票箱被纵火)
-纵火_v_1 := v_-_vo_le &
+;; 2026-12-09: v_-_vo_le -> v_-_vo-ser_le (opens a serial verb phrase: 纵火 烧毁 …).
+纵火_v_1 := v_-_vo-ser_le &
   [ STEM < "纵火" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纵", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_纵火_v_1_rel" ],

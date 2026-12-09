@@ -2352,7 +2352,7 @@ v_np-vp_pass-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 x_bei-agt_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 
 ;;; SVC was left open on v_np-ap_goal_le (2026-12-09), so its verbs passed for the first verb
-;;; of a serial verb phrase. (v_-_vo_le is open too; see the note there.)
+;;; of a serial verb phrase.
 v_np-ap_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 
 ;============================================================================
@@ -2360,6 +2360,18 @@ v_np-ap_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 ;============================================================================
 ;; 过 is a directional complement only after a verb of motion along a path (走 过 马路, 跑 过
 ;; 桥, 飞 过 城市, 绕 过 封锁), of turning (转 过 身, 回 过 头, 扭 过 脸) or of handing over (接
+;;; The same on v_-_vo_le: every verb-object verb (罚款, 判刑, 撤职) opened a serial verb phrase.
+;;; One of them does, 纵火 'commit arson' as the means of what follows (承认 纵火 烧毁 了 一个
+;;; 邮箱), and it is typed v_-_vo-ser_le, as transitive verbs that open a series are
+;;; v_np_ser_le.
+v_-_vo_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_-_vo-ser_le := v_vo-verb-lex & nonque-item &
+"""
+A verb-object verb that also opens a serial verb phrase; as v_-_vo_le otherwise.
+<ex>他 纵火 烧毁 了 一个 邮箱
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD [ SVC +,
+                            PATHV na-or-- ] ].
 ;; 过 书, 递 过 一 杯 水, 拿 过 来); after any other verb it is the experiential suffix (去 过
 ;; 北京, 见 过 他). Yip & Rimmington 2004, 8.5 (looked up): direction indicators attach to
 ;; action verbs "to indicate direction of movement"; 过 'across/over' in their table. The class
