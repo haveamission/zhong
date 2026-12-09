@@ -55323,6 +55323,8 @@ tilde-marker := punctuation-end &
   [ STEM < "一带", "一路" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "一带一路",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: intransitive verbs that were listed only as predicative adjectives (X_j_1, a_-_pred_le;
 ;; removed). None takes 很; all take 了/过, 正在, 已经 (爆炸 了, 已经 倒闭, 正在 好转). CC-CEDICT glosses
 ;; each as a verb (looked up).
