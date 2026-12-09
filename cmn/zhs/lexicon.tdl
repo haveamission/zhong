@@ -22502,7 +22502,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_名望_n_1_rel",
     TRAITS native_token_list ].
 
-名气_n_1 := n_-_le &
+;; 2026-12-09: retyped n_-_le -> n_-_rel_le: an attribute named relative to its bearer, the
+;; inner subject of a subject-predicate predicate in the corpus: 虽然 Phil 名气 很 大 (600e L1052).
+名气_n_1 := n_-_rel_le &
   [ STEM < "名气" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "名", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_名气_n_1_rel",
@@ -42015,7 +42017,9 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_意_n_1_rel",
     TRAITS native_token_list ].
 
-意义_n_1 := n_-_le &
+;; 2026-12-09: retyped n_-_le -> n_-_rel_le: an attribute named relative to its bearer, the
+;; inner subject of a subject-predicate predicate in the corpus: 这次 访问 罗马 的 女子 监狱 意义 重大 (600e L1126); 这 份 起诉书 的 意义 重大.
+意义_n_1 := n_-_rel_le &
   [ STEM < "意义" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_意义_n_1_rel",
@@ -64897,7 +64901,9 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_犯罪_v_1_rel" ],
     TRAITS native_token_list ].
 
-状况_n_1 := n_-_le &
+;; 2026-12-09: retyped n_-_le -> n_-_rel_le: an attribute named relative to its bearer, the
+;; inner subject of a subject-predicate predicate in the corpus: Haggis 状况 良好 (600e); 目前 状况 稳定.
+状况_n_1 := n_-_rel_le &
   [ STEM < "状况" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "状", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_状况_n_1_rel",
@@ -91789,7 +91795,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
 ;; (首都, 国都, 都市), which have their own entries.
 
 
-都_r_1 := adv_-_scop-prehd_le &
+都_r_1 := adv_-_scop-dou_le &
   [ STEM < "都" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_都_a_1_rel",

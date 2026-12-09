@@ -1608,6 +1608,41 @@ v_s-sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no
 				   qeq & [ HARG #harg,
 					   LARG #ltop ] !> ] ] ].
 
+;;; 2026-12-09 (constr6): as v_s-sc_cop-lex, with a preposition phrase of purpose or cause as
+;;; the predicate: [王室 本来 发布 这 张 照片] 是 [为了 安抚 公众 ……], [他 来] 是 [为了 你]. The
+;;; noun-phrase-subject entry (v_pp_cop_le) links the phrase to an individual; here the subject
+;;; is a clause, and the copula relates the two handles, as v_s-sc_cop-lex does. The clause has
+;;; its own subject ([SUBJK sc-overt]): a verb phrase alone before 是 is the noun phrase that
+;;; vp-np makes of it, subject of v_pp_cop_le (辞职 是 由于 ……), and is not built twice. (Lü Shuxiang,
+;;; 现代汉语八百词, 是: 是 + 为了 / 因为 / 由于 giving the purpose or reason of what the subject
+;;; states; recalled.)
+v_s-pp_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < canonical-synsem &
+	     [ LOCAL [ CAT [ HEAD verb & [ SUBJK sc-overt ],
+			     VAL [ SUBJ < >,
+				   COMPS < > ] ],
+		       CONT.HOOK.LTOP #sltop ],
+	       MODIFIED notmod-or-lmod,
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD prep,
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ] ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #sharg,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #sharg,
+					   LARG #sltop ],
+				   qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
 ;; 2026-12-08: 所 names itself in HEAD.PRED-KEY (it has no relation, so the value was open):
 ;; the passive marker 为 takes only a verb phrase that 所 heads (v_bei_suo_type_lex).
@@ -2103,6 +2138,28 @@ link-adv-vp-pre := basic-adv-lex & no-hcons-lex-item & norm-hook-lex-item &
 		     CONT.HOOK.XARG #ind ],
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL.ARG1 #ind ] ].
+
+;;; 都 and 也 (2026-12-09): as scop-adv-prehd-lex (adv_-_scop-prehd_le) in every respect but
+;;; the type of the MOD value, link-scopal-mod, which marks the predicate (LINKOUT, set by the
+;;; lexical type adv_-_scop-dou_le) instead of passing the head's mark through. The mark
+;;; lets a preposed object stand before 都/也 (obj-front-phrase). Stated in full here because
+;;; scopal-mod-lex fixes the MOD value to scopal-mod.
+link-scopal-adv-lex := basic-adv-lex & raise-index-mod-lex-item &
+  [ SYNSEM [ PAREN -,
+	     MODIFIED notmod,
+	     LOCAL [ CAT [ HEAD.MOD < [ LOCAL link-scopal-mod &
+					      [ CAT [ HEAD +vj,
+						      VAL [ SUBJ < [] >,
+							    COMPS < > ] ],
+						CONT.HOOK.LTOP #larg ] ] >,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 SPEC < >,
+				 COMPS < > ],
+			   POSTHEAD - ],
+		     CONT.HCONS <! qeq & [ HARG #harg,
+					   LARG #larg ] !> ],
+	     LKEYS.KEYREL.ARG1 #harg ] ].
 
 ;; SSH 2014-09-02: Originally used [MODIFIED notmod] to block self-stacking
 ;; (e.g., 狗 在 在 在 ... 叫). Replaced with MODIFIED not-aspect-lmod and

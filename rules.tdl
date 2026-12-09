@@ -337,6 +337,7 @@ bracket-aside := bracket-aside-phrase.
 bracket-pred-aside := bracket-pred-aside-phrase.
 ;;; a clause, a colon and the clause that spells it out (2026-12-09)
 colon-expl := colon-expl-phrase.
+colon-quote := colon-quote-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
@@ -428,6 +429,14 @@ np-time-adp := np-time-adp-phrase.
 pp-frame := pp-frame-phrase.
 
 vp-extent := vp-extent-phrase.
+
+;; 2026-12-09: distance after a verb of motion (他 走 了 15 英里), see zhong.tdl.
+vp-distance := vp-distance-phrase.
+
+;; 2026-12-09: verb copying (他 学 中文 学 了 两 年), see zhong.tdl.
+verb-copy := verb-copy-phrase.
+;; 2026-12-09: a preposed object before 都/也 (他 什么 都 吃), see zhong.tdl.
+obj-front := obj-front-phrase.
 
 ;; 2026-12-08: serial verb phrases, see zhong.tdl.
 serial-vp := serial-vp-phrase.

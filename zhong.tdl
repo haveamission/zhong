@@ -259,7 +259,12 @@ scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
 link := sort.
 non-yy-link := link.
 no-cd-link := link.
-nolink := non-yy-link & no-cd-link.
+nolink-or-dou := non-yy-link & no-cd-link.
+nolink := nolink-or-dou.
+;;; dou-link (2026-12-09): after 都 or 也 (adv_-_scop-dou_le). A predicate so marked can take a
+;;; preposed object before 都/也 (obj-front-phrase: 他 什么 都 吃). Wherever a rule asks that a
+;;; predicate carry no linking adverb it asks for nolink-or-dou, which this mark satisfies.
+dou-link := nolink-or-dou.
 corr-link := non-yy-link & no-cd-link.
 ;;; corr-done: a phrase built by a correlative rule (corr-subord-phrase). It is not the
 ;;; clause of a subordinating conjunction (如果 [你 来 我 就 去] is not 'if you come I go';
@@ -283,7 +288,12 @@ scopal-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
 utt-scopal-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
 link-int-mod := intersective-mod-min &
   [ CAT [ SUBJLESS na-or--,
-	  LINKED nolink ] ].
+	  LINKED nolink-or-dou ] ].
+;;; The same for a scopal adverb that marks its predicate (都, 也: link-scopal-adv-lex). It
+;;; may stand over a predicate that has a linking adverb of its own (也 就是 说: 也 over a
+;;; predicate marked by 就), so its head's LINKED is free.
+link-scopal-mod := scopal-mod-min &
+  [ CAT.SUBJLESS na-or-- ].
 head-valence-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
 			 HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 basic-unary-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
@@ -3903,12 +3913,7 @@ dash-appos-phrase := head-initial & c-cont-1 &
 ;;; is a clause that does not open with a quotation mark or bracket (a quotation after a
 ;;; colon is the complement of the verb of saying before it, 他 说 ： “ …… ”).
 ;;; Semantics as bracket-aside-phrase: colon_rel(first clause, second clause).
-colon-expl-phrase := head-initial & c-cont-1 &
-"""
-<ex>他们 用 了 一个 方法 ： 把 蜂蜜 放在 一起 。
-<nex>他 问 ： 你 好 吗 ？   (by this rule)
-<nex>他 说 ： “ 你 好 。 ”   (by this rule)
-"""
+basic-colon-expl-phrase := head-initial & c-cont-1 &
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
 	     INTERJECTED #interj ],
@@ -3923,9 +3928,7 @@ colon-expl-phrase := head-initial & c-cont-1 &
 			      CONT.HOOK [ LTOP #ltop,
 					  INDEX #hind ] ],
 		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
-    NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
-			  PUNCTUATED na-or--,
-			  INTERJECTED na-or--,
+    NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 			  LOCAL [ CAT [ HEAD +vj & [ MOD < > ],
 					VAL [ SUBJ < >,
 					      COMPS < > ] ],
@@ -3941,6 +3944,34 @@ colon-expl-phrase := head-initial & c-cont-1 &
 					   ARG2 #nhind ] !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+colon-expl-phrase := basic-colon-expl-phrase &
+"""
+<ex>他们 用 了 一个 方法 ： 把 蜂蜜 放在 一起 。
+<nex>他 问 ： 你 好 吗 ？   (by this rule)
+<nex>他 说 ： “ 你 好 。 ”   (by this rule)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
+			  PUNCTUATED na-or-- ] ].
+
+;;; 2026-12-09: the same with a quoted clause after the colon, when the first clause is not
+;;; a verb of saying that takes it: 小琳 坚定 地 点头 ： “ 我 确定 ！ ”, 小迪 吓 了 一 跳 ：
+;;; “ 哥哥 你 小心点 ！ ” (600e). The colon introduces the words the person of the first
+;;; clause says or thinks (GB/T 15834-2011 on the colon before a quotation; recalled). A verb
+;;; of saying whose quotation is its complement (他 说 ： “ …… ”) is no first daughter here:
+;;; the first clause has no complement left out ([DROPC na-or--] and COMPS < >), so 他 说 ：
+;;; is not a complete clause, and the quotation stays the complement of 说.
+;;; The second daughter is exactly a closed quotation (ENCLOSED +, OPEN -, a closed quote pair
+;;; at its left edge, the quote mark at its end) around a clause.
+colon-quote-phrase := basic-colon-expl-phrase &
+"""
+<ex>小琳 点头 ： “ 我 确定 ！ ”
+<nex>他 说 ： “ 你 好 。 ”   (by this rule)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LPAREN quote+,
+			  ENCLOSED +,
+			  OPEN -,
+			  PUNCTUATED quote+ ] ].
 
 ;;; 2026-12-08: a clause and a bracketed clause that comments on it.
 ;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
@@ -5831,6 +5862,245 @@ v-extent-phrase := v-extent-type
 <nex>我 学 了 昨天 中文
 """.
 
+;;; Distance after a verb of motion (2026-12-09): 他 走 了 15 英里, 他 跑 了 十 公里. Yip &
+;;; Rimmington 2004, ch. 6 on verb-object "intransitives" (looked up): 'to walk for ten miles'
+;;; is 走 了 十 英里 (的) 路, the distance standing where a duration stands ("interposing a
+;;; time modification before the object", like 睡 了 三 个 钟头 (的) 觉), and *走路 了 十 英里;
+;;; with the plain verb the distance follows it as the duration does. So the distance is the
+;;; extent of the motion, not an object: the same structure and relation as vp-extent
+;;; (extent_p_rel, ARG2 the distance), after the verb with its complements (V Obj Dist does
+;;; not arise; V Dist (的) N is the noun phrase [十 英里 (的) 路]).
+;;; Taken: a numeral and a unit of length (c_-_length_le: 米, 公里, 英里 …, [BARE-SORT
+;;; length-s]), after a verb of motion along a path ([PATHV +]: 走, 跑, 飞, 游, 爬, 开 …).
+;;; Other verbs, and other units, keep their readings: 带 了 十 块 is an object.
+;;; As for the measure after an adjective (measure-adj-phrase), the daughter is the numeral +
+;;; unit phrase itself, whose BARE-SORT is closed on every classifier, not a noun phrase,
+;;; whose SORT is open on names, numbers and many others (a noun phrase test let every such
+;;; noun phrase after a path verb through); the rule supplies generic_n_rel, its quantifier
+;;; and extent_p_rel.
+;;; <ex>他 走 了 15 英里
+;;; <ex>他 跑 了 十 公里
+;;; <nex>他 带 了 十 块
+;;; <nex>他 吃 了 十 公里
+vp-distance-phrase := head-nexus-phrase & phrasal & binary-headed-phrase & head-initial &
+                      binary-rule-right-to-left &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg,
+			 LINKED #l ],
+	     NON-LOCAL.SLASH #slash,
+	     INTERJECTED #interj,
+	     MODIFIED rmod,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD verb & [ AUX -,
+						  COP -,
+						  PATHV + ],
+				    VAL #val & [ SUBJ < [ ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg,
+				    LINKED #l ],
+			      COORD -,
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH #slash,
+		      INTERJECTED #interj,
+		      COORDINATED na-or--,
+		      MODIFIED notmod,
+		      PUNCTUATED na-or--,
+		      R-PERIPH na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL.CAT [ HEAD classifier &
+					   [ BARE-SORT length-s,
+					     MOD < [ LOCAL.CONT.HOOK [ LTOP #nltop,
+								       INDEX #nind ] ] > ],
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist ],
+			  INTERJECTED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! arg12-ev-relation &
+		   [ PRED extent_p_rel,
+		     LBL #ltop,
+		     ARG1 #event,
+		     ARG2 #nind ],
+		   noun-relation &
+		   [ PRED generic_n_rel,
+		     LBL #nltop,
+		     ARG0 #nind ],
+		   quant-relation &
+		   [ PRED exist_q_rel,
+		     ARG0 #nind,
+		     RSTR #harg ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #nltop ] !>,
+	     ICONS <! !> ] ].
+
+;;; Verb copying (重动句), 2026-12-09.
+;;; A verb with its object, then the same verb again with the complement that a verb with an
+;;; object cannot have after it: 他 学 中文 学 了 两 年, 我 打 篮球 打 了 两 年 了, 他 说 话 说
+;;; 得 很 快, 他 去 北京 去 了 三 次. Yip & Rimmington 2004, 7.2 (looked up): when "the focus is
+;;; divided between the object and the duration ... the verb is repeated after the verb-object
+;;; and the duration complement comes after the repeated verb" (我们 跳舞 跳 了 三 个 小时,
+;;; 爸爸 在 经济 上 支持 我 支持 了 两 年); the other orders are V Ext (的) Obj and V Obj Ext
+;;; above. Li & Thompson 1981, ch. 13 "verb copying" (recalled): the copied verb takes
+;;; duration, frequency and the 得 complement of extent or manner; the first verb takes no
+;;; aspect marker. Yip & Rimmington 2004, 10.3 (looked up): with a 得 complement "an object
+;;; ... must be shifted to the beginning of the sentence as a topic or be placed pre-verbally
+;;; after 把"; verb copying is the third way out.
+;;; The analysis: [[V1 Obj] [V2 Comp]], the bracketing of the gold annotation. V2's object is
+;;; left as a gap (extracted-comp) that this rule closes, and the two verb phrases describe one
+;;; event with one subject: their events, handles and subjects are identified, so V1's
+;;; predication carries the object and V2's the aspect and complement. What makes it this
+;;; construction:
+;;; - the same verb: the two heads have the same PRED-KEY (the verb's predicate; two senses
+;;;   of one written verb are two predicates);
+;;; - the first is a verb word with its object and nothing else: [VCOPY +], which only
+;;;   head-comp over a verb word gives (not V 了 + object, not a dropped or extracted object,
+;;;   no adverb: [MODIFIED notmod]);
+;;; - the second has exactly its own object missing (one gap, a noun phrase) and a complement
+;;;   after the verb, outermost ([MODIFIED rmod]: an extent, a 得 phrase; a bare V2 or V2 了
+;;;   is not this construction, *他 学 中文 学 了).
+;;; <ex>他 学 中文 学 了 两 年
+;;; <ex>他 说 话 说 得 很 快
+;;; <nex>他 学 了 中文 学 了 两 年
+;;; <nex>他 学 中文 学 了
+;;; <nex>他 学 中文 看 了 两 年
+;;; (VCOPY is declared and closed at the end of this file.)
+
+verb-copy-phrase := head-final & head-nexus-phrase & phrasal & binary-rule-right-to-left &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg,
+			 LINKED #link ],
+	     NON-LOCAL.SLASH <! !>,
+	     INTERJECTED #interj,
+	     MODIFIED rmod,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+		      LOCAL [ CAT [ LINKED #link,
+				    HEAD verb & [ PRED-KEY #key,
+						  AUX -,
+						  COP - ],
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+							      NON-LOCAL.SLASH 0-dlist ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      COORD -,
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH <! [ CAT.HEAD noun ] !>,
+		      INTERJECTED #interj,
+		      VCOPY -,
+		      COORDINATED na-or--,
+		      MODIFIED rmod,
+		      PUNCTUATED na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM phr-synsem &
+		      [ VCOPY +,
+			COMP-MARKED na-or--,
+			LOCAL [ CAT [ HEAD verb & [ PRED-KEY #key ],
+				      VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					    COMPS < > ] ],
+				COORD -,
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #event ] ],
+			NON-LOCAL [ SLASH 0-dlist,
+				    REL 0-dlist,
+				    QUE 0-dlist ],
+			MODIFIED notmod,
+			INTERJECTED na-or--,
+			PUNCTUATED na-or--,
+			BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; A preposed object between subject and verb, before 都 or 也 (2026-12-09).
+;;; 他 什么 都 吃 'he eats anything', 我 一 个 人 也 不 认识 'I don't know a single person',
+;;; 他 一 本 书 也 没 看, 她 什么 都 没有 学到. Yip & Rimmington 2004 (looked up): 4.2.2
+;;; "exclusive reference" with 一 + measure word or 什么: such nouns "are invariably positioned
+;;; pre-verbally, and are always accompanied by the obligatory use of an adverb 也 or 都"
+;;; (他 什么 书 都 看); 5.x on interrogative pronouns made indefinite with 都/也 ((我) 什么 都 吃
+;;; 'I eat everything', (我) 什么 也 不 要); the negation of 有 with the object before it,
+;;; qualified by 一 and modified by 也/都 (我 一 个 妹妹 也 没有). Li & Thompson 1981 and Huang,
+;;; Li & Li 2009 on preverbal objects (recalled): the object stands after the subject and
+;;; before the verb, and the wh-word there is not a question but a universal/negative
+;;; polarity indefinite.
+;;; Analysis: the predicate after the object is a verb phrase with its object gap (SLASH, from
+;;; extracted-comp), marked by 都 or 也 outermost (LINKED dou-link, which only those two
+;;; adverbs set; every word is nolink and every headed phrase passes its value up). The rule
+;;; fills the gap with the noun phrase on its left, as filler-head does for a topic, and the
+;;; result is still a verb phrase looking for its subject: [他 [什么 [都 吃]]].
+;;; The noun phrase is not a question ([QUE 0-dlist]): a wh-pronoun with an empty QUE is the
+;;; indefinite one (its quantifier is left underspecified, as for a wh-subject before 都:
+;;; 谁 都 认识 他), so no question reading arises and q-phrase cannot apply.
+;;; The reading with the first noun phrase as a topic object and the second as subject
+;;; (他 [谁 都 认识] 'everyone knows him') is a real one and stays.
+;;; <ex>他 什么 都 吃
+;;; <ex>我 一 个 人 也 不 认识
+;;; <nex>他 什么 吃   (no 都/也 for the preposed object)
+;;; <nex>他 什么 都 来 了   (no gap)
+obj-front-phrase := head-final & head-nexus-phrase & phrasal & binary-rule-right-to-left &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg,
+			 LINKED nolink ],
+	     NON-LOCAL.SLASH <! !>,
+	     INTERJECTED #interj,
+	     MODIFIED lmod-nonaspect,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+		      LOCAL [ CAT [ LINKED dou-link,
+				    HEAD verb,
+				    VAL #val & [ SUBJ < [ ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      COORD -,
+			      CONT.HOOK #hook ],
+		      NON-LOCAL.SLASH <! #local !>,
+		      INTERJECTED #interj,
+		      COORDINATED na-or--,
+		      PUNCTUATED na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL #local & [ CAT [ HEAD noun,
+						 VAL [ SPR < >,
+						       COMPS < > ] ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist,
+				      QUE 0-dlist ],
+			  INTERJECTED na-or--,
+			  PUNCTUATED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+
 ;;; Serial verb phrases (连动式), 2026-12-08.
 ;;; Two verb phrases side by side with one subject and no mark between them: 上门 寻求
 ;;; 帮助, 转身 看到 一 只 大灰狼, 来到 空间站 进行 调查, 请 了 假 回家 探望 父母, 鼓掌 表示 欢迎.
@@ -6041,7 +6311,7 @@ up). The first part is headed by a verb: an adjective or adverbial phrase before
 <nex>他 很快 就 来   (with this rule)
 """
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED jiu-cai-link,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ LINKED nolink,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ LINKED nolink-or-dou,
 				    HEAD verb ],
     C-CONT.RELS <! [ PRED "_zero_x_subord_rel" ] !> ].
 
@@ -6350,6 +6620,11 @@ extent-s := time-s & thing-or-extent-s.
 ;;; plain-s: the other classifiers (三 本, 两 个): a thing.
 ;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
 measure-s := nontime-s.
+;;; length-s (2026-12-09): a unit of length (c_-_length_le: 米, 公里, 英里 …). With a numeral
+;;; and no noun it is a distance, which follows a verb of motion (vp-distance: 他 走 了 15
+;;; 英里). nonlength-s: every other unit of measure (c_-_measure_le).
+length-s := measure-s.
+nonlength-s := measure-s.
 plain-s := nontime-s.
 
 
@@ -7259,7 +7534,7 @@ dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LIN
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
@@ -7422,8 +7697,34 @@ quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.L
 n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 
+;;; VCOPY (2026-12-09): + on a verb word with a complement realised after it (head-comp whose
+;;; head is [LIGHT +]); - on a phrase whose head has an aspect marker after it (V 了 is
+;;; [LIGHT -], comp-marker) and on one whose complement is dropped (opt-comp); a gap gives a
+;;; non-empty SLASH. Only verb-copy-phrase asks for it, of its first verb phrase.
+synsem :+ [ VCOPY luk ].
+basic-head-comp-phrase :+ [ SYNSEM.VCOPY #light,
+			    HEAD-DTR.SYNSEM.LIGHT #light ].
+head-opt-comp-phrase :+ [ SYNSEM.VCOPY - ].
+comp-marker-phrase :+ [ SYNSEM.VCOPY - ].
+;;; A coordination is a new phrase, not a verb word with its complement.
+coord-phrase :+ [ SYNSEM.VCOPY - ].
+bottom-coord-phrase :+ [ SYNSEM.VCOPY - ].
+;;; COORDINATED (2026-12-09): + on a coordination (coord-phrase, bottom-coord-phrase), open on
+;;; every other sign. A coordination gets a new HEAD, on which the lexical head features
+;;; (PATHV, PRED-KEY …) are open, so a rule that selects a verb by such a feature also asks
+;;; [COORDINATED na-or--] (vp-distance, verb-copy, obj-front): 游 至 离家 cut as a
+;;; coordination [游 至 离家] was a verb of motion with a distance after it.
+synsem :+ [ COORDINATED luk ].
+coord-phrase :+ [ SYNSEM.COORDINATED + ].
+bottom-coord-phrase :+ [ SYNSEM.COORDINATED + ].
+;;; A gap left directly by the verb word is VCOPY + as well (the word's LIGHT): the second
+;;; verb phrase of verb-copy-phrase asks for [VCOPY -, MODIFIED rmod], so a verb word
+;;; with nothing after it, whose MODIFIED is open, is not taken for one with a complement.
+extracted-comp-phrase :+ [ SYNSEM.VCOPY #light,
+			   HEAD-DTR.SYNSEM.LIGHT #light ].
 ;;; COMP-MARKED on the second daughter of head-initial phrases (2026-12-09; see the note
 ;;; on COMP-MARKED near the top of this file).
 head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 head-2nd-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 basic-head-extent-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+vp-distance-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].

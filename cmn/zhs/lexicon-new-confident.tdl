@@ -55718,7 +55718,7 @@ tilde-marker := punctuation-end &
 ;; 2026-12-09: 千米 "kilometre" is a unit of measure like 公里 and 米 (c_-_measure_le). It was
 ;; 千米_n_1, n_-_tm-bound_le, the type of 点, 分, 分钟, 秒 (time nouns that need a numeral).
 ;; 震源 深度 为 10 千米, 绵延 超过 100 千米.
-千米_cl := c_-_measure_le &
+千米_cl := c_-_length_le &
   [ STEM < "千米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "千", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _千米_x_rel,
@@ -58717,6 +58717,26 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_灰鲸_n_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09 (constr6): 能否 'whether (one) can', the written A-not-A of the modal 能 before a
+;; verb phrase, as 是否_r_1 is of 是: 最终 能否 通过 还 不 确定, 短期 内 能否 反弹 仍 充满
+;; 不确定性, 民主党 能否 …… 展现 团结 (corpus, 6 sentences). Same type as 是否_r_1.
+能否_r_1 := adv_-_vp-pre_le &
+  [ STEM < "能否" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_能否_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (constr6): 确定 'certain, settled' as a predicative adjective, whose subject is
+;; the matter that is (not) settled, often a clause: 最终 能否 通过 还 不 确定, 该 法案 是否 会 ……
+;; 获得 通过 仍 不 确定, 007 的 未来 走向 仍 不 确定, 预后 尚 不 确定 (corpus, 7 sentences). The
+;; verb entries (确定_v_1 'determine that', 确定_v_2 'fix, confirm') take the one who decides as
+;; subject. (Lü Shuxiang, 现代汉语八百词, 确定: verb and adjective; recalled.)
+确定_j_1 := a_-_pred_le &
+  [ STEM < "确定" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_确定_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 那里 after a noun phrase: the place where that person or thing is (see
 ;; n-rel-loc-dem_le). Tested on: 她 从 已故 的 叔叔 那里 继承 了 一大 片 与世隔绝 的 庄园 。 (600d), 让 三
 ;; 个 不同 的 人 每人 可以 从 它 那里 实现 三 个 愿望 。 这里, 这儿 and 那儿 are used the same way (到 我
@@ -58763,3 +58783,13 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "计", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_计划_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09 (constr6): the copula with a clausal subject and a 为了 / 因为 / 由于 phrase:
+;; 王室 本来 发布 这 张 照片 是 为了 安抚 公众 …… (600e).
+是_v_cop_s_pp := v_s-pp_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+	     LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
