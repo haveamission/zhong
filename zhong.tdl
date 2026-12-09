@@ -7405,9 +7405,11 @@ n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 ;;; and COP are open on most verbs and would let every verb through.) A bare action verb
 ;;; after it is not: [导致 超过 400 人] [死亡], [超过
 ;;; 41,000 人] [受伤], [出 加拿大] [在 …] were readings of this kind, and on the 402 chunks
-;;; with the most readings vp-np was in 21% of the wrong-reading weight.
+;;; with the most readings vp-np was in 21% of the wrong-reading weight. The subject is
+;;; selected by its NKIND (nk-vpnom), which every noun sets, not by [VPNOM +], which is open
+;;; on most nouns and would let any subject through.
 vp-subj-head-phrase := subj-head-phrase &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM + ].
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-vpnom ].
 ;;; For that test the predicate's MODIFIED value must be closed: a verb word is [MODIFIED
 ;;; notmod] (verb-lex, zhong-lextypes.tdl) and a head-complement phrase has its head's value
 ;;; (head-comp-phrase below), so 在 + NP or a bare verb is not taken for a modified predicate.
