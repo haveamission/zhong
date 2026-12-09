@@ -293,6 +293,8 @@ bracket-appos := bracket-appos-phrase.
 bracket-appos-np := bracket-appos-np-phrase.
 dash-appos := dash-appos-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
+;;; a clause and the bracketed clause that comments on it (2026-12-08)
+bracket-aside := bracket-aside-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 

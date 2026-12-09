@@ -568,6 +568,8 @@ speaker_p_rel := predsort.
 colon_id_rel := predsort.
 ;;; a noun and the bracketed noun phrase that glosses it (西甲 （ LaLiga ）), cf. the ERG's appos_rel
 appos_rel := predsort.
+;;; a clause and the bracketed clause that comments on it (bracket-aside-phrase)
+aside_rel := predsort.
 
 ;;; kinds of [PUNCTUATED +]: the mark at the right edge. See `symbol' in zhong-lextypes.tdl.
 ;;;   colon+                    a colon
@@ -3201,6 +3203,57 @@ dash-appos-phrase := head-initial & c-cont-1 &
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
 	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-08: a clause and a bracketed clause that comments on it.
+;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
+;;; The clausal counterpart of the bracketed gloss: brackets mark a note on what stands
+;;; directly before them (GB/T 15834 on brackets; recalled, not looked up), and here the
+;;; note is a predication of its own, with or without its subject. The first daughter is
+;;; the clause with its subject realised or dropped (SUBJ < >) and with no gap (a clause
+;;; whose object is a topic further left is not yet the whole clause), so there is one
+;;; attachment site; the second is exactly what one pair of brackets encloses ([ENCLOSED +]) and is a
+;;; clause too. The mother is the first clause again. The two events are linked by
+;;; aside_rel(clause, note).
+;;; Until now a bracketed predicate parsed only as the complement of a verb that happened
+;;; to take a clause, or (c13) as the predicate of whatever stood before it.
+bracket-aside-phrase := head-initial & c-cont-1 &
+"""
+<ex>收入 很 高 （ 下降 56% ） 。
+<ex>票房 收入 2220 万 美元 （ 下降 56% ） ，
+<nex>收入 （ 下降 56% ） 很 高     (by this rule)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     INTERJECTED #interj ],
+    HEAD-DTR.SYNSEM [ INTERJECTED #interj & na-or--,
+		      PUNCTUATED na-or--,
+		      LOCAL [ COORD -,
+			      CAT #cat & [ HEAD +vj,
+					   VAL [ SUBJ < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
+    NON-HEAD-DTR.SYNSEM [ LPAREN bracket+,
+			  PUNCTUATED bracket+,
+			  PAREN #paren & +,
+			  ENCLOSED +,
+			  LOCAL [ CAT [ HEAD +vj,
+					VAL [ SUBJ < >,
+					      COMPS < > ] ],
+				  CONT.HOOK.INDEX #nhind ],
+			  NON-LOCAL [ REL <! !>,
+				      QUE <! !>,
+				      SLASH <! !> ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED aside_rel,
 					   LBL #ltop,
 					   ARG1 #hind,
 					   ARG2 #nhind ] !>,
