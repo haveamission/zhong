@@ -53743,16 +53743,455 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_安全_n_1_rel",
     TRAITS native_token_list ].
 
+;; 瓦解 is also transitive (瓦解 哈马斯 的 重要 一 步).
+瓦解_v_2 := v_np_le &
+  [ STEM < "瓦解" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "瓦", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_瓦解_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 活 'live, be alive' is a verb beside the adjective 活 'lively' (博物馆 藏品 活 过来).
+活_v_1 := v_-_le &
+  [ STEM < "活" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "活", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_活_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 独立 'become independent' is a verb beside the adjective (有人 想 马上 独立).
+独立_v_1 := v_-_le &
+  [ STEM < "独立" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "独", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_独立_v_1_rel",
+    TRAITS native_token_list ].
+
+;; Intransitive verbs that had only a predicative-adjective entry (a_-_pred_le). None takes 很
+;; in standard usage and all take aspect marking, so each gets a verb entry.
+;; 受伤 (至少 50 人 受伤, 尽管 脚踝 受伤)
+受伤_v_1 := v_-_le &
+  [ STEM < "受伤" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_受伤_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 死亡 (已 导致 超过 400 人 死亡)
+死亡_v_1 := v_-_le &
+  [ STEM < "死亡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_死亡_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 放假 (我 想 放假 的 原因)
+放假_v_1 := v_-_le &
+  [ STEM < "放假" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_放假_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 下挫 (国际 市场 同步 下挫)
+下挫_v_1 := v_-_le &
+  [ STEM < "下挫" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下挫_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 退休 (Ratan Tata 于 2012 年 退休)
+退休_v_1 := v_-_le &
+  [ STEM < "退休" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "退", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_退休_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 溺水 (可能 有人 溺水)
+溺水_v_1 := v_-_le &
+  [ STEM < "溺水" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "溺", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_溺水_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 醒来 (其他人 也 都 一起 醒来 了)
+醒来_v_1 := v_-_le &
+  [ STEM < "醒来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "醒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_醒来_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 恶化 (病情 恶化 时)
+恶化_v_1 := v_-_le &
+  [ STEM < "恶化" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恶", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恶化_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 走红 (很快 在 网上 走红)
+走红_v_1 := v_-_le &
+  [ STEM < "走红" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_走红_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 生存 (在 特别 寒冷 的 水域 中 生存)
+生存_v_1 := v_-_le &
+  [ STEM < "生存" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_生存_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 上市 (中国 公司 在 海外 上市)
+上市_v_1 := v_-_le &
+  [ STEM < "上市" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上市_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 丧生 (310 人 在 珠穆朗玛峰 上 丧生)
+丧生_v_1 := v_-_le &
+  [ STEM < "丧生" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "丧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_丧生_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 响起 (敲门声 响起)
+响起_v_1 := v_-_le &
+  [ STEM < "响起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "响", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_响起_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 瓦解 intransitive
+瓦解_v_1 := v_-_le &
+  [ STEM < "瓦解" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "瓦", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_瓦解_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 不同 directly before a noun (不同 声音, 不同 地区); it had only the predicative entry.
+不同_j_2 := a_-_att_le &
+  [ STEM < "不同" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不同_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 明显 directly before a noun (没有 明显 区别).
+明显_j_2 := a_-_att_le &
+  [ STEM < "明显" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "明", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_明显_a_2_rel",
+    TRAITS native_token_list ].
+
+;; 基本 as an adverb, = 基本上 (基本 停止 了 合法 贸易).
+基本_r_1 := adv_-_vp-pre_le &
+  [ STEM < "基本" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "基", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_基本_r_1_rel",
+    TRAITS native_token_list ].
+
+;; 全面 as an adjective (全面 且 毫无 保留 的 道歉); it had only the adverb entry.
+全面_j_1 := a_-_pred_le &
+  [ STEM < "全面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_全面_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 自信 as an adjective (自信 的 举止); it had only the noun entry.
+自信_j_1 := a_-_pred_le &
+  [ STEM < "自信" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_自信_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 酸 'acid' (包括 某些 酸).
+酸_n_1 := n_-_le &
+  [ STEM < "酸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "酸", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_酸_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 危险 'danger' as a noun (身后 的 危险).
+危险_n_1 := n_-_le &
+  [ STEM < "危险" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "危", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_危险_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 意识 as a verb, used with 到 (没有 意识 到 身后 的 危险); the segmenter splits 意识到.
+意识_v_1 := v_np_le &
+  [ STEM < "意识" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "意", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_意识_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 誓言 as a verb 'vow' in news style (伊朗 誓言 将 惩罚 责任人), modelled on 发誓_v_1.
+誓言_v_1 := v_s_le &
+  [ STEM < "誓言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "誓", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_誓言_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 健康 'health' as a noun (心理 健康 问题).
 健康_n_1 := n_-_le &
   [ STEM < "健康" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "健", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_健康_n_1_rel",
     TRAITS native_token_list ].
 
+;; 动乱 'unrest' as a noun (周日 早上 的 动乱); it had only an adjective entry.
+动乱_n_1 := n_-_le &
+  [ STEM < "动乱" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "动", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_动乱_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 胜利 'win' is a verb beside the adjective; the noun use (巨大 胜利) is its nominalization.
+胜利_v_1 := v_-_le &
+  [ STEM < "胜利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_胜利_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 努力 'make an effort' is a verb beside the adjective; the noun use (多年 努力, 全球 努力) is its nominalization.
+努力_v_1 := v_-_le &
+  [ STEM < "努力" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "努", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_努力_v_1_rel",
+    TRAITS native_token_list ].
+
+;; Auxiliaries that had only an adverb entry; 应当, 能, 会, 可以, 要 are v_vp_aux_le already.
+;; 应该 (中 美 应该 共同 合作)
+应该_v_aux := v_vp_aux_le &
+  [ STEM < "应该" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_应该_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 能够 (能够 和平 共处 并 共同 发展 的 办法)
+能够_v_aux := v_vp_aux_le &
+  [ STEM < "能够" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_能够_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 该 (我 该 怎么办)
+该_v_aux := v_vp_aux_le &
+  [ STEM < "该" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_该_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 其 as a third-person pronoun in object, pivot and embedded-subject position (将 其 用作 口袋,
+;; 使 其 成为, 表示 其 遭遇 了 安全 攻击); it had only the determiner entry 其_d. Modelled on 之_n.
+其_n := n_-_pr-3sg_le &
+  [ STEM < "其" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "其", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 和 as the comitative / comparison preposition with a noun phrase (会 和 家人 一起 庆祝,
+;; 和 … 任何 人 都 不 一样), modelled on 与_p and 跟_p. 和_p takes a verbal complement only.
+和_p_2 := p_-_n-mod_le &
+  [ STEM < "和" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_和_p_2_rel",
+    TRAITS native_token_list ].
+
+;; Transitive uses of verbs that had only an intransitive or clause-taking entry.
+;; 回溯 (交易 不 会 被 回溯)
+回溯_v_2 := v_np_le &
+  [ STEM < "回溯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_回溯_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 标志 with a clause (标志 着 新型 客机 首次 遭受 严重 损坏)
+标志_v_2 := v_s_le &
+  [ STEM < "标志" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "标", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_标志_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 禁止 with a noun phrase, and so in the passive (爬 这 座 桥 是 被 禁止 的)
+禁止_v_2 := v_np_le &
+  [ STEM < "禁止" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_禁止_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 存在 with the thing that exists after it (大楼 存在 严重 的 结构 缺陷)
+存在_v_2 := v_np_le &
+  [ STEM < "存在" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "存", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_存在_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 要求 with a noun phrase (他们 要求 的 40%)
+要求_v_2 := v_np_le &
+  [ STEM < "要求" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 研究 with a noun phrase (研究 外星 技术)
+研究_v_2 := v_np_le &
+  [ STEM < "研究" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "研", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_研究_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 建设 as a verb (建设 一 台 国家 超级 计算机); it had only the noun entry
+建设_v_1 := v_np_le &
+  [ STEM < "建设" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "建", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_建设_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 原来 'so it turns out' before the subject (原来 她 就是 …), modelled on 也许_r_1.
+原来_r_2 := adv_-_scop_le &
+  [ STEM < "原来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "原", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_原来_r_2_rel",
+    TRAITS native_token_list ].
+
+;; 一点 after an adjective (认真 一点), modelled on 极了_r. Two tokens, as 极了_r: the segmenter's
+;; 一点 has no entry of its own and reaches the parser divided, so that 一 + 点 as numeral +
+;; classifier or clock time (下午 一点) stays available.
+一点_r_1 := adv_-_deg-post_le &
+  [ STEM < "一", "点" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一点_r_1_rel",
+    TRAITS native_token_list ].
+
+;; 直到 with a clause (直到 选出 继任者); 直到_p takes a noun phrase.
+直到_sc := conj_-_sub-pre_le &
+  [ STEM < "直到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "直", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_直到_x_1_rel",
+    TRAITS native_token_list ].
+
+;; 一旦 after the subject (该 休战 协议 一旦 获得 各方 批准), as 如果_r_1 and 虽然_r_1.
+一旦_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "一旦" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一旦_r_1_rel",
+    TRAITS native_token_list ].
+
+;; 欢乐 and 快乐 as nouns (给 城市 带来 欢乐, 给 她 带来 快乐).
+欢乐_n_1 := n_-_le &
+  [ STEM < "欢乐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "欢", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_欢乐_n_1_rel",
+    TRAITS native_token_list ].
+
+快乐_n_1 := n_-_le &
+  [ STEM < "快乐" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "快", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_快乐_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 深思熟虑 is a verb (经过 了 深思熟虑 is its nominalization); it had only an adjective entry.
+深思熟虑_v_1 := v_-_le &
+  [ STEM < "深思熟虑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_深思熟虑_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 自 opening a temporal clause closed by 以来 (自 周日 早上 的 动乱 开始 以来), as 在_sc_frame and 当_sc_frame.
+自_sc_frame := conj_-_sub-frame_le &
+  [ STEM < "自" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 很快 before the subject (但 很快 她 就 意识 到), as 之后_r_1.
+很快_r_2 := adv_-_s-pre-rel_le &
+  [ STEM < "很快" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_很快_r_2_rel",
+    TRAITS native_token_list ].
+
+;; 无 as the existential verb with a pivot (却 无 人 回应), as 有_v_1.
+无_v_2 := v_np_you_le &
+  [ STEM < "无" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "无", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 和平 'peace' as a noun (大多数 抗议 保持 和平); it had adjective and adverb entries only.
 和平_n_1 := n_-_le &
   [ STEM < "和平" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_和平_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 迫切 as a manner adverbial, as 积极_r_adj (迫切 希望 找到 事故 的 真相).
+迫切_r_adj := adv_-_vp-pre_le &
+  [ STEM < "迫切" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迫", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_迫切_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 蜷缩 with a locative complement (蜷缩 在 他 的 座位 下面), as 站_v_pploc.
+蜷缩_v_pploc := v_pp-pre_le &
+  [ STEM < "蜷缩" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "蜷", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_蜷缩_v_1_rel",
+    TRAITS native_token_list ].
+
+;; Adjectives directly before a noun that had only the predicative entry: 致命 封锁, 敏感 专业,
+;; 直接 冲突, 严格 防护 措施.
+致命_j_2 := a_-_att_le &
+  [ STEM < "致命" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "致", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_致命_a_2_rel",
+    TRAITS native_token_list ].
+
+敏感_j_2 := a_-_att_le &
+  [ STEM < "敏感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敏", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敏感_a_2_rel",
+    TRAITS native_token_list ].
+
+直接_j_2 := a_-_att_le &
+  [ STEM < "直接" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "直", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_直接_a_2_rel",
+    TRAITS native_token_list ].
+
+严格_j_2 := a_-_att_le &
+  [ STEM < "严格" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "严", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_严格_a_2_rel",
+    TRAITS native_token_list ].
+
+;; Words with no entry at all, found in chunks whose required constituent was missing.
+;; 涉事 'involved in the incident', attributive only (对 涉事 探员 提出 指控)
+涉事_j_1 := a_-_att_le &
+  [ STEM < "涉事" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涉事_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 首播 'premiere' (在 本 季 首播 中)
+首播_n_1 := n_-_le &
+  [ STEM < "首播" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_首播_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 伤心欲绝 'heartbroken' (一 位 伤心欲绝 的 朋友)
+伤心欲绝_j_1 := a_-_pred_le &
+  [ STEM < "伤心欲绝" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伤", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_伤心欲绝_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 事发 'the incident happens' (就 在 事发 前不久)
+事发_v_1 := v_-_le &
+  [ STEM < "事发" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "事", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_事发_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 零和 'zero-sum', attributive only (避免 零 和 思维). Two tokens: the segmenter cuts it as 零 和.
+零和_j_1 := a_-_att_le &
+  [ STEM < "零", "和" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_零和_a_1_rel",
     TRAITS native_token_list ].
 
 ;; 2026-12-08: 幸亏 before the subject (幸亏 消防队 来 得 快, 幸亏 你 来 了). 幸亏_r_1 is a
