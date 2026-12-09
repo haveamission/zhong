@@ -56550,6 +56550,8 @@ tilde-marker := punctuation-end &
   [ STEM < "有" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_有_v_2_rel",
+    TRAITS native_token_list ].
+
 ;; 600d L108: 她 与 … 的 关系 可能 对 Twitter 有利. 有利 "favourable, beneficial" is an adjective taking a 对-phrase (对 X 有利); 有利_v_1 takes a clause only (recalled: Lü Shuxiang 八百词 has 有利 as 形; not looked up)
 有利_j_1 := a_-_pred_le &
   [ STEM < "有利" >,
