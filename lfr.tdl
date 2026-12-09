@@ -98,13 +98,33 @@ bare_cls+preceding_det_lfr := lexical_filtering_rule &
 ;;; noun copy a verb gets from the nominalization rules. Since transitive verbs nominalize,
 ;;; that copy of 认识, 看见, 算是 … stood before the classifier and deleted it, so a bare
 ;;; classifier parsed only after a one-syllable verb (买 个 …, 是 个 …; 他 认识 个 人 failed).
+;;; 2026-12-08 (noparse): and not where the word before the classifier is also a verb that
+;;; takes an object (C2, negated): 画 个 圈, 点 个 菜, 起 个 名字. 画, 点 and 起 have noun or
+;;; classifier entries too, and those deleted the bare classifier of the verb's object.
+;;; (Yip & Rimmington, Comprehensive Grammar, 2.11, read: 一 "is usually omitted before a
+;;; measure word and a noun which is the object of a monosyllabic verb", 买 本 书, 喝 杯 酒.)
 bare_cls+preceding_noun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
-                 SYNSEM.LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
     +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
                                   VAL.SPR < > ] ] >,
     +OUTPUT < >,
-    +POSITION "C1<I1" ].
+    +POSITION "C1<I1, !C2<I1" ].
+
+;;; The exception above is for a word that is only a classifier (个, 本, 杯, 块). A classifier
+;;; that is itself also a verb (把, 将) is still removed after a noun homograph, as before:
+;;; 将 把 时间 推迟 is not 将 + [把 时间] `a handful of time' (that reading tripled the chart of
+;;; 周四 告知 员工 将 把 恢复 … 的 时间 推迟 到 明年初, 2,754 -> 8,812 edges).
+bare_cls_verb+preceding_noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
+                                  VAL.SPR < > ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2@I1, I1@C2" ].
 
 bare_cls+coexisting_num_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ] >,
@@ -114,11 +134,21 @@ bare_cls+coexisting_num_lfr := lexical_filtering_rule &
     +POSITION "C1@I1" ].
 
 bare_cls+preceding_cls_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
     +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
                                   VAL.SPR < > ] ] >,
     +OUTPUT < >,
-    +POSITION "C1<I1" ].
+    +POSITION "C1<I1, !C2<I1" ].
+
+bare_cls_verb+preceding_cls_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
+                                  VAL.SPR < > ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2@I1, I1@C2" ].
 
 
 ;;; Verb nominalization LFRs: remove nominalized verb edges in non-compound
