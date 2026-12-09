@@ -57859,13 +57859,13 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
     TRAITS native_token_list ].
 
-;; 2026-12-09 (nomz2): 因 'because of' with a verb phrase, as 为了_p_vp and 通过_p_vp: Combs 因
-;; [涉嫌 性 交易 和 敲诈勒索 等 罪名] 在 纽约 被 拘留. 因 takes a noun phrase (因_p) or a verb
-;; phrase or clause (Lü Shuxiang, 八百词, 因, recalled). The chunk parsed before only with 涉嫌
-;; 'be suspected of' as a noun modifying its own object.
-;; Tested on: " Combs 因 涉嫌性 交易 和 敲诈勒索 等 罪名 在 纽约 被 拘留 。 "
-因_p_vp := p_-_vp-mod_le &
-  [ STEM < "因" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_因_p_rel",
+;; 2026-12-09 (nomz2): 涉嫌 'be suspected of' with a noun phrase: 涉嫌 [性 交易 和 敲诈勒索 等
+;; 罪名], 涉嫌 欺诈, 涉嫌 谋杀. 涉嫌_v_1 (v_s_le) takes a clause only, so a noun after it had no
+;; analysis except with 涉嫌 itself a noun modifying it. (因 + the verb phrase is 因_sc over
+;; the clause with its subject left out; a 因_p_vp was tried and only doubled it.)
+;; Tested on: " Combs 因 涉嫌性 交易 和 敲诈勒索 等 罪名 在 纽约 被 拘留 。 ", " 他 因 涉嫌 欺诈 被 拘留 。 "
+涉嫌_v_2 := v_np_le &
+  [ STEM < "涉嫌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涉嫌_v_2_rel",
     TRAITS native_token_list ].
