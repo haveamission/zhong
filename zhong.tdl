@@ -883,6 +883,8 @@ dui := pform.
 voc := pform.
 ;; 2026-12-08: 以 marking what is given (赋予 X 以 Y), see prep-theme-lex.
 yi := pform.
+;; 2026-12-08: 在内 closing what is included (包括 X 在内), see within-adp-lex.
+zainei := pform.
 
 
 +njd :+ 

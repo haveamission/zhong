@@ -1820,6 +1820,12 @@ p_-_theme_le := prep-theme-lex & nonque-item
 <ex>法律 赋予 他们 以 权力
 """.
 
+p_-_within_le := within-adp-lex & nonque-item
+"""
+在内 after 包括 and what is included.
+<ex>包括 他 在 内 的 人 都 来 了
+""".
+
 p_-_v_le := prep-vmod-lex & nonque-item.
 p_-_v-np_le := prep-vmod-np-lex & nonque-item
 """

@@ -51175,8 +51175,11 @@
 ;;; Round 5: YY-mode verified lexical gaps from V19 corpus
 
 ;; 在内 - postposition in "包括 X 在内" (10 sentences)
-在内_p := p_loc_post_le &
-  [ STEM < "在内" >,
+;; 2026-12-08: the entry was never reached: REPP writes 在内 as 在 内 (vanilla.rpp, `(在)内'),
+;; and its type made X 在内 a locative modifier of a verb. Now the two tokens REPP writes,
+;; and the type the verb 包括 selects (包括_v_3 at the end of this file).
+在内_p := p_-_within_le &
+  [ STEM < "在", "内" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在内_p_rel",
     TRAITS native_token_list ].
@@ -54349,4 +54352,14 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "科莫", "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科莫多",
+    TRAITS native_token_list ].
+
+;; 包括 X 在内 `X included' (包括 国王 在内 的 王室 成员). The second complement is 在内
+;; (within-adp-lex), selected by form.
+包括_v_3 := v_np-pp_le &
+  [ STEM < "包括" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "包", LENGTH two ],
+		       VAL.COMPS < [ ], [ LOCAL.CAT.HEAD [ PFORM zainei,
+							   MOD < > ] ] > ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_包括_v_2_rel" ],
     TRAITS native_token_list ].

@@ -3466,6 +3466,31 @@ prep-theme-lex := prep-lex &
 						 CONT.HOOK.INDEX #ind2 ] ] > ] ],
 	     LKEYS.KEYREL.ARG2 #ind2 ] ].
 
+within-adp-lex := single-rel-lex-item & basic-icons-lex-item & no-hcons-lex-item &
+"""
+在内 `within, included', which closes what 包括 (or 算, 连) includes: 包括 他 在内, 把 他 算
+在内. (Lü Shuxiang, 现代汉语八百词, entry 在内: used with 包括, 算, 连; recalled, not looked up.)
+It has no complement of its own and modifies nothing: the verb selects it by PFORM, as
+赋予 selects the 以 phrase (prep-theme-lex).
+<ex>包括 他 在 内 的 人 都 来 了
+<nex>他 在 内 来 了
+"""
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ HEAD prep & [ MOD < >,
+					 PFORM zainei ],
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < > ] ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index ],
+			    RELS <! #rel !> ] ],
+	     LKEYS.KEYREL #rel & arg1-ev-relation & [ LBL #ltop,
+						      ARG0 #index ] ],
+    ARG-ST < > ].
+
 prep-n-mod-lex := prep-mod-lex & 
 """
 In letypes this says it's supposed to modify NPs... but:
