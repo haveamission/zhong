@@ -975,6 +975,12 @@ we currently have two lexical entries. Eg. 好_j_1 (predicative) and
 好_j_2 (attributive).
 """.
 
+a_-_dir-pn_le := dir-name-adj-lex & nonque-item
+"""
+A compass word before a place name (2026-12-09).
+<ex>他 去 了 南 加州
+""".
+
 a_-_pred_le := pred-adj-optspr-lex & nonque-item
 """
 
@@ -1051,6 +1057,18 @@ adv_-_num-pre_le := int-adv-num-pre & nonque-item
 """
 An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
+""".
+
+adv_-_np-pre_le := int-adv-np-pre & nonque-item
+"""
+A focus adverb before a noun phrase: 尤其是.
+<ex>尤其是 苹果
+""".
+
+adv_-_pp-pre_le := int-adv-pp-pre & nonque-item
+"""
+A focus adverb before a preposition phrase: 尤其是.
+<ex>尤其是 在 周三
 """.
 
 adv_-_vp-pre_le := int-adv-vp-pre & nonque-item
@@ -1712,6 +1730,28 @@ This type requires the complement to always be present. And used [COP +] to bloc
 """.
 
 v_shide-adp_le := shi-mod-int-dep-lex & nonque-item.
+v_pp_cop_le := v_pp-lex & nonque-item &
+"""
+2026-12-08. The copula with a preposition phrase as its predicate: the cause, purpose or
+topic of the subject.
+<ex>这 是 由于 压力
+<ex>辞职 是 由于 党内 矛盾 的 增加
+<ex>这 是 为了 你
+The subject is what the preposition phrase is predicated of (v_pp-lex links the phrase's
+XARG to the subject). The copula had a noun-phrase entry and a clause entry only, so 这 是
+由于 压力 had no analysis. In 他 表示 辞职 是 由于 … 的 增加 the only readings with the
+right spans took 辞职 as a topic over a copula with an extracted complement (removed with
+the notional passive of the copula) or cut the noun phrase after 由于 into a clause.
+(是 followed by 因为 / 由于 / 为了 giving the reason for the subject: Lü Shuxiang, 现代汉语八百词,
+entry 是, recalled and not looked up.)
+The complement is a preposition word with its own complement ([HEAD prep, EMPTY -]), not
+a noun phrase standing as an adverbial and not a 的 phrase.
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.COP +,
+		       VAL.COMPS < [ LOCAL.CAT [ HEAD prep & [ EMPTY - ],
+						 VAL.COMPS < > ],
+				     OPT - ] > ] ].
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.
@@ -1797,6 +1837,12 @@ p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
 
+p_-_theme_le := prep-theme-lex & nonque-item
+"""
+以 marking the thing given, selected by a verb of giving.
+<ex>法律 赋予 他们 以 权力
+""".
+
 p_-_v_le := prep-vmod-lex & nonque-item.
 p_-_v-np_le := prep-vmod-np-lex & nonque-item
 """
@@ -1857,6 +1903,13 @@ The head noun is neither subject nor the complement of a verb in the clause.
 <ex>我 喜欢 他 写 书 的 地方
 """.
 
+x_-_assoc-de-a_le := de-assoc-a-lex & nonque-item
+"""
+Associative 的 after a clause with an adjectival predicate and an overt subject (2026-12-09).
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
+""".
+
 x_-_rel-de_le := de-comp-lex & nonque-item
 """
 This is the type for Complementizer 的 (DE), used for relative clauses.
@@ -1882,6 +1935,13 @@ x_-_att-de_le := de-attr-lex
 的 after an attributive-only adjective.
 <ex>非法 的 活动
 <ex>这 是 非法 的
+""".
+
+x_-_pp-de_le := de-pp-lex
+"""
+的 after a preposition phrase that qualifies a noun (2026-12-08).
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
 """.
 
 x_suo_le := v_suo_lex & nonque-item.
@@ -1971,3 +2031,73 @@ This is a test to stop thinking of 几 as a determiner, and let it work as a num
 
 adv_-_vp-pre_q_le := int-adv-vp-pre & question-item.
 
+;============================================================================
+; SERIAL VERB PHRASES (2026-12-08)
+;============================================================================
+;; The first verb of a serial verb phrase (serial-vp in zhong.tdl) is [HEAD.SVC +]. Two
+;; lexical types say so; they are v_-_le and v_np_le in everything else. Every other verb
+;; type says [SVC na-or--] below (TDL has no defaults: left open, every verb would pass).
+;; A new verb type needs a line here.
+v_-_ser_le := intransitive-verb-lex & verb-no-spr-item & nonque-item &
+"""
+An intransitive verb that also opens a serial verb phrase: a movement of the body or a
+change of place, after which the next verb phrase tells what the same subject did.
+<ex>他 转身 看到 一 只 大灰狼
+<ex>他 弯腰 把 它 捡 了 出来
+<ex>他 转身 了
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.SVC + ].
+
+v_np_ser_le := transitive-verb-lex & verb-no-spr-item & nonque-item & norm-comps1-lex &
+"""
+A transitive verb that, with its object, also opens a serial verb phrase.
+<ex>他们 来到 空间站 进行 调查
+<ex>政府 花费 数十亿 美元 试图 扭转 这 一 趋势
+<ex>他们 来到 空间站
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.SVC + ].
+
+v_-_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_-_spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_bap-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_inv-shide_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-ap_oequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-np_goal_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-pp_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-spr-oblig_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_light_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_oequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-vp_sequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_cs_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_light_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_sep_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np_you_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_pp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_pp-pre_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_pp-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_prevpp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_s-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_shide-adp_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_shide-adv-scop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_shide-aux_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_shide-sbj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_trans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_vp_aux_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_vp_sequi-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_vp_sequi_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_weather_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_np-ap_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_ba_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei-retobj_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+x_bei_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+
+;;; NOBJ (zhong-lextypes.tdl): v_-_ser_le is built on intransitive-verb-lex directly and has
+;;; to say its value itself (v_np_ser_le has + from transitive-verb-lex).
+v_-_ser_le :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].

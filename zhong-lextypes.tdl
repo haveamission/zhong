@@ -16,8 +16,10 @@ non-human-lex-item := lex-item &
 inanimate-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ]. 
 
+;; 2026-12-08: a place word is [LOC na-or-+] (was +), so that its value unifies with a
+;; non-place conjunct's na-or-- to na in a mixed coordination; see coord-phrase in matrix.tdl.
 loc-lex-item := lex-item & 
- [ SYNSEM.LOCAL.CAT.HEAD.LOC + ]. 
+ [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-+ ]. 
 non-loc-lex-item := lex-item & 
  [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-- ].
 
@@ -248,7 +250,7 @@ However this would also block certain nonsensical senteces such as:
 <nex> 她 在 上边 上边 学习 汉语 。
 [FIXME] This is, in principle, not a bit problem, but not necessarily impossible (???)
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
+  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC na-or-+],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
 					       CONT.HOOK.INDEX.SORT common-s ] ] > ] ] ].
 
@@ -269,7 +271,7 @@ However this would also block certain nonsensical senteces such as:
 2026-12-07: the complement is [SORT thing-or-extent-s], common-s or extent-s: 一 个 星期 里,
 两 个 小时 里, 三 年 中. Unit nouns of time are extent-s now, not common nouns.
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC +],
+  [ SYNSEM.LOCAL.CAT [ HEAD noun & [LOC na-or-+],
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
 					       CONT.HOOK.INDEX.SORT thing-or-extent-s ] ] > ] ] ].
 
@@ -730,7 +732,7 @@ This is the subtype for generic, it is assumed that it CANNOT be pumped to a pla
 
 [LOC -] blocking these from being pumped into place locatives, without the use of a preposition or locative noun. 
 """
-  [ SYNSEM.LOCAL.CAT.HEAD [ LOC -,
+  [ SYNSEM.LOCAL.CAT.HEAD [ LOC na-or--,
 			    NKIND nk-wh ] ].
 
 loc-wh-pronoun := super-wh-pronoun &
@@ -739,7 +741,7 @@ This type is for locative interrogative pronouns, such as 哪里 and 哪儿.
 
 [LOC +] allowing these to be pumped into place locatives, without the use of a preposition or locative noun.  
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.LOC + ].
+  [ SYNSEM.LOCAL.CAT.HEAD.LOC na-or-+ ].
 
 
 
@@ -1663,6 +1665,34 @@ int-adv-num-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;; Focus adverbs before a noun phrase or a preposition phrase (2026-12-08): 尤其是 苹果,
+;; 尤其是 在 本 周三 和 周四. 尤其(是) picks out one member of what was just said; what follows
+;; it is a nominal or a preposition phrase as well as a predicate (recalled: Lü Shuxiang,
+;; 八百词, 尤其: 尤其是 + 名). The phrase keeps the category of its head, so 尤其是 在 周三 is
+;; a preposition phrase (a modifier, or a fragment on its own) and 尤其是 苹果 a noun phrase.
+;; The ERG has the same split: "especially" before a verb phrase and before NP or PP.
+int-adv-xp-pre := basic-int-adv-lex &
+"""
+<ex>尤其是 在 周三
+<ex>尤其是 苹果
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +np,
+						  VAL [ SPR olist,
+							COMPS < > ] ],
+				      NON-LOCAL.SLASH 0-dlist ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
+;; Before a nominal: the head word is a noun, pronoun or name, not a nominalized verb
+;; (他 尤其是 喜欢 苹果 is the adverb on the verb).
+int-adv-np-pre := int-adv-xp-pre &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] > ].
+
+int-adv-pp-pre := int-adv-xp-pre &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD prep ] > ].
+
 ;; 2026-12-04: MOD verb -> +vj and [SPEC < >]. A VP adverb modifies an adjectival predicate
 ;; as a modifier (他 又 高, 他 已经 很 累); it is not that adjective's degree specifier.
 int-adv-vp-pre := basic-int-adv-lex &
@@ -2347,8 +2377,12 @@ determiner-nocls-lex := super-determiner-nocls-lex &
 """
 By default, determiners check the SORT type of the classifiers they take when they are being pumped into a NP. When they do not take classifiers, the default assumption is that they CANNOT be pumped into a time adverbial.
 
+2026-12-08: that is [BARE-SORT nontime-s], what the determiner stands for with no noun after
+it (0-nom-d gives the nominal this SORT). It was [INDEX.SORT nontime-s]; the determiner's
+index is the index of the noun it specifies, so no such determiner could stand before a
+time noun: 本 周三, 很多 时候, 其他 时间.
 """
-  [ SYNSEM.LOCAL [ CONT.HOOK.INDEX.SORT nontime-s ] ].
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nontime-s ].
 
 
 
@@ -2629,6 +2663,29 @@ Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH 
 """
   [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
 		       HEAD.MOD < [ LOCAL.CAT.VAL.SPR < [] > ] >,
+		       VAL [ COMPS < >,
+			     SPR < >,
+			     SUBJ < > ] ] ].
+
+dir-name-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
+"""
+2026-12-09. A compass word before a place name: the eastern, southern or northern part of
+the place, itself a place. 东 耶路撒冷, 南 加州, 北 太平洋, 南 大西洋, 南 佛罗里达州.
+The compass words were relational place nouns only (东_n_loc: 学校 的 东, with the place
+before them), so a name after one had no analysis, and the segmenter's single tokens
+(东耶路撒冷, 南加州, 南太平洋), which the lattice divides into the two words, failed too.
+(Compass words used attributively before a noun, 东 城, 南 门, 北 岸: Lü Shuxiang,
+现代汉语八百词, 方位词, recalled and not looked up.)
+The word modifies a place name ([NKIND nk-name, LOC +]) that has no specifier to find, as
+a name has none, and adds its relation over the name's variable.
+<ex>他 去 了 南 加州
+<nex>南 张三 来 了
+"""
+  [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
+		       HEAD.MOD < [ LIGHT +,
+				    LOCAL.CAT [ HEAD noun & [ NKIND nk-name,
+							      LOC + ],
+						VAL.SPR < > ] ] >,
 		       VAL [ COMPS < >,
 			     SPR < >,
 			     SUBJ < > ] ] ].
@@ -3195,20 +3252,27 @@ This a supertype of the Associative DE. It will be further defined for
 NP-NP association and CLAUSE-NP association.
 
 ZZF/FB 29-2-2016: associative phrase should precede specifiers in NP
+
+2026-12-09: [SPR olist] on the modified noun removed. It was meant to keep a 的 phrase
+outside the determiner, and it did so by making the noun's specifier `unexpressed', so no
+demonstrative could stand before noun phrase + 的 + noun or clause + 的 + noun at all. That
+holds for possessors (我 的 这 个 朋友) and not for the 的 phrases that describe: "post-
+numeral-and-measure attributives" of state or activity, characteristics, shape, colour,
+material (那些 她 做 的 菜, 一 顶 伞形 的 帽子, 一 条 天蓝色 的 裙子: Yip & Rimmington 2004,
+5.2, looked up), to which 这位 58 岁 的 演员 and 那 个 他 写 书 的 地方 belong. The grammar
+does not tell a possessor from a describing noun phrase, so both orders are open to both.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD postp-assoc & 
                                 [ MOD < [ BARE -,
-                                        LOCAL [ CONT.HOOK [ LTOP #ltop,
-                                                          INDEX #ind ],
-                                                CAT.VAL.SPR olist ]  ] > ],
+                                        LOCAL.CONT.HOOK [ LTOP #ltop,
+                                                          INDEX #ind ] ] > ],
 			   VAL.COMPS < #comps >,
                            POSTHEAD - ],
                       CONT.HOOK.LTOP #ltop ],
              LKEYS.KEYREL.ARG1 #ind ],
     ARG-ST <  #comps &
-               [ LOCAL [ CAT [ HEAD +nv,
-                               VAL [ SPR < >,
-                                     SUBJ < >,
+               [ LOCAL [ CAT [ HEAD +nvj,
+                               VAL [ SUBJ < >,
                                      COMPS < > ] ],
                          CONT.HOOK.INDEX.SF prop ],
                  NON-LOCAL.SLASH 0-dlist,
@@ -3219,14 +3283,46 @@ de-assoc-n-lex := de-assoc-lex &
 Associative DE combining two noun phrases.
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n,
-    ARG-ST < [ LOCAL.CAT.HEAD noun ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD noun,
+			   VAL.SPR < > ] ] > ].
 
 de-assoc-v-lex := de-assoc-lex &
 """
-Associative DE with a clause, modifying a noun. 
+Associative DE with a clause, modifying a noun. The clause is headed by a verb. A clause
+with an adjectival predicate takes de-assoc-a-lex (below). The supertype used to say
+[SPR < >] for both the noun-phrase and the clause complement, and it is now said here and
+on de-assoc-n-lex.
+<ex>他 写 书 的 地方
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
-    ARG-ST < [ LOCAL.CAT.HEAD verb ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD verb,
+			   VAL.SPR < > ] ] > ].
+
+de-assoc-a-lex := de-assoc-lex &
+"""
+2026-12-09. 的 after a clause whose predicate is an adjective and whose subject is there:
+我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候, 世界 上 最 大 的 冰山.
+Split from de-assoc-v-lex, which had taken verb and adjective clauses alike since
+2026-12-08 and is a verb clause again, as it was before ([HEAD verb, SPR < >]).
+The clause has an overt nominal subject ([SUBJK sc-nominal]), not a clause as subject. A subjectless adjective before 的 and a
+noun (好 的 书, 很 高 的 楼) is not a clause with a dropped subject as well: it is the
+relative clause whose gap is the adjective's subject (的_comp), or the attributive
+adjective with 的_att, and both say good(x), book(x). The dropped-subject reading said
+good(y), y unknown, and a book associated with that, which is not what any such phrase is
+taken to mean and added one reading to every adjective + 的 + noun (two thirds of the
+edges this branch had added). For the few head nouns where the dropped-subject reading is
+the intended one (饿 的 时候 without 我) the bracketing is the same as that of the relative
+clause, and that reading stays.
+The clause is a predicate, not a modifier ([MOD < >]): an attributive-only adjective has no
+subject at all. Its degree word is optional (SPR olist).
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
+<nex>非法 的 活动   (by this 的)
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+    ARG-ST < [ LOCAL.CAT [ HEAD adj & [ MOD < >,
+					SUBJK sc-nominal ],
+			   VAL.SPR olist ] ] > ].
 
 
 de-comp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item & norm-zero-arg &
@@ -3282,6 +3378,45 @@ the headless use (0-nom-p) works as for a relative clause.
 			       COMPS < [ OPT -,
 					 LOCAL [ CAT [ HEAD adj &
 							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+						       VAL [ SUBJ < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.LTOP #ltop ],
+					 NON-LOCAL [ SLASH 0-dlist,
+						     REL 0-dlist ] ] > ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE <! !> ] ] ].
+
+de-pp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item &
+"""
+2026-12-08. 的 after a preposition phrase that qualifies a noun.
+"Prepositional or coverbal phrases as attributives are always followed by 的": 对 北京 的
+访问, 在 英国 的 日子, 有关 水利 的 著作, 沿 路 的 商店 (Yip & Rimmington 2004, 5.1.4.1, looked
+up). The other 的 entries take a noun phrase, a clause or an attributive adjective, so
+对 自己 的 照顾, 关于 该 事件 的 讨论, 对 中国 商品 的 关税 had no analysis with the
+preposition phrase as a unit: the preposition took the whole of 自己 的 照顾, or 对 was read
+as a verb, a classifier or an interjection.
+
+As de-attr-lex: 的 adds nothing to the meaning and modifies the noun on the preposition
+phrase's behalf. The preposition's first argument (the INDEX of its MOD) is the noun's
+variable, and the two share a label, so 对 北京 的 访问 is visit(x), 对(e, x, 北京). The
+complement is a preposition with its own complement found ([HEAD prep, COMPS < >]); a 的
+phrase or a place word with 上 / 里 is [HEAD postp] and goes through the noun-phrase 的 as
+before. A noun phrase standing as a time adverbial (np-time-adp, also [HEAD prep] but
+[EMPTY +]) is not a preposition phrase: 后来 的 任务 is noun phrase + 的.
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
+<nex>对 的 照顾
+"""
+  [ SYNSEM [ PAREN -,
+             LOCAL.CAT [ HEAD postp-comp &
+			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+							  LTOP #ltop ] ] > ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD prep &
+							    [ EMPTY -,
+							      MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
 						       VAL [ SUBJ < >,
 							     COMPS < > ] ],
 						 CONT.HOOK.LTOP #ltop ],
@@ -3403,6 +3538,23 @@ It links the index of its MOD value with its own XARG and of its ARG1. (Is this 
 		     CONT.HOOK.XARG #ind ],
 	     LKEYS.KEYREL.ARG1 #ind ] ].
 
+;;; 以 marking the thing given, after the recipient: 赋予 执法者 以 权力, 给 人 以 希望, 给予
+;;; 他们 以 支持 (2026-12-08; Lü Shuxiang, 八百词, 以: 给 … 以 …, recalled). The phrase is a
+;;; complement of the verb of giving, not a modifier: [MOD < >], and it is the only
+;;; preposition that is both [MOD < >] without a subject and [PFORM yi] (PFORM is open on
+;;; most prepositions, so PFORM alone would let any of them in).
+prep-theme-lex := prep-lex &
+"""
+<ex>法律 赋予 他们 以 权力
+<nex>他 以 权力 来 了     (by this entry)
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ MOD < >,
+				PFORM yi ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ LOCAL [ CAT.HEAD noun,
+						 CONT.HOOK.INDEX #ind2 ] ] > ] ],
+	     LKEYS.KEYREL.ARG2 #ind2 ] ].
+
 prep-n-mod-lex := prep-mod-lex & 
 """
 In letypes this says it's supposed to modify NPs... but:
@@ -3414,7 +3566,7 @@ Lik this, this prep can only modify things that have SUBJ.
 There are currently more than 170 prepositions that inherit from this type.
 
 """
-  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
                              SUBJ < > ] ] ].
