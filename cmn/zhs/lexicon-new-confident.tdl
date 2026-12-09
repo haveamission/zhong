@@ -54192,6 +54192,8 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "零", "和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_零和_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-08: 尤其是 before a noun phrase or a preposition phrase (尤其是 在 本 周三 和 周四,
 ;; 尤其是 少女, 尤其是 对 未 成年 少女 心理 健康 的 伤害). 尤其是_r_1 is the pre-VP adverb.
 尤其是_r_2 := adv_-_np-pre_le &
@@ -54232,6 +54234,8 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
 ;; 2026-12-08 (regressions): entries for full-corpus chunks whose only earlier parse went
 ;; through a wrong category.
 
