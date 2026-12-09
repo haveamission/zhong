@@ -2599,6 +2599,7 @@ basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
              PUNCTUATED -,
              ASPECT-MARKING -,
              RSLT-COMP +,
+             RSLT-V1LEN one,
              DIR-COMP -,
              GOAL-COMP - ] ].
 
@@ -3814,6 +3815,38 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    DIR-COMP -,
                    GOAL-COMP -,
                    LOCAL.CAT.HEAD verb,
+                   LKEYS #lkeys,
+                   PUNCTUATED #punc,
+                   INTERJECTED #interj,
+                   PAREN #paren,
+                   ASPECTED #asp,
+                   SPART #spart,
+                   BOUND #bound ] ] ].
+
+;;; Lexical rule for result adjectives that follow a first verb of two or more syllables
+;;; (2026-12-09; see rslt-compound-phrase): 整理 好, 准备 好, 发酵 好. The marked form is the
+;;; second member of a compound only (COMP-MARKED +, never a head), and only after a first
+;;; verb of more than one syllable; after a one-syllable verb the unmarked adjective is the
+;;; one analysis.
+rslt-comp-adj-marking-rule := const-lex-rule & add-only-no-ccont-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  [ SYNSEM lex-synsem &
+           [ COMP-MARKED +,
+             RSLT-COMP +,
+             RSLT-V1LEN more-than-one,
+             RSLT-TRANS-SBJ -,
+             DIR-COMP -,
+             GOAL-COMP -,
+             LKEYS #lkeys,
+             PUNCTUATED #punc,
+             INTERJECTED #interj,
+             PAREN #paren,
+             ASPECTED #asp,
+             SPART #spart,
+             BOUND #bound ],
+    DTR [ SYNSEM [ RSLT-COMP +,
+                   RSLT-V1LEN one,
+                   LOCAL.CAT.HEAD adj,
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
                    INTERJECTED #interj,

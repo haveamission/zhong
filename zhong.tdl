@@ -183,7 +183,11 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     DIR-COMP luk,
     GOAL-COMP luk,
     COMP-MARKED luk,
+    RSLT-V1LEN length,
     INFIX-HOST synsem-min ].
+
+;;; RSLT-V1LEN (2026-12-09). On an adjective used as a result complement: the length of the
+;;; first verb it combines with (see rslt-compound-phrase). Open on every other sign.
 
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
@@ -254,8 +258,11 @@ coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; 2026-12-07: a coordination is not a directional or goal second verb. DIR-COMP was open
 ;;; on coordinations, so 饰演 [亲切 又 犀利] passed as verb + directional complement.
+;;; 2026-12-09: and as a result complement it follows a monosyllabic verb only, as its
+;;; adjectives do (RSLT-V1LEN was open on coordinations: 饰演 [亲切 又 犀利] again).
 coord-phrase :+ [ SYNSEM [ DIR-COMP -,
-			   GOAL-COMP - ] ].
+			   GOAL-COMP -,
+			   RSLT-V1LEN one ] ].
 
 
 
@@ -3909,6 +3916,8 @@ vv-compound-phrase := head-initial &
 Structural base for V1+V2 compound constructions (resultative, directional).
 No C-CONT, no V2 gate (RSLT-COMP/DIR-COMP), no V1 LENGTH constraint.
 Siblings add semantics and V2 gates.
+2026-12-09: a compound used as the second member of another keeps the monosyllabic gate
+of its adjective head (RSLT-V1LEN one).
 2026-12-07: a compound is not a marked second verb (COMP-MARKED na-or--) and not a goal
 second verb (GOAL-COMP -). RSLT-COMP and DIR-COMP are still open on the mother: 走 [进 来]
 with 进 and 来 as two tokens is analysed through that (and so is the wrong
@@ -3916,6 +3925,7 @@ with 进 and 来 as two tokens is analysed through that (and so is the wrong
 """
   [ SYNSEM [ GOAL-COMP -,
 	     COMP-MARKED na-or--,
+	     RSLT-V1LEN one,
 	     LOCAL.CAT [ HEAD #head,
 			 VAL [ SPR #spr,
 			       SPEC #spec ],
@@ -4060,14 +4070,30 @@ potential-dir-phrase := potential-compl-phrase &
 
 rslt-compound-phrase := vv-compound-phrase &
 """
-Resultative V1+V2 with CHAR.LENGTH one on V1 (monosyllabic gate).
-Adjective V2 only (RSLT-COMP + from basic-adjective-lex, HEAD adj gate).
-Marked verbal V2 routes through rslt-marked-compound-phrase instead.
+Resultative V1+V2 with an adjective as V2 (RSLT-COMP + from basic-adjective-lex, HEAD adj
+gate). Marked verbal V2 routes through rslt-marked-compound-phrase instead.
+
+The length of V1 is what V2 allows (RSLT-V1LEN). An adjective as it comes from the lexicon
+allows a monosyllabic first verb only (洗 干净, 跑 累, 长 大): with any first verb, every
+two-syllable verb or adjective followed by an adjective became a compound (发展 迅速, 变化
+大: subject and predicate, not action and result), +42% edges on the 50-sentence subset
+(measured 2026-12-09). But the result adjectives that say the action is done and its aim
+reached follow two-syllable verbs freely: 整理 好 床铺, 准备 好, 发酵 好 的 面团 (Yip &
+Rimmington 10.1.1, looked up: "mother straightened the bed-clothes" 妈妈 整理 好 (了) 床铺,
+and the note that 了 becomes optional "when either the verb or the complement is
+disyllabic"). Those adjectives get a second, marked form by lexical rule
+(rslt-comp-adj-marking-rule: rslt-comp-好), which allows only a first verb of more than
+one syllable, so 做 好 keeps its one analysis.
+<ex>面团 发酵 好 了
+<ex>我 准备 好 了
+<ex>饭 做 好 了
+<nex>经济 发展 迅速 (as a compound)
 """
-  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH one,
+  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
+			  RSLT-V1LEN #len,
 			  LOCAL [ CAT.HEAD adj,
 				  CONT.HOOK.INDEX #arg2 ] ],
     C-CONT [ HOOK [ LTOP #ltop,
