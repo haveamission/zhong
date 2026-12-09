@@ -54270,11 +54270,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_卷_v_1_rel",
     TRAITS native_token_list ].
 
-起源_v_1 := v_-_le &
-  [ STEM < "起源" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_起源_v_1_rel",
-    TRAITS native_token_list ].
 
 毒丸_n_1 := n_-_le &
   [ STEM < "毒丸" >,
@@ -55615,14 +55610,6 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_长满_v_1_rel",
     TRAITS native_token_list ].
 
-;; 2026-12-09: 应 "should", the auxiliary (政府 应 采取 措施). It was listed as an adverb
-;; (应_r_1, removed) and otherwise read as 应_v_1 "answer" with the verb phrase nominalized
-;; as its object.
-应_v_aux := v_vp_aux_le &
-  [ STEM < "应" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_应_v_aux_rel",
-    TRAITS native_token_list ].
 
 ;; 2026-12-09: 千米 "kilometre" is a unit of measure like 公里 and 米 (c_-_measure_le). It was
 ;; 千米_n_1, n_-_tm-bound_le, the type of 点, 分, 分钟, 秒 (time nouns that need a numeral).
@@ -55716,18 +55703,7 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_广_r_1_rel",
     TRAITS native_token_list ].
 
-大_r_1 := adv_-_vp-pre_le &
-  [ STEM < "大" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_大_r_1_rel",
-    TRAITS native_token_list ].
 
-;;; 广为 `widely' before a verb: 广为 流传, 广为 传播.
-广为_r_1 := adv_-_vp-pre_le &
-  [ STEM < "广为" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_广为_r_1_rel",
-    TRAITS native_token_list ].
 
 ;;; 流传 `circulate, be handed down' without an object (该 手势 广为 流传); 流传_v_1 takes a clause.
 流传_v_2 := v_-_le &
@@ -55783,26 +55759,8 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
     TRAITS native_token_list ].
-;; 发育 'to develop, grow' (发育 而 来); beside 发育_j_1
-发育_v_1 := v_-_le &
-  [ STEM < "发育" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_发育_v_1_rel",
-    TRAITS native_token_list ].
 
-;; 成长 'to grow up' (在 保护区 中 成长); beside 成长_j_1
-成长_v_1 := v_-_le &
-  [ STEM < "成长" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_成长_v_1_rel",
-    TRAITS native_token_list ].
 
-;; 开幕 'to open (of an event)'; beside 开幕_j_1
-开幕_v_1 := v_-_le &
-  [ STEM < "开幕" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_开幕_v_1_rel",
-    TRAITS native_token_list ].
 
 ;; 愣 'to be taken aback, freeze' (愣 了 一下); beside 愣_j_1
 愣_v_1 := v_-_le &
