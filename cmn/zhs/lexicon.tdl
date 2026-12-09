@@ -54406,11 +54406,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "来福",
     TRAITS native_token_list ].
 
-来自_v_1 := v_-_le &
-  [ STEM < "来自" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_来自_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 (nomz2): 来自_v_1 (v_-_le, 来自 without an object) removed. 来自 'come from'
+;; always names the source (Lü Shuxiang, 八百词, recalled); in the 9,752-sentence corpus all
+;; 108 tokens have an object, and every gold line brackets [来自 X]. 来自_v_2 (v_np_le) is
+;; the verb. The intransitive entry's noun stood before any noun (对 来自 印度 的 虾 as
+;; "the coming-from of India"), and as a verb it took the source as a subject or topic.
 
 来自_v_2 := v_np_le &
   [ STEM < "来自" >,

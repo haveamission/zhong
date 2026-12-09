@@ -868,6 +868,12 @@ head :+
 ;;; The mother of a verb-phrase coordination has a head of its own (not a daughter's): - too.
 ;;; Clause coordination says the same in s-coord-phrase.
 vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
+;;; 2026-12-09 (nomz2): a coordination of verb phrases is not the first verb of a serial verb
+;;; phrase ([SVC na-or--], as the predicate coordinations vj1 and jv1 already say). The
+;;; mother's head is not a conjunct's, so SVC was open, and 盗窃 或 破坏 文物 可能 面临 … had
+;;; [[盗窃 或 破坏 文物] [可能 面临 …]] as a serial verb phrase ("steal or damage relics and
+;;; then possibly face …"); the coordinated verb phrase is the subject (vp-np).
+vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 ;;; 2026-12-08: coordinated predicates have no specifier left to find, or an optional one
 ;;; (聪明 、 勇敢, 又 高 又 帅). This was on the conjunction + conjunct rule
 ;;; (bottom-coord-rule) until today; see there.
@@ -7247,3 +7253,143 @@ conj-s-fragment-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 subconj-mod-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 subconj-np-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 subconj-alone-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+
+;;; 2026-12-09 (nomz2): a verb phrase used as a noun phrase (vp-np).
+;;; A predicate with its subject left out stands where a noun phrase stands: as the subject
+;;; of a verb and as a member of a noun phrase coordination. "A subject + predicate clause
+;;; can also act as the topic ... If the subject ... is of a general or universal nature, it
+;;; may be left out. What remains of the topic will now be an unmarked, unmodified verb
+;;; predicate" (Yip & Rimmington 2004, 19.3, looked up: 下雨天 划船 没有 什么 意思); "contextual
+;;; nominalisation ... occurs essentially with verbs and adjectives when they are used as
+;;; grammatical topics or objects" (1.6, looked up).
+;;;   盗窃 或 破坏 文物 可能 面临 … 重刑        [[盗窃 或 破坏] 文物] as subject of 面临
+;;;   以 其 灰白色 皮肤 和 缺乏 背鳍 而 闻名    [缺乏 背鳍] as the second conjunct
+;;; Before this, such a verb phrase had an analysis only as a noun compound with the verb
+;;; made a noun (盗窃 文物 as "theft cultural-relics"), or none.
+;;; The daughter is a verb phrase, its subject not yet found and not realized (the
+;;; subject's NON-LOCAL values are closed, as for the second verb phrase of serial-vp), with
+;;; no gap: not a clause, so no topic and no sentence particle comes inside. It is a phrase
+;;; ([LIGHT -]: a verb with its object, a coordination; not a verb word by itself, which as
+;;; subject of a verb phrase was the head of a serial or directional verb phrase: 跑 [到
+;;; 外面 去]), and its complement is in place ([DROPC na-or--]). It is unmodified ([MODIFIED
+;;; notmod]: "an unmarked, unmodified verb predicate", Y&R 19.3): an adverb before it is the
+;;; adverb of the clause it belongs to (已经 有 …, 不 觉得 …, 仍 下跌 … were subjects). The mother is a complete noun phrase (SPR < >, with its own quantifier),
+;;; headless ([EMPTY +]), so it takes no determiner, classifier, modifier or possessor and is
+;;; no member of a noun compound (those want a specifier still to find). Its relation is
+;;; nominalize_rel over the verb's event, as for the nouns of the verb nominalization rules.
+;;; It is [HEAD.VPNOM +] (a head feature, so it stays when a mark attaches), and the complement rules (basic-head-comp-phrase and the gap rule
+;;; extracted-comp-phrase) take only [VPNOM na-or--]: a verb or preposition that wants a
+;;; verb phrase has an entry for it (喜欢_v_3, 为了_p_vp), and one that wants a noun phrase
+;;; does not get a verb phrase through this rule. The coordination rules and the subject
+;;; rule do not ask, and a coordination is a new phrase that is not [VPNOM +], so the
+;;; coordinated noun phrase can be a complement (以 [皮肤 和 [缺乏 背鳍]]).
+;;; Its subject class is sc-vpnom, outside sc-overt: a clause with such a subject takes no
+;;; topic before it (filler-head asks for sc-overt), so [他] [[知道 价格]NP [上涨 _]] is not built.
+sc-vpnom := sc-notextr.
+nk-vpnom := nk-not-nomz-a & [ SCLASS sc-vpnom, SETTING -, POSSDE na-or-- ].
+head :+ [ VPNOM luk ].
+basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+;;; Not a fragment by itself (frg-np), and not the subject of a predicative adjective,
+;;; which takes the verb phrase or clause itself as its subject (吃 水果 对 身体 好): the
+;;; noun phrase would give that clause a second analysis with one meaning.
+frag-np-rule :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
+
+vp-nominal-phrase := unary-phrase & inner-unary-phrase &
+  [ SYNSEM [ LIGHT -,
+             LOCAL [ COORD -,
+                     CAT [ HEAD noun & [ EMPTY +,
+                                         NKIND nk-vpnom,
+                                         TUNIT nounit-u,
+                                         VPNOM + ],
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     CONT.HOOK [ LTOP #ltop,
+                                 INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+             NON-LOCAL #nonlocal ],
+    ARGS < [ SYNSEM [ LIGHT -,
+                      MODIFIED notmod,
+                      LOCAL [ CAT [ HEAD verb & [ AUX -, DROPC na-or-- ],
+                                    VAL [ SUBJ < [ NON-LOCAL [ SLASH 0-dlist,
+                                                               REL 0-dlist,
+                                                               QUE 0-dlist ] ] >,
+                                          COMPS < > ] ],
+                              CONT.HOOK [ LTOP #larg,
+                                          INDEX #e ] ],
+                      NON-LOCAL #nonlocal & [ SLASH 0-dlist,
+                                              REL 0-dlist,
+                                              QUE 0-dlist ] ] ] >,
+    C-CONT [ RELS <! quant-relation & [ PRED exist_q_rel,
+                                        LBL #ltop,
+                                        ARG0 #x,
+                                        RSTR #harg ],
+                     arg1-relation & [ PRED "nominalize_rel",
+                                       LBL #larg,
+                                       ARG0 #x,
+                                       ARG1 #e ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+             ICONS <! !>,
+             HOOK [ LTOP #ltop,
+                    INDEX #x ] ] ].
+
+;;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun: “ 停止 石油 ” 组织
+;;; 'the "Just Stop Oil" organisation', “ 拯救 地球 ” 运动. A quoted adjective already stands
+;;; there as an attributive (“ 对等 ” 关税, a-attributive inside the quotes) and a quoted noun
+;;; as the first member of n-n-compound (“ 毒丸 ” 计划); a quoted verb phrase had no analysis
+;;; except with the verb made a noun modifying its own object (停止 as a noun before 石油).
+;;; What stands in the quotes is the verb phrase made a noun phrase (vp-np) and is the
+;;; name of the noun's referent: compound_p(noun, name), as prp-n-compound does for a name
+;;; before a noun. The first daughter is exactly a closed quotation ([ENCLOSED +], a closed
+;;; quote pair at its left edge, nothing after the closing mark) over [VPNOM +]; the head is
+;;; a noun still to be specified, as in the other compounds.
+quote-vp-noun-compound-phrase := head-final & c-cont-1 &
+  [ SYNSEM [ LOCAL.CAT [ HEAD #head,
+                         VAL #val,
+                         MC #mc,
+                         POSTHEAD #ph,
+                         NONSUBJ #nonsubj ],
+             NON-LOCAL #nonloc,
+             MODIFIED notmod,
+             LIGHT - ],
+    HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
+                      PAREN nonbracket,
+                      LPAREN nonbracket,
+                      MODIFIED.DEMOD na-or--,
+                      LOCAL [ CAT [ HEAD #head & noun & [ EMPTY -,
+                                                          NKIND nk-nominal-or-nomz-v,
+                                                          TUNIT nondate-u & nondayperiod-u & nondesig-u ],
+                                    VAL #val & [ SPR < synsem >,
+                                                 COMPS < > ],
+                                    MC #mc,
+                                    POSTHEAD #ph,
+                                    NONSUBJ #nonsubj ],
+                              CONT.HOOK [ LTOP #ltop,
+                                          INDEX #hind ] ],
+                      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ ENCLOSED +,
+                          OPEN -,
+                          LPAREN quote+,
+                          PUNCTUATED quote+,
+                          LOCAL [ CAT [ HEAD noun & [ VPNOM + ],
+                                        VAL.SPR < > ],
+                                  CONT.HOOK.INDEX #nhind ],
+                          NON-LOCAL [ SLASH 0-dlist,
+                                      REL 0-dlist,
+                                      QUE 0-dlist ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+                    INDEX #hind ],
+             RELS <! arg12-ev-relation & [ PRED compound_p_rel,
+                                           LBL #ltop,
+                                           ARG1 #hind,
+                                           ARG2 #nhind ] !>,
+             HCONS <! !>,
+             ICONS <! !> ] ].
+;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
+;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
+;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of
+;;; verb phrases is vp-coord, whose result can then be the noun phrase.
+n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].

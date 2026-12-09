@@ -52552,11 +52552,13 @@ rdquot-marker-ascii := rquote &
     SYNSEM.LKEYS.KEYREL.PRED "_迫使_v_1_rel",
     TRAITS native_token_list ].
 
-导致_v_pivot := v_np-vp_oequi_le &
-  [ STEM < "导致" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09 (nomz2): 导致_v_pivot (v_np-vp_oequi_le) removed; 导致 + noun phrase + verb
+;; phrase is 导致 + clause (导致_v_s, at the end of this file). 导致 'lead to' takes the result
+;; as its object, an event or a state: 导致 [400 人 死亡] does not say that the 400 were caused
+;; (Lü Shuxiang, 八百词: 导致 + noun or clause, recalled). The gold sets bracket the result
+;; clause as a constituent ([多部 电视剧 的 拍摄 中断] 以及 [相关 活动 延期], [大 范围 停电] 、
+;; [道路 危险] 、 [旅行 严重 中断], [大约 1.4亿 年前 南美洲 和 非洲 分离]), which the object-control
+;; entry cannot give, and both entries gave every 导致 + NP + VP two readings with one meaning.
 
 呼吁_v_pivot := v_np-vp_oequi_le &
   [ STEM < "呼吁" >,
@@ -57573,6 +57575,48 @@ T恤_n_1 := n_-_le &
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
     TRAITS native_token_list ].
 
+;; 2026-12-09 (nomz2): three words whose chunks parsed only through a verb used as a noun in
+;; a wrong analysis (军 士长 as 军士 + the noun of 长 'grow'; 听起来 [像是 脚步声] with 像是 a
+;; noun in a compound with 脚步声; 警告 你 [后果 自负] with 后果 自负 a compound noun). The verbs
+;; 长, 像是 and 自负 are not nouns there, and those noun readings went with the class of verbs
+;; used as nouns (VNOUN, cmn/cmn.tdl).
+;; - 军士长 'sergeant major', one word (军士 'sergeant' + 长 'chief').
+;; - 听起来 + a clause, as 看上去_v_1: 听起来 像是 脚步声 'it sounds like footsteps'.
+;; - 警告 + the one warned + a clause, as 告诉_v_3: 我 警告 你 后果 自负 'I warn you (that) you
+;;   bear the consequences'.
+;; Tested on: " 军士长 说 ， ", " "军 士长 摇摇头 说 。 ", " 听起来 像是 脚步声 。 ",
+;; " "但 我 警告 你 后果 自负 。 " "
+军士长_n_1 := n_-_h_le &
+  [ STEM < "军士长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "军", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_军士长_n_1_rel",
+    TRAITS native_token_list ].
+
+听起来_v_s := v_s_le &
+  [ STEM < "听起来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "听", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_听起来_v_s_rel",
+    TRAITS native_token_list ].
+
+警告_v_s := v_np-s_le &
+  [ STEM < "警告" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "警", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_警告_v_s_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (nomz2): 导致 with a clause as its object, 'lead to (the situation that) …':
+;; 导致 [多部 电视剧 的 拍摄 中断] 以及 [相关 活动 延期]. 导致 takes a noun phrase or a clause
+;; (Lü Shuxiang, 现代汉语八百词, recalled). The chunk parsed before only with 延期 'postpone' as
+;; a noun heading a compound with 活动, which went with the class of verbs used as nouns
+;; (VNOUN). 导致_v_pivot (导致 + noun phrase + verb phrase) gives no constituent to the clause
+;; and cannot coordinate two of them.
+;; Tested on: " 导致 多部 电视剧 的 拍摄 中断 以及 相关 活动 延期 ， "
+导致_v_s := v_s_le &
+  [ STEM < "导致" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_导致_v_s_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: the ellipsis at the start of an utterance, a pause or silence before the
 ;; speaker goes on (可心 ： …… 我 无话可说 。, 可心 ： （ 沉默 两 秒 ） …… 可以 。). GB/T 15834-2011
 ;; gives the ellipsis for speech that breaks off or hesitates, and for silence (recalled, not
@@ -57895,4 +57939,23 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_之所以_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (nomz2): 中 after a verb phrase, "in the course of" (vp-dur-marker_le, cmn/cmn.tdl):
+;; 还 在 [继续 扩展] 中, 在 [不断 发展] 中. The chunk parsed before only with 继续 as a noun.
+;; Tested on: " 目前 这项 服务 还 在 继续 扩展 中 ， "
+中_dur_vp := vp-dur-marker_le &
+  [ STEM < "中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-09 (nomz2): 涉嫌 'be suspected of' with a noun phrase: 涉嫌 [性 交易 和 敲诈勒索 等
+;; 罪名], 涉嫌 欺诈, 涉嫌 谋杀. 涉嫌_v_1 (v_s_le) takes a clause only, so a noun after it had no
+;; analysis except with 涉嫌 itself a noun modifying it. (因 + the verb phrase is 因_sc over
+;; the clause with its subject left out; a 因_p_vp was tried and only doubled it.)
+;; Tested on: " Combs 因 涉嫌性 交易 和 敲诈勒索 等 罪名 在 纽约 被 拘留 。 ", " 他 因 涉嫌 欺诈 被 拘留 。 "
+涉嫌_v_2 := v_np_le &
+  [ STEM < "涉嫌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涉", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涉嫌_v_2_rel",
     TRAITS native_token_list ].

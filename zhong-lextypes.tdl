@@ -5243,3 +5243,8 @@ basic-loc-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
 prep-vmod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
 prep-vmod-np-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
 de-compl-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+
+;;; 2026-12-09 (nomz2): a predicative adjective takes a verb phrase or clause as its subject
+;;; itself, not the noun phrase made of it by vp-np (zhong.tdl): 吃 水果 对 身体 好 has one analysis.
+pred-adj-lex :+ [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
+adj-redup-lex :+ [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].

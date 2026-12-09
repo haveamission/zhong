@@ -219,6 +219,105 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1" ].
 
+;;; 2026-12-09: a verb that is not one of the verbs used as nouns (not [VNOUN +], see VNOUN
+;;; in cmn/cmn.tdl and the list in cmn/zhs/lex-vnoun.tdl) is a noun only where an attributive
+;;; or a determiner makes it one: directly after 的 (他 的 到来, 法律 的 实施, 比赛 的 进行), a
+;;; determiner (其 生长) or a classifier (此 次 下跌). "The presence of an attributive makes any
+;;; item it qualifies ... nominalised" (Yip & Rimmington 2004, 5.1, looked up). Elsewhere its
+;;; noun is removed: after a noun it is the predicate of that noun (症状 包括 …, 双方 对峙 …),
+;;; before a noun it does not form a compound (包括 …, 导致 …), and after a verb it is no
+;;; object (认为 是否 …): those are the places only a 名动词 takes (VNOUN). A filtering rule
+;;; matches by unification, so [VNOUN -] here also matches a verb that leaves VNOUN open.
+;;; Also kept: before a place noun (localizer): 在 进行 中, 醒来 后 的 公主, the verb as the
+;;; ground of 中 / 后 / 前 / 时 (C4); before 者, which makes a noun of the one who does what a
+;;; verb says (守护 者, 参与 者; Lü Shuxiang, 现代汉语八百词, 者, recalled) (C5); and before a
+;;; closing quote or bracket, the end of a quoted title or name, which is a nominal whatever
+;;; its inside (“ 地球 升起 ” 照片) (C6); and before 等, which closes a list of the kinds a
+;;; following noun names: the verbs listed are names of acts (盗窃 、 抢劫 等 行为, 涉嫌 欺诈
+;;; 等 罪名) (C7); and before 商 'dealer, firm', which like 者 makes a noun of the one who
+;;; does what the verb says (提供 商, 开发 商, 制造 商: words the segmenter splits) (C8).
+;;; An intransitive verb is kept before any noun (nominalized_vi+not_vnoun_lfr, whose C4 is
+;;; every noun entry): an intransitive verb directly before a noun cannot take it as its object, and is
+;;; its attributive, 滞留 旅客, 取暖 季节, 就职 演讲, 退休 生活 (Y&R 5.1.2.1, looked up: "if a
+;;; verbal item with the noun constitutes an established expression, it does not take 的").
+;;; A transitive verb before a noun takes it as its object (包括 发烧, 导致 问题), unless the verb
+;;; is a 名动词 (调查 结果, 发射 系统).
+nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "的" > ],
+               [ SYNSEM.LOCAL.CAT.HEAD det ],
+               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ],
+               [ STEM < "者" > ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ],
+               [ STEM < "等" > ],
+               [ STEM < "商" > ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
+
+nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "的" > ],
+               [ SYNSEM.LOCAL.CAT.HEAD det ],
+               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
+               [ STEM < "者" > ],
+               [ SYNSEM [ PAREN paren+,
+                          LOCAL.CAT.HEAD punct ] ],
+               [ STEM < "等" > ],
+               [ STEM < "商" > ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vi ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
+
+;;; The determiner and classifier licences above match any edge at the position before the
+;;; verb, so a homograph licenses too. Two cases are removed again:
+;;; - after the clock-time unit 点 (9 点 开始: the time phrase is the adverbial of the verb,
+;;;   and the classifier 点_cl over the same word is no licence). The word is selected by its
+;;;   STEM: a context [TUNIT date-u] alone unifies with every noun that leaves TUNIT open;
+;;; - after 其中 'among them' (其中 包括 …, 其中 有 …): 其中 is typed as a determiner because it
+;;;   stands before a numeral (其中 一 人), but it determines no verb.
+nominalized_v+after_time_unit_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "点" >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ TUNIT date-u ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+;;; - after 对 and 把, prepositions whose classifier homographs (一 对 鞋, 一 把 刀) licensed the
+;;;   noun: 对 来自 印度 的 虾 had 来自 as a noun. A verb phrase after 对 is 对_p_vp's.
+nominalized_v+after_dui_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "对" > ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+nominalized_v+after_ba_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "把" > ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
+nominalized_v+after_qizhong_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "其中" > ] >,
+    +INPUT < [ NOMINALIZED +,
+               VNOUN -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].
+
 ;;; 2026-12-08: one nominal per verb. Each entry of a verb is nominalized on its own, and the
 ;;; nominal expresses no complement, so the nominals of 下降_v_1 and 下降_v_2, or of the
 ;;; three entries of 喜欢, are one noun several times over (see NOMZ-COMPS in cmn.tdl). Where
