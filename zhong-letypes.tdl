@@ -1735,6 +1735,20 @@ a noun phrase standing as an adverbial and not a 的 phrase.
 						 VAL.COMPS < > ],
 				     OPT - ] > ] ].
 
+v_sc_cop_le := v_sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a reason or purpose clause as its predicate.
+<ex>这 是 因为 他 病 了
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+<nex>这 是 因为   (the connective alone)
+""".
+
+v_s-sc_cop_le := v_s-sc_cop-lex & nonque-item
+"""
+2026-12-08. The copula with a clause as subject and a reason clause as predicate.
+<ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
+""".
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.
@@ -2078,6 +2092,8 @@ v_pp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-pre_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp-s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
+v_s-sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_prevpp-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].
 v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SVC na-or-- ].

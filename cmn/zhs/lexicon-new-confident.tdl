@@ -55079,3 +55079,22 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_首次_n_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: the copula with a reason clause as predicate (这 是 因为 他 病 了); see
+;; v_sc_cop-lex. Beside 是_v_cop_1 (noun phrase), 是_v_cop_s (clause), 是_v_cop_pp
+;; (preposition phrase). Tested on: 这 是 因为 中国 通过 “ 一带 一路 ” 倡议 多年 向 这些 国家
+;; 提供 贷款 ， and 他 离开 俱乐部 是 因为 … .
+是_v_cop_sc := v_sc_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
+;; the same with a clause as subject (他 离开 俱乐部 是 因为 …); see v_s-sc_cop-lex.
+是_v_cop_s_sc := v_s-sc_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].

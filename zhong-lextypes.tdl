@@ -1407,6 +1407,69 @@ But links things incorrectly.
 			    HCONS <! qeq & [ HARG #ind2,
 					     LARG #ltop ] !> ] ] ] ].
 
+;;; The copula with a reason or purpose clause as its predicate (2026-12-08): 这 是 因为 他
+;;; 病 了, 他 离开 俱乐部 是 因为 俱乐部 没 钱, 这 是 由于 气候 变 了. The complement is the phrase
+;;; a clause connective builds with its clause (subord-conj-lex: a scopal adverbial headed
+;;; by the connective), not the connective alone and not an adverb ([phr-synsem]). It has
+;;; no gap. The copula's ARG2 is that clause phrase (through a qeq, as for a clause
+;;; complement); the connective's own first argument, the clause it would otherwise
+;;; modify, stays open: the subject names it (这; a nominal). The copula entries for a
+;;; noun phrase, a clause and a preposition phrase (v_np_cop_le, v_s_le, v_pp_cop_le) gave
+;;; 这 是 因为 他 病 了 only as 这 是 with the 因为 clause as a modifier after it, or with
+;;; 因为 他 as a preposition phrase. (Lü Shuxiang, 现代汉语八百词, 是: 是 + 因为 / 由于 / 为了
+;;; giving the reason; Li & Thompson 1981 ch. 23 on 因为 clauses; both recalled.)
+v_sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
+		       CONT.HOOK.INDEX #ind ] ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #ind,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
+;;; The same with a clause as subject: 他 离开 俱乐部 是 因为 俱乐部 没 钱, 蜂蜜 能 保存 这么 久
+;;; 是 因为 它 几乎 没有 水. What is explained is a state of affairs, said as a full clause
+;;; with its own subject in place (not a verb phrase with a dropped subject: 离开 俱乐部 是
+;;; 因为 … is the nominal reading). Both arguments are clauses: ARG1 and ARG2 are handles.
+v_s-sc_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no-spr-item &
+  [ ARG-ST < canonical-synsem &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     VAL [ SUBJ < >,
+				   COMPS < > ] ],
+		       CONT.HOOK.LTOP #sltop ],
+	       MODIFIED notmod-or-lmod,
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ],
+	     #comp &
+	     phr-synsem &
+	     [ LOCAL [ CAT [ HEAD adv-other & [ MOD < [ LOCAL scopal-mod ] > ],
+			     VAL [ SUBJ < >,
+				   COMPS < >,
+				   SPR < > ],
+			     POSTHEAD - ],
+		       CONT.HOOK.LTOP #ltop ],
+	       NON-LOCAL.SLASH 0-dlist,
+	       OPT - ] >,
+    SYNSEM [ LKEYS.KEYREL [ ARG1 #sharg,
+			    ARG2 #harg ],
+	     LOCAL [ CAT [ HEAD.COP +,
+			   VAL.COMPS < #comp > ],
+		     CONT.HCONS <! qeq & [ HARG #sharg,
+					   LARG #sltop ],
+				   qeq & [ HARG #harg,
+					   LARG #ltop ] !> ] ] ].
+
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
 v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
