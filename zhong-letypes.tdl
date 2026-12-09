@@ -981,6 +981,12 @@ we currently have two lexical entries. Eg. 好_j_1 (predicative) and
 好_j_2 (attributive).
 """.
 
+a_-_dir-pn_le := dir-name-adj-lex & nonque-item
+"""
+A compass word before a place name (2026-12-09).
+<ex>他 去 了 南 加州
+""".
+
 a_-_pred_le := pred-adj-optspr-lex & nonque-item
 """
 
@@ -1925,6 +1931,13 @@ Associative 的 (DE) linking a clause to a head noun.
 The head noun is neither subject nor the complement of a verb in the clause.
 <ex>他 写 书 的 地方
 <ex>我 喜欢 他 写 书 的 地方
+""".
+
+x_-_assoc-de-a_le := de-assoc-a-lex & nonque-item
+"""
+Associative 的 after a clause with an adjectival predicate and an overt subject (2026-12-09).
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
 """.
 
 x_-_rel-de_le := de-comp-lex & nonque-item
