@@ -1058,10 +1058,12 @@ num :+
 ;; SSH 2015-04-16: The following are revised. 
 prep := adp.
 postp := adp.
-postp-assoc := postp.
+postp-assoc := postp-nominalizable-or-assoc.
 postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.
-postp-nominalizable := postp.
+postp-nominalizable := postp-nominalizable-or-assoc.
+;;; 2026-12-09: the heads of attributive 的 phrases, the conjuncts of de1-top-coord.
+postp-nominalizable-or-assoc := postp.
 postp-comp := postp-nominalizable.
 ;; 2026-12-08: the head of 来说, 相比, 而言 closing a preposition phrase (pp-postp-lex). Not
 ;; nominalizable: 对 他 来说 is never a noun phrase.
@@ -1917,6 +1919,9 @@ coordination relation for predicates; the restriction of the quantifier for coor
 nouns below), and it was bound to nothing: in 他 很 高 、 很 帅 the R-HNDL was a handle no
 relation had.
 
+2026-12-09: SUBJLESS of the conjunct is the phrase's, so that s1-top-coord can see whether
+the second clause's subject is dropped.
+
 2026-12-08: [VAL.SPR olist] moved from the nonconj-dtr here to the coordination rules for
 predicates and numerals (event-coord-phrase, num-coord-phrase), where it has the same
 effect (the conjuncts and the mother share VAL). On this rule it also made the specifier
@@ -1924,6 +1929,7 @@ of a noun conjunct `unexpressed', so coordinated nouns could never take a determ
 (这些 老师 和 学生, n1bar-top-coord). Noun-phrase coordination asks for [SPR < >].
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD #head,
+			   SUBJLESS #subjless,
 			   MC - ],
 		     COORD + ],
 	     BOUND #bound,
@@ -1933,7 +1939,8 @@ of a noun conjunct `unexpressed', so coordinated nouns could never take a determ
     NONCONJ-DTR.SYNSEM [ COMP-MARKED na-or--,
 			 INTERJECTED na-or--,
 			 BOUND #bound,
-			 LOCAL [ CAT.HEAD +nvjrpcdm & #head,
+			 LOCAL [ CAT [ HEAD +nvjrpcdm & #head,
+				       SUBJLESS #subjless ],
 				 CONT.HOOK.LTOP #ltop ],
                          NON-LOCAL #nonloc,
                          PUNCTUATED unmarked-or-paren ] ].
@@ -2061,6 +2068,26 @@ vj1-top-coord-rule := basic-pred-top-coord-rule &
 jv1-top-coord-rule := basic-pred-top-coord-rule &
   [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD adj,
     RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
+;;; 2026-12-09: two 的 phrases before one noun: 一 颗 [[小小 的] 、 [奇怪 的]] 蛋, 这种 [[重复
+;;; 发生 的] 、 [没有 明显 目的 的]] … 行为. Attributives stacked with 、 modify the same head noun
+;;; (Yip & Rimmington 2004, ch. 5 on attributives, multiple attributives; recalled, not looked
+;;; up); the gold sets want the two 的 phrases and the noun as one constituent without
+;;; [奇怪 的 蛋] ([小小 的 、 奇怪 的 蛋]). The 的 phrases (relative clause 的_comp, associative
+;;; 的) share their MOD value through the coordination (coord-phrase), so both modify the noun
+;;; the coordination modifies. Strategy 1 conjunctions (、 又 而 …). The mother's head is
+;;; postp-coord: not a 的 phrase that can stand for a noun (0-nom-p takes
+;;; postp-nominalizable), and not one before which a possessor drops its 的 (DEATTR -).
+;;; <ex>一 颗 小小 的 、 奇怪 的 蛋
+;;; <nex>小小 的 、 奇怪 的 很 多   (no noun: not a headless coordination)
+postp-coord := postp & [ DEATTR - ].
+de-coord-phrase := event-coord-phrase & spr-shared-coord-phrase &
+  [ SYNSEM.LOCAL.CAT.HEAD postp-coord,
+    LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD postp-nominalizable-or-assoc,
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD postp-nominalizable-or-assoc ].
+de1-top-coord-rule := de-coord-phrase & apoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "1",
+    C-CONT [ RELS <! !>,
+	     HCONS <! !> ] ].
 
 ; #|
 ; vp1-bottom-coord-rule := conj-first-bottom-coord-rule &
@@ -2090,8 +2117,19 @@ np3-bottom-coord-rule := unary-bottom-coord-rule & np-bottom-coord-phrase &
 
 
 
+;;; 2026-12-09: the second clause has a subject of its own ([SUBJLESS na-or--]). A second
+;;; clause whose subject is dropped is one string and one reading with the coordination of
+;;; the two predicates under the first clause's subject: 他 聪明 、 勇敢 was [他 聪明] 、 [勇敢]
+;;; and 他 [聪明 、 勇敢]; 来 了 、 走 了 was [来 了] 、 [走 了] and the dropped subject over [来 了 、
+;;; 走 了]. Whether the understood subject of the second predicate is the first one's cannot be
+;;; told from the string (他 来 了 、 走 了), so the grammar gives one structure, the one the
+;;; same condition gives for modifiers (SUBJLESS, above): the predicates are coordinated
+;;; below the subject, which is how the gold sets bracket such chunks ([许多 人] [受伤 、
+;;; 无家可归], 已 [被 封锁 并 被 认定 …]). Not for 和-type (s1v: 设计 不当 和 使用 劣质 材料, where
+;;; the first clause's subject is no subject of the second predicate) or the comma (s1c).
 s1-top-coord-rule := basic-s-top-coord-rule & apoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1" ].
+  [ SYNSEM.LOCAL.COORD-STRAT "1",
+    RCOORD-DTR.SYNSEM.LOCAL.CAT.SUBJLESS na-or-- ].
 
 ; #|
 ; s3-bottom-coord-rule := unary-bottom-coord-rule & s-bottom-coord-phrase &

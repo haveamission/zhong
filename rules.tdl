@@ -190,6 +190,8 @@ j1a-bottom-coord := j1a-bottom-coord-rule.
 ;; 2026-12-09: an adjectival predicate and a verb phrase, either order, see zhong.tdl.
 vj1-top-coord := vj1-top-coord-rule.
 jv1-top-coord := jv1-top-coord-rule.
+;; 2026-12-09: two 的 phrases before one noun, see zhong.tdl.
+de1-top-coord := de1-top-coord-rule.
 
 s1-top-coord := s1-top-coord-rule & [ STYLE robust ].
 
