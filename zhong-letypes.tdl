@@ -1904,6 +1904,14 @@ v_s-sc_cop_le := v_s-sc_cop-lex & nonque-item
 <ex>他 离开 俱乐部 是 因为 俱乐部 没 钱
 """.
 
+v_s-pp_cop_le := v_s-pp_cop-lex & nonque-item
+"""
+2026-12-09. The copula with a clause as subject and a preposition phrase of purpose or cause
+as predicate.
+<ex>他 来 是 为了 你
+""".
+v_s-pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD [ SVC na-or--, PATHV na-or--, ASV na-or-- ] ].
+
 v_shide-adv-scop_le := shi-mod-scop-dep-lex & nonque-item.
 v_shide-aux_le := shi-aux-dep-lex & nonque-item.
 v_shide-sbj_le := shi-subj-dep-lex & nonque-item.

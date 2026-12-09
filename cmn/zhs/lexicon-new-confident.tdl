@@ -58783,3 +58783,13 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "计", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_计划_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09 (constr6): the copula with a clausal subject and a 为了 / 因为 / 由于 phrase:
+;; 王室 本来 发布 这 张 照片 是 为了 安抚 公众 …… (600e).
+是_v_cop_s_pp := v_s-pp_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+	     LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
+
