@@ -7215,7 +7215,6 @@ gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.
 sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
-quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
@@ -7388,6 +7387,8 @@ quote-vp-noun-compound-phrase := head-final & c-cont-1 &
                                            ARG2 #nhind ] !>,
              HCONS <! !>,
              ICONS <! !> ] ].
+;; LINKED from the head, as for the other noun compound phrases (see the note at LINKED).
+quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 ;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
 ;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
 ;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of
