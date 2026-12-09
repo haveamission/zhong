@@ -56494,3 +56494,17 @@ tilde-marker := punctuation-end &
              LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ] ],
     SYNSEM.LKEYS.KEYREL.PRED "_着_v_zhao_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-09: 有 with an object and a verb phrase whose understood subject is 有's own subject
+;;; (subject control): 科学家们 将 有 机会 近 距离 观察 它, 我 有 钱 买 书, 他 有 能力 完成 任务.
+;;; The existential 有_v_1 (v_exist-lex) has a place or time as subject and the noun phrase
+;;; as the subject of the verb phrase (学校 里 有 狗 叫); with a person as subject the
+;;; sentence had parsed only by making the subject a topic that filled the unclosed SLASH of
+;;; the verb phrase's understood subject, which v_exist-lex now closes. Relation of the
+;;; possessive 有 (有_v_2). Lü Shuxiang, 现代汉语八百词, 有 (有 + noun + verb: 我 有 话 要 说),
+;;; recalled, not looked up.
+有_v_4 := v_np-vp_sequi_le &
+  [ STEM < "有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有_v_2_rel",
+    TRAITS native_token_list ].

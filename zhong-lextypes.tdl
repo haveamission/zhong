@@ -1363,6 +1363,23 @@ Currently this is being used for sentences like: 学校 里 有 狗 叫
 
 The subject is now requesting for [ HEAD noun & [LOC +] ] to account for the new way relational locative nouns are being handled.
 
+2026-12-09: the subject of the verb phrase (#comp2) is the noun phrase after 有, linked by
+XARG only, and no rule realizes it, so nothing closed its NON-LOCAL values and its SLASH was
+open in every 有 + NP + VP: 有 人 来 的 时候 had 24 of its 68 readings with the relative 的
+(de-comp-lex, SLASH 1-dlist) over the whole clause and nothing extracted. That subject's
+SLASH, REL and QUE are now empty. (The serial verb phrase had the same hole; see
+serial-vp-phrase.)
+
+2026-12-09: the subject is any noun phrase, no longer only a place word ([LOC +]). With the
+verb phrase's subject closed (above), 其中 有 四 只 猴子 逃脱 and 他 有 个 朋友 住 在 北京 had no
+analysis in which the noun phrase after 有 is the one who acts: the subject of this "有 +
+noun + verb" construction is a place, a time or the one the noun phrase belongs to (Li &
+Thompson 1981, ch. 17 on 有 sentences with a descriptive clause, recalled, not looked up).
+Before, those parsed only with the subject made a topic that filled the open SLASH.
+Both complements are [OPT -]: 有 + noun phrase without the verb phrase is 有_v_2 (v_np_le),
+and the verb phrase without the noun phrase (有 固定 的 位置 as [[有 _] 固定] 的 位置) is no
+construction of 有; dropped, they gave a second 有_v_2 or nothing.
+
 [FIXME] Should double check if 在 phrases are not equally acceptable. However, it is also plausible to assume that in the presence of a 在 phrase, it should be handled as an adjunct. This option (which would require discharging the subject), however, is being blocked by [EXISTV +] -- which is being blocked by 'opt-subj-declarative-phrase'.
 """
  [ SYNSEM [ POSTCOMP -,
@@ -1387,16 +1404,20 @@ The subject is now requesting for [ HEAD noun & [LOC +] ] to account for the new
 	    [ OPT +, ; allowing optional but not slashed subjects
 	      LOCAL [ CAT [ VAL [ SPR < >,
 				  COMPS < > ],
-			    HEAD noun & [LOC +] ],
+			    HEAD noun ],
 		      CONT.HOOK.INDEX #arg3 ],
 	      NON-LOCAL.SLASH 0-dlist ],
 	    #comp1 &
-	    [ LOCAL [ CAT [ VAL [ SPR < >,
+	    [ OPT -,
+	      LOCAL [ CAT [ VAL [ SPR < >,
 				  COMPS < > ],
 			    HEAD noun ],
 		      CONT.HOOK.INDEX #arg1 ] ],
 	    #comp2 &
-	    [ LOCAL [ CAT [ VAL [ SUBJ < [ ] >,
+	    [ OPT -,
+	      LOCAL [ CAT [ VAL [ SUBJ < [ NON-LOCAL [ SLASH 0-dlist,
+							 REL 0-dlist,
+							 QUE 0-dlist ] ] >,
 				  SPR < >,
 				  COMPS < > ],
 			    HEAD verb ],
