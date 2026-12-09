@@ -52114,13 +52114,13 @@ rdquot-marker-ascii := rquote &
 ;;; 山顶 如果 已经 到达 云朵 之上 ，). The clause-initial use is 虽然_sc / 如果_sc. These
 ;;; replace 虽然_sc_2 and 但_sc_2, which were typed as clause-final subordinators (the
 ;;; type of 时 and 以后) and so never applied; 但 does not follow its subject.
-虽然_r_1 := adv_-_scop-prehd_le &
+虽然_r_1 := conj_-_scop-prehd_le &
   [ STEM < "虽然" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "虽", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_虽然_a_1_rel",
     TRAITS native_token_list ].
 
-如果_r_1 := adv_-_scop-prehd_le &
+如果_r_1 := conj_-_scop-prehd_le &
   [ STEM < "如果" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "如", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_如果_a_1_rel",
@@ -52128,19 +52128,19 @@ rdquot-marker-ascii := rquote &
 
 ;;; 因此, 然而, 此外 and 在此之前 also stand before a comma with the clause following
 ;;; (因此 ， …), which the comma-splitting pipeline sees as a chunk of their own.
-因此_r_1 := adv_-_scop_le &
+因此_r_1 := conj_-_scop_le &
   [ STEM < "因此" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因此_a_1_rel",
     TRAITS native_token_list ].
 
-然而_r_1 := adv_-_scop_le &
+然而_r_1 := conj_-_scop_le &
   [ STEM < "然而" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然而_a_1_rel",
     TRAITS native_token_list ].
 
-此外_r_1 := adv_-_scop_le &
+此外_r_1 := conj_-_scop_le &
   [ STEM < "此外" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_此外_a_1_rel",
@@ -54446,4 +54446,13 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "出", "门" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;;; 于是 after the subject (警员 于是 去 询问 …). Yip & Rimmington 22.2(c): a clausal
+;;; conjunction stands before the subject or before the predicate. 于是_sc takes the whole
+;;; clause as its complement and so covers only the first position.
+于是_c_prehd := conj_-_scop-prehd_le &
+  [ STEM < "于是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_于是_a_1_rel",
     TRAITS native_token_list ].
