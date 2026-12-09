@@ -429,6 +429,9 @@ pp-frame := pp-frame-phrase.
 
 vp-extent := vp-extent-phrase.
 
+;; 2026-12-09: verb copying (他 学 中文 学 了 两 年), see zhong.tdl.
+verb-copy := verb-copy-phrase.
+
 ;; 2026-12-08: serial verb phrases, see zhong.tdl.
 serial-vp := serial-vp-phrase.
 

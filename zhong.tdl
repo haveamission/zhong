@@ -5807,6 +5807,94 @@ v-extent-phrase := v-extent-type
 <nex>我 学 了 昨天 中文
 """.
 
+;;; Verb copying (重动句), 2026-12-09.
+;;; A verb with its object, then the same verb again with the complement that a verb with an
+;;; object cannot have after it: 他 学 中文 学 了 两 年, 我 打 篮球 打 了 两 年 了, 他 说 话 说
+;;; 得 很 快, 他 去 北京 去 了 三 次. Yip & Rimmington 2004, 7.2 (looked up): when "the focus is
+;;; divided between the object and the duration ... the verb is repeated after the verb-object
+;;; and the duration complement comes after the repeated verb" (我们 跳舞 跳 了 三 个 小时,
+;;; 爸爸 在 经济 上 支持 我 支持 了 两 年); the other orders are V Ext (的) Obj and V Obj Ext
+;;; above. Li & Thompson 1981, ch. 13 "verb copying" (recalled): the copied verb takes
+;;; duration, frequency and the 得 complement of extent or manner; the first verb takes no
+;;; aspect marker. Yip & Rimmington 2004, 10.3 (looked up): with a 得 complement "an object
+;;; ... must be shifted to the beginning of the sentence as a topic or be placed pre-verbally
+;;; after 把"; verb copying is the third way out.
+;;; The analysis: [[V1 Obj] [V2 Comp]], the bracketing of the gold annotation. V2's object is
+;;; left as a gap (extracted-comp) that this rule closes, and the two verb phrases describe one
+;;; event with one subject: their events, handles and subjects are identified, so V1's
+;;; predication carries the object and V2's the aspect and complement. What makes it this
+;;; construction:
+;;; - the same verb: the two heads have the same PRED-KEY (the verb's predicate; two senses
+;;;   of one written verb are two predicates);
+;;; - the first is a verb word with its object and nothing else: [VCOPY +], which only
+;;;   head-comp over a verb word gives (not V 了 + object, not a dropped or extracted object,
+;;;   no adverb: [MODIFIED notmod]);
+;;; - the second has exactly its own object missing (one gap, a noun phrase) and a complement
+;;;   after the verb, outermost ([MODIFIED rmod]: an extent, a 得 phrase; a bare V2 or V2 了
+;;;   is not this construction, *他 学 中文 学 了).
+;;; <ex>他 学 中文 学 了 两 年
+;;; <ex>他 说 话 说 得 很 快
+;;; <nex>他 学 了 中文 学 了 两 年
+;;; <nex>他 学 中文 学 了
+;;; <nex>他 学 中文 看 了 两 年
+;;; (VCOPY is declared and closed at the end of this file.)
+
+verb-copy-phrase := head-final & head-nexus-phrase & phrasal & binary-rule-right-to-left &
+  [ SYNSEM [ LOCAL.CAT [ VAL #val,
+			 MC #mc,
+			 POSTHEAD #ph,
+			 NONSUBJ #ns,
+			 NONCOMP #nc,
+			 MKG #mkg,
+			 LINKED #link ],
+	     NON-LOCAL.SLASH <! !>,
+	     INTERJECTED #interj,
+	     MODIFIED rmod,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ COMP-MARKED na-or--,
+		      LOCAL [ CAT [ LINKED #link,
+				    HEAD verb & [ PRED-KEY #key,
+						  AUX -,
+						  COP - ],
+				    VAL #val & [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind,
+							      NON-LOCAL.SLASH 0-dlist ] >,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg ],
+			      COORD -,
+			      CONT.HOOK #hook & [ LTOP #ltop,
+						  INDEX #event ] ],
+		      NON-LOCAL.SLASH <! [ CAT.HEAD noun ] !>,
+		      INTERJECTED #interj,
+		      VCOPY -,
+		      MODIFIED rmod,
+		      PUNCTUATED na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM phr-synsem &
+		      [ VCOPY +,
+			COMP-MARKED na-or--,
+			LOCAL [ CAT [ HEAD verb & [ PRED-KEY #key ],
+				      VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #sind ] >,
+					    COMPS < > ] ],
+				COORD -,
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #event ] ],
+			NON-LOCAL [ SLASH 0-dlist,
+				    REL 0-dlist,
+				    QUE 0-dlist ],
+			MODIFIED notmod,
+			INTERJECTED na-or--,
+			PUNCTUATED na-or--,
+			BOUND na-or-- ],
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+
 ;;; Serial verb phrases (连动式), 2026-12-08.
 ;;; Two verb phrases side by side with one subject and no mark between them: 上门 寻求
 ;;; 帮助, 转身 看到 一 只 大灰狼, 来到 空间站 进行 调查, 请 了 假 回家 探望 父母, 鼓掌 表示 欢迎.
@@ -7395,3 +7483,21 @@ quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.L
 ;;; verb phrases is vp-coord, whose result can then be the noun phrase.
 n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+
+;;; VCOPY (2026-12-09): + on a verb word with a complement realised after it (head-comp whose
+;;; head is [LIGHT +]); - on a phrase whose head has an aspect marker after it (V 了 is
+;;; [LIGHT -], comp-marker) and on one whose complement is dropped (opt-comp); a gap gives a
+;;; non-empty SLASH. Only verb-copy-phrase asks for it, of its first verb phrase.
+synsem :+ [ VCOPY luk ].
+basic-head-comp-phrase :+ [ SYNSEM.VCOPY #light,
+			    HEAD-DTR.SYNSEM.LIGHT #light ].
+head-opt-comp-phrase :+ [ SYNSEM.VCOPY - ].
+comp-marker-phrase :+ [ SYNSEM.VCOPY - ].
+;;; A coordination is a new phrase, not a verb word with its complement.
+coord-phrase :+ [ SYNSEM.VCOPY - ].
+bottom-coord-phrase :+ [ SYNSEM.VCOPY - ].
+;;; A gap left directly by the verb word is VCOPY + as well (the word's LIGHT): the second
+;;; verb phrase of verb-copy-phrase asks for [VCOPY na-or--, MODIFIED rmod], so a verb word
+;;; with nothing after it, whose MODIFIED is open, is not taken for one with a complement.
+extracted-comp-phrase :+ [ SYNSEM.VCOPY #light,
+			   HEAD-DTR.SYNSEM.LIGHT #light ].
