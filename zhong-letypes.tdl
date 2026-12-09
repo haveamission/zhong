@@ -332,6 +332,26 @@ This is a relational locative noun (that expects a noun complement). This includ
 <ex> 她 在 里面 学习 。
 <ex> 她 在 房间 里面 学习 。
 """.
+n-rel-loc-dem_le := relational-obl-comp-noun-lex & nonque-item &
+"""
+2026-12-09. 这里, 那里, 这儿, 那儿 after a noun phrase, naming the place where that person or
+thing is: 从 他 那儿 得到 消息 "got the news from him (lit. from his there)" (Yip & Rimmington
+2004, 11.2.1.2, looked up: 我 从 他 那儿 得到 你 的 消息), 从 已故 的 叔叔 那里 继承, 到 我 这儿
+来. A person is not a place, so a pronoun or a person noun after 在, 从, 到 … takes one of
+these. As the other relational place nouns ([LOC +], its own quantifier), but the noun
+phrase before it may be a pronoun or a name ([SORT nontime-s]); the complement is
+obligatory: alone each word is the place pronoun (那里_p). Only 那里 has such an entry so
+far (那里_n_loc). A 的 phrase does not modify the
+whole ([MODIFIABLE -]): in 已故 的 叔叔 那里 it modifies the person, [[已故 的 叔叔] 那里].
+<ex>她 从 叔叔 那里 继承 了 庄园
+<ex>我 从 他 那里 得到 消息
+<nex>她 从 那里 叔叔 继承 了 庄园
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD noun & [ LOC +,
+				    MODIFIABLE - ],
+		       VAL.COMPS < [ LOCAL [ CAT.HEAD noun,
+					     CONT.HOOK.INDEX.SORT nontime-s ] ] > ] ].
+
 
 
 
@@ -783,6 +803,17 @@ This noun type is also being blocked from spurious ambiguity through Noun-Noun
 compounds. It was argued (to be confirmed) that these nouns cannot participate 
 in certain N-N compounds, so it is actually a useful type. This is being done 
 directly on the compound rules.
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT timepoint-s ] ].
+
+n_-_tm-dayperiod_le := dayperiod-noun-lex & nonque-item &
+"""
+2026-12-09. Parts of the day: 上午, 下午, 中午, 晚上, 早上, 凌晨, 正午, 午夜 … As n_-_tm_le (time
+points, [SORT timepoint-s]), with the time-unit values of a part of the day
+(dayperiod-noun-lex).
+<ex>今天 下午 他 来 了
+<ex>下午 3 点
 """
   [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
 		   CONT.HOOK.INDEX.SORT timepoint-s ] ].

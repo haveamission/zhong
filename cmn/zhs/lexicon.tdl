@@ -2224,8 +2224,11 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_上_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 上_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 上_v_2 := v_np_le &
   [ STEM < "上" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_上_v_2_rel" ],
     TRAITS native_token_list ].
@@ -2261,9 +2264,8 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_上升_v_1_rel" ],
     TRAITS native_token_list ].
 
-上午_n_1 := n_-_tm_le &
+上午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "上午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上午_n_1_rel",
     TRAITS native_token_list ].
@@ -2522,9 +2524,8 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_下到_v_1_rel" ],
     TRAITS native_token_list ].
 
-下午_n_1 := n_-_tm_le &
+下午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "下午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_下午_n_1_rel",
     TRAITS native_token_list ].
@@ -4364,9 +4365,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "中医院",
     TRAITS native_token_list ].
 
-中午_n_1 := n_-_tm_le &
+中午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "中午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_中午_n_1_rel",
     TRAITS native_token_list ].
@@ -7931,12 +7931,6 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-从_p_1 := p_-_v-pre_le &
-  [ STEM < "从" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
-    TRAITS native_token_list ].
-
 从_p_2 := p_-_n-frame_le &
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
@@ -9434,8 +9428,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_位_n_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 位于_v_1 := v_np_le &
   [ STEM < "位于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "位", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_位于_v_1_rel" ],
     TRAITS native_token_list ].
@@ -11766,9 +11763,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "傅慧仪",
     TRAITS native_token_list ].
 
-傍晚_n_1 := n_-_tm_le &
+傍晚_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "傍晚" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "傍", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_傍晚_n_1_rel",
     TRAITS native_token_list ].
@@ -14670,9 +14666,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_凌厉_a_1_rel",
     TRAITS native_token_list ].
 
-凌晨_n_1 := n_-_tm_le &
+凌晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "凌晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凌", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_凌晨_n_1_rel",
     TRAITS native_token_list ].
@@ -18338,9 +18333,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_午休_a_1_rel",
     TRAITS native_token_list ].
 
-午后_n_1 := n_-_tm_le &
+午后_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "午后" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "午", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_午后_n_1_rel",
     TRAITS native_token_list ].
@@ -20707,8 +20701,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_受伤_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 受到_v_1 := v_np_le &
   [ STEM < "受到" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_受到_v_1_rel",
     TRAITS native_token_list ].
@@ -20809,8 +20806,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_变小_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 变成_v_1 := v_np_le &
   [ STEM < "变成" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_变成_v_1_rel" ],
     TRAITS native_token_list ].
@@ -27486,8 +27486,11 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_处_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 处于_v_1 := v_np_le &
   [ STEM < "处于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "处", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_处于_v_1_rel",
     TRAITS native_token_list ].
@@ -28218,9 +28221,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_夜蛾_n_1_rel",
     TRAITS native_token_list ].
 
-夜里_n_1 := n_-_tm_le &
+夜里_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "夜里" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_夜里_n_1_rel",
     TRAITS native_token_list ].
@@ -45550,8 +45552,11 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_拥抱_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 拥有_v_1 := v_np_le &
   [ STEM < "拥有" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拥", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_拥有_v_1_rel",
     TRAITS native_token_list ].
@@ -51064,9 +51069,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_早_a_1_rel",
     TRAITS native_token_list ].
 
-早上_n_1 := n_-_tm_le &
+早上_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "早上" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_早上_n_1_rel",
     TRAITS native_token_list ].
@@ -51107,9 +51111,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_早早_a_1_rel",
     TRAITS native_token_list ].
 
-早晨_n_1 := n_-_tm_le &
+早晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "早晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_早晨_n_1_rel",
     TRAITS native_token_list ].
@@ -52033,9 +52036,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晚_a_1_rel",
     TRAITS native_token_list ].
 
-晚上_n_1 := n_-_tm_le &
+晚上_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "晚上" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_晚上_n_1_rel",
     TRAITS native_token_list ].
@@ -52052,9 +52054,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晚明_n_1_rel",
     TRAITS native_token_list ].
 
-晚间_n_1 := n_-_tm_le &
+晚间_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "晚间" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_晚间_n_1_rel",
     TRAITS native_token_list ].
@@ -54420,8 +54421,12 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 ;; the verb. The intransitive entry's noun stood before any noun (对 来自 印度 的 虾 as
 ;; "the coming-from of India"), and as a verb it took the source as a subject or topic.
 
+
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 来自_v_2 := v_np_le &
   [ STEM < "来自" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_来自_v_2_rel",
     TRAITS native_token_list ].
@@ -61408,9 +61413,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "深处",
     TRAITS native_token_list ].
 
-深夜_n_1 := n_-_tm_le &
+深夜_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "深夜" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_深夜_n_1_rel",
     TRAITS native_token_list ].
@@ -61595,9 +61599,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_清新_a_1_rel",
     TRAITS native_token_list ].
 
-清晨_n_1 := n_-_tm_le &
+清晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "清晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_清晨_n_1_rel",
     TRAITS native_token_list ].
@@ -67928,7 +67931,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_白发_a_1_rel",
     TRAITS native_token_list ].
 
-白天_n_1 := n_-_tm_le &
+白天_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "白天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "白", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_白天_n_1_rel",
@@ -75804,8 +75807,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_缺_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 缺乏_v_1 := v_np_le &
   [ STEM < "缺乏" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缺", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_缺乏_v_1_rel",
     TRAITS native_token_list ].
@@ -77235,8 +77241,11 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_聊_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 聊_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 聊_v_2 := v_np_le &
   [ STEM < "聊" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "聊", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_聊_v_2_rel" ],
     TRAITS native_token_list ].
@@ -85464,8 +85473,11 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_谈_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 谈_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 谈_v_2 := v_np_le &
   [ STEM < "谈" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "谈", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_谈_v_2_rel" ],
     TRAITS native_token_list ].
@@ -89597,17 +89609,6 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_还是_a_1_rel",
     TRAITS native_token_list ].
 
-就_c := conj_-_le &
-"""
-[jiù] and then; and soon after;
-
-<ex>  我们 吃 饱 了 就 回 家 ！
-"""
-  [ STEM < "就" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_就_conj_rel",
-    TRAITS native_token_list ].
-
 
 s_还有_c := conj_-_le &
 """
@@ -91271,8 +91272,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_遭_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 遭到_v_1 := v_np_le &
   [ STEM < "遭到" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_遭到_v_1_rel",
     TRAITS native_token_list ].
@@ -91283,8 +91287,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_遭受_p_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 遭受_v_1 := v_np_le &
   [ STEM < "遭受" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_遭受_v_1_rel",
     TRAITS native_token_list ].
@@ -95079,8 +95086,11 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_陷于_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 陷入_v_1 := v_np_le &
   [ STEM < "陷入" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "陷", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_陷入_v_1_rel" ],
     TRAITS native_token_list ].
@@ -99742,7 +99752,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "黄文博",
     TRAITS native_token_list ].
 
-黄昏_n_1 := n_-_tm_le &
+黄昏_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "黄昏" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黄", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_黄昏_n_1_rel",
@@ -103345,6 +103355,8 @@ Which fruits are cheaper in wholesale?
              LKEYS.KEYREL.PRED "_成_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 成为_v_1 := v_np_le &
 """
 [chéng wéi] to become;
@@ -103356,6 +103368,7 @@ This was originally marked as 'no lzg' but it's clearly not the case:
 (I've never been a burden to anyone.)
 """
   [ STEM < "成为" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_成为_v_1_rel" ],
     TRAITS native_token_list ].
@@ -103792,10 +103805,13 @@ originally 'no lzg' but there is plenty of evidence otherwise.
              LKEYS.KEYREL.PRED "_来_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 来_v_1, and
+;; opt-comp over this entry gave a second analysis of the same use.
 来_v_2 := v_np_le &
 """
 """
   [ STEM < "来" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_来_v_2_rel" ],
@@ -104620,11 +104636,14 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_跌_v_1_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 超过_v_1 := v_np_le &
 """
 [chāo guò] to surpass; to go beyond; to exceed;
 """
   [ STEM < "超", "过" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超过_v_1_rel",
     TRAITS native_token_list ].
@@ -105141,6 +105160,8 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 作为_v_1 := v_np_le &
 """
 [zuò wéi] to be as; to act as;
@@ -105149,6 +105170,7 @@ the polite version to answer this is: 免贵姓...
 被打有书证,交法院可以作了为证据吗?
 """
   [ STEM < "作为" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "作", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "_作为_v_1_rel" ],
@@ -105348,11 +105370,14 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 具有_v_1 := v_np_le &
 """
 [jù yǒu] to have; to possess;
 """
   [ STEM < "具有" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "具", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_具有_v_1_rel",
     SYNSEM.LOCAL.CAT.HEAD.LZG no-lzg-asp,
@@ -105907,11 +105932,14 @@ i.e.
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 属于_v_1 := v_np_le &
 """
 [shǔ yú] to belong to; to be part of;
 """
   [ STEM < "属于" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "属", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "_属于_v_1_rel" ],
@@ -106057,10 +106085,13 @@ i.e.
     TRAITS native_token_list ].
 
 
+;; 2026-12-09: the object is always there (COMPS < [OPT -] >); see the note on the verbs that
+;; always take their object at the end of lexicon-new-confident.tdl.
 引起_v_1 := v_np_le &
 """
 """
   [ STEM < "引起" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_引起_v_1_rel" ],

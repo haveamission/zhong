@@ -356,9 +356,11 @@ So there must be a reason for norm-sem-lex-item & no-hcons-lex-item  [FIXME] fin
 out what that is.
 """.
 
-time-noun-lex := norm-time-noun-lex &
+spr-time-noun-lex := norm-time-noun-lex &
 """
 For example, for entries like: 'day'
+2026-12-09: split from time-noun-lex, which adds the TUNIT of ordinary nouns; the parts of
+the day (dayperiod-noun-lex) are the other subtype.
 """
   [ ARG-ST < #spr >,
     SYNSEM [ LOCAL.CAT.VAL [ SPR < #spr &
@@ -366,6 +368,20 @@ For example, for entries like: 'day'
 				   [ LOCAL.CAT [ HEAD det,
 						 VAL.SPR < > ] ] >,
 			     COMPS < > ] ] ].
+
+time-noun-lex := spr-time-noun-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-or-free-u ].
+
+dayperiod-noun-lex := spr-time-noun-lex &
+"""
+2026-12-09. A part of the day (上午, 下午, 晚上, 中午, 凌晨 …): the head of dayperiod-seq after the
+day it belongs to (今天 下午, 9 月 28 日 下午), and what may stand before the hour (下午 3
+点). [TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u], which the entries used to
+state one by one; an ordinary time noun is [TUNIT nounit-or-free-u] (time-noun-lex).
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u,
+		       TLAST dayperiod-u,
+		       TNOTBEFORE not-day-u ] ].
 
 
 bound-time-noun-lex := basic-time-noun-lex &
@@ -449,8 +465,18 @@ nondesig-u := tunit.
 ;;; not any noun (当地 时间 下午 was a compound, and so a part of the day).
 nondayperiod-u := tunit.
 desig-u := nondate-u & nondayperiod-u.
-nounit-u := nondate-u & nondesig-u & nondayperiod-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
-free-unit-u := nondate-u & nondesig-u & nondayperiod-u & unit-u & not-year-u & not-month-u & not-day-u.
+;;; 2026-12-09: nounit-or-free-u, the TUNIT of every lexical noun that is not a numbered unit
+;;; (年 in 2025 年), a series number (号 in 11 号) or a part of the day (上午): an ordinary
+;;; noun (nounit-u) or one that names a unit and is counted through a classifier
+;;; (free-unit-u: 月 in 三 个 月). It is set on the lexical noun types below (noun-lex,
+;;; relational-noun-lex, quant-nom-lex, time-noun-lex, bound-time-noun-lex), and an entry may
+;;; narrow it to free-unit-u. TUNIT was open on these nouns, and an open value passes every
+;;; test: a noun phrase ending in 时候 was the minutes of a clock time ([人 [来 的 时候]] by
+;;; clock-seq) and 时候, 以后, 年初, 季 … the part of the day after a day (昨天 时候 by
+;;; dayperiod-seq). The parts of the day have their own type (dayperiod-noun-lex).
+nounit-or-free-u := tunit.
+nounit-u := nounit-or-free-u & nondate-u & nondesig-u & nondayperiod-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nounit-or-free-u & nondate-u & nondesig-u & nondayperiod-u & unit-u & not-year-u & not-month-u & not-day-u.
 free-month-u := free-unit-u & prev-month-u.
 free-year-u := free-unit-u & prev-year-u.
 ;;; 2026-12-09: a part of the day may stand before the hour (prev-day-u: 下午 4 点).
@@ -5270,3 +5296,10 @@ de-compl-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
 ;;; itself, not the noun phrase made of it by vp-np (zhong.tdl): 吃 水果 对 身体 好 has one analysis.
 pred-adj-lex :+ [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
 adj-redup-lex :+ [ SYNSEM.LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
+
+;;; TUNIT of the lexical nouns that are not numbered units, series numbers or parts of the day
+;;; (2026-12-09; see nounit-or-free-u above).
+noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-or-free-u ].
+relational-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-or-free-u ].
+quant-nom-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-or-free-u ].
+bound-time-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-or-free-u ].
