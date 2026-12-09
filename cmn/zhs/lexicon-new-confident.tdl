@@ -56507,3 +56507,31 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.CARG "布兰妮斯皮尔斯",
     TRAITS native_token_list ].
 
+
+;; 2026-12-09: 这 / 那 directly before a noun, with no measure word: 这 人, 这 城市, 这 孩子,
+;; 那 时候, 这 风声. Written register: "in more formal writing, demonstratives may be used as
+;; attributives on their own without measure words, placed directly in front of noun
+;; headwords" (Yip & Rimmington 2004, 5.1.5.3, looked up). 这_d and 那_d take a classifier
+;; (determiner-cls-lex); these two take the noun itself (as 这些_d and 那些_d do).
+;; - [SPEC < [ OPT - ] >]: the determiner does not stand alone as a noun phrase (0-nom-d);
+;;   这_d and 那_d already do (这 是 …), as 什么_d does through the same constraint.
+;; - [SPEC < [ CLASSIF -, MODIFIED notmod ] >]: directly before the noun, as the grammar
+;;   describes it: a noun or a compound, not a noun that a classifier phrase, an adjective or a
+;;   relative clause has modified (这 十二 只 动物 is 这_d with the classifier phrase; 这 [是 我
+;;   的 朋友] as a noun phrase is not built).
+;; Tested on: " 听听 这 风声 ， "
+这_d_nocl := d_-_d-prox-nocls_le &
+  [ STEM < "这" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "这", LENGTH one ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
+	     LKEYS.KEYREL.PRED prox_dem_q_rel ],
+    TRAITS native_token_list ].
+
+那_d_nocl := d_-_d-dist-nocls_le &
+  [ STEM < "那" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "那", LENGTH one ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
+	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
+    TRAITS native_token_list ].
