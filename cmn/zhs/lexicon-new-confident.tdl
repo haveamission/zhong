@@ -55986,3 +55986,25 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_谈判_v_1_rel",
     TRAITS native_token_list ].
 
+
+;; 年级 after its numeral, 'grade one, grade two' (小学 一 年级 和 二 年级 学生), as 号_n_3; beside 年级_n_1
+年级_n_2 := n_num_desig_le &
+  [ STEM < "年级" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_年级_n_2_rel",
+    TRAITS native_token_list ].
+
+;; 盛 'to ladle, dish out' (盛 出); beside 盛_j_1
+盛_v_1 := v_np_le &
+  [ STEM < "盛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "盛", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_盛_v_1_rel",
+    TRAITS native_token_list ].
+
+;; Britney Spears
+布兰妮斯皮尔斯_n_1 := n_-_h_pn_le &
+  [ STEM < "布兰妮斯皮尔斯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "布", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "布兰妮斯皮尔斯",
+    TRAITS native_token_list ].
+
