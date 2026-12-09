@@ -1265,7 +1265,6 @@ head-comp-phrase :+
 head-2nd-comp-phrase := basic-head-2nd-comp-phrase & head-initial &
 """
 ;; SSH 2015-04-16: adp -> prep
-
 """
   [ SYNSEM phr-synsem &
        [ LOCAL.CAT.HEAD verb ],
@@ -5737,7 +5736,7 @@ speaker-label-s-phrase := speaker-label-phrase &
   [ ARGS < [ ],
 	   [ SYNSEM.R-PERIPH na-or-+,
 	     SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite,
+			    CAT [ HEAD +vjc & [ FORM finite,
 						 SPR-OBLIG na-or-- ],
 				  MC +,
 				  VAL [ SUBJ < >,
@@ -5747,7 +5746,7 @@ speaker-label-s-spr-phrase := speaker-label-phrase &
   [ ARGS < [ ],
 	   [ SYNSEM.R-PERIPH na-or-+,
 	     SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite,
+			    CAT [ HEAD +vjc & [ FORM finite,
 						 SPR-OBLIG + ],
 				  MC +,
 				  VAL [ SUBJ < >,
@@ -5834,7 +5833,7 @@ is barred from it (NO-CONJ-FRAG +, see basic-conj-lex): 而且 很 便宜 。 is
 		      LKEYS.KEYREL [ R-INDEX #sind,
 				     R-HNDL #sltop ] ] ],
 	   [ SYNSEM.LOCAL [ COORD -,
-			    CAT [ HEAD +vjpc & [ FORM finite ],
+			    CAT [ HEAD +vjc & [ FORM finite ],
 				  MC +,
 				  VAL [ SUBJ < >,
 					COMPS < > ] ],
