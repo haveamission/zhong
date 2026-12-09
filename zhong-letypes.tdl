@@ -963,6 +963,12 @@ Non-cardinal numbers are block from participating in specifier-head construction
 """.
 
 
+a_-_cl-pre_le := cl-phrase-adj-lex & nonque-item
+"""
+A modifier before a numeral-classifier phrase: 最后 一 次, 新 一 轮.
+<ex>这 是 新 一 轮 谈判
+""".
+
 a_-_att_le := attr-adj-lex & nonque-item
 """
 This type refers to adjectives that can directly modify a noun without a 

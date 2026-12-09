@@ -54456,3 +54456,30 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_于是_a_1_rel",
     TRAITS native_token_list ].
+
+;;; Modifiers of a numeral-classifier phrase (see cl-phrase-adj-lex).
+新_j_cl := a_-_cl-pre_le &
+  [ STEM < "新" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "新", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_新_a_1_rel",
+    TRAITS native_token_list ].
+
+最后_j_cl := a_-_cl-pre_le &
+  [ STEM < "最后" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_最后_a_1_rel",
+    TRAITS native_token_list ].
+
+;;; 又 一 个 / 又 一 次 + noun: 'yet another'. 又 here adds one more to what there already is
+;;; and stands before the numeral, as the approximators do.
+又_r_num := adv_-_num-pre_le &
+  [ STEM < "又" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "又", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_1_rel",
+    TRAITS native_token_list ].
+
+发明_n_1 := n_-_le &
+  [ STEM < "发明" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发明_n_1_rel",
+    TRAITS native_token_list ].

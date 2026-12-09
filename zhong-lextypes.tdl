@@ -2625,6 +2625,35 @@ Its SLASH was unconstrained, and a verb that amalgamates its complement's SLASH 
 			     SPR < >,
 			     SUBJ < > ] ] ].
 
+cl-phrase-adj-lex := basic-int-mod-adj-lex & zero-arg-nonslash &
+"""
+A modifier of a numeral-classifier phrase (2026-12-08): 最后 一 次, 新 一 轮. The word says
+which one of a series the counted unit is (the last time, a new round); it stands before
+the numeral and forms one phrase with numeral and classifier, which then does whatever a
+numeral-classifier phrase does: modifies a noun (新 一 轮 谈判), stands alone (这 是 最后 一 次)
+or is a frequency adverbial (他 最后 一 次 参加 比赛). The mother keeps the head features of
+the classifier. The numeral must be there: *新 轮 谈判. A classifier that has lost its
+specifier by lexical rule is still a word ([LIGHT +]); numeral + classifier is a phrase.
+<ex>这 是 新 一 轮 谈判
+<ex>他 最后 一 次 来
+<nex>这 是 新 轮 谈判
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ POSTHEAD -,
+                           HEAD.MOD < [ LIGHT -,
+                                        LOCAL [ CAT [ HEAD classifier,
+                                                      VAL.SPR < > ],
+                                                CONT.HOOK.INDEX #index ] ] >,
+                           VAL [ COMPS < >,
+                                 SPR < >,
+                                 SUBJ < > ] ],
+                     CONT [ HOOK.INDEX #arg0,
+                            RELS <! #rel !>,
+                            ICONS <! !> ] ],
+             LKEYS.KEYREL #rel &
+                   [ ARG0 #arg0,
+                     ARG1 #index ] ] ].
+
 attr-adj-posthd-lex := basic-attr-adj-lex &
 """
 There was a constraint making bare-np or other SPR releasing rules
