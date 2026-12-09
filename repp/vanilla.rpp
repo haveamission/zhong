@@ -87,6 +87,13 @@
 ! (那|这|一|两|每|哪)把 						 \1 把 
 ! (那|这|一|两|每|哪)本 						 \1 本 
 ! (那|这|一|两|每|哪)杯 						 \1 杯 
+; 2026-12-09: 一起 and 一道 as words of their own are numeral + classifier as often as they
+; are the adverb 'together' (一 起 案件, 一 道 光), and the lexicon has the adverb as one
+; token, which the pipeline's lattice therefore never divides. Both are split here; the
+; adverb and adjective entries (一起_r_1, 一起_j_1, 一道_r_1) have two-token stems, as
+; 通过 and 为了 do. Only the whole token: 在一起 and 一起来 are left alone.
+! ( 一)起( ) 						 \1 起\2
+! ( 一)道( ) 						 \1 道\2
 
 
 ! (一)点儿 							 \1 点儿 

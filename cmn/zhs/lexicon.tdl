@@ -1656,13 +1656,13 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一起_j_1 := a_-_pred_le &
-  [ STEM < "一起" >,
+  [ STEM < "一", "起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_2_rel",
     TRAITS native_token_list ].
 
 一起_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一起" >,
+  [ STEM < "一", "起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_1_rel",
     TRAITS native_token_list ].
@@ -1692,7 +1692,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一道_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一道" >,
+  [ STEM < "一", "道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一道_a_1_rel",
     TRAITS native_token_list ].
