@@ -868,6 +868,8 @@ zai := pform.
 you := pform.
 dui := pform.
 voc := pform.
+;; 2026-12-08: 以 marking what is given (赋予 X 以 Y), see prep-theme-lex.
+yi := pform.
 
 
 +njd :+ 

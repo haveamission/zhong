@@ -3393,6 +3393,23 @@ It links the index of its MOD value with its own XARG and of its ARG1. (Is this 
 		     CONT.HOOK.XARG #ind ],
 	     LKEYS.KEYREL.ARG1 #ind ] ].
 
+;;; 以 marking the thing given, after the recipient: 赋予 执法者 以 权力, 给 人 以 希望, 给予
+;;; 他们 以 支持 (2026-12-08; Lü Shuxiang, 八百词, 以: 给 … 以 …, recalled). The phrase is a
+;;; complement of the verb of giving, not a modifier: [MOD < >], and it is the only
+;;; preposition that is both [MOD < >] without a subject and [PFORM yi] (PFORM is open on
+;;; most prepositions, so PFORM alone would let any of them in).
+prep-theme-lex := prep-lex &
+"""
+<ex>法律 赋予 他们 以 权力
+<nex>他 以 权力 来 了     (by this entry)
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD [ MOD < >,
+				PFORM yi ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ LOCAL [ CAT.HEAD noun,
+						 CONT.HOOK.INDEX #ind2 ] ] > ] ],
+	     LKEYS.KEYREL.ARG2 #ind2 ] ].
+
 prep-n-mod-lex := prep-mod-lex & 
 """
 In letypes this says it's supposed to modify NPs... but:

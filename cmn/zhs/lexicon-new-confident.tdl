@@ -53839,3 +53839,27 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "科莫",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 赋予 + recipient + 以 + what is given (赋予 自封 的 执法者 以 毁灭性 的 权力).
+;; 赋予_v_1 takes two noun phrases (赋予 他们 权力); the 以 phrase had no place, and the chunk
+;; parsed (c13) only as a noun-phrase fragment with 以 a subordinator.
+以_p_theme := p_-_theme_le &
+  [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以_p_theme_rel",
+    TRAITS native_token_list ].
+
+赋予_v_2 := v_np-pp_le &
+  [ STEM < "赋予" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "赋", LENGTH two ],
+		       VAL.COMPS < [ ], [ LOCAL.CAT.HEAD [ PFORM yi,
+							   MOD < > ] ] > ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_赋予_v_2_rel" ],
+    TRAITS native_token_list ].
+
+;; 自封 "self-proclaimed" (自封 的 执法者). Without an entry the token divided into 自 + 封.
+自封_v_1 := v_-_le &
+  [ STEM < "自封" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_自封_v_1_rel" ],
+    TRAITS native_token_list ].

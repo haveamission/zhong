@@ -1792,6 +1792,12 @@ p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
 
+p_-_theme_le := prep-theme-lex & nonque-item
+"""
+以 marking the thing given, selected by a verb of giving.
+<ex>法律 赋予 他们 以 权力
+""".
+
 p_-_v_le := prep-vmod-lex & nonque-item.
 p_-_v-np_le := prep-vmod-np-lex & nonque-item
 """
