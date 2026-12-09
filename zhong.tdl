@@ -269,7 +269,20 @@ not-ma := spart.
 crs := not-ma.
 ma := not-crs.
 no-spart := spart.
-not-crs-not-ma := not-crs & not-ma.
+;;; Layers of sentence-final particles (2026-12-08). The particles come in a fixed order
+;;; and stack: 了 吗, 了 吧, 了 呢, 的 呢, 的 吧, 的 啊 (Zhu Dexi 1982, 语法讲义 ch. 16: 了 and
+;;; 的 inside, the question and mood particles 吗 吧 呢 啊 outside; Li & Thompson 1981 ch. 7
+;;; on each particle; both recalled, not looked up). There was one value `crs' for every
+;;; particle but 吗 and a crs particle refused a crs clause, so only 了 吗 stacked.
+;;;   below-mood     no particle yet, or an inner one (了, 的, 而已)
+;;;   crs-inner      the clause ends in 了, 的 or 而已
+;;;   crs-mood       the clause ends in 吧, 啊, 呀, 啦 or 呢
+;;; An inner particle takes a clause with no particle (not-crs-not-ma); a mood particle and
+;;; 吗 take a below-mood clause. 吗 took any not-ma clause, 吧 吗 included.
+below-mood := not-ma.
+not-crs-not-ma := not-crs & below-mood.
+crs-inner := crs & below-mood.
+crs-mood := crs.
 
 
 

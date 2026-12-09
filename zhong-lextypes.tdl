@@ -2410,32 +2410,44 @@ this is used by 'comp-marker' to join aspect markers to verbs
 
  
 part-lex-item := raise-sem-lex-item & basic-one-arg & no-icons-lex-item &
+"""
+2026-12-08: the complement was [MC +] here, for every particle. That is right for the
+question and mood particles, which close a main clause (root-part-lex-item), and wrong for
+了, 的 and 而已, which also close a subordinate clause: 因为 天 黑 了 ， …, 如果 他 不 来 了 ， …,
+但 天 黑 了 。 (a subordinating conjunction takes [MC sub-mc]). See crs_le in cmn/cmn.tdl.
+[POSTHEAD +]: the particle follows its clause (comp-marker); marker-comp, the rule for a
+marker in front, asks for na-or--. The value was open: 吗 他 来 parsed, and 了 and the mood
+particles were kept from the front only by their [R-PERIPH +].
+"""
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL.CAT [ HEAD nonpot-marker & [ MOD < > ],
+			 POSTHEAD +,
 			 VAL [ SPR < >,
 			       SUBJ < >,
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp &
              [ PUNCTUATED -,
 	       INTERJECTED na-or--,
-	       LOCAL.CAT [ MC +,
-                           VAL [ SUBJ < >,
+	       LOCAL.CAT [ VAL [ SUBJ < >,
                                  COMPS < > ] ] ] > ].
+
+root-part-lex-item := part-lex-item &
+  [ ARG-ST < [ LOCAL.CAT.MC + ] > ].
 
 spart-lex-item := part-lex-item &
   [ ARG-ST < [ LOCAL.CAT.HEAD +vjp ] > ].
 
 
 ;; NE
-frag-qpart-lex-item := part-lex-item & nonque-item &
+frag-qpart-lex-item := root-part-lex-item & nonque-item &
 """
 <ex> 你 呢  ？
 """
   [ ARG-ST < [ LOCAL [ CAT.HEAD noun,
                        CONT.HOOK.INDEX.SF ques ] ] > ].
 
-qpart-lex-item := spart-lex-item & nonque-item &
+qpart-lex-item := spart-lex-item & root-part-lex-item & nonque-item &
 """
 Subtype for question particles. Constrains SF to ques directly. MA.
 
@@ -2446,7 +2458,7 @@ Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before
   [ STYLE robust,
     SYNSEM [ SPART ma,
              PUNCTUATED -,
-	     LOCAL [ CAT.VAL [ COMPS < [ SPART not-ma,
+	     LOCAL [ CAT.VAL [ COMPS < [ SPART below-mood,
 					 LOCAL.CAT.VAL [SPR olist,
 							SUBJ < >],
 					 NON-LOCAL [QUE 0-dlist,

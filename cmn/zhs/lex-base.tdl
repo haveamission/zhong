@@ -55,7 +55,7 @@ check: 没有_qp
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呢", LENGTH one ],
     TRAITS native_token_list ].
 
-呢_crs := crs_le & 
+呢_crs := x_-_mood_le & 
   [ STEM <"呢">,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呢", LENGTH one ],
     TRAITS native_token_list ].
@@ -65,17 +65,17 @@ check: 没有_qp
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "了", LENGTH one ],
     TRAITS native_token_list ].
 
-吧_crs := crs_le & 
+吧_crs := x_-_mood_le & 
   [ STEM <"吧">,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吧", LENGTH one ],
     TRAITS native_token_list ].
 
-啊_crs := crs_le & 
+啊_crs := x_-_mood_le & 
   [ STEM <"啊">,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啊", LENGTH one ],
     TRAITS native_token_list ].
 
-呀_crs := crs_le &
+呀_crs := x_-_mood_le &
 """
 [yā] Sentence final particle equivalent to 啊 after a vowel, expressing surprise or doubt;
 <ex>  什么 时候 出发 呀 ？
@@ -84,7 +84,7 @@ check: 没有_qp
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啊", LENGTH one ],
     TRAITS native_token_list ].
 
-啦_crs := crs_le & 
+啦_crs := x_-_mood_le & 
   [ STEM <"啦">,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啦", LENGTH one ],
     TRAITS native_token_list ].
@@ -94,8 +94,14 @@ check: 没有_qp
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
     TRAITS native_token_list ].
 
+;;; 的_crs keeps [R-PERIPH +] (2026-12-08; crs_le no longer states it, see cmn/cmn.tdl): the
+;;; 的 that closes an utterance (他 会 来 的). Inside a sentence 的 is the nominalizer or the
+;;; marker of a modifier; an embedded 是 … 的 clause is analysed with those (是 + 的 phrase).
+;;; With the value open every 的 in a sentence was also tried as the end of an embedded
+;;; clause (+1.3% edges on the 50 sentences, no chunk gained).
 的_crs := crs_le & 
   [ STEM <"的">,
+    SYNSEM.R-PERIPH +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
     TRAITS native_token_list ].
 
