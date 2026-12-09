@@ -5603,6 +5603,33 @@ The adverbial stands in for that clause as the connective's argument.
 		    INDEX #index ],
 	     RELS <! !> ] ].
 
+subconj-np-fragment-phrase := connective-fragment-phrase &
+"""
+A clause connective (而, 但, 此外 …) and a noun phrase closed by a comma (2026-12-08): the
+noun phrase is the topic or subject of the clause the connective introduces, and the rest
+of that clause is in the next chunk. Like subconj-mod-fragment-phrase, with the noun
+phrase standing in for the clause. Only with the comma: that is what marks the noun
+phrase as set off from a clause still to come.
+<ex>而 另 一边 ，
+<ex>此外 一些 部门 ，
+<nex>但 他 的 朋友 。
+<nex>但 他 的 朋友
+"""
+  [ ARGS < [ SYNSEM.LOCAL [ CAT [ HEAD adv,
+				  VAL.COMPS < [ OPT -,
+						LOCAL [ CAT [ HEAD +vj,
+							      MC - ],
+							CONT.HOOK.LTOP #fltop ] ] > ],
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM [ PUNCTUATED comma+,
+		      LOCAL [ CAT [ HEAD np_fragment_head,
+				    VAL super-saturated ],
+			      CONT.HOOK [ LTOP #fltop,
+					  INDEX #index ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! !> ] ].
+
 field-label-phrase := labelled-line-phrase &
 """
 A term, a colon, and the noun phrase that fills it: an identity statement without a verb.
