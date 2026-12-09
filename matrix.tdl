@@ -229,7 +229,13 @@ local := local-min &
 scopal-mod-min := local.
 scopal-mod := scopal-mod-min.
 utt-scopal-mod := scopal-mod-min.
-intersective-mod := local.
+;; 2026-12-09 (Zhong): likewise intersective-mod-min is what the intersective modifier rules
+;; ask for; intersective-mod is the MOD value of ordinary intersective modifiers and
+;; clause-intersective-mod that of modifiers that take only a whole clause (关于, 至于: see
+;; prep-n-topic-lex in zhong-lextypes.tdl).
+intersective-mod-min := local.
+intersective-mod := intersective-mod-min.
+clause-intersective-mod := intersective-mod-min.
 
 non-local-min := avm.
 
@@ -2374,7 +2380,7 @@ scopal-mod-phrase := basic-head-mod-phrase-simple &
 
 isect-mod-phrase := basic-head-mod-phrase-simple & head-compositional &
   [ HEAD-DTR.SYNSEM.LOCAL [ CAT.MKG #mkg, CONT [ HOOK.LTOP #hand ] ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod & [ CAT.MKG #mkg ] ] >,
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min & [ CAT.MKG #mkg ] ] >,
 				CONT.HOOK.LTOP #hand ],
     C-CONT [ HCONS <! !>,
 	     ICONS <! !> ] ].

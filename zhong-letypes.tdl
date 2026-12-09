@@ -1901,7 +1901,27 @@ d_-_prt_le := partitive-lex & nonque-item.
 ;============================================================================
 
 ;;pp modifies np
-p_-_n-mod_le := prep-n-mod-lex & nonque-item.
+p_-_n-mod_le := prep-n-mod-lex & nonque-item &
+"""
+A preposition whose phrase stands after the subject only ([FRONT -], 2026-12-09).
+<ex>他 比 我 高
+<nex>比 我 他 高
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+p_-_n-frame_le := prep-n-frame-lex & nonque-item
+"""
+A preposition whose phrase may also stand before the subject (time, place, scope, basis,
+cause, purpose, role, exception).
+<ex>在 学校 他 学习 中文
+<ex>根据 最近 的 研究 记忆 的 好坏 跟 年龄 无关
+<nex>比 我 他 高
+""".
+p_-_n-topic_le := prep-n-topic-lex & nonque-item
+"""
+关于, 至于: the phrase stands only before the subject.
+<ex>关于 这 个 问题 我 没有 意见
+<nex>我 关于 这 个 问题 没有 意见
+""".
 p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 
 ;;pp modifies verb

@@ -4865,7 +4865,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_串联_v_1_rel" ],
     TRAITS native_token_list ].
 
-临_p := p_-_n-mod_le &
+临_p := p_-_n-frame_le &
   [ STEM < "临" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "临", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_临_p_rel",
@@ -4967,7 +4967,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_为主_v_1_rel",
     TRAITS native_token_list ].
 
-为了_p := p_-_n-mod_le &
+为了_p := p_-_n-frame_le &
   [ STEM < "为", "了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_为了_p_rel",
@@ -4991,7 +4991,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_为由_v_1_rel",
     TRAITS native_token_list ].
 
-为着_p_1 := p_-_n-mod_le &
+为着_p_1 := p_-_n-frame_le &
   [ STEM < "为着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_为着_p_rel",
@@ -7514,7 +7514,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_人力_n_1_rel",
     TRAITS native_token_list ].
 
-人口_n_1 := n_-_le &
+人口_n_1 := n_-_rel_le &
   [ STEM < "人口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_人口_n_1_rel",
@@ -7933,7 +7933,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
     TRAITS native_token_list ].
 
-从_p_2 := p_-_n-mod_le &
+从_p_2 := p_-_n-frame_le &
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
@@ -8393,7 +8393,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_价位_n_1_rel",
     TRAITS native_token_list ].
 
-价值_n_1 := n_-_le &
+价值_n_1 := n_-_rel_le &
   [ STEM < "价值" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "价", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_价值_n_1_rel",
@@ -9988,7 +9988,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_作为_n_1_rel",
     TRAITS native_token_list ].
 
-作为_p_1 := p_-_n-mod_le &
+作为_p_1 := p_-_n-frame_le &
   [ STEM < "作为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "作", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_作为_p_rel",
@@ -10352,7 +10352,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_依偎_v_1_rel" ],
     TRAITS native_token_list ].
 
-依循_p_1 := p_-_n-mod_le &
+依循_p_1 := p_-_n-frame_le &
   [ STEM < "依循" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "依", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_依循_p_rel",
@@ -10364,7 +10364,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_依据_n_1_rel",
     TRAITS native_token_list ].
 
-依据_p := p_-_n-mod_le &
+依据_p := p_-_n-frame_le &
   [ STEM < "依据" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "依", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_依据_p_rel",
@@ -10382,7 +10382,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_依然_a_1_rel",
     TRAITS native_token_list ].
 
-依照_p := p_-_n-mod_le &
+依照_p := p_-_n-frame_le &
   [ STEM < "依照" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "依", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_依照_p_rel",
@@ -11277,13 +11277,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_借用_v_1_rel" ],
     TRAITS native_token_list ].
 
-借由_p_1 := p_-_n-mod_le &
+借由_p_1 := p_-_n-frame_le &
   [ STEM < "借由" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "借", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_借由_p_rel",
     TRAITS native_token_list ].
 
-借着_p_1 := p_-_n-mod_le &
+借着_p_1 := p_-_n-frame_le &
   [ STEM < "借着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "借", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_借着_p_rel",
@@ -11535,7 +11535,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_做不成_v_1_rel" ],
     TRAITS native_token_list ].
 
-做为_p_1 := p_-_n-mod_le &
+做为_p_1 := p_-_n-frame_le &
   [ STEM < "做为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "做", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_做为_p_rel",
@@ -13221,7 +13221,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_关上_v_1_rel" ],
     TRAITS native_token_list ].
 
-关于_p_1 := p_-_n-mod_le &
+关于_p_1 := p_-_n-topic_le &
   [ STEM < "关于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "关", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_关于_p_1_rel",
@@ -13877,7 +13877,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_冒死_a_1_rel",
     TRAITS native_token_list ].
 
-冒着_p_1 := p_-_n-mod_le &
+冒着_p_1 := p_-_n-frame_le &
   [ STEM < "冒着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "冒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_冒着_p_rel",
@@ -14792,20 +14792,20 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "凤西",
     TRAITS native_token_list ].
 
-凭_p := p_-_n-mod_le &
+凭_p := p_-_n-frame_le &
   [ STEM < "凭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凭", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_凭_p_rel",
     TRAITS native_token_list ].
 
 
-凭借_p_1 := p_-_n-mod_le &
+凭借_p_1 := p_-_n-frame_le &
   [ STEM < "凭借" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_凭借_p_rel",
     TRAITS native_token_list ].
 
-凭着_p := p_-_n-mod_le &
+凭着_p := p_-_n-frame_le &
   [ STEM < "凭着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_凭着_p_rel",
@@ -14817,7 +14817,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_凭空_a_1_rel",
     TRAITS native_token_list ].
 
-凭藉_p := p_-_n-mod_le &
+凭藉_p := p_-_n-frame_le &
   [ STEM < "凭藉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_凭藉_p_rel",
@@ -14877,7 +14877,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_出书_v_1_rel" ],
     TRAITS native_token_list ].
 
-出于_p_1 := p_-_n-mod_le &
+出于_p_1 := p_-_n-frame_le &
   [ STEM < "出于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_出于_p_rel",
@@ -16074,7 +16074,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "利泽",
     TRAITS native_token_list ].
 
-利率_n_1 := n_-_le &
+利率_n_1 := n_-_rel_le &
   [ STEM < "利率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "利", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_利率_n_1_rel",
@@ -16158,14 +16158,14 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_到_p_rel",
     TRAITS native_token_list ].
 
-到_p := p_-_n-mod_le &
+到_p := p_-_n-frame_le &
   [ STEM < "到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "到", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_到_p_rel",
     TRAITS native_token_list ].
 
 
-到了_p := p_-_n-mod_le &
+到了_p := p_-_n-frame_le &
   [ STEM < "到", "了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "到", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_到了_p_rel",
@@ -18673,7 +18673,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_单位_n_1_rel",
     TRAITS native_token_list ].
 
-单凭_p_1 := p_-_n-mod_le &
+单凭_p_1 := p_-_n-frame_le &
   [ STEM < "单凭" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "单", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_单凭_p_rel",
@@ -24093,7 +24093,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_唧唧_a_1_rel",
     TRAITS native_token_list ].
 
-售价_n_1 := n_-_le &
+售价_n_1 := n_-_rel_le &
   [ STEM < "售价" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "售", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_售价_n_1_rel",
@@ -25065,7 +25065,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_回馈_n_1_rel",
     TRAITS native_token_list ].
 
-因_p := p_-_n-mod_le &
+因_p := p_-_n-frame_le &
   [ STEM < "因" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_因_p_rel",
@@ -25095,7 +25095,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_因此_coord_rel",
     TRAITS native_token_list ].
 
-因着_p := p_-_n-mod_le &
+因着_p := p_-_n-frame_le &
   [ STEM < "因着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因着_p_rel",
@@ -25227,7 +25227,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_围着_p_rel",
     TRAITS native_token_list ].
 
-围绕_p_1 := p_-_n-mod_le &
+围绕_p_1 := p_-_n-frame_le &
   [ STEM < "围绕" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "围", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_围绕_p_rel",
@@ -26767,7 +26767,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_培训队_n_1_rel",
     TRAITS native_token_list ].
 
-基于_p := p_-_n-mod_le &
+基于_p := p_-_n-frame_le &
   [ STEM < "基于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "基", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_基于_p_rel",
@@ -29496,7 +29496,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_失_v_1_rel",
     TRAITS native_token_list ].
 
-失业率_n_1 := n_-_le &
+失业率_n_1 := n_-_rel_le &
   [ STEM < "失业率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "失", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_失业率_n_1_rel",
@@ -33514,7 +33514,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_对_a_1_rel",
     TRAITS native_token_list ].
 
-对_p := p_-_n-mod_le &
+对_p := p_-_n-frame_le &
   [ STEM < "对" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_对_p_rel",
@@ -33527,7 +33527,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     TRAITS native_token_list ].
 
 
-对于_p := p_-_n-mod_le &
+对于_p := p_-_n-frame_le &
   [ STEM < "对于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_对于_p_rel",
@@ -36112,7 +36112,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_市价_n_1_rel",
     TRAITS native_token_list ].
 
-市值_n_1 := n_-_le &
+市值_n_1 := n_-_rel_le &
   [ STEM < "市值" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "市", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_市值_n_1_rel",
@@ -37230,7 +37230,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_年限_n_1_rel",
     TRAITS native_token_list ].
 
-年龄_n_1 := n_-_le &
+年龄_n_1 := n_-_rel_le &
   [ STEM < "年龄" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "年", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_年龄_n_1_rel",
@@ -37589,7 +37589,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.CARG "库恩",
     TRAITS native_token_list ].
 
-应_p_1 := p_-_n-mod_le &
+应_p_1 := p_-_n-frame_le &
   [ STEM < "应" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_应_p_rel",
@@ -39091,7 +39091,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_归罪于_v_1_rel",
     TRAITS native_token_list ].
 
-当_p := p_-_n-mod_le &
+当_p := p_-_n-frame_le &
   [ STEM < "当" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_当_p_rel",
@@ -41193,7 +41193,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_总锦标_n_1_rel",
     TRAITS native_token_list ].
 
-总长_n_1 := n_-_le &
+总长_n_1 := n_-_rel_le &
   [ STEM < "总长" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总长_n_1_rel",
@@ -43050,13 +43050,13 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_截止_a_1_rel",
     TRAITS native_token_list ].
 
-截止_p_1 := p_-_n-mod_le &
+截止_p_1 := p_-_n-frame_le &
   [ STEM < "截止" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "截", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_截止_p_rel",
     TRAITS native_token_list ].
 
-截止到_p_1 := p_-_n-mod_le &
+截止到_p_1 := p_-_n-frame_le &
   [ STEM < "截止到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "截", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_截止到_p_rel",
@@ -43068,7 +43068,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_截然_a_1_rel",
     TRAITS native_token_list ].
 
-截至_p := p_-_n-mod_le &
+截至_p := p_-_n-frame_le &
   [ STEM < "截至" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "截", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_截至_p_rel",
@@ -43122,7 +43122,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_房东_n_1_rel",
     TRAITS native_token_list ].
 
-房价_n_1 := n_-_le &
+房价_n_1 := n_-_rel_le &
   [ STEM < "房价" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "房", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_房价_n_1_rel",
@@ -43537,7 +43537,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_打下_v_1_rel" ],
     TRAITS native_token_list ].
 
-打从_p := p_-_n-mod_le &
+打从_p := p_-_n-frame_le &
   [ STEM < "打从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "打", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_打从_p_rel",
@@ -44538,7 +44538,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_投票案_n_1_rel",
     TRAITS native_token_list ].
 
-投票率_n_1 := n_-_le &
+投票率_n_1 := n_-_rel_le &
   [ STEM < "投票率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "投", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_投票率_n_1_rel",
@@ -46013,7 +46013,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_指责_v_1_rel" ],
     TRAITS native_token_list ].
 
-按_p := p_-_n-mod_le &
+按_p := p_-_n-frame_le &
   [ STEM < "按" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "按", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_按_p_rel",
@@ -46049,13 +46049,13 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_按期_a_1_rel",
     TRAITS native_token_list ].
 
-按照_p_1 := p_-_n-mod_le &
+按照_p_1 := p_-_n-frame_le &
   [ STEM < "按照" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "按", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_按照_p_rel",
     TRAITS native_token_list ].
 
-按着_p_1 := p_-_n-mod_le &
+按着_p_1 := p_-_n-frame_le &
   [ STEM < "按着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "按", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_按着_p_rel",
@@ -48317,7 +48317,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_收藏进_v_1_rel" ],
     TRAITS native_token_list ].
 
-收视率_n_1 := n_-_le &
+收视率_n_1 := n_-_rel_le &
   [ STEM < "收视率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_收视率_n_1_rel",
@@ -48851,7 +48851,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_效果_n_1_rel",
     TRAITS native_token_list ].
 
-效率_n_1 := n_-_le &
+效率_n_1 := n_-_rel_le &
   [ STEM < "效率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "效", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_效率_n_1_rel",
@@ -49450,7 +49450,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_数目字_n_1_rel",
     TRAITS native_token_list ].
 
-数量_n_1 := n_-_le &
+数量_n_1 := n_-_rel_le &
   [ STEM < "数量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数量_n_1_rel",
@@ -53741,7 +53741,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_本省人_n_1_rel",
     TRAITS native_token_list ].
 
-本着_p_1 := p_-_n-mod_le &
+本着_p_1 := p_-_n-frame_le &
   [ STEM < "本着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_本着_p_rel",
@@ -55652,7 +55652,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_根据_n_1_rel",
     TRAITS native_token_list ].
 
-根据_p := p_-_n-mod_le &
+根据_p := p_-_n-frame_le &
   [ STEM < "根据" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "根", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_根据_p_rel",
@@ -56946,7 +56946,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_正好_a_1_rel",
     TRAITS native_token_list ].
 
-正如_p_1 := p_-_n-mod_le &
+正如_p_1 := p_-_n-frame_le &
   [ STEM < "正如" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_正如_p_rel",
@@ -57000,7 +57000,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_正当_a_1_rel",
     TRAITS native_token_list ].
 
-正当_p := p_-_n-mod_le &
+正当_p := p_-_n-frame_le &
   [ STEM < "正当" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_正当_p_rel",
@@ -57262,7 +57262,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_死于安乐_a_1_rel",
     TRAITS native_token_list ].
 
-死亡率_n_1 := n_-_le &
+死亡率_n_1 := n_-_rel_le &
   [ STEM < "死亡率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "死", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_死亡率_n_1_rel",
@@ -57492,7 +57492,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.ALTKEYREL.PRED "_每年_n_rel",
     TRAITS native_token_list ].
 
-每当_p := p_-_n-mod_le &
+每当_p := p_-_n-frame_le &
   [ STEM < "每当" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "每", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_每当_p_rel",
@@ -57666,7 +57666,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "比赛茶",
     TRAITS native_token_list ].
 
-比起_p := p_-_n-mod_le &
+比起_p := p_-_n-frame_le &
   [ STEM < "比起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_比起_p_rel",
@@ -58499,7 +58499,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_汇报_v_1_rel" ],
     TRAITS native_token_list ].
 
-汇率_n_1 := n_-_le &
+汇率_n_1 := n_-_rel_le &
   [ STEM < "汇率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "汇", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_汇率_n_1_rel",
@@ -59172,7 +59172,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_油亮_a_1_rel",
     TRAITS native_token_list ].
 
-油价_n_1 := n_-_le &
+油价_n_1 := n_-_rel_le &
   [ STEM < "油价" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "油", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_油价_n_1_rel",
@@ -61467,7 +61467,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "深巷",
     TRAITS native_token_list ].
 
-深度_n_1 := n_-_le &
+深度_n_1 := n_-_rel_le &
   [ STEM < "深度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_深度_n_1_rel",
@@ -66824,7 +66824,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 			  PRED "_由_p_rel" ],
     TRAITS native_token_list ].
 
-由于_p_1 := p_-_n-mod_le &
+由于_p_1 := p_-_n-frame_le &
   [ STEM < "由于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_由于_p_rel",
@@ -68891,7 +68891,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_直_a_1_rel",
     TRAITS native_token_list ].
 
-直到_p := p_-_n-mod_le &
+直到_p := p_-_n-frame_le &
   [ STEM < "直到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "直", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_直到_p_rel",
@@ -69065,7 +69065,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_相对_a_1_rel",
     TRAITS native_token_list ].
 
-相对于_p_1 := p_-_n-mod_le &
+相对于_p_1 := p_-_n-frame_le &
   [ STEM < "相对于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "相", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_相对于_p_rel",
@@ -72962,7 +72962,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_等候_v_1_rel",
     TRAITS native_token_list ].
 
-等到_p := p_-_n-mod_le &
+等到_p := p_-_n-frame_le &
   [ STEM < "等到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "等", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_等到_p_rel",
@@ -74875,7 +74875,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_经_n_1_rel",
     TRAITS native_token_list ].
 
-经_p := p_-_n-mod_le &
+经_p := p_-_n-frame_le &
   [ STEM < "经" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_经_p_rel",
@@ -75049,7 +75049,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_经过_n_1_rel",
     TRAITS native_token_list ].
 
-经过_p := p_-_n-mod_le &
+经过_p := p_-_n-frame_le &
   [ STEM < "经", "过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_经过_p_rel",
@@ -77702,7 +77702,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_股东会_n_1_rel",
     TRAITS native_token_list ].
 
-股价_n_1 := n_-_le &
+股价_n_1 := n_-_rel_le &
   [ STEM < "股价" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "股", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_股价_n_1_rel",
@@ -78479,7 +78479,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_自_coord_rel",
     TRAITS native_token_list ].
 
-自_p := p_-_n-mod_le &
+自_p := p_-_n-frame_le &
   [ STEM < "自" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_自_p_rel",
@@ -78498,7 +78498,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 
-自从_p := p_-_n-mod_le &
+自从_p := p_-_n-frame_le &
   [ STEM < "自从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_自从_p_rel",
@@ -78829,7 +78829,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_至_v_1_rel" ],
     TRAITS native_token_list ].
 
-至于_p := p_-_n-mod_le &
+至于_p := p_-_n-topic_le &
   [ STEM < "至于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "至", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_至于_p_rel",
@@ -83287,7 +83287,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_规律_n_rel",
     TRAITS native_token_list ].
 
-规模_n_1 := n_-_le &
+规模_n_1 := n_-_rel_le &
   [ STEM < "规模" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "规", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_规模_n_1_rel",
@@ -87405,13 +87405,13 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_起飞_v_1_rel" ],
     TRAITS native_token_list ].
 
-趁_p := p_-_n-mod_le &
+趁_p := p_-_n-frame_le &
   [ STEM < "趁" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "趁", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_趁_p_rel",
     TRAITS native_token_list ].
 
-趁着_p_1 := p_-_n-mod_le &
+趁着_p_1 := p_-_n-frame_le &
   [ STEM < "趁着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "趁", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_趁着_p_rel",
@@ -88143,7 +88143,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_身_n_1_rel",
     TRAITS native_token_list ].
 
-身为_p_1 := p_-_n-mod_le &
+身为_p_1 := p_-_n-frame_le &
   [ STEM < "身为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_身为_p_rel",
@@ -88227,7 +88227,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_身躯_n_1_rel",
     TRAITS native_token_list ].
 
-身高_n_1 := n_-_le &
+身高_n_1 := n_-_rel_le &
   [ STEM < "身高" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_身高_n_1_rel",
@@ -90734,7 +90734,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_选风_n_1_rel",
     TRAITS native_token_list ].
 
-透过_p := p_-_n-mod_le &
+透过_p := p_-_n-frame_le &
   [ STEM < "透", "过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "透", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_透过_p_rel",
@@ -90948,7 +90948,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_通讯_n_1_rel",
     TRAITS native_token_list ].
 
-通过_p_1 := p_-_n-mod_le &
+通过_p_1 := p_-_n-frame_le &
   [ STEM < "通", "过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_通过_p_rel",
@@ -90980,7 +90980,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_逞_v_1_rel" ],
     TRAITS native_token_list ].
 
-速度_n_1 := n_-_le &
+速度_n_1 := n_-_rel_le &
   [ STEM < "速度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "速", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_速度_n_1_rel",
@@ -91380,7 +91380,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_遵守_v_1_rel",
     TRAITS native_token_list ].
 
-遵照_p_1 := p_-_n-mod_le &
+遵照_p_1 := p_-_n-frame_le &
   [ STEM < "遵照" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "遵", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_遵照_p_rel",
@@ -92719,7 +92719,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "金门",
     TRAITS native_token_list ].
 
-金额_n_1 := n_-_le &
+金额_n_1 := n_-_rel_le &
   [ STEM < "金额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "金", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_金额_n_1_rel",
@@ -92749,7 +92749,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_釦子_n_1_rel",
     TRAITS native_token_list ].
 
-鉴于_p_1 := p_-_n-mod_le &
+鉴于_p_1 := p_-_n-frame_le &
   [ STEM < "鉴于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鉴", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_鉴于_p_rel",
@@ -92768,7 +92768,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_针_n_1_rel",
     TRAITS native_token_list ].
 
-针对_p := p_-_n-mod_le &
+针对_p := p_-_n-frame_le &
   [ STEM < "针对" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "针", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_针对_p_rel",
@@ -93599,7 +93599,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "长庚",
     TRAITS native_token_list ].
 
-长度_n_1 := n_-_le &
+长度_n_1 := n_-_rel_le &
   [ STEM < "长度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_长度_n_1_rel",
@@ -94964,13 +94964,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_院长_n_1_rel",
     TRAITS native_token_list ].
 
-除_p := p_-_n-mod_le &
+除_p := p_-_n-frame_le &
   [ STEM < "除" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "除", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_除_p_rel",
     TRAITS native_token_list ].
 
-除了_p := p_-_n-mod_le &
+除了_p := p_-_n-frame_le &
   [ STEM < "除", "了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "除", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_除了_p_rel",
@@ -95229,7 +95229,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_随时_a_1_rel",
     TRAITS native_token_list ].
 
-随着_p := p_-_n-mod_le &
+随着_p := p_-_n-frame_le &
   [ STEM < "随着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "随", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_随着_p_rel",
@@ -95854,7 +95854,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_需求_n_1_rel",
     TRAITS native_token_list ].
 
-需求量_n_1 := n_-_le &
+需求量_n_1 := n_-_rel_le &
   [ STEM < "需求量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "需", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_需求量_n_1_rel",
@@ -96373,7 +96373,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_面孔_n_1_rel",
     TRAITS native_token_list ].
 
-面对_p_1 := p_-_n-mod_le &
+面对_p_1 := p_-_n-frame_le &
   [ STEM < "面对" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "面", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_面对_p_rel",
@@ -96397,7 +96397,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_面目全非_a_1_rel",
     TRAITS native_token_list ].
 
-面积_n_1 := n_-_le &
+面积_n_1 := n_-_rel_le &
   [ STEM < "面积" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "面", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_面积_n_1_rel",
@@ -98767,7 +98767,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_高度_a_2_rel",
     TRAITS native_token_list ].
 
-高度_n_1 := n_-_le &
+高度_n_1 := n_-_rel_le &
   [ STEM < "高度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_高度_n_1_rel",
@@ -101493,7 +101493,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 
-质量_n_1 := n_-_le &
+质量_n_1 := n_-_rel_le &
   [ STEM < "质量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "质", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_质量_n_1_rel",

@@ -2083,7 +2083,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "output/yield/production volume"
-产量_n_1 := n_-_le &
+产量_n_1 := n_-_rel_le &
   [ STEM < "产量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "产", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_产量_n_1_rel",
@@ -2370,7 +2370,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "weight" (重量都很大)
-重量_n_1 := n_-_le &
+重量_n_1 := n_-_rel_le &
   [ STEM < "重量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_重量_n_1_rel",
@@ -3582,7 +3582,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "valuation" (估值重估)
-估值_n_1 := n_-_le &
+估值_n_1 := n_-_rel_le &
   [ STEM < "估值" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "估", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_估值_n_1_rel",
@@ -3666,7 +3666,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "flow/traffic" (高流量氧气)
-流量_n_1 := n_-_le &
+流量_n_1 := n_-_rel_le &
   [ STEM < "流量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_流量_n_1_rel",
@@ -4335,7 +4335,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "vote share/percentage of votes" (得票率仅略高于, 得票率为37)
-得票率_n_1 := n_-_le &
+得票率_n_1 := n_-_rel_le &
   [ STEM < "得票率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_得票率_n_1_rel",
@@ -5679,7 +5679,7 @@
     TRAITS native_token_list ].
 
 ; 销售额 - sales volume/revenue, general common noun (销售额达到, 销售额增长)
-销售额_n_1 := n_-_le &
+销售额_n_1 := n_-_rel_le &
   [ STEM < "销售额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "销", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_销售额_n_1_rel",
@@ -6092,7 +6092,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: share/portion (市场份额)
-份额_n_1 := n_-_le &
+份额_n_1 := n_-_rel_le &
   [ STEM < "份额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "份", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_份额_n_1_rel",
@@ -6897,7 +6897,7 @@
     TRAITS native_token_list ].
 
 ; sales volume - general common noun
-销量_n_1 := n_-_le &
+销量_n_1 := n_-_rel_le &
   [ STEM < "销量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "销", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_销量_n_1_rel",
@@ -7197,7 +7197,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "total amount", used as noun (奖金总额)
-总额_n_1 := n_-_le &
+总额_n_1 := n_-_rel_le &
   [ STEM < "总额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总额_n_1_rel",
@@ -11887,7 +11887,7 @@
     TRAITS native_token_list ].
 
 ; 频率 (frequency) - common noun
-频率_n_1 := n_-_le &
+频率_n_1 := n_-_rel_le &
   [ STEM < "频率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "频", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_频率_n_1_rel",
@@ -13182,7 +13182,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "reserves/deposits"; 储量 used as object noun
-储量_n_1 := n_-_le &
+储量_n_1 := n_-_rel_le &
   [ STEM < "储量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "储", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_储量_n_1_rel",
@@ -13455,7 +13455,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "heat/calories"; 热量 used as object noun
-热量_n_1 := n_-_le &
+热量_n_1 := n_-_rel_le &
   [ STEM < "热量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "热", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_热量_n_1_rel",
@@ -14120,7 +14120,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - volume/bulk, used as subject and object (体积和重量, 占的体积)
-体积_n_1 := n_-_le &
+体积_n_1 := n_-_rel_le &
   [ STEM < "体积" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "体", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_体积_n_1_rel",
@@ -15030,7 +15030,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "yield/rate of return"; 债券收益率
-收益率_n_1 := n_-_le &
+收益率_n_1 := n_-_rel_le &
   [ STEM < "收益率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_收益率_n_1_rel",
@@ -16759,7 +16759,7 @@
     TRAITS native_token_list ].
 
 ; "通胀率" means "inflation rate", general common noun
-通胀率_n_1 := n_-_le &
+通胀率_n_1 := n_-_rel_le &
   [ STEM < "通胀率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_通胀率_n_1_rel",
@@ -16885,7 +16885,7 @@
     TRAITS native_token_list ].
 
 ; "降雨量" means "rainfall (amount)", general common noun
-降雨量_n_1 := n_-_le &
+降雨量_n_1 := n_-_rel_le &
   [ STEM < "降雨量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_降雨量_n_1_rel",
@@ -18418,7 +18418,7 @@
     TRAITS native_token_list ].
 
 ; 支持率 "approval rating" - general common noun
-支持率_n_1 := n_-_le &
+支持率_n_1 := n_-_rel_le &
   [ STEM < "支持率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "支", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_支持率_n_1_rel",
@@ -18810,7 +18810,7 @@
     TRAITS native_token_list ].
 
 ; 浏览量 "page views" - general common noun
-浏览量_n_1 := n_-_le &
+浏览量_n_1 := n_-_rel_le &
   [ STEM < "浏览量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "浏", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_浏览量_n_1_rel",
@@ -19006,7 +19006,7 @@
     TRAITS native_token_list ].
 
 ; 生育率 "birth rate/fertility rate" - common noun
-生育率_n_1 := n_-_le &
+生育率_n_1 := n_-_rel_le &
   [ STEM < "生育率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_生育率_n_1_rel",
@@ -20210,7 +20210,7 @@
     TRAITS native_token_list ].
 
 ; 总量 "total amount/quantity" - general common noun used as subject/object
-总量_n_1 := n_-_le &
+总量_n_1 := n_-_rel_le &
   [ STEM < "总量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总量_n_1_rel",
@@ -21013,7 +21013,7 @@
     TRAITS native_token_list ].
 
 ; 速率 means "rate/speed" - general common noun
-速率_n_1 := n_-_le &
+速率_n_1 := n_-_rel_le &
   [ STEM < "速率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "速", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_速率_n_1_rel",
@@ -21216,7 +21216,7 @@
     TRAITS native_token_list ].
 
 ; 降水量 means "precipitation amount" - general common noun
-降水量_n_1 := n_-_le &
+降水量_n_1 := n_-_rel_le &
   [ STEM < "降水量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "降", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_降水量_n_1_rel",
@@ -21930,7 +21930,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "birth rate", used as subject: 出生率下降
-出生率_n_1 := n_-_le &
+出生率_n_1 := n_-_rel_le &
   [ STEM < "出生率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_出生率_n_1_rel",
@@ -22581,7 +22581,7 @@
     TRAITS native_token_list ].
 
 ; 容量 "capacity, volume" - common noun (容量达5150兆瓦)
-容量_n_1 := n_-_le &
+容量_n_1 := n_-_rel_le &
   [ STEM < "容量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_容量_n_1_rel",
@@ -24142,7 +24142,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "electric quantity/charge", used as subject/object in sentences about electricity
-电量_n_1 := n_-_le &
+电量_n_1 := n_-_rel_le &
   [ STEM < "电量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_电量_n_1_rel",
@@ -25703,7 +25703,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "width"
-宽度_n_1 := n_-_le &
+宽度_n_1 := n_-_rel_le &
   [ STEM < "宽度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宽", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_宽度_n_1_rel",
@@ -28944,7 +28944,7 @@
     TRAITS native_token_list ].
 
 ; 分辨率 means resolution (display) - general common noun
-分辨率_n_1 := n_-_le &
+分辨率_n_1 := n_-_rel_le &
   [ STEM < "分辨率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_分辨率_n_1_rel",
@@ -29287,7 +29287,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 反照率 means "albedo" (reflectivity measure)
-反照率_n_1 := n_-_le &
+反照率_n_1 := n_-_rel_le &
   [ STEM < "反照率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "反", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_反照率_n_1_rel",
@@ -29497,7 +29497,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 含量 means "content/amount (of a substance)"
-含量_n_1 := n_-_le &
+含量_n_1 := n_-_rel_le &
   [ STEM < "含量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "含", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_含量_n_1_rel",
@@ -35000,7 +35000,7 @@
     TRAITS native_token_list ].
 
 ; 增长率 "growth rate" - general common noun
-增长率_n_1 := n_-_le &
+增长率_n_1 := n_-_rel_le &
   [ STEM < "增长率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_增长率_n_1_rel",
@@ -35567,7 +35567,7 @@
     TRAITS native_token_list ].
 
 ; 总值 "gross value/total value" - general common noun, 生产总值
-总值_n_1 := n_-_le &
+总值_n_1 := n_-_rel_le &
   [ STEM < "总值" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总值_n_1_rel",
@@ -35707,7 +35707,7 @@
     TRAITS native_token_list ].
 
 ; 成交价 "transaction price/closing price" - general common noun
-成交价_n_1 := n_-_le &
+成交价_n_1 := n_-_rel_le &
   [ STEM < "成交价" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_成交价_n_1_rel",
@@ -37674,7 +37674,7 @@
     TRAITS native_token_list ].
 
 ; "sampling rate" - general common noun (采样率)
-采样率_n_1 := n_-_le &
+采样率_n_1 := n_-_rel_le &
   [ STEM < "采样率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "采", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_采样率_n_1_rel",
@@ -38626,7 +38626,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 面额 means "denomination (of currency)"
-面额_n_1 := n_-_le &
+面额_n_1 := n_-_rel_le &
   [ STEM < "面额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "面", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_面额_n_1_rel",
@@ -41965,7 +41965,7 @@
     TRAITS native_token_list ].
 
 ; 总人口 - common noun meaning "total population"
-总人口_n_1 := n_-_le &
+总人口_n_1 := n_-_rel_le &
   [ STEM < "总人口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总人口_n_1_rel",
@@ -42420,7 +42420,7 @@
     TRAITS native_token_list ].
 
 ; 排量 - common noun meaning "displacement/engine capacity" (大排量汽车)
-排量_n_1 := n_-_le &
+排量_n_1 := n_-_rel_le &
   [ STEM < "排量" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_排量_n_1_rel",
@@ -42595,7 +42595,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "amount/sum (of money)"
-数额_n_1 := n_-_le &
+数额_n_1 := n_-_rel_le &
   [ STEM < "数额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_数额_n_1_rel",
@@ -45416,7 +45416,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "trade volume"
-贸易额_n_1 := n_-_le &
+贸易额_n_1 := n_-_rel_le &
   [ STEM < "贸易额" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "贸", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_贸易额_n_1_rel",
@@ -54775,7 +54775,7 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 上座率 "attendance rate" (部分 场次 上座率 超过 90%).
-上座率_n_1 := n_-_le &
+上座率_n_1 := n_-_rel_le &
   [ STEM < "上座率" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上座率_n_1_rel",
@@ -55044,7 +55044,7 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 每逢 "on every (occasion of)" takes a noun phrase, like 逢_p and 每当_p (每逢 佳节); it had only an adverb entry.
-每逢_p := p_-_n-mod_le &
+每逢_p := p_-_n-frame_le &
   [ STEM < "每逢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "每", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_每逢_p_rel",
@@ -55266,6 +55266,49 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: 世 after a numeral and a ruler's name, the ordinal of a monarch: 秦 二 世,
+;; 查尔斯 三 世, 伊丽莎白 二 世 (现代汉语词典, 世: 用于帝王, 第几代, recalled, not looked up).
+;; Built as 号 in 阿波罗 11 号 (designator-noun-lex, rule name-desig). 世_cl (a generation as a
+;; classifier) stays. Tested on: 直到 他 的 儿子 继承 成为 秦朝 第二 位 皇帝 —— 秦 二 世 。 /
+;; 她 的 公公 查尔斯 三 世 国王 也 正在 接受 癌症 治疗 。
+世_n_desig := n_num_desig_le &
+  [ STEM < "世" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "世", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_世_n_ordinal_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 与会者 "participant (in a meeting)", a common noun with no entry; the lattice
+;; divided it into 与 + 会 + 者. Tested on: 这 起 事件 造成 两 名 与会者 重伤 、 一 人 死亡 。
+与会者_n_1 := n_-_le &
+  [ STEM < "与会者" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_与会者_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 对 with a verb phrase or a clause as its object. 对 takes a noun phrase, a verb
+;; phrase or a clause (Lü Shuxiang, 现代汉语八百词, 对, recalled, not looked up); 对_p (a noun
+;; phrase) stays. Two entries on the two existing types (prep-vp-mod-lex, prep-clause-mod-lex):
+;; - 对_p_vp: a verb phrase whose subject is understood (对 [恢复 生物 多样性] 的 热情);
+;; - 对_p_s: a clause with its own subject (投资者 对 [Musk 重新 聚焦 公司] 的 信心). The clause
+;;   has its subject realised ([SUBJK sc-overt]): a clause whose subject was dropped or
+;;   extracted repeats the 对_p_vp reading.
+;; The phrase modifies a predicate, as the other prepositions do (他 对 学习 中文 很 感兴趣);
+;; before a noun it goes through 的_pp. Adjectival objects (对 [局势 日益 不 稳定] 的 担忧) are
+;; not covered: the two types take a verbal complement.
+;; Tested on: 尽管 复活 灭绝 物种 引发 了 人们 对 恢复 生物 多样性 的 热情 ， / 显示 投资者 对 Musk
+;; 重新 聚焦 公司 的 信心 ，
+对_p_vp := p_-_vp-mod_le &
+  [ STEM < "对" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对_p_rel",
+    TRAITS native_token_list ].
+
+对_p_s := p_-_cl-mod_le &
+  [ STEM < "对" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "对", LENGTH one ],
+		       VAL.COMPS < [ LOCAL.CAT.HEAD.SUBJK sc-overt ] > ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对_p_rel",
+    TRAITS native_token_list ].
 ;; 2026-12-08: 数 "several" as an indefinite numeral, like 几: 数 年, 数 小时 前, 数 家 工厂.
 ;; The only entries for 数 were the noun "number" and the verb "to count", so 数 年 的
 ;; 牢狱 之 灾 was "to count years". (Lü Shuxiang, 现代汉语八百词, 数 shù: 几, 几个; recalled, not
@@ -56371,6 +56414,21 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_来看_p_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: 而言 and 来看 closing a preposition phrase into a framing adverbial, as 来说_p_2
+;; does: 对于 印度 沿海 的 养殖 社区 而言 ， 就 此 而言 ， 从 科学 角度 来看 ， 从 长期 来看 ，
+;; (Lü Shuxiang, 现代汉语八百词: 对/就 … 而言 "as far as … is concerned", 从 … 来看/看 "judging
+;; from"; recalled, not looked up. Yip & Rimmington 2004, 11.2.5.4, the "regarding" coverbs
+;; 讲, 论 as sentence beginners; looked up). 而言_p and 来看_p (p_-_n-mod_le) take a noun
+;; phrase to their right, which is not this use; 而言 was otherwise read as a nominalized verb
+;; inside the complement (对于 … [社区 而言]) and 从 科学 角度 来看 had no analysis.
+而言_p_2 := p_pp_post_le &
+  [ STEM < "而言" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_而言_p_rel",
+    TRAITS native_token_list ].
+
+;; (来看 in this use is 来看_post, above.)
+
 ;; 一方面 standing alone before a comma, as 然而_r_1; beside 一方面_sc
 一方面_r_1 := adv_-_scop_le &
   [ STEM < "一方面" >,
@@ -57472,3 +57530,31 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_训练员_n_1_rel",
     TRAITS native_token_list ].
 
+
+;; 2026-12-09: 这 / 那 directly before a noun, with no measure word: 这 人, 这 城市, 这 孩子,
+;; 那 时候, 这 风声. Written register: "in more formal writing, demonstratives may be used as
+;; attributives on their own without measure words, placed directly in front of noun
+;; headwords" (Yip & Rimmington 2004, 5.1.5.3, looked up). 这_d and 那_d take a classifier
+;; (determiner-cls-lex); these two take the noun itself (as 这些_d and 那些_d do).
+;; - [SPEC < [ OPT - ] >]: the determiner does not stand alone as a noun phrase (0-nom-d);
+;;   这_d and 那_d already do (这 是 …), as 什么_d does through the same constraint.
+;; - [SPEC < [ CLASSIF -, MODIFIED notmod ] >]: directly before the noun, as the grammar
+;;   describes it: a noun or a compound, not a noun that a classifier phrase, an adjective or a
+;;   relative clause has modified (这 十二 只 动物 is 这_d with the classifier phrase; 这 [是 我
+;;   的 朋友] as a noun phrase is not built).
+;; Tested on: " 听听 这 风声 ， "
+这_d_nocl := d_-_d-prox-nocls_le &
+  [ STEM < "这" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "这", LENGTH one ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
+	     LKEYS.KEYREL.PRED prox_dem_q_rel ],
+    TRAITS native_token_list ].
+
+那_d_nocl := d_-_d-dist-nocls_le &
+  [ STEM < "那" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "那", LENGTH one ],
+		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
+    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
+	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
+    TRAITS native_token_list ].

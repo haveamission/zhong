@@ -3118,6 +3118,8 @@ e.g.     classifier := head
            CLASSIFIED luk ].
 and then try to find the other features currently breaking the grammar.
 """.
+;;; 2026-12-09: not a 的 attributive (DEATTR, see zhong.tdl).
+classifier :+ [ DEATTR - ].
 
 ;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
 ;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
@@ -3580,9 +3582,18 @@ does not tell a possessor from a describing noun phrase, so both orders are open
 de-assoc-n-lex := de-assoc-lex &
 """
 Associative DE combining two noun phrases.
+
+2026-12-09: DEATTR (see zhong.tdl) is the SETTING of the noun phrase before 的. A noun phrase
+of time or place before 的 (早期 的, 门 上 的, 明天 的) is an attributive of time or location,
+and the possessor stands before it, keeping or dropping its own 的: 她 早期 的 唱片 目录,
+"possession" before "location" and "time" (Yip & Rimmington 2004, 5.2, looked up: 他 的 一
+个 朋友; 门 上 的 那 层 油漆; 明天 的 三 节 课). Any other noun phrase before 的 is itself
+of the possessor kind, and a second possessor before it without 的 would be a second
+bracketing of [[我们 学校] 的 老师].
+<ex>她 早期 的 唱片 目录
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n,
-    ARG-ST < [ LOCAL.CAT [ HEAD noun,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n & [ DEATTR #setting ],
+    ARG-ST < [ LOCAL.CAT [ HEAD noun & [ NKIND.SETTING #setting ],
 			   VAL.SPR < > ] ] > ].
 
 de-assoc-v-lex := de-assoc-lex &
@@ -3593,7 +3604,7 @@ with an adjectival predicate takes de-assoc-a-lex (below). The supertype used to
 on de-assoc-n-lex.
 <ex>他 写 书 的 地方
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR - ],
     ARG-ST < [ LOCAL.CAT [ HEAD verb,
 			   VAL.SPR < > ] ] > ].
 
@@ -3618,7 +3629,7 @@ subject at all. Its degree word is optional (SPR olist).
 <ex>他 高兴 的 原因
 <nex>非法 的 活动   (by this 的)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR - ],
     ARG-ST < [ LOCAL.CAT [ HEAD adj & [ MOD < >,
 					SUBJK sc-nominal ],
 			   VAL.SPR olist ] ] > ].
@@ -3637,7 +3648,8 @@ on the slash. So it's not clear why it allows opt-subj-decl  in relative clauses
 """
   [ SYNSEM [ PAREN -,
              LOCAL [ CAT [ HEAD postp-comp &
-                                [  MOD < [ LOCAL.CONT.HOOK [ INDEX #slash,
+                                [  DEATTR -,
+                                   MOD < [ LOCAL.CONT.HOOK [ INDEX #slash,
                                                              LTOP #ltop ] ] > ] ,
                            VAL [ COMPS < [ LOCAL [ CAT [ HEAD +vj & [ COP - ],
                                                          VAL [ SUBJ < > ] ] ],
@@ -3671,7 +3683,8 @@ the headless use (0-nom-p) works as for a relative clause.
 """
   [ SYNSEM [ PAREN -,
              LOCAL.CAT [ HEAD postp-comp &
-			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+			      [ DEATTR +,
+				MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
 							  LTOP #ltop ] ] > ],
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
@@ -3709,7 +3722,8 @@ before. A noun phrase standing as a time adverbial (np-time-adp, also [HEAD prep
 """
   [ SYNSEM [ PAREN -,
              LOCAL.CAT [ HEAD postp-comp &
-			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+			      [ DEATTR +,
+				MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
 							  LTOP #ltop ] ] > ],
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
@@ -3828,7 +3842,7 @@ Must have fully satisfied COMPS.
 
 It links the index of its MOD value with its own XARG and of its ARG1. (Is this how modification works ???)
 """
-  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod &
+  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min &
 					    [ CAT [ HEAD +vj,
 						    VAL.COMPS < > ],
 					      CONT.HOOK [ LTOP #ltop,
@@ -3913,29 +3927,98 @@ It has no complement of its own and modifies nothing: the verb selects it by PFO
 						      ARG0 #index ] ],
     ARG-ST < > ].
 
-prep-n-mod-lex := prep-mod-lex & 
+;;; 2026-12-09: prep-mod-lex says intersective-mod-min; its subtypes say which kind
+;;; (see prep-n-topic-lex for the other).
+ordinary-prep-mod-lex := lex-item &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod ] > ].
+
+prep-n-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """
-In letypes this says it's supposed to modify NPs... but:
-[FIXME][FCB] Why does this specify that the HEAD of the SUBJ of what I modify is a NOUN? 
-It should probably be:
-HEAD.MOD < [ LOCAL.CAT.HEAD noun ] >  ???
-Lik this, this prep can only modify things that have SUBJ.
-
-There are currently more than 170 prepositions that inherit from this type.
-
+A preposition with a noun phrase as its complement. Its phrase modifies a predicate that
+still wants its subject: it stands between the subject and the predicate (他 比 我 高, 他 跟
+我 去 了, 他 在 学校 学习), or before a predicate whose subject is then dropped (在 学校 学习).
+Some of these phrases also stand before the subject; see prep-n-frame-lex.
+2026-12-09: doc rewritten (the old [FIXME] asked why the MOD wants a subject: that is the
+position after the subject).
 """
   [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
                              SUBJ < > ] ] ].
 
-prep-nv-mod-lex := prep-mod-lex &
+;;; Preposition phrases before the subject (2026-12-09).
+;;; "Sometimes, when a coverbal phrase indicates time or location (particularly with a fairly
+;;; long expression), scope, basis or purpose, it may come at the beginning of the sentence
+;;; before the subject" (Yip & Rimmington 2004, 11 Coverbs, looked up; their examples:
+;;; 乘 人 不 注意 他 悄悄 地 离开 了, 在 喜马拉雅 山 的 山巅 上 空气 极其 稀薄, 对于 这 个 问题
+;;; 他们 还 没有 作出 答复, 关于 青少年 的 品行 问题 学校 与 家长 都 应该 负责, 除了 法语 之外 她
+;;; 还 学习 汉语, 根据 最近 的 研究 记忆 的 好坏 跟 年龄 无关, 为了 大家 她 宁可 牺牲 自己 的
+;;; 利益). Their tables in 11.2 mark 在 "static; as sentence beginner", and 据, 基于, 由于, 出于,
+;;; 关于, 至于 "usually as a sentence beginner". Prepositions of accompaniment, beneficiary,
+;;; instrument, direction, comparison and the grammatical operators are not described there in
+;;; that position (比 我 他 高, 跟 我 他 去 了, 用 筷子 他 吃 饭 are not Mandarin).
+;;; Time nouns do the same (np-time-adp, whose MOD has no condition on the subject).
+;;; A preposition that allows it is [HEAD.FRONT +] (prep-n-frame-lex, basic-prep-pred-mod-lex).
+;;; Its phrase is built once, as a modifier of a predicate, and the unary rule pp-frame
+;;; (zhong.tdl) makes from it the modifier of a clause, with its own conditions on that clause.
+;;; One attachment for each position:
+;;;   在 学校 他 学习 中文    pp-frame, modifying the clause (subj-head)
+;;;   他 在 学校 学习 中文    the phrase itself, modifying the predicate
+;;;   在 学校 学习 中文       the phrase itself, modifying the predicate whose subject is then
+;;;                           dropped (pp-frame takes no clause with a dropped subject: see
+;;;                           SUBJLESS in zhong.tdl)
+head :+ [ FRONT luk ].
+
+prep-n-frame-lex := prep-n-mod-lex &
+"""
+A preposition of time, place, scope, basis, cause, purpose, role or exception whose phrase may
+also stand before the subject: 在, 从, 自, 当, 到, 截至, 对, 对于, 根据, 按照, 依照, 通过, 经过,
+由于, 因为, 为了, 作为, 除了, 随着, 面对, 针对 …
+<ex>在 学校 他 学习 中文
+<ex>对 这 个 问题 我 没有 意见
+<ex>他 在 学校 学习 中文
+<nex>比 我 他 高
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.FRONT + ].
+
+;;; 关于 and 至于 (2026-12-09). Their phrase stands only before the subject, never between
+;;; subject and predicate: 关于 这 个 问题 我 没有 意见, *我 关于 这 个 问题 没有 意见; 至于 其他
+;;; 问题 以后 再 说 (Yip & Rimmington 2004, 11.2.5.4, looked up: both "usually as a sentence
+;;; beginner", all examples sentence-initial; Lü Shuxiang, 现代汉语八百词, 关于: as an
+;;; adverbial only before the subject, unlike 对于; recalled, not looked up). 至于 introduces
+;;; a further topic. So the phrase modifies a whole clause:
+;;; - with its subject there, by pp-frame ([FRONT +]), like the other fronting prepositions;
+;;; - with its subject dropped, by itself: the clause is [SUBJLESS +], which an ordinary
+;;;   modifier does not take, so its MOD is clause-intersective-mod, which has no SUBJLESS
+;;;   condition, and asks for a clause with no subject ([SUBJK sc-none, SUBJLESS +]; SUBJLESS
+;;;   is open on a clause with its subject, SUBJK is not); the clause with its subject is
+;;;   pp-frame's.
+;;; It never modifies a predicate (MOD SUBJ < >), so there is one attachment in each case.
+prep-n-topic-lex := prep-mod-lex &
+"""
+<ex>关于 这 个 问题 我 没有 意见
+<ex>关于 这 个 问题 还 没有 决定
+<ex>关于 该 事件 的 讨论 很 多
+<nex>我 关于 这 个 问题 没有 意见
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ FRONT +,
+			      MOD < [ NON-LOCAL.SLASH 0-dlist,
+				      LOCAL clause-intersective-mod &
+					    [ CAT [ HEAD [ MOD < >,
+							   SUBJK sc-none ],
+						    SUBJLESS +,
+						    VAL.SUBJ < > ] ] ] > ],
+		       POSTHEAD -,
+		       VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
+			     SUBJ < > ] ] ].
+
+prep-nv-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD +nv ] >,
                              SUBJ < > ] ] ].
 
-prep-v-mod-lex := prep-mod-lex &
+prep-v-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """
 
 There are only 3 prepositions that inherit from this type:
@@ -3955,14 +4038,18 @@ lexicon.tdl:68785:犹如_p_1 := p_-_v-mod_le &
 ;;; as subjects and objects with no nominal marking; Lü Shuxiang, 八百词, 为了: "为了 + 动").
 ;;; Nothing is extracted from the complement (the adjunct is an island), and the phrase
 ;;; modifies a predicate before its subject is attached, as the noun-taking prepositions do.
+;;; All of them also stand before the subject ([FRONT +], see prep-n-frame-lex): 为了 学习
+;;; 中文 他 去 了 中国, 通过 学习 中文 他 了解 了 中国, 随着 经济 发展 生活 好 了 (purpose, means,
+;;; concomitant change; 2026-12-09).
 ;;; Two kinds:
 ;;; - the complement is a verb phrase whose subject is understood from the clause the
 ;;;   preposition phrase modifies (为了, 为, 通过, 对): SUBJ < [ ] >, so there is one analysis
 ;;;   and not also a dropped subject and a subject gap, and 为 [该 国 … 纪念日 默哀] is not
 ;;;   built next to [为 该 国 … 纪念日] 默哀;
 ;;; - the complement is a clause with its own subject (随着 经济 发展): SUBJ < >.
-basic-prep-pred-mod-lex := prep-mod-lex &
-  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+basic-prep-pred-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD [ MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+                              FRONT + ],
                        POSTHEAD -,
                        VAL [ COMPS < [ LOCAL.CAT.HEAD verb,
                                        NON-LOCAL.SLASH 0-dlist ] >,
@@ -4906,3 +4993,15 @@ vp-aux-ellipsis-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
 aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
 attr-to-pred-adj-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
 attr-to-pred-adj-aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+
+;;; FRONT (2026-12-09, see prep-n-frame-lex) is open unless stated, so every other type whose head is prep says [FRONT -]
+;;; (p_-_n-mod_le in zhong-letypes.tdl, np-adp-phrase in zhong.tdl, and these):
+prep-nv-mod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+prep-v-mod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+prep-no-mod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+prep-theme-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+within-adp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+basic-loc-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+prep-vmod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+prep-vmod-np-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+de-compl-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
