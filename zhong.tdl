@@ -3280,6 +3280,10 @@ n-n-compound-min-phrase := head-final &
 2026-12-08: basic-n-n-compound-phrase without the sharing of NONSUBJ between the head and
 the mother; everything else of CAT is shared one by one (it was LOCAL.CAT #cat). The one
 rule that does not share NONSUBJ is prn-n-compound-ns.
+2026-12-09: TNOTBEFORE (what a time expression directly before this one may not be) is the
+first member's, not the head's: it is about the left edge. [28 日 下午] took 下午's value
+(not-day-u), so 9 月 passed as the subject of 28 日 下午 3 点 (9 月 28 日 下午 3 点 had a
+clause reading "September is the 28th, 3 p.m.").
 """
   [ SYNSEM [ LOCAL.CAT [ HEAD #head,
 			 VAL #val,
@@ -3304,8 +3308,7 @@ rule that does not share NONSUBJ is prn-n-compound-ns.
 				    HC-LIGHT #hcl,
 				    POSTHEAD #ph,
 				    NONCOMP #noncomp,
-				    TLAST #tlast,
-				    TNOTBEFORE #tnb ],
+				    TLAST #tlast ],
 			      CONT.HOOK [ LTOP #ltop,
                                       INDEX #hind ] ],
 		      NON-LOCAL #nonloc ],
@@ -3313,6 +3316,7 @@ rule that does not share NONSUBJ is prn-n-compound-ns.
 			  PUNCTUATED unmarked-or-paren,
 			  LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
 					VAL.COMPS < >,
+					TNOTBEFORE #tnb,
 					POSTHEAD - ] ] ],
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #hind ],
@@ -3802,6 +3806,136 @@ what it is a part of. The parts go from the larger unit to the smaller (Yip & Ri
 			  [ INTERJECTED na-or--,
 			    PUNCTUATED na-or--,
 			    LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					  TNOTBEFORE #tnb,
+					  VAL [ SUBJ < >,
+						COMPS < >,
+						SPR < synsem & [ OPT + ] > ],
+					  POSTHEAD - ],
+				    CONT.HOOK [ LTOP #larg,
+						INDEX #nhind ] ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+             RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #nhind,
+					RSTR #harg ],
+                      arg12-ev-relation & [ LBL #ltop,
+                                            PRED of_p_rel,
+                                            ARG1 #hind, 
+				            ARG2 #nhind ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+	     ICONS <! !> ] ].
+
+clock-seq-phrase := head-final &
+"""
+2026-12-09. A clock time of hour and minutes, [4 点 07 分] (date-seq), and before it what
+locates it: the part of the day, the day, or the time zone (下午 4 点 07 分, 当地 时间 4 点 07
+分, [今天 下午] 3 点 20 分). What may stand there is what may stand before the hour: the
+left daughter is the TLEFT of the hour (the hour is the TLEFT of the minutes). The order is
+the order of the units (Yip & Rimmington 7.1, looked up: year, month, day, part of the day,
+hour, minute), and the part of the day goes with the whole clock time, not with the hour
+alone: [下午 [4 点 07 分]].
+As date-seq otherwise: of_p_rel links the left part to the time, a quantifier binds it.
+<ex>下午 4 点 07 分
+<ex>今天 下午 3 点 20 分
+<nex>4 点 下午 07 分
+"""
+  [ SYNSEM [ LIGHT -,
+	     PUNCTUATED #punct,
+	     LOCAL.CAT [ POSTHEAD #ph,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < [ LOCAL.CAT [ HEAD det,
+						   VAL.SPR < > ],
+				       OPT + ] > ] ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM phr-synsem-min &
+		    [ LIGHT -,
+		      INTERJECTED na-or--,
+		      PUNCTUATED #punct,
+		      LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+						  TUNIT minute-u,
+						  TLEFT.LOCAL.CAT.HEAD.TLEFT #left ],
+				    POSTHEAD #ph,
+				    TLAST #tlast,
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR < [ ] > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind & [ SORT time-s ] ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM #left &
+			  [ INTERJECTED na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD noun & [ EMPTY - ],
+					  TNOTBEFORE #tnb,
+					  VAL [ SUBJ < >,
+						COMPS < >,
+						SPR < synsem & [ OPT + ] > ],
+					  POSTHEAD - ],
+				    CONT.HOOK [ LTOP #larg,
+						INDEX #nhind ] ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+             RELS <! quant-relation & [ PRED exist_q_rel,
+					ARG0 #nhind,
+					RSTR #harg ],
+                      arg12-ev-relation & [ LBL #ltop,
+                                            PRED of_p_rel,
+                                            ARG1 #hind, 
+				            ARG2 #nhind ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+	     ICONS <! !> ] ].
+
+time-frame-phrase := head-final &
+"""
+2026-12-09. The time zone before a date or a clock time of more than one part: 当地 时间
+下午 4 点 07 分 "4.07 p.m. local time", 北京 时间 9 月 28 日 下午 3 点. The frame is a noun
+phrase headed by 时间 (当地 时间, 北京 时间, 美国 东部 时间) and says by which clock the
+whole expression is read, so it stands outside it: [当地 时间 [下午 [4 点 07 分]]], not
+inside the part of the day ([[当地 时间 下午] 4 点]). Before a single numbered unit it is
+the left part of date-seq, as before (北京 时间 8 点): this rule takes only a time of more
+than one part ([LIGHT -]). The frame names its zone ([当地 时间], a phrase): 时间 alone is
+not a frame.
+<ex>当地 时间 下午 4 点 07 分
+<ex>北京 时间 9 月 28 日 下午 3 点
+<nex>当地 下午 4 点 07 分 (as a frame)
+"""
+  [ SYNSEM [ LIGHT -,
+	     PUNCTUATED #punct,
+	     LOCAL.CAT [ POSTHEAD #ph,
+			 TLAST #tlast,
+			 TNOTBEFORE #tnb,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < [ LOCAL.CAT [ HEAD det,
+						   VAL.SPR < > ],
+				       OPT + ] > ] ],
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR.SYNSEM phr-synsem-min &
+		    [ LIGHT -,
+		      INTERJECTED na-or--,
+		      PUNCTUATED #punct,
+		      LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+						  TUNIT date-u ],
+				    POSTHEAD #ph,
+				    TLAST #tlast,
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR < [ ] > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind & [ SORT time-s ] ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM phr-synsem-min &
+			  [ INTERJECTED na-or--,
+			    PUNCTUATED na-or--,
+			    LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+							CHAR.WCHAR "时间" ],
 					  TNOTBEFORE #tnb,
 					  VAL [ SUBJ < >,
 						COMPS < >,

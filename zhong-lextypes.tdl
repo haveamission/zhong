@@ -622,9 +622,17 @@ hour-noun-lex := free-date-unit-noun-lex &
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL na-or-+ ] > ],
 	     LKEYS.KEYREL.PRED "numbered_hour_rel" ] ].
 
+;;; 2026-12-09: the hour before the minutes is the numbered hour alone ([LIGHT +]: num-unit,
+;;; not date-seq): 4 点 07 分 is the clock time, and what comes before it (下午, 今天, 当地
+;;; 时间) belongs to the whole clock time (rule clock-seq), [下午 [4 点 07 分]], not to the
+;;; hour, [[下午 4 点] 07 分]. The minutes are added to the hour to give the reading of the
+;;; clock, as 半 and 一 刻 are (下午 三 点 半 in Yip & Rimmington 7.1, looked up; 一 刻
+;;; recalled); the hour and minutes are one time, which the part of the day and the date
+;;; locate.
 minute-noun-lex := sub-date-unit-noun-lex &
   [ SYNSEM [ LOCAL.CAT [ HEAD [ TUNIT minute-u,
-				TLEFT phr-synsem-min & [ LOCAL [ CAT.HEAD.TUNIT hour-u,
+				TLEFT phr-synsem-min & [ LIGHT +,
+							 LOCAL [ CAT.HEAD.TUNIT hour-u,
 						CONT.HOOK.INDEX.SORT time-s ] ] ],
 			 VAL.COMPS < [ LOCAL.CAT.HEAD.SERIAL + ] > ],
 	     LKEYS.KEYREL.PRED "minute_rel" ] ].
