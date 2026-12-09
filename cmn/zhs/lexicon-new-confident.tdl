@@ -54483,3 +54483,29 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_发明_n_1_rel",
     TRAITS native_token_list ].
+
+;;; Prepositions with a verb phrase or clause as complement (p_-_vp-mod_le, p_-_cl-mod_le):
+;;; 为了 救 朋友, 为 确保 和平, 通过 强化 同盟; 随着 数量 逐年 增加.
+为了_p_vp := p_-_vp-mod_le &
+  [ STEM < "为", "了" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为了_p_rel",
+    TRAITS native_token_list ].
+
+为_p_vp := p_-_vp-mod_le &
+  [ STEM < "为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为_p_rel",
+    TRAITS native_token_list ].
+
+通过_p_vp := p_-_vp-mod_le &
+  [ STEM < "通", "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_通过_p_rel",
+    TRAITS native_token_list ].
+
+随着_p_s := p_-_cl-mod_le &
+  [ STEM < "随着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "随", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_随着_p_rel",
+    TRAITS native_token_list ].

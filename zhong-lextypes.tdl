@@ -3533,6 +3533,38 @@ lexicon.tdl:68785:犹如_p_1 := p_-_v-mod_le &
 
 
 
+;;; Prepositions whose complement is a verb phrase or a clause (2026-12-08): 为了 救 朋友, 通过
+;;; 强化 同盟, 对 恢复 生物 多样性 (的 热情); 随着 数量 逐年 增加. A verb phrase or clause stands
+;;; where the noun phrase of the preposition would (recalled: Zhu Dexi, 语法讲义, on predicates
+;;; as subjects and objects with no nominal marking; Lü Shuxiang, 八百词, 为了: "为了 + 动").
+;;; Nothing is extracted from the complement (the adjunct is an island), and the phrase
+;;; modifies a predicate before its subject is attached, as the noun-taking prepositions do.
+;;; Two kinds:
+;;; - the complement is a verb phrase whose subject is understood from the clause the
+;;;   preposition phrase modifies (为了, 为, 通过, 对): SUBJ < [ ] >, so there is one analysis
+;;;   and not also a dropped subject and a subject gap, and 为 [该 国 … 纪念日 默哀] is not
+;;;   built next to [为 该 国 … 纪念日] 默哀;
+;;; - the complement is a clause with its own subject (随着 经济 发展): SUBJ < >.
+basic-prep-pred-mod-lex := prep-mod-lex &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+                       POSTHEAD -,
+                       VAL [ COMPS < [ LOCAL.CAT.HEAD verb,
+                                       NON-LOCAL.SLASH 0-dlist ] >,
+                             SUBJ < > ] ] ].
+
+prep-vp-mod-lex := basic-prep-pred-mod-lex &
+"""
+<ex>他 为了 救 朋友 来 了
+<ex>他 通过 学习 中文 了解 中国
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] > ].
+
+prep-clause-mod-lex := basic-prep-pred-mod-lex &
+"""
+<ex>随着 经济 发展 ， 生活 好 了
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.VAL.SUBJ < > ] > ].
+
 ;;Below is for locative marker zai4
 ;; SSH 2015-04-16: Now it is regarded as a semantically empty
 ;; item. (similarly to 'by' in English passives).
