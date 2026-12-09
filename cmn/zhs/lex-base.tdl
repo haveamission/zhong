@@ -1296,7 +1296,7 @@ comma_c := conj_-_e_le &
 ;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;adv_-_vp-pre_le, should be scopal
-也_r_1 := adv_-_scop-prehd_le &
+也_r_1 := adv_-_scop-dou_le &
 """
 Should appear between the subject and the verb.
 """

@@ -879,8 +879,19 @@ adjective (三 米 高, 高 三 厘米).
 <ex>三 米 高
 <ex>他 比 我 高 三 厘米
 <ex>他 买 了 三 公斤 苹果
+2026-12-09: units of length are c_-_length_le; these are [BARE-SORT nonlength-s].
 """
-  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT measure-s ].
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nonlength-s ].
+
+c_-_length_le := nontime-classifier-lex & nonque-item &
+"""
+2026-12-09. Units of length (米, 公里, 英里, 厘米 …); as c_-_measure_le, and [BARE-SORT
+length-s]: with a numeral and no noun they are also a distance after a verb of motion
+(vp-distance).
+<ex>他 走 了 15 英里
+<ex>三 米 高
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT length-s ].
 
 c_-_time-unit_le := classifier-lex & nonque-item &
 """
@@ -1160,6 +1171,16 @@ adv_-_scop-prehd_le := scop-adv-prehd-lex & nonque-item
 """
 
 """.
+
+adv_-_scop-dou_le := link-scopal-adv-lex & nonque-item &
+"""
+2026-12-09. 都 'all' and 也 'also, even'; as adv_-_scop-prehd_le otherwise. The predicate is
+marked (LINKED dou-link), so that a preposed object can stand before the adverb
+(obj-front-phrase): 他 什么 都 吃, 我 一 个 人 也 不 认识.
+<ex>他们 都 来 了
+<ex>他 什么 都 吃
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT dou-link ] > ].
 
 scop-adv-s-prehd_le := scop-adv-s-prehd-lex & nonque-item
 """

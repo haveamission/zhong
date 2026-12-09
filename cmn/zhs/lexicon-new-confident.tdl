@@ -55660,7 +55660,7 @@ tilde-marker := punctuation-end &
 ;; 2026-12-09: 千米 "kilometre" is a unit of measure like 公里 and 米 (c_-_measure_le). It was
 ;; 千米_n_1, n_-_tm-bound_le, the type of 点, 分, 分钟, 秒 (time nouns that need a numeral).
 ;; 震源 深度 为 10 千米, 绵延 超过 100 千米.
-千米_cl := c_-_measure_le &
+千米_cl := c_-_length_le &
   [ STEM < "千米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "千", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _千米_x_rel,

@@ -234,7 +234,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _公克_x_rel,
     TRAITS native_token_list ].
 
-公分_cl := c_-_measure_le &
+公分_cl := c_-_length_le &
   [ STEM < "公分" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _公分_x_rel,
@@ -252,7 +252,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _公吨_x_rel,
     TRAITS native_token_list ].
 
-公尺_cl := c_-_measure_le &
+公尺_cl := c_-_length_le &
   [ STEM < "公尺" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _公尺_x_rel,
@@ -264,7 +264,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _公斤_x_rel,
     TRAITS native_token_list ].
 
-公里_cl := c_-_measure_le &
+公里_cl := c_-_length_le &
   [ STEM < "公里" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _公里_x_rel,
@@ -318,7 +318,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _分种_x_rel,
     TRAITS native_token_list ].
 
-分米_cl := c_-_measure_le &
+分米_cl := c_-_length_le &
   [ STEM < "分米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _分米_x_rel,
@@ -399,7 +399,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _千瓦时_x_rel,
     TRAITS native_token_list ].
 
-华里_cl := c_-_measure_le &
+华里_cl := c_-_length_le &
   [ STEM < "华里" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "华", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _华里_x_rel,
@@ -423,7 +423,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _厘_x_rel,
     TRAITS native_token_list ].
 
-厘米_cl := c_-_measure_le &
+厘米_cl := c_-_length_le &
   [ STEM < "厘米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "厘", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _厘米_x_rel,
@@ -755,7 +755,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _家家_x_rel,
     TRAITS native_token_list ].
 
-寸_cl := c_-_measure_le &
+寸_cl := c_-_length_le &
   [ STEM < "寸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "寸", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _寸_x_rel,
@@ -791,7 +791,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _小时_x_rel,
     TRAITS native_token_list ].
 
-尺_cl := c_-_measure_le &
+尺_cl := c_-_length_le &
   [ STEM < "尺" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尺", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _尺_x_rel,
@@ -1002,7 +1002,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _微克_x_rel,
     TRAITS native_token_list ].
 
-微米_cl := c_-_measure_le &
+微米_cl := c_-_length_le &
   [ STEM < "微米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "微", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _微米_x_rel,
@@ -1518,7 +1518,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _毫升_x_rel,
     TRAITS native_token_list ].
 
-毫米_cl := c_-_measure_le &
+毫米_cl := c_-_length_le &
   [ STEM < "毫米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _毫米_x_rel,
@@ -1560,7 +1560,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _派_x_rel,
     TRAITS native_token_list ].
 
-海里_cl := c_-_measure_le &
+海里_cl := c_-_length_le &
   [ STEM < "海里" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _海里_x_rel,
@@ -1785,7 +1785,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _石_x_rel,
     TRAITS native_token_list ].
 
-码_cl := c_-_measure_le &
+码_cl := c_-_length_le &
   [ STEM < "码" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "码", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _码_x_rel,
@@ -1947,7 +1947,7 @@
     SYNSEM.LKEYS.KEYREL.PRED _簇_x_rel,
     TRAITS native_token_list ].
 
-米_cl := c_-_measure_le &
+米_cl := c_-_length_le &
   [ STEM < "米" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "米", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _米_x_rel,
@@ -2169,13 +2169,13 @@
     SYNSEM.LKEYS.KEYREL.PRED _英寸_x_rel,
     TRAITS native_token_list ].
 
-英尺_cl := c_-_measure_le &
+英尺_cl := c_-_length_le &
   [ STEM < "英尺" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "英", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _英尺_x_rel,
     TRAITS native_token_list ].
 
-英里_cl := c_-_measure_le &
+英里_cl := c_-_length_le &
   [ STEM < "英里" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "英", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _英里_x_rel,

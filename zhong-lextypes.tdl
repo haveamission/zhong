@@ -2078,6 +2078,28 @@ link-adv-vp-pre := basic-adv-lex & no-hcons-lex-item & norm-hook-lex-item &
 	     NON-LOCAL.SLASH 0-dlist,
 	     LKEYS.KEYREL.ARG1 #ind ] ].
 
+;;; 都 and 也 (2026-12-09): as scop-adv-prehd-lex (adv_-_scop-prehd_le) in every respect but
+;;; the type of the MOD value, link-scopal-mod, which marks the predicate (LINKOUT, set by the
+;;; lexical type adv_-_scop-dou_le) instead of passing the head's mark through. The mark
+;;; lets a preposed object stand before 都/也 (obj-front-phrase). Stated in full here because
+;;; scopal-mod-lex fixes the MOD value to scopal-mod.
+link-scopal-adv-lex := basic-adv-lex & raise-index-mod-lex-item &
+  [ SYNSEM [ PAREN -,
+	     MODIFIED notmod,
+	     LOCAL [ CAT [ HEAD.MOD < [ LOCAL link-scopal-mod &
+					      [ CAT [ HEAD +vj,
+						      VAL [ SUBJ < [] >,
+							    COMPS < > ] ],
+						CONT.HOOK.LTOP #larg ] ] >,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 SPEC < >,
+				 COMPS < > ],
+			   POSTHEAD - ],
+		     CONT.HCONS <! qeq & [ HARG #harg,
+					   LARG #larg ] !> ],
+	     LKEYS.KEYREL.ARG1 #harg ] ].
+
 ;; SSH 2014-09-02: Originally used [MODIFIED notmod] to block self-stacking
 ;; (e.g., 狗 在 在 在 ... 叫). Replaced with MODIFIED not-aspect-lmod and
 ;; ASPECT-MARKING + so that aspect-marking is blocked after prior aspect
