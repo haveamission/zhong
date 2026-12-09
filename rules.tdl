@@ -280,6 +280,8 @@ filler-head-ns := filler-head-ns-phrase & [ STYLE robust ].
 topic-clause := gapless-topic-phrase.
 topic-mod-clause := gapless-topic-mod-phrase.
 topic-prn-clause := gapless-topic-prn-phrase.
+;; 2026-12-09: a place phrase before a clause with a noun subject (历史 上 破坏性 最 严重).
+topic-loc-clause := gapless-topic-loc-phrase.
 
 extracted-comp := extracted-comp-phrase.
 

@@ -2373,6 +2373,40 @@ there makes a subject-predicate predicate (sp-pred), a kin term a noun phrase (�
 		      LOCAL.CAT.HEAD.SUBJK sc-plain ],
     NON-HEAD-DTR.SYNSEM [ LIGHT +,
 			  LOCAL.CAT.HEAD.NKIND nk-pron ] ].
+gapless-topic-loc-phrase := basic-gapless-topic-phrase &
+"""
+2026-12-09. A place phrase headed by a relational place noun (nk-loc: X 上, X 中, X 里)
+before a clause whose subject is a noun, a name or a clause: 该市 历史 上 [破坏性 最 严重],
+Amazon 历史 上 [销售 总量 最 高], 桌子 上 [书 很 多]. A place expression at the head of a
+sentence, without 在, sets the scene for what follows (Yip & Rimmington 2004: postpositional
+phrases are nominal and stand before the clause as location expressions; Li & Thompson 1981,
+topics include such frames; both recalled, not looked up). gapless-topic-phrase already took
+one before a pronoun subject (历史 上 他 很 有名); before a noun subject the comment had to have
+an adverbial (gapless-topic-mod-phrase), a condition made for noun-phrase topics, which
+before a bare noun would otherwise be the first member of a compound. A place phrase is no
+compound member here: [历史 上 破坏性] as one noun phrase (loc-n-compound) says "the
+destructiveness on history". Both analyses stay; this one is the frame reading.
+The comment has an adjectival predicate: the frame says within what the property holds,
+most often with a superlative or a degree word (该市 历史 上 破坏性 最 严重, 世界 上 人口 最
+多). With any predicate the rule took like-for-like edges on the 50 up by 6.1% (one chunk,
+电视 、 电影 中 + the clauses that follow, by 32%); a place phrase before a noun and a verb
+(桌子 上 放 着 书, 屋 里 坐 着 人) is in most cases the subject of an existential or
+locative sentence, which the grammar builds otherwise. The subject is a nominal
+([SUBJK sc-nonpron & sc-nominal]), not a clause: [电影 中] [[饰演] 亲切] was one of the
+readings that cost most.
+The adjective has its degree word ([VAL.SPR < >]: 最, 更, 很, 第二): the place phrase gives
+the domain within which the degree holds (历史 上 … 最 严重, "the worst in the city's
+history"; 世界 上 最 大). With a bare adjective after a subject the string is the
+loc-n-compound subject and its predicate, or a sequence of clauses; requiring the degree
+word brought the edge cost on the 50 from +2.5% to 0.0%.
+<ex>历史 上 破坏性 最 严重 的 一 次
+<ex>桌子 上 书 很 多
+<nex>今天 书 很 多   (by this rule: not a place phrase)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD adj & [ SUBJK sc-nonpron & sc-nominal ],
+				VAL.SPR < > ],
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-loc ].
+
 extracted-comp-phrase := basic-extracted-comp-phrase &
 """
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
