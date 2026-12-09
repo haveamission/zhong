@@ -41,6 +41,15 @@ sign :+ [ NOMINALIZED bool ].
 lex-item :+ [ NOMINALIZED - ].
 phrase :+ [ NOMINALIZED - ].
 
+;;; NOMZ-COMPS (2026-12-08): on a nominalized verb, the COMPS list of the verb entry it was
+;;; made from. A verb with several entries (下降_v_1 intransitive and 下降_v_2 transitive;
+;;; 喜欢_v_1 with a noun phrase, _v_2 with a clause, _v_3 with a verb phrase) got one noun
+;;; from each, and since the nominal expresses no complement the nouns were the same word
+;;; with the same behaviour: every analysis with the nominal came once per entry (此 次 下降
+;;; twice, 他 喜欢 猫 as a noun phrase three times). The filtering rules in lfr.tdl
+;;; (nominalized_v+same_verb_*_lfr) keep one, and need to see which frame each came from.
+sign :+ [ NOMZ-COMPS list ].
+
 ;;; ATTR-DERIVED (2026-12-08): + on the attributive form that a-attributive-lex-rule makes of
 ;;; a predicative adjective, - on every lexical entry and phrase. It is what the two
 ;;; filtering rules for that form (lfr.tdl) recognize it by, as NOMINALIZED is for the
@@ -438,6 +447,7 @@ v-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS < >,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb,
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
@@ -467,10 +477,11 @@ v-nominalization-tr-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS #comps,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
                                                        CHAR.LENGTH more-than-one ],
-                                          VAL [ COMPS cons,
+                                          VAL [ COMPS #comps & cons,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
