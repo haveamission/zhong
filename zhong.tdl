@@ -185,6 +185,26 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     COMP-MARKED luk,
     INFIX-HOST synsem-min ].
 
+;;; SUBJLESS (2026-12-08), a feature of CAT: + on a clause whose subject is dropped or
+;;; extracted (the mothers of opt-subj-decl and extracted-subj), and on such a clause with
+;;; its particle or mark (comp-marker). A modifier does not attach to such a clause; it
+;;; attaches below, to the predicate. With no subject between them the two attachments are
+;;; one string and one meaning: 昨天 来 了 was (mod 昨天 (opt-subj-decl 来 了)) and
+;;; (opt-subj-decl (mod 昨天 来 了)) with the same MRS, and likewise for 因此, 也许, 可能, a
+;;; 如果 / 因为 / 但 clause, a preposition phrase; in relative clauses the same with
+;;; extracted-subj. Of 23,565 readings of 100 chunks, 1,316 differed from another reading in
+;;; this alone. With a subject the two positions are different word orders (昨天 他 来, 他
+;;; 昨天 来) and both stay.
+;;; The condition is stated once for each kind of modifier, in the type its MOD value has:
+;;; intersective-mod and scopal-mod are [CAT.SUBJLESS na-or--].
+;;; Interjections modify a whole utterance and never a predicate (对 ， 来 了): their MOD
+;;; value is utt-scopal-mod, which has no such condition (matrix.tdl: scopal-mod-min, with
+;;; the two subtypes scopal-mod and utt-scopal-mod; the scopal modifier rules ask for
+;;; scopal-mod-min).
+cat :+ [ SUBJLESS luk ].
+intersective-mod :+ [ CAT.SUBJLESS na-or-- ].
+scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
+
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
 ;;; The directional compound rules identify it with their first verb. Open on every
@@ -2374,6 +2394,7 @@ from under 打算 or 开始, and a topic that belongs to the lower verb had no g
 extracted-subj-phrase := basic-extracted-subj-phrase & 
   [ SYNSEM [ MODIFIED #modified,
 	     LOCAL.CAT [ MC +,
+			 SUBJLESS +,
 			 VAL.SPEC < [] > ] ],    HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
 		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-none ],
@@ -2581,6 +2602,7 @@ basic-head-mod-phrase-simple := head-mod-phrase & binary-headed-phrase &
 
 Added [NONSUBJ] feature to the copying.
 Added [INTERJECTED] feature to the copying.
+2026-12-08: SUBJLESS of the head is what the modifier's MOD value sees (see SUBJLESS above).
 """
   [ SYNSEM [ INTERJECTED #interjected,
 	     LOCAL.CAT.MKG #mkg,
@@ -2593,6 +2615,7 @@ Added [INTERJECTED] feature to the copying.
 			   VAL #val,
 			   POSTHEAD #ph,
 			   MC #hmc,
+			   SUBJLESS #subjless,
 			   HC-LIGHT - ],
 		     CONT.HOOK #hdhook & [ ICONS-KEY.IARG1 #clause,
 					   CLAUSE-KEY #clause ],  
@@ -2609,7 +2632,8 @@ Added [INTERJECTED] feature to the copying.
 							NONSUBJ #nonsubj,
 							VAL #val,
 							POSTHEAD #ph,
-							MC #hmc ],
+							MC #hmc,
+							SUBJLESS #subjless ],
 						  AGR #agr,
 						  CONT.HOOK #hdhook ],
 					  NON-LOCAL #nonloc,
@@ -3196,7 +3220,8 @@ statement with a dropped subject, a question, or a command. Chinese does not mar
 difference on the verb (去 公园 is "[he] goes to the park" or "go to the park!"), so one
 underspecified analysis replaces the pair opt-subj-decl / opt-subj-imp, which gave every
 bare subjectless clause two readings (a fifth of all edges on the 50-sentence subset).
-"""  [ SYNSEM.LOCAL.CAT.MC #mc,
+"""  [ SYNSEM.LOCAL.CAT [ MC #mc,
+		       SUBJLESS + ],
     HEAD-DTR.SYNSEM.LOCAL.CAT [ MC #mc,
 				HEAD.SUBJK sc-none ] ].
 
@@ -5247,9 +5272,11 @@ basic-comp-marker-phrase := base-comp-marker-phrase &
 ;;; their own rules below, so that they attach in one place.
 comp-marker-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			binary-edges-phrase &
-  [ NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
+  [ SYNSEM.LOCAL.CAT.SUBJLESS #subjless,
+    NON-HEAD-DTR.SYNSEM [ PAREN na-or--,
 			  LOCAL.CAT.POSTHEAD na-or-+ ],
-    HEAD-DTR.SYNSEM.PUNCTUATED na-or-- ].
+    HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+		      LOCAL.CAT.SUBJLESS #subjless ] ].
 
 marker-comp-phrase := basic-comp-marker-phrase & marker-initial-phrase & basic-head-final &
 			binary-edges-phrase &
@@ -5627,7 +5654,7 @@ comma passed for the adverbial that opens the clause (subconj-mod-frag).
 				VAL saturated ] ] > ].
 
 frag-vmod-scop-rule := frag-vmod-rule &
-  [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL scopal-mod &
+  [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL scopal-mod-min &
                                                  [ CONT.HOOK.LTOP #larg ] ] > ] >,
     C-CONT [ RELS.LIST.FIRST.LBL #larg,
 	     ICONS <! !> ] ].

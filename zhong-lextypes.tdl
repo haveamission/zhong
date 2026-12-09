@@ -1914,7 +1914,7 @@ tag-adv-lex := scop-adv-posthd-lex &
 
 
 
-interjection-lex := basic-scopal-adv-lex &
+interjection-lex := basic-adv-lex & utt-scopal-mod-lex & raise-index-mod-lex-item &
 """
 Lexical type for interjections (which may appear at the beginning or the end of a sentence).
 Interjections are being treated as sentencial adverbs. (e.g. 哎. 哦, 嗯, 噢, 哎呀)
@@ -1935,10 +1935,16 @@ These sentences are then licensed by a strict root condition through 'np-voc-adp
 
 
 [INTERJECTED +] makes anything modified by an interjection also [INTERJECTED +].
+
+2026-12-08: no longer a subtype of basic-scopal-adv-lex. Its MOD value is utt-scopal-mod
+(utt-scopal-mod-lex), so that it still attaches to a clause with no subject (对 ， 来 了);
+see SUBJLESS in zhong.tdl. [PAREN -] and [SPR < >] came from basic-scopal-adv-lex.
 """
   [ SYNSEM [ L-PERIPH +,
 	     INTERJECTED +,
-	     LOCAL.CAT [ HEAD.MOD < [ L-PERIPH -,
+	     PAREN -,
+	     LOCAL.CAT [ VAL.SPR < >,
+			 HEAD.MOD < [ L-PERIPH -,
 				      R-PERIPH +,
 				      INTERJECTED +,
 ; 				      PUNCTUATED na-or--,
