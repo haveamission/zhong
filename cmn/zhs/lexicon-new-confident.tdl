@@ -53871,3 +53871,15 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_送回_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: 而 between an adverbial of cause, purpose or manner and the verb phrase: 因 … 而
+;; 受到 称赞, 为 … 而 努力, 依照 情况 而 定. Yip & Rimmington 2004, ch. 11 (coverbs), note under
+;; 11.2.5: "ér 'and (under these circumstances)' is placed between the coverb expression and
+;; the verb" (looked up in the OCR text). It stands where 则, 便 and 就 stand, before the verb
+;; phrase, and is entered as they are. (而_sc takes a clause and modifies the next one;
+;; with it 因 X 而 受到 称赞 had [而 受到] as a clause and 称赞 as the main verb.)
+而_r_1 := adv_-_vp-pre_le &
+  [ STEM < "而" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_而_r_1_rel",
+    TRAITS native_token_list ].

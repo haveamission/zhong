@@ -271,3 +271,19 @@ fw_name_yu+time_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
     +OUTPUT < >,
     +POSITION "C1>I1, !C2<I1" ].
+
+;;; 2026-12-08: 而 as the connective before a verb phrase (而_r_1) follows an adverbial: 因
+;;; 健康 问题 而 受到 …, 依照 情况 而 定 (Yip & Rimmington 2004, ch. 11, note under 11.2.5:
+;;; "placed between the coverb expression and the verb"). The adverbial ends in its noun
+;;; phrase, so the word before 而 is a noun, a place word or a closing mark after one. At
+;;; the start of a chunk, and after a verb, an adverb or a particle, 而 joins clauses
+;;; (而_c, 而_sc) and the adverb edge is removed.
+connective_er+no_adverbial_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD punct ] >,
+    +INPUT < [ STEM < "而" >,
+               SYNSEM [ LOCAL.CAT.HEAD adv,
+                        LKEYS.KEYREL.PRED "_而_r_1_rel" ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1" ].
