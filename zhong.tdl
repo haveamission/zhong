@@ -233,6 +233,14 @@ lex-item :+ [ SYNSEM [ PAREN #paren,
 ;;; An opening mark does not take a fragment, so there too the order is fixed.
 lex-item :+ [ SYNSEM.ENCLOSED - ].
 lex-rule :+ [ SYNSEM.ENCLOSED - ].
+;;; 2026-12-08: the output of a lexical rule is not a conjunction with its conjunct
+;;; ([COORD -], as on every word). infl-lex-rule and const-lex-rule had it (nocoord); the
+;;; rules built on other Matrix types did not (v_aux_ell-lr, tentative-x-olr), so an
+;;; auxiliary with its verb phrase understood (能够) or a verb with 一下 (收拾 一下) passed for
+;;; the right-hand part of a coordination that has no conjunction, under each of the
+;;; top-coordination rules at once: [设法 找到] [能够], [帮 王 爷爷] [收拾 一下] as vp1-, vp1c- and
+;;; vp1v-top-coord. The constraint is stated on each such rule type in zhong-lextypes.tdl
+;;; (not on lex-rule: the Matrix has an inflecting rule for affixal conjunctions, [COORD +]).
 basic-unary-phrase :+ [ SYNSEM.ENCLOSED - ].
 inner-unary-phrase := basic-unary-phrase &
   [ ARGS < [ SYNSEM.ENCLOSED na-or-- ] > ].
@@ -4893,8 +4901,11 @@ The measure before the adjective.
 ;;; in place (canonical-synsem): 三十 岁 的 人 is the amount with 的, not a relative clause
 ;;; built on this predicate, and the predicate is not the second part of a compound.
 
+;;; 2026-12-08: the mother is [COORD -]; it was open, and a date predicate (6月 30日) stood as
+;;; the right-hand part of a coordination with no conjunction (j1-top-coord, j1v-top-coord).
 nominal-pred-phrase := unary-phrase &
-  [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ LZG no-lzg-asp,
+  [ SYNSEM [ LOCAL [ COORD -,
+		     CAT [ HEAD adj & [ LZG no-lzg-asp,
 					MOD < > ],
 			   VAL [ SUBJ < canonical-synsem &
 					[ LOCAL [ CAT [ HEAD noun,

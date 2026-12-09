@@ -4281,3 +4281,13 @@ shi-subj-dep-lex :+ [ SYNSEM.PAREN - ].
 de-4shi-lex :+ [ SYNSEM.PAREN - ].
 adv_suffix_form_lex :+ [ SYNSEM.PAREN - ].
 symbol :+ [ SYNSEM.PAREN - ].
+
+;;; 2026-12-08: lexical rules whose output left COORD open (see the note at ENCLOSED in
+;;; zhong.tdl). A word is [COORD -].
+tentative-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+v_aux_ell-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+anota-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+vp-aux-ellipsis-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
