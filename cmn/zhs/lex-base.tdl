@@ -131,6 +131,19 @@ This is the normal perfective marker LE.
     SYNSEM.LKEYS.KEYREL.PRED "_地_a_rel",
     TRAITS native_token_list ].
 
+;;; 地 after an adverb: 悄悄 地, 渐渐 地, 不停 地 (2026-12-08). 地_r takes an adjective or a
+;;; verb phrase. See adv_suffix_adv_lex.
+地_r_adv := x_-_suf-adv-r_le &
+[ STEM < "地" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH one ],
+    TRAITS native_token_list ].
+
+;;; 地 after a verb phrase: 犹豫 地 说, 有 计划 地 工作 (2026-12-08). See adv_suffix_verb_lex.
+地_r_v := x_-_suf-adv-v_le &
+[ STEM < "地" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH one ],
+    TRAITS native_token_list ].
+
 
 ;;;;;;;;;;;;;;;;;;;
 ;;; Basic Pronouns

@@ -273,3 +273,17 @@ attr_derived_a+native_attr_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].
+
+;; 地 after an adverb (地_r_adv, adv_suffix_adv_lex) is dropped where the word before it
+;; is also an adjective or a verb: 慢慢 地 走 is the adjective + 地_r, 不停 地 工作 the verb +
+;; 地_r_v, and the adverb entry of the same word would give the same analysis a second
+;; time. (2026-12-08)  The input is told from 地_r by the empty SUBJ of its complement.
+adv_di+adj_or_verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vj ] >,
+    +INPUT < [ SYNSEM [ BOUND +,
+                        POSTCOMP +,
+                        LOCAL.CAT [ HEAD adv,
+                                    VAL.COMPS < [ LOCAL.CAT [ HEAD adv,
+                                                              VAL.SUBJ < > ] ] > ] ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1" ].

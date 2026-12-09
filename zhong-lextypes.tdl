@@ -4085,7 +4085,7 @@ Added SUBJ <[ ]> on the complement to block sentences such as: (他 很 高兴) 
 							  COMPS < > ] ],
 					      CONT.HOOK.INDEX #ind ] ] > ],
 		       VAL [ SUBJ < > ] ],
-    ARG-ST < [ LOCAL [ CAT [ HEAD +vjr & [ PRD + ],
+    ARG-ST < [ LOCAL [ CAT [ HEAD +jr & [ PRD + ],
 			     MC na-or--,
 			     VAL [ COMPS < >,
 				   SUBJ <[ ]> ] ],
@@ -4102,6 +4102,70 @@ adv_suffix_form_lex := adv_affix_form_lex &
 			 VAL [ SPR < >,   
 			       COMPS < #comp > ] ] ],
     ARG-ST < #comp > ].
+
+;;; 地 after an adverb (2026-12-08): 悄悄 地 走, 渐渐 地 明白, 不停 地 工作, 迫不及待 地 打开.
+;;; adv_suffix_form_lex asks its complement for a subject (an adjective or a verb phrase:
+;;; 高兴 地 说), and an adverb has none, so adverb + 地 had no analysis and 地 was read as the
+;;; noun "ground" (不停 地 工作 as a compound noun). Reduplicated forms and four-character
+;;; expressions are the usual adverbials with 地 (Yip & Rimmington 2004, 9.2, looked up),
+;;; and many of them are adverbs in the lexicon.
+;;; The phrase modifies what the adverb modifies (MOD is shared) and adds nothing to the
+;;; meaning. The adverb is a word of two or more characters that modifies a verb phrase:
+;;; *也 地, *都 地, *很 地.
+;;; 地 after a verb phrase (2026-12-08): 犹豫 地 说, 笑 着 地 说, 有 计划 地 工作, 不停 地 工作
+;;; (Yip & Rimmington 2004, 9.2: "more rarely, verbs or noun phrases" form descriptive
+;;; adverbials; looked up). adv_affix_form_lex identifies the XARG of its complement with
+;;; the event it modifies. That is the argument of an adjective used as a manner (慢慢 地
+;;; 走: slow(e)); the XARG of a verb is its subject, a thing, so a verb never unified: 犹豫
+;;; 地 说 had no analysis, and a verb got through only under a unary rule that does not pass
+;;; XARG up (opt-comp, extracted-comp: 关心 地 说). adv_affix_form_lex is now for adjectives
+;;; (+jr, was +vjr). Here the subject of the verb phrase is the subject of the verb it
+;;; modifies: 他 犹豫 地 说, he hesitates and he speaks. The verb phrase has no gap: 关心 地 说
+;;; is 关心 with its object left out, not with its object extracted.
+adv_suffix_verb_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv &
+			      [ MOD < [ LOCAL intersective-mod &
+					      [ CAT [ HEAD verb,
+						      VAL [ SUBJ < [ ] >,
+							    COMPS < > ] ],
+						CONT.HOOK.XARG #xarg ] ] > ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     [ LOCAL [ CAT [ HEAD verb,
+			     MC na-or--,
+			     VAL [ SUBJ < [ ] >,
+				   COMPS < > ] ],
+		       CONT.HOOK.XARG #xarg ],
+	       NON-LOCAL.SLASH 0-dlist ] > ].
+
+adv_suffix_adv_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv & [ MOD #mod ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     lex-synsem &
+	     [ LOCAL.CAT [ HEAD adv &
+				[ CHAR.LENGTH more-than-one,
+				  MOD #mod &
+				      < [ LOCAL intersective-mod &
+						[ CAT [ HEAD +vj,
+							VAL [ SUBJ < [ ] >,
+							      COMPS < > ] ] ] ] > ],
+			   POSTHEAD -,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 COMPS < > ] ] ] > ].
 
 adv_prefix_form_lex := adv_affix_form_lex &
   [ SYNSEM.LOCAL.CAT [ POSTHEAD +,

@@ -1942,6 +1942,8 @@ x_-_pp-de_le := de-pp-lex
 x_suo_le := v_suo_lex & nonque-item.
 
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
+x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
+x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.
 x_-_pre-adv_le := adv_prefix_form_lex & nonque-item.
 
 
