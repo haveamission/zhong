@@ -180,6 +180,7 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
     BOUND luk,
     RSLT-COMP luk,
     RSLT-TRANS-SBJ luk,
+    RSLT-OBJ luk,
     DIR-COMP luk,
     GOAL-COMP luk,
     COMP-MARKED luk,
@@ -188,6 +189,20 @@ CLASSIF  (THIS IS A TEST TO TRY TO MOVE IT AWAY FROM HEAD FEATURE), CURRENTLY WE
 
 ;;; RSLT-V1LEN (2026-12-09). On an adjective used as a result complement: the length of the
 ;;; first verb it combines with (see rslt-compound-phrase). Open on every other sign.
+
+;;; RSLT-COMP, RSLT-TRANS-SBJ, RSLT-OBJ (2026-12-09): the result complement of a verb
+;;; compound (打 破, 吃 饱, 洗 干净) is a closed class of words, each with what it can be
+;;; predicated of. Only the lexical rules that mark a word as a result complement (rslt-comp-
+;;; 懂, rslt-comp-饱 … in cmn/zhs/lrules.tdl) make a sign RSLT-COMP +; every adjective and
+;;; verb from the lexicon is RSLT-COMP -. On the marked word:
+;;;   RSLT-OBJ +        it can be predicated of the first verb's object, the thing affected
+;;;                     (打 破 杯子, 洗 干净 衣服, 写 错 字, 哭 红 了 眼睛): rules rslt-12_1-obj,
+;;;                     rslt-1_1-obj, rslt-1_1-ns
+;;;   RSLT-TRANS-SBJ +  it can be predicated of the first verb's agent when that verb has an
+;;;                     object (吃 饱 饭, 听 懂 话), and so also in the inverted, causative
+;;;                     form (这 种 药 吃 死 你): rules rslt-12_1-sbj, rslt-12_1-inv
+;;; After a first verb without an object the complement is predicated of its subject
+;;; (rslt-1_1-sbj: 长 大, 走 累), whatever its class. See rslt-compound-phrase.
 
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
@@ -260,8 +275,11 @@ coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 ;;; on coordinations, so 饰演 [亲切 又 犀利] passed as verb + directional complement.
 ;;; 2026-12-09: and as a result complement it follows a monosyllabic verb only, as its
 ;;; adjectives do (RSLT-V1LEN was open on coordinations: 饰演 [亲切 又 犀利] again).
+;;; 2026-12-09: nor a result complement (RSLT-COMP -): the result complement is one marked
+;;; word (see RSLT-COMP above).
 coord-phrase :+ [ SYNSEM [ DIR-COMP -,
 			   GOAL-COMP -,
+			   RSLT-COMP -,
 			   RSLT-V1LEN one ] ].
 
 
@@ -3924,11 +3942,19 @@ Siblings add semantics and V2 gates.
 2026-12-09: a compound used as the second member of another keeps the monosyllabic gate
 of its adjective head (RSLT-V1LEN one).
 2026-12-07: a compound is not a marked second verb (COMP-MARKED na-or--) and not a goal
-second verb (GOAL-COMP -). RSLT-COMP and DIR-COMP are still open on the mother: 走 [进 来]
+second verb (GOAL-COMP -). DIR-COMP is still open on the mother: 走 [进 来]
 with 进 and 来 as two tokens is analysed through that (and so is the wrong
 变化 [联系 起来]); a rule for two-token directional complements should replace it.
+2026-12-09: nor a result complement (RSLT-COMP -): with RSLT-COMP open a compound was the
+result complement of a verb before it, 吃 [得 完] with 得 as a verb. The second member is
+[COORD -]: the conjunct an unfinished coordination is made of (j1a-bottom-coord over 清楚)
+is not a word, but it left RSLT-COMP and DIR-COMP open and passed for a result and a
+directional complement (看 不 清楚 had 46 readings). The first member is a word
+(word-or-lexrule): a coordination of a verb and the auxiliary 得 was the first verb of
+[吃 得] 完.
 """
   [ SYNSEM [ GOAL-COMP -,
+	     RSLT-COMP -,
 	     COMP-MARKED na-or--,
 	     RSLT-V1LEN one,
 	     LOCAL.CAT [ HEAD #head,
@@ -3940,7 +3966,8 @@ with 进 and 来 as two tokens is analysed through that (and so is the wrong
 			 POSTHEAD #posthead,
 			 NONSUBJ #nonsubj ],
 	     NON-LOCAL #nonloc ],
-    HEAD-DTR.SYNSEM lex-synsem &
+    HEAD-DTR word-or-lexrule &
+	     [ SYNSEM lex-synsem &
                 [ BOUND na-or--,
                   LIGHT +,
                   BARE na-or--,
@@ -3959,7 +3986,7 @@ with 进 and 来 as two tokens is analysed through that (and so is the wrong
 				NONSUBJ #nonsubj ],
 			  CONT [ HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ] ],
-                  NON-LOCAL #nonloc ],
+                  NON-LOCAL #nonloc ] ],
     NON-HEAD-DTR.SYNSEM lex-synsem &
 	        [ LIGHT +,
 		  BOUND na-or--,
@@ -3967,6 +3994,7 @@ with 进 and 来 as two tokens is analysed through that (and so is the wrong
 		  LOCAL [ CAT [ HEAD +vj & [ AUX -,
 					     EMPTY -],
 				MC na-or-- ],
+			  COORD -,
 			  CONT.HOOK.INDEX #arg2 ] ] ].
 
 ;;; Potential complements (2026-12-04): 听 得 懂, 听 不 懂, 看 得 见, 回 不 来, 吃 得 完.
@@ -3990,6 +4018,8 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 	     DIR-COMP #dc,
 	     GOAL-COMP #gc,
 	     RSLT-TRANS-SBJ #rts,
+	     RSLT-OBJ #ro,
+	     RSLT-V1LEN #len,
 	     COMP-MARKED +,
 	     LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc ],
@@ -4005,8 +4035,11 @@ Not a headed phrase: the second verb is COMP-MARKED +, which no head daughter ma
 		      DIR-COMP #dc,
 		      GOAL-COMP #gc,
 		      RSLT-TRANS-SBJ #rts,
+		      RSLT-OBJ #ro,
+		      RSLT-V1LEN #len,
 		      COMP-MARKED +,
 		      LOCAL [ CAT #cat & [ HEAD +vj ],
+			      COORD -,
 			      CONT.HOOK #hook & [ LTOP #ltop,
 						  INDEX #event ] ],
 		      NON-LOCAL #nonloc ] ] >,
@@ -4075,26 +4108,35 @@ potential-dir-phrase := potential-compl-phrase &
 
 rslt-compound-phrase := vv-compound-phrase &
 """
-Resultative V1+V2 with an adjective as V2 (RSLT-COMP + from basic-adjective-lex, HEAD adj
-gate). Marked verbal V2 routes through rslt-marked-compound-phrase instead.
+Resultative V1+V2 with an adjective as V2. The adjective is the marked form a lexical rule
+makes of one of the result adjectives (rslt-comp-adj-marking-rule: rslt-comp-饱,
+rslt-comp-干净 …, RSLT-COMP +, HEAD adj); a verb as V2 goes through
+rslt-marked-compound-phrase. 2026-12-09: until then every adjective was RSLT-COMP +, and any
+one-syllable verb + adjective was a compound in up to three orientations (吃 不同 的 水果,
+生活 中 不可或缺 的, 爬 大 山).
 
-The length of V1 is what V2 allows (RSLT-V1LEN). An adjective as it comes from the lexicon
-allows a monosyllabic first verb only (洗 干净, 跑 累, 长 大): with any first verb, every
-two-syllable verb or adjective followed by an adjective became a compound (发展 迅速, 变化
-大: subject and predicate, not action and result), +42% edges on the 50-sentence subset
-(measured 2026-12-09). But the result adjectives that say the action is done and its aim
-reached follow two-syllable verbs freely: 整理 好 床铺, 准备 好, 发酵 好 的 面团 (Yip &
-Rimmington 10.1.1, looked up: "mother straightened the bed-clothes" 妈妈 整理 好 (了) 床铺,
-and the note that 了 becomes optional "when either the verb or the complement is
-disyllabic"). Those adjectives get a second, marked form by lexical rule
-(rslt-comp-adj-marking-rule: rslt-comp-好), which allows only a first verb of more than
-one syllable, so 做 好 keeps its one analysis.
+The length of V1 is what V2 allows (RSLT-V1LEN). Most result adjectives follow a
+one-syllable verb only (洗 干净 is free, 吃 饱, 擦 亮 are not): after a two-syllable verb an
+adjective is a predicate of its own (发展 迅速, 变化 大: subject and predicate, not action
+and result; with any first verb +42% edges on the 50-sentence subset, measured 2026-12-09).
+The adjectives that say the action is done and its aim reached follow two-syllable verbs
+freely: 整理 好 床铺, 准备 好, 讨论 完, 打扫 干净 (Yip & Rimmington 10.1.1, looked up:
+妈妈 整理 好 (了) 床铺, with 了 optional "when either the verb or the complement is
+disyllabic").
+
+What the adjective is predicated of is the adjective's (RSLT-OBJ, RSLT-TRANS-SBJ): the
+subtypes below that link it to the object need RSLT-OBJ + (rslt-on-object-phrase), the
+ones that link it to the agent of a verb with an object RSLT-TRANS-SBJ +.
 <ex>面团 发酵 好 了
 <ex>我 准备 好 了
 <ex>饭 做 好 了
+<ex>他 吃 饱 了
+<ex>我 洗 干净 了 衣服
 <nex>经济 发展 迅速 (as a compound)
+<nex>他 吃 不同 的 水果 (as a compound)
 """
-  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
+  [ SYNSEM.DIR-COMP -,
+    HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
@@ -4113,7 +4155,8 @@ rslt-marked-compound-phrase := vv-compound-phrase &
 Resultative V1+V2 for marked verbal V2 (no V1 LENGTH constraint).
 V2 must be verb (HEAD verb) to block adjective V2 leaking past the LENGTH gate.
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+  [ SYNSEM.DIR-COMP -,
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
 			  LOCAL [ CAT.HEAD verb,
@@ -4145,6 +4188,22 @@ pfv-dir-compl-phrase).
 	     ICONS <! dir & [ IARG1 #arg1,
 			      IARG2 #arg2 ] !> ] ].
 
+rslt-on-object-phrase := vv-compound-phrase &
+"""
+2026-12-09. The result complement is predicated of the first verb's object, the thing the
+action affects (RSLT-OBJ +): 打 破 杯子, 洗 干净 衣服, 哭 红 了 眼睛, 杯子 打 破 了.
+"""
+  [ NON-HEAD-DTR.SYNSEM.RSLT-OBJ + ].
+
+rslt-on-agent-phrase := vv-compound-phrase &
+"""
+2026-12-09. The result complement is predicated of the first verb's agent although that
+verb has an object (RSLT-TRANS-SBJ +): the inverted, causative form 这 种 药 吃 死 你
+("this medicine, you eat it and die") has the same orientation as 你 吃 死 了, which
+complements of the 打 破 class do not have (*这 个 杯子 打 破 了 他).
+"""
+  [ NON-HEAD-DTR.SYNSEM.RSLT-TRANS-SBJ + ].
+
 rslt-x_12-phrase := rslt-compound-phrase & 
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
@@ -4168,9 +4227,14 @@ object-oriented-phrase := head-initial &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp & [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ] >,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #comp > ].
 
+;;; 2026-12-09: the causee of the inverted form is expressed ([OPT -]): 这 种 药 吃 死 你,
+;;; 这 瓶 酒 喝 醉 了 他. Without it the clause is the plain one (我 吃 饱 了 "I ate my fill",
+;;; not "I (the food) made someone full"), and every agent complement with its object left
+;;; out had this second reading.
 inverse-oriented-phrase := head-initial & 
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj & [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
-			   COMPS < #comp & [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ] > ],
+			   COMPS < #comp & [ OPT -,
+					     LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ] > ],
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #comp >,
 				    COMPS < #subj > ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #comp > ].
@@ -4205,7 +4269,7 @@ Referred to as Type 10 in (lee:13).
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 
-rslt-1_1-obj-phrase := rslt-1_1-phrase & object-oriented-phrase &
+rslt-1_1-obj-phrase := rslt-1_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
 """
 This is an object oriented construction where there is no linking of arguments between both predicates, but there is a displacement of the argument of the second predicate. In other words, the resultative construction (e.g. 哭 红) will take a subject (that will be linked to the first predicate (e.g. 哭) and a complement which will be linked to the second predicate (e.g. 红).
 
@@ -4222,7 +4286,7 @@ The TDL here states that the SUBJ of the resultative construction will be the su
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 
-rslt-1_1-noshare-phrase := rslt-1_1-phrase & subject-oriented-phrase &
+rslt-1_1-noshare-phrase := rslt-1_1-phrase & subject-oriented-phrase & rslt-on-object-phrase &
 """
 This rule expects a single argument for the resultative construction (as subject) but this argument is only linked to the second predicate (leaving the first predicate with an unexpressed argument). In other words, the resultative construction (e.g. 哭 红) will take only a subject, but this subject will only be linked to the second predicate (e.g.  红).  [This currently assumes that only inanimate objects can be taken as this argument: this is a very strong assumption and might have to be relaxed in the future] [FIXME]
 
@@ -4246,7 +4310,7 @@ rslt-12_1-sbj-phrase := rslt-12_1-phrase & subject-oriented-phrase &
 			  LOCAL.CAT.VAL.SUBJ < #subj > ] ]. 
 
 
-rslt-12_1-obj-phrase := rslt-12_1-phrase & object-oriented-phrase &
+rslt-12_1-obj-phrase := rslt-12_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
 """
 Type 3 (lee:13) (Zhangsan chased Lisi to the extent of making Lisi tired.)
 <ex> 张三 追 累 了 李四 
@@ -4256,7 +4320,7 @@ Type 3 (lee:13) (Zhangsan chased Lisi to the extent of making Lisi tired.)
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
 				    COMPS < #comp >] ].
 
-rslt-12_1-inv-phrase := rslt-12_1-phrase & inverse-oriented-phrase
+rslt-12_1-inv-phrase := rslt-12_1-phrase & inverse-oriented-phrase & rslt-on-agent-phrase
 """
 Type 12 (lee:13)
 <ex> 这 种 药 吃 死 你
@@ -4295,11 +4359,11 @@ rslt-marked-1_1-sbj-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase &
                                     SPR < > ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
-rslt-marked-1_1-obj-phrase := rslt-marked-1_1-phrase & object-oriented-phrase &
+rslt-marked-1_1-obj-phrase := rslt-marked-1_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
-rslt-marked-1_1-noshare-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase &
+rslt-marked-1_1-noshare-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
 			   COMPS < > ],
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
@@ -4311,13 +4375,13 @@ rslt-marked-12_1-sbj-phrase := rslt-marked-12_1-phrase & subject-oriented-phrase
     NON-HEAD-DTR.SYNSEM [ RSLT-TRANS-SBJ +,
 			  LOCAL.CAT.VAL.SUBJ < #subj > ] ].
 
-rslt-marked-12_1-obj-phrase := rslt-marked-12_1-phrase & object-oriented-phrase &
+rslt-marked-12_1-obj-phrase := rslt-marked-12_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
     HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
 				    COMPS < #comp > ] ].
 
-rslt-marked-12_1-inv-phrase := rslt-marked-12_1-phrase & inverse-oriented-phrase.
+rslt-marked-12_1-inv-phrase := rslt-marked-12_1-phrase & inverse-oriented-phrase & rslt-on-agent-phrase.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; DIR SUBTYPES (4 subtypes, inv excluded)
@@ -4424,7 +4488,8 @@ goal-compound-phrase := vv-compound-phrase &
 """
 V2 gated by GOAL-COMP + (到, 成, 为, 作, 在, 给, 入).
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+  [ SYNSEM.DIR-COMP -,
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
 			  LOCAL [ CAT.HEAD verb,

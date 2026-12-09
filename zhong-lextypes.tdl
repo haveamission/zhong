@@ -2655,12 +2655,15 @@ and adpositions can be modifiers.
 
 ;; Adjectives
 
+;;; 2026-12-09: an adjective from the lexicon is not a result complement (RSLT-COMP -). The
+;;; ones that are have a marked form made by a lexical rule (rslt-comp-饱 …, see
+;;; rslt-comp-adj-marking-rule). With RSLT-COMP + here every adjective after every
+;;; one-syllable verb was a compound in three orientations: 吃 不同 的 水果, 生活 中 不可或缺.
 basic-adjective-lex :+ basic-one-arg & basic-icons-lex-item &
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
              ASPECT-MARKING -,
-             RSLT-COMP +,
-             RSLT-V1LEN one,
+             RSLT-COMP -,
              DIR-COMP -,
              GOAL-COMP - ] ].
 
@@ -2841,10 +2844,12 @@ s-comp-adj-lex := basic-pred-adj-lex &
 
 
 ;; ZZF/SSH 2015-03-10: testing reduplicated forms of adjectives
+;;; 2026-12-09: RSLT-COMP - (was +): a reduplicated adjective describes a state and follows
+;;; a verb with 得 (洗 得 干干净净), not as a result complement in a compound.
 adj-redup-lex := no-spr-no-spec-lex-item &
  [ SYNSEM [ PAREN -,
             PUNCTUATED -,
-            RSLT-COMP +,
+            RSLT-COMP -,
             DIR-COMP -,
             GOAL-COMP -,
 	    LOCAL [ CAT [ HEAD adj & [ MOD <> ],
@@ -3943,18 +3948,27 @@ rslt-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    SPART #spart,
                    BOUND #bound ] ] ].
 
-;;; Lexical rule for result adjectives that follow a first verb of two or more syllables
-;;; (2026-12-09; see rslt-compound-phrase): 整理 好, 准备 好, 发酵 好. The marked form is the
-;;; second member of a compound only (COMP-MARKED +, never a head), and only after a first
-;;; verb of more than one syllable; after a one-syllable verb the unmarked adjective is the
-;;; one analysis.
+;;; Lexical rule for the adjectives that are result complements (2026-12-09). Yip &
+;;; Rimmington 10.1.1 (looked up): "virtually any adjective can function as a resultative
+;;; complement, but some are used much more often than others"; "common resultative
+;;; adjectives are mostly monosyllables". As a rule over every adjective that made every
+;;; one-syllable verb + adjective a compound (吃 不同, 中 不可或缺, 爬 大 山); the class is now
+;;; listed, one rule per word (cmn/zhs/lrules.tdl), as the result verbs are. The marked form
+;;; is the second member of a compound only (COMP-MARKED +, never a head).
+;;; Each rule says what its adjective is predicated of (RSLT-OBJ, RSLT-TRANS-SBJ; see
+;;; zhong.tdl) and how long the first verb may be (RSLT-V1LEN):
+;;; - one: after a one-syllable verb only (吃 饱, 擦 亮). Most result adjectives combine with
+;;;   one-syllable verbs only; after a two-syllable verb an adjective is a predicate of its
+;;;   own (经济 发展 迅速, 变化 大).
+;;; - any length: the adjectives of completion and of getting it right, which follow
+;;;   two-syllable verbs too (整理 好 床铺, 准备 好, 讨论 完, 打扫 干净, 解释 清楚, 翻译 错).
+;;;   Yip & Rimmington 10.1.1: 妈妈 整理 好 (了) 床铺, with 了 optional "when either the
+;;;   verb or the complement is disyllabic".
 rslt-comp-adj-marking-rule := const-lex-rule & add-only-no-ccont-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   [ SYNSEM lex-synsem &
            [ COMP-MARKED +,
              RSLT-COMP +,
-             RSLT-V1LEN more-than-one,
-             RSLT-TRANS-SBJ -,
              DIR-COMP -,
              GOAL-COMP -,
              LKEYS #lkeys,
@@ -3964,9 +3978,10 @@ rslt-comp-adj-marking-rule := const-lex-rule & add-only-no-ccont-rule &
              ASPECTED #asp,
              SPART #spart,
              BOUND #bound ],
-    DTR [ SYNSEM [ RSLT-COMP +,
-                   RSLT-V1LEN one,
-                   LOCAL.CAT.HEAD adj,
+    DTR basic-adjective-lex &
+        [ SYNSEM [ RSLT-COMP -,
+                   LOCAL.CAT [ HEAD adj,
+                               VAL.SUBJ < [ ] > ],
                    LKEYS #lkeys,
                    PUNCTUATED #punc,
                    INTERJECTED #interj,
@@ -3975,23 +3990,58 @@ rslt-comp-adj-marking-rule := const-lex-rule & add-only-no-ccont-rule &
                    SPART #spart,
                    BOUND #bound ] ] ].
 
+;;; What a result complement is predicated of (2026-12-09), for the adjective and the verb
+;;; marking rules alike (RSLT-OBJ, RSLT-TRANS-SBJ; see zhong.tdl):
+;;; - theme: the thing the action affects, the first verb's object (打 破 杯子, 洗 干净 衣服,
+;;;   写 错 字, 吃 完 饭), or its subject when it has none (杯子 打 破 了, 长 大).
+;;;   RSLT-OBJ +, RSLT-TRANS-SBJ -.
+;;; - agent: the doer of the action, whether or not the verb has an object (吃 饱 饭, 喝 醉,
+;;;   听 懂 他 的 话, 看 见). RSLT-OBJ -, RSLT-TRANS-SBJ +.
+;;; - theme-agent: either, a real ambiguity: 张三 追 累 了 李四 (Zhangsan or Lisi gets
+;;;   tired; Li 1990, Huang, Li & Li 2009 ch. 2, recalled), 打 死 (the one hit) beside 吃 死
+;;;   (the eater; 这 种 药 吃 死 你). RSLT-OBJ +, RSLT-TRANS-SBJ +.
+;;; Adjectives: short = after a one-syllable verb only, free = after a verb of any length.
+rslt-comp-adj-theme-short-rule := rslt-comp-adj-marking-rule &
+  [ SYNSEM [ RSLT-V1LEN one,
+             RSLT-OBJ +,
+             RSLT-TRANS-SBJ - ] ].
+rslt-comp-adj-theme-free-rule := rslt-comp-adj-marking-rule &
+  [ SYNSEM [ RSLT-V1LEN length,
+             RSLT-OBJ +,
+             RSLT-TRANS-SBJ - ] ].
+rslt-comp-adj-agent-short-rule := rslt-comp-adj-marking-rule &
+  [ SYNSEM [ RSLT-V1LEN one,
+             RSLT-OBJ -,
+             RSLT-TRANS-SBJ + ] ].
+rslt-comp-adj-theme-agent-short-rule := rslt-comp-adj-marking-rule &
+  [ SYNSEM [ RSLT-V1LEN one,
+             RSLT-OBJ +,
+             RSLT-TRANS-SBJ + ] ].
+
+;;; Verbs: sbj = agent, obj = theme, both = theme-agent.
 rslt-comp-sbj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM [ RSLT-TRANS-SBJ +,
-	     GOAL-COMP - ] ].
+  [ SYNSEM [ RSLT-OBJ -,
+             RSLT-TRANS-SBJ +,
+             GOAL-COMP - ] ].
 
 rslt-comp-obj-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM [ RSLT-TRANS-SBJ -,
-	     GOAL-COMP - ] ].
+  [ SYNSEM [ RSLT-OBJ +,
+             RSLT-TRANS-SBJ -,
+             GOAL-COMP - ] ].
 
+;;; 2026-12-09: was RSLT-TRANS-SBJ -, the theme class plus the inverted form, which is the
+;;; agent's; 完 掉 住 走 开 不了 得了 are theme verbs (rslt-comp-obj-marking-rule), 死 is both.
 rslt-comp-both-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM [ RSLT-TRANS-SBJ -,
-	     GOAL-COMP - ] ].
+  [ SYNSEM [ RSLT-OBJ +,
+             RSLT-TRANS-SBJ +,
+             GOAL-COMP - ] ].
 
 ;;; 2026-12-07: 到 and 成 are resultative second verbs and also take the place or the
 ;;; product as their object (开 到 停车场, 做 成 小吃), so they are GOAL-COMP + as well.
 rslt-comp-goal-marking-rule := rslt-comp-marking-rule &
-  [ SYNSEM [ RSLT-TRANS-SBJ -,
-	     GOAL-COMP + ] ].
+  [ SYNSEM [ RSLT-OBJ +,
+             RSLT-TRANS-SBJ -,
+             GOAL-COMP + ] ].
 
 ;;; Lexical rule for the second verb of a goal compound that is not also a resultative or
 ;;; directional second verb (为, 作, 在, 给, 入).
