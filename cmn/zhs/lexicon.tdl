@@ -20617,7 +20617,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_取下_v_1_rel" ],
     TRAITS native_token_list ].
 
-取代_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 600e L734: 英语 和 中文 已 取代 法语 成为 更 主流 的 语言 (取代 X 成为 Y, serial); the serial type adds only the serial option
+取代_v_1 := v_np_ser_le &
   [ STEM < "取代" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "取", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_取代_v_1_rel" ],
@@ -49441,7 +49442,8 @@ nphr. small town
     TRAITS native_token_list ].
 
 
-敲门_v_1 := v_-_le &
+;; 2026-12-09 v_-_le -> v_-_ser_le: 敲门 opens a serial verb phrase (600e L212: 小 红帽 敲门 进来 说); the serial type adds only the serial option
+敲门_v_1 := v_-_ser_le &
   [ STEM < "敲门" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敲", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_敲门_v_1_rel" ],
@@ -53007,13 +53009,15 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_有无_a_1_rel",
     TRAITS native_token_list ].
 
-有时_r_1 := adv_-_vp-pre_le &
+;; 2026-12-09 adv_-_vp-pre_le -> adv_-_s-pre-rel_le (as 其实_r_1): 有时 also stands before the subject (600e L829: 有时 它们 只是 需要 一个 新 的 守护者); the type keeps the pre-VP use (recalled: Lü Shuxiang 八百词 有时)
+有时_r_1 := adv_-_s-pre-rel_le &
   [ STEM < "有时" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有时_a_1_rel",
     TRAITS native_token_list ].
 
-有时候_r_1 := adv_-_vp-pre_le &
+;; 2026-12-09 adv_-_vp-pre_le -> adv_-_s-pre-rel_le (as 其实_r_1): 有时候 also stands before the subject (600e L439: 有时候 菜 很 难吃 也 要 吃 完); the type keeps the pre-VP use (recalled: Lü Shuxiang 八百词 有时)
+有时候_r_1 := adv_-_s-pre-rel_le &
   [ STEM < "有时候" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有时候_a_1_rel",
@@ -57675,7 +57679,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_毕生_n_1_rel",
     TRAITS native_token_list ].
 
-毕竟_r_1 := adv_-_vp-pre_le &
+;; 2026-12-09 adv_-_vp-pre_le -> adv_-_s-pre-rel_le (as 其实_r_1): 毕竟 also stands before the subject (600e L87: 毕竟 肚子 大 了); the type keeps the pre-VP use (recalled: Lü Shuxiang 八百词 毕竟)
+毕竟_r_1 := adv_-_s-pre-rel_le &
   [ STEM < "毕竟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毕", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_毕竟_a_1_rel",
@@ -63814,7 +63819,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_照顾_v_1_rel" ],
     TRAITS native_token_list ].
 
-煮_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 600e L23: 煮粥 当 早餐 (煮 粥 + 当 早餐, serial); the serial type adds only the serial option
+煮_v_1 := v_np_ser_le &
   [ STEM < "煮" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "煮", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_煮_v_1_rel" ],
@@ -64003,7 +64009,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_爬上_v_1_rel" ],
     TRAITS native_token_list ].
 
-爬下_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 爬下 opens a serial verb phrase (600e L349: 爬下 楼梯 查看 情况); the serial type adds only the serial option
+爬下_v_1 := v_np_ser_le &
   [ STEM < "爬下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爬", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_爬下_v_1_rel" ],
@@ -75440,7 +75447,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_维护_v_1_rel" ],
     TRAITS native_token_list ].
 
-维持_v_1 := v_np_le &
+;; 2026-12-09 v_np_le -> v_np_ser_le: 维持 opens a serial verb phrase (600e L534: 边界 都 将 维持 现状 不 变); the serial type adds only the serial option
+维持_v_1 := v_np_ser_le &
   [ STEM < "维持" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "维", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_维持_v_1_rel",
