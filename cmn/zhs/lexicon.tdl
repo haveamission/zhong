@@ -9561,7 +9561,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_低声_a_1_rel",
     TRAITS native_token_list ].
 
-低头_v_1 := v_-_le &
+低头_v_1 := v_-_ser_le &
   [ STEM < "低头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "低", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_低头_v_1_rel" ],
@@ -10261,7 +10261,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_使然_a_1_rel",
     TRAITS native_token_list ].
 
-使用_v_1 := v_np_le &
+使用_v_1 := v_np_ser_le &
   [ STEM < "使用" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_使用_v_1_rel" ],
@@ -38408,7 +38408,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_开发出来_v_1_rel" ],
     TRAITS native_token_list ].
 
-开口_v_1 := v_-_le &
+开口_v_1 := v_-_ser_le &
   [ STEM < "开口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_开口_v_1_rel" ],
@@ -38552,7 +38552,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_开本_n_1_rel",
     TRAITS native_token_list ].
 
-开枪_v_1 := v_-_le &
+开枪_v_1 := v_-_ser_le &
   [ STEM < "开枪" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_开枪_v_1_rel" ],
@@ -47137,7 +47137,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_接任_v_1_rel" ],
     TRAITS native_token_list ].
 
-接到_v_1 := v_np_le &
+接到_v_1 := v_np_ser_le &
   [ STEM < "接到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "接", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_接到_v_1_rel" ],
@@ -72565,7 +72565,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_空难_n_1_rel",
     TRAITS native_token_list ].
 
-穿_v_1 := v_np_le &
+穿_v_1 := v_np_ser_le &
   [ STEM < "穿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "穿", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_穿_v_1_rel" ],
@@ -87500,7 +87500,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_走起路_v_1_rel" ],
     TRAITS native_token_list ].
 
-走路_v_1 := v_-_le &
+走路_v_1 := v_-_ser_le &
   [ STEM < "走路" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_走路_v_1_rel" ],
@@ -92192,7 +92192,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_部族_n_1_rel",
     TRAITS native_token_list ].
 
-部署_v_1 := v_np_le &
+部署_v_1 := v_np_ser_le &
   [ STEM < "部署" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "部", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_部署_v_1_rel" ],
@@ -98915,7 +98915,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_骏马_n_1_rel",
     TRAITS native_token_list ].
 
-骑_v_1 := v_np_le &
+骑_v_1 := v_np_ser_le &
   [ STEM < "骑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "骑", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_骑_v_1_rel" ],

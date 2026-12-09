@@ -24267,7 +24267,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb - "glance at", takes NP complement (瞥一眼老妇人)
-瞥_v_1 := v_np_le &
+瞥_v_1 := v_np_ser_le &
   [ STEM < "瞥" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "瞥", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_瞥_v_1_rel" ],
@@ -50506,7 +50506,7 @@
     TRAITS native_token_list ].
 
 ; 发布 — existing: v_s_le. Transitive: "发布 消息"
-发布_v_2 := v_np_le &
+发布_v_2 := v_np_ser_le &
   [ STEM < "发布" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_发布_v_2_rel",
@@ -50951,7 +50951,7 @@
     TRAITS native_token_list ].
 
 ; 怀着 — "harboring/carrying" (spaCy merges 怀+着): "怀着 希望"
-怀着_v := v_np_le &
+怀着_v := v_np_ser_le &
   [ STEM < "怀着" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怀", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_怀着_v_1_rel",
@@ -55953,5 +55953,28 @@ tilde-marker := punctuation-end &
   [ STEM < "象征" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "象", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_象征_v_2_rel",
+    TRAITS native_token_list ].
+
+
+;; 开车 opening a serial verb phrase (开车 送 她 去 医院); the preprocessor writes 开车 as 开 车, as it does 出 门 (出_门_v_ser)
+开_车_v_ser := v_-_ser_le &
+  [ STEM < "开", "车" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开车_v_1_rel",
+    TRAITS native_token_list ].
+
+;; intransitive 启动 'to start up', also opening a serial verb phrase (车辆 缓慢 启动 离开); beside 启动_v_1
+启动_v_2 := v_-_ser_le &
+  [ STEM < "启动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "启", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_启动_v_2_rel",
+    TRAITS native_token_list ].
+
+
+;; 送 + person + verb phrase 'to take someone somewhere' (送 她 去 医院), as 带_v_pivot; beside 送_v_1, 送_v_2
+送_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "送" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送_v_1_rel",
     TRAITS native_token_list ].
 
