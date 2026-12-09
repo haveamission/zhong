@@ -1265,9 +1265,16 @@ head-comp-phrase :+
 head-2nd-comp-phrase := basic-head-2nd-comp-phrase & head-initial &
 """
 ;; SSH 2015-04-16: adp -> prep
+
+2026-12-08: the first complement, which this rule skips, is then realized (canonical-synsem
+on it): the rule is for 发 给 你 一 本 书, where the object follows the preposition phrase.
+When the object is dropped or extracted there is nothing to skip: 发 给 你 is (head-comp
+(opt-comp 发) [给 你]) and was also (opt-comp (head-2nd-comp 发 [给 你])), and the same pair
+with extracted-comp; one MRS each.
 """
   [ SYNSEM phr-synsem &
        [ LOCAL.CAT.HEAD verb ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST canonical-synsem,
     HEAD-DTR.SYNSEM.POSTCOMP na-or--,
     NON-HEAD-DTR.SYNSEM [ LOCAL.CAT.HEAD prep,
                           R-PERIPH na-or--,
