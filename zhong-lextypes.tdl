@@ -2243,7 +2243,7 @@ subj-raise-aux := aux-lex & trans-first-arg-raising-lex-item & verb-no-spr-item 
              #comps &
              [ LOCAL.CAT [ VAL [ SUBJ < unexpressed >,
                                  COMPS < > ],
-                           HEAD verb ] ] > ].
+                           HEAD +vj ] ] > ].
 
 subj-raise-aux-with-pred := subj-raise-aux & norm-sem-lex-item & 
                             trans-first-arg-raising-lex-item-1.
