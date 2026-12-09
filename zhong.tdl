@@ -1564,8 +1564,16 @@ basic-np-top-coord-rule := np-coord-phrase & c-cont-1 &
 This is a redefinition from Matrix.
 original: PRED "exist_q_rel"
 now: PRED exist_q_rel 
+
+2026-12-09: a list of three or more nests to the right only: A 、 B 和 C is
+top(A, 、 top(B, 和 C)). The first conjunct is not itself a bare coordination ([MODIFIED
+noncoord-mod] against the mother's coord-notmod), so [[A 、 B] 和 C] is no second analysis
+of the same list. A coordination that a modifier has been attached to is [MODIFIED lmod]
+and can still be a first conjunct (美丽 的 [北京 和 上海] 和 广州).
 """
-  [ SYNSEM.LOCAL.CAT.VAL.SPR < >,
+  [ SYNSEM [ MODIFIED coord-notmod,
+	     LOCAL.CAT.VAL.SPR < > ],
+    LCOORD-DTR.SYNSEM.MODIFIED noncoord-mod,
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #ind ],
              RELS <! [ PRED exist_q_rel, ARG0 #ind, RSTR #ltop ] !>,
@@ -1637,6 +1645,7 @@ n1bar-top-coord-rule := n-coord-phrase & monopoly-top-coord-rule &
 				 SUBJ < > ] ] ] ],
     LCOORD-DTR.SYNSEM [ PUNCTUATED na-or--,
 			INTERJECTED na-or--,
+			MODIFIED noncoord-mod,
 			LOCAL [ CAT.HEAD.EMPTY -,
 				CONT.HOOK [ LTOP #ll,
 					    INDEX #li ] ] ],

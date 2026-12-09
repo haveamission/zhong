@@ -54221,3 +54221,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].
+
+;; 2026-12-09: 的 after a clause with an adjectival predicate and its subject (我 饿 的 时候).
+;; See de-assoc-a-lex. Tested on: 阿聪 ： 我 饿 的 时候 判断力 不 好 嘛 ！  世界 上 最 大 的 冰山 A23a ，
+的_assoc_a := x_-_assoc-de-a_le &
+  [ STEM < "的" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _de_p_assoc_rel,
+    TRAITS native_token_list ].

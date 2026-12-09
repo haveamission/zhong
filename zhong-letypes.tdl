@@ -1862,6 +1862,13 @@ The head noun is neither subject nor the complement of a verb in the clause.
 <ex>我 喜欢 他 写 书 的 地方
 """.
 
+x_-_assoc-de-a_le := de-assoc-a-lex & nonque-item
+"""
+Associative 的 after a clause with an adjectival predicate and an overt subject (2026-12-09).
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
+""".
+
 x_-_rel-de_le := de-comp-lex & nonque-item
 """
 This is the type for Complementizer 的 (DE), used for relative clauses.
