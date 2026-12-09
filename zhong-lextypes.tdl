@@ -3166,9 +3166,8 @@ ZZF/FB 29-2-2016: associative phrase should precede specifiers in NP
                       CONT.HOOK.LTOP #ltop ],
              LKEYS.KEYREL.ARG1 #ind ],
     ARG-ST <  #comps &
-               [ LOCAL [ CAT [ HEAD +nv,
-                               VAL [ SPR < >,
-                                     SUBJ < >,
+               [ LOCAL [ CAT [ HEAD +nvj,
+                               VAL [ SUBJ < >,
                                      COMPS < > ] ],
                          CONT.HOOK.INDEX.SF prop ],
                  NON-LOCAL.SLASH 0-dlist,
@@ -3179,14 +3178,32 @@ de-assoc-n-lex := de-assoc-lex &
 Associative DE combining two noun phrases.
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n,
-    ARG-ST < [ LOCAL.CAT.HEAD noun ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD noun,
+			   VAL.SPR < > ] ] > ].
 
 de-assoc-v-lex := de-assoc-lex &
 """
 Associative DE with a clause, modifying a noun. 
+
+2026-12-08: the clause is headed by a verb or an adjective (was: verb). An adjective is a
+predicate in Mandarin and heads a clause as a verb does (Yip & Rimmington 2004, ch. 6,
+adjectival predicates, looked up; attributive clauses before 的, 5.2), so a clause with no
+gap before 的 may have either: 我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候. With `verb'
+only, 我 饿 的 时候 had no analysis with [我 饿] as the clause: 我 was left outside as a
+topic or as the first member of a compound (我 [饿 的 时候 判断力]).
+- The supertype said [SPR < >] for both kinds of complement. That is the test for a full
+  noun phrase and stays on the noun-phrase 的 (de-assoc-n-lex). A clause needs no
+  specifier: an adjective's degree word is optional (SPR olist here).
+- The clause is a predicate, not a modifier ([MOD < >]): an attributive-only adjective
+  (非法, 主要) has no subject at all, so it met [SUBJ < >] without being a clause. Those
+  take 的_att.
+<ex>我 饿 的 时候 他 来 了
+<ex>他 高兴 的 原因
+<nex>非法 的 活动   (by this 的)
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
-    ARG-ST < [ LOCAL.CAT.HEAD verb ] > ].
+    ARG-ST < [ LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+			   VAL.SPR olist ] ] > ].
 
 
 de-comp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item & norm-zero-arg &
@@ -3242,6 +3259,45 @@ the headless use (0-nom-p) works as for a relative clause.
 			       COMPS < [ OPT -,
 					 LOCAL [ CAT [ HEAD adj &
 							    [ MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
+						       VAL [ SUBJ < >,
+							     COMPS < > ] ],
+						 CONT.HOOK.LTOP #ltop ],
+					 NON-LOCAL [ SLASH 0-dlist,
+						     REL 0-dlist ] ] > ] ],
+	     NON-LOCAL [ SLASH <! !>,
+			 REL <! !>,
+			 QUE <! !> ] ] ].
+
+de-pp-lex := de-super-lex & raise-sem-lex-item & no-icons-lex-item &
+"""
+2026-12-08. 的 after a preposition phrase that qualifies a noun.
+"Prepositional or coverbal phrases as attributives are always followed by 的": 对 北京 的
+访问, 在 英国 的 日子, 有关 水利 的 著作, 沿 路 的 商店 (Yip & Rimmington 2004, 5.1.4.1, looked
+up). The other 的 entries take a noun phrase, a clause or an attributive adjective, so
+对 自己 的 照顾, 关于 该 事件 的 讨论, 对 中国 商品 的 关税 had no analysis with the
+preposition phrase as a unit: the preposition took the whole of 自己 的 照顾, or 对 was read
+as a verb, a classifier or an interjection.
+
+As de-attr-lex: 的 adds nothing to the meaning and modifies the noun on the preposition
+phrase's behalf. The preposition's first argument (the INDEX of its MOD) is the noun's
+variable, and the two share a label, so 对 北京 的 访问 is visit(x), 对(e, x, 北京). The
+complement is a preposition with its own complement found ([HEAD prep, COMPS < >]); a 的
+phrase or a place word with 上 / 里 is [HEAD postp] and goes through the noun-phrase 的 as
+before. A noun phrase standing as a time adverbial (np-time-adp, also [HEAD prep] but
+[EMPTY +]) is not a preposition phrase: 后来 的 任务 is noun phrase + 的.
+<ex>他 对 自己 的 照顾 很 好
+<ex>关于 这 件 事 的 讨论 很 多
+<nex>对 的 照顾
+"""
+  [ SYNSEM [ PAREN -,
+             LOCAL.CAT [ HEAD postp-comp &
+			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+							  LTOP #ltop ] ] > ],
+			 VAL [ SUBJ < >,
+			       COMPS < [ OPT -,
+					 LOCAL [ CAT [ HEAD prep &
+							    [ EMPTY -,
+							      MOD < [ LOCAL.CONT.HOOK.INDEX #ind ] > ],
 						       VAL [ SUBJ < >,
 							     COMPS < > ] ],
 						 CONT.HOOK.LTOP #ltop ],

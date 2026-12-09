@@ -40,6 +40,14 @@
 sign :+ [ NOMINALIZED bool ].
 lex-item :+ [ NOMINALIZED - ].
 phrase :+ [ NOMINALIZED - ].
+
+;;; ATTR-DERIVED (2026-12-08): + on the attributive form that a-attributive-lex-rule makes of
+;;; a predicative adjective, - on every lexical entry and phrase. It is what the two
+;;; filtering rules for that form (lfr.tdl) recognize it by, as NOMINALIZED is for the
+;;; nominalization rules.
+sign :+ [ ATTR-DERIVED bool ].
+lex-item :+ [ ATTR-DERIVED - ].
+phrase :+ [ ATTR-DERIVED - ].
 noun :+ [ NOM-CMPD-HD bool ].
 ;;; origially created by Sanghoun Song (2014-08-28)
 ;;;
@@ -350,12 +358,17 @@ general this should be changed eventually. E.g. 吧_crs, 啊_crs, 啦_crs, etc.
 crs_le is possibly not the right type for all these. 
 We should probably create more subtypes of spart-lex-item, and make sure
 we can encode the possible combinations of sent-final-particles.
+
+2026-12-08: the host is a predicate ([MOD < >]). An attributive-only adjective (新_j_2,
+紧张_j_2, 非法) has no subject, so it met [SUBJ < >] and took 的_crs or 了_crs as if it were
+a clause, and then still modified the next noun: every attributive adjective + 的 + noun
+had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作_n_1)).
 """
   [ STYLE robust,
     SYNSEM [ R-PERIPH +,
 	     SPART crs,
 	     LOCAL.CAT [ VAL [ COMPS < [ SPART not-crs-not-ma,
-					 LOCAL.CAT [ HEAD +vj,
+					 LOCAL.CAT [ HEAD +vj & [ MOD < > ],
 						     VAL [ SUBJ < >,
 							   COMPS < > ],
 						     MC #mc ],
@@ -421,7 +434,7 @@ v-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz ],
+                                       NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,
@@ -451,7 +464,7 @@ v-nominalization-tr-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
-                                       NKIND nk-nomz ],
+                                       NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
                                SUBJ < >,
@@ -465,3 +478,109 @@ v-nominalization-tr-lex-rule := const-lex-rule &
                                          ARG1 #e ] !>,
              HCONS <! !>,
              ICONS <! !> ] ].
+
+;;; 2026-12-08: adjectives as nouns. "A verb or an adjective may be taken as a noun ... only
+;;; in a given context" (Yip & Rimmington 2004, 1.6, looked up; their example is 外表 的 美
+;;; 不 等于 内心 的 美), and "the presence of an attributive makes any item it qualifies ...
+;;; nominalised" (5.1, looked up). So far only verbs had the rule: 他 的 聪明, 身后 的 危险,
+;;; 评论 和 幽默, 带来 欢乐 had the adjective as a predicate only, with the words before it
+;;; as its subject (他 的 as a headless noun phrase), or no analysis.
+;;; The input is a predicative adjective (it has a subject; [MOD < >]) of two or more
+;;; syllables. One-syllable adjectives are left out, as one-syllable transitive verbs are:
+;;; after 的 they do occur (外表 的 美); this is a gap.
+;;; The noun is [NKIND nk-nomz-a]. The filtering rules in lfr.tdl keep it only where
+;;; something marks it as a nominal: after a 的 phrase, a determiner, a preposition or a
+;;; coordinating conjunction, after an adjective with an attributive entry, or after a
+;;; transitive verb when no adverb or adjective follows; and never before a noun. After a
+;;; plain noun it is not kept (气氛 紧张 is subject and predicate), so 国家 安全 and 心理
+;;; 健康 rest on noun entries for 安全 and 健康, not on this rule. It is not the first member
+;;; of a compound (健康 问题 is adjective + noun) nor the head of a compound with a
+;;; nominalized verb.
+a-nominalization-lex-rule := const-lex-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
+  [ NOMINALIZED +,
+    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
+                                                      CHAR.LENGTH more-than-one ],
+                                          VAL [ COMPS < >,
+                                                SUBJ < synsem > ] ],
+                                   CONT.HOOK [ LTOP #ltop,
+                                               INDEX #e ] ] ],
+    SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       NKIND nk-nomz-a ],
+                         VAL [ SPR < synsem >,
+                               COMPS < >,
+                               SUBJ < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+                  CONT.HOOK [ LTOP #ltop,
+                              INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+    C-CONT [ RELS <! arg1-relation & [ PRED "nominalize_rel",
+                                         LBL #ltop,
+                                         ARG0 #x,
+                                         ARG1 #e ] !>,
+             HCONS <! !>,
+             ICONS <! !> ] ].
+
+;;; 2026-12-08: a two-syllable adjective directly before the noun it qualifies, without 的.
+;;;   严格 措施   敏感 专业   直接 冲突   危险 因素   致命 封锁   明显 区别
+;;; "When disyllabic adjectives qualify disyllabic headwords, if the consequential
+;;; quadrisyllabic rhythm forms a tightly knit expression, then the indicator [的] may often
+;;; be dropped": 公共 场所, 首要 任务, 根本 问题, 关键 时刻, 保守 势力, 耐心 指导 (Yip &
+;;; Rimmington 2004, 4.4, looked up). Until now each such adjective needed a second entry
+;;; (a_-_att_le; 537 were added one by one in July) and every adjective without one had no
+;;; analysis before a noun, or only a wrong one (直接 as an adverb on 冲突 as a predicate).
+;;; The rule makes the attributive form of a predicative adjective of exactly two syllables
+;;; (monosyllabic adjectives before a noun are fixed collocations, Y&R ibid., and keep
+;;; their own entries); the noun is of two or more syllables (its head word: CHAR.LENGTH;
+;;; a nominalized verb or adjective has none and passes). The adjective's argument is the
+;;; noun's variable, as in attr-adj-lex. Which pairs are "tightly knit" is not something
+;;; the grammar can know.
+;;; Two filtering rules in lfr.tdl: the form is removed unless a noun follows it, and where
+;;; the adjective has an attributive entry of its own.
+a-attributive-lex-rule := const-lex-rule & same-cont-lex-rule &
+  same-ctxt-lex-rule & same-agr-lex-rule &
+  same-modified-lex-rule & same-light-lex-rule &
+  [ ATTR-DERIVED +,
+    NOMINALIZED -,
+    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
+                                                      CHAR #char & [ LENGTH two ] ],
+                                          VAL [ COMPS < >,
+                                                SUBJ < [ LOCAL.CONT.HOOK.INDEX #ind ] > ] ] ] ],
+    SYNSEM [ ASPECT-MARKING -,
+             RSLT-COMP -,
+             DIR-COMP -,
+             GOAL-COMP -,
+             LOCAL.CAT [ HEAD adj & [ MOD < [ LOCAL intersective-mod &
+                                                    [ CAT [ HEAD noun & [ CHAR.LENGTH more-than-one ],
+                                                            VAL.SPR < [ ] > ],
+                                                      CONT.HOOK.INDEX #ind ] ] >,
+                                      CHAR #char ],
+                         VAL [ SPR < >,
+                               COMPS < >,
+                               SUBJ < >,
+                               SPEC < > ],
+                         POSTHEAD - ],
+             NON-LOCAL [ SLASH 0-dlist,
+                         REL 0-dlist,
+                         QUE 0-dlist ] ],
+    C-CONT [ RELS <! !>,
+             HCONS <! !>,
+             ICONS <! !> ] ].
+
+;;; Every other lexical rule says [ATTR-DERIVED -]. A lexical rule does not copy the feature
+;;; from its daughter, so a rule that says nothing leaves it open, and the filtering rules
+;;; for the attributive form then also match that rule's output: the A-not-A form 好不好
+;;; (anota-lex-rule, an adjective) was deleted by attr_derived_a+no_noun_lfr and 你 还
+;;; 好不 好 lost its parse. A new lexical rule must be added to this list.
+rslt-comp-marking-rule :+ [ ATTR-DERIVED - ].
+goal-comp-marking-rule :+ [ ATTR-DERIVED - ].
+dir-comp-marking-rule :+ [ ATTR-DERIVED - ].
+redup-lex-rule :+ [ ATTR-DERIVED - ].
+tentative-lex-rule :+ [ ATTR-DERIVED - ].
+anota-lex-rule :+ [ ATTR-DERIVED - ].
+v_aux_ell-lex-rule :+ [ ATTR-DERIVED - ].
+no-spr-classifier-lex-rule :+ [ ATTR-DERIVED - ].
+v-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
+v-nominalization-tr-lex-rule :+ [ ATTR-DERIVED - ].
+a-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
