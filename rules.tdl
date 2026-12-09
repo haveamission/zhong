@@ -187,6 +187,12 @@ j1-top-coord := j1-top-coord-rule & [ STYLE robust ].
 j1a-top-coord := j1a-top-coord-rule.
 j1a-bottom-coord := j1a-bottom-coord-rule.
 
+;; 2026-12-09: an adjectival predicate and a verb phrase, either order, see zhong.tdl.
+vj1-top-coord := vj1-top-coord-rule.
+jv1-top-coord := jv1-top-coord-rule.
+;; 2026-12-09: two 的 phrases before one noun, see zhong.tdl.
+de1-top-coord := de1-top-coord-rule.
+
 s1-top-coord := s1-top-coord-rule & [ STYLE robust ].
 
 vp1c-top-coord := vp1c-top-coord-rule & [ STYLE robust ].
@@ -327,6 +333,10 @@ dash-appos := dash-appos-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;;; a clause and the bracketed clause that comments on it (2026-12-08)
 bracket-aside := bracket-aside-phrase.
+;;; a noun phrase and the bracketed predicate that comments on it (2026-12-09)
+bracket-pred-aside := bracket-pred-aside-phrase.
+;;; a clause, a colon and the clause that spells it out (2026-12-09)
+colon-expl := colon-expl-phrase.
 ;de-n-compound := nom-de-noun-compound-phrase.
 
 
@@ -534,6 +544,8 @@ conj-s-frag := conj-s-fragment-plain-phrase.
 conj-s-spr-frag := conj-s-fragment-spr-phrase.
 subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
+;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
+subconj-alone-frag := subconj-alone-fragment-phrase.
 
 
 

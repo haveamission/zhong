@@ -7122,6 +7122,7 @@
 ; before this - pre-head subordinating conjunction (在此之前)
 在此之前_sc := conj_-_sub-pre_le &
   [ STEM < "在此之前" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在此之前_subord_rel",
     TRAITS native_token_list ].
@@ -8536,6 +8537,7 @@
 ; 要么 means "either...or"; used as a conjunction presenting alternatives
 要么_c_1 := conj_-_le &
   [ STEM < "要么" >,
+    SYNSEM.LOCAL.CAT.CORR +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_要么_c_rel",
     TRAITS native_token_list ].
@@ -55161,6 +55163,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 不仅 after the subject, like 虽然_r_1 (此次 座谈 不仅 旨在 …); 不仅_sc is clause-initial.
 不仅_r_1 := adv_-_scop-prehd_le &
   [ STEM < "不仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不仅_a_1_rel",
     TRAITS native_token_list ].
@@ -56446,6 +56449,7 @@ tilde-marker := punctuation-end &
 ;; predicates and the first is the adverb 一边_r_1.
 一边_c := conj_-_e_le &
   [ STEM < "一边" >,
+    SYNSEM.LOCAL.CAT.CORR +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一边_coord_rel",
     TRAITS native_token_list,
@@ -57563,6 +57567,50 @@ T恤_n_1 := n_-_le &
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
     TRAITS native_token_list ].
 
+;; 2026-12-09: the ellipsis at the start of an utterance, a pause or silence before the
+;; speaker goes on (可心 ： …… 我 无话可说 。, 可心 ： （ 沉默 两 秒 ） …… 可以 。). GB/T 15834-2011
+;; gives the ellipsis for speech that breaks off or hesitates, and for silence (recalled, not
+;; looked up). At the start of an utterance it stands where a hesitation word does (嗯 我
+;; 无话可说), and has the type of the utterance-initial interjections. The ellipsis at the
+;; end of a clause keeps its entry as a closing mark (ellipsis-marker).
+……_ij := adv_-_ij-prehd_le &
+  [ STEM < "……" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "…", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_ellipsis_x_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: words missing from chunks whose coordination or bracketed note is now built.
+;; 节奏感 "sense of rhythm" (中国人 的 生活 方式 更 健康 、 更 有 节奏感).
+节奏感_n_1 := n_-_le &
+  [ STEM < "节奏感" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "节", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_节奏感_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 规范 as a predicate adjective "regular, up to standard" (门票 销售 不 规范); 规范_n_1 is
+;; the noun "norm".
+规范_j_1 := a_-_pred_le &
+  [ STEM < "规范" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "规", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_规范_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 在逃 "be at large" as a predicate (嫌疑人 （ 仍 在逃 ）); 在逃_r_1 is the adverb before a
+;; verb (在逃 期间 …).
+在逃_v_1 := v_-_le &
+  [ STEM < "在逃" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_在逃_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 慈善 "charity" as a noun (参加 慈善 和 Invictus Games 相关 活动); 慈善_j_1 is the attributive
+;; adjective (慈善 活动).
+慈善_n_1 := n_-_le &
+  [ STEM < "慈善" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "慈", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_慈善_n_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 一样 closing a preposition phrase of comparison into a modifier of the
 ;; predicate after it: 他 像 他 爸爸 一样 高, 像 一个 奇怪 的 未知物 一样 停留 在 …, 跟 我 一样
 ;; 喜欢 音乐 (Yip & Rimmington 2004, 11.2.6.3, looked up). 像_p, 跟_p, 和_p, 和_p_2, 同_p, 与_p
@@ -57703,3 +57751,47 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_称_v_3_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: first members of correlative pairs (Yip & Rimmington 2004, 22.2 and 22.4,
+;; looked up: 不但 … 而且 a pair, before the subject or before the predicate according to
+;; scope; 一边 … 一边, 要么 … 要么, 或者 … 或者, 又 … 又 as correlatives). The first member is an
+;; adverb inside the first conjunct, the second the conjunction (又_c, 一边_c, 或者_c,
+;; 要么_c_1, 而且_c), and the subject before the first member is the subject of the
+;; coordinated predicates: 他 [[不但 聪明] [而且 勇敢]], 你 [[要么 来] [要么 走]],
+;; 他 [[既 聪明] [又 勇敢]]. The first member does not modify the whole coordination
+;; (CORR, zhong.tdl). 不但 had only the clause-connective entry (不但_sc), 要么 and 既 no
+;; adverb entry: 他 不但 聪明 而且 勇敢 had no parse, 你 要么 来 要么 走 only a coordination of
+;; nominalized verbs with 你, 他 既 聪明 又 勇敢 only 既_sc.
+不但_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "不但" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不但_a_1_rel",
+    TRAITS native_token_list ].
+
+要么_r_1 := adv_-_vp-pre_le &
+  [ STEM < "要么" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要么_a_1_rel",
+    TRAITS native_token_list ].
+
+既_r_1 := adv_-_vp-pre_le &
+  [ STEM < "既" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "既", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_既_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: words that are both a clause connective (conj_-_sub-pre_le, the clause as its
+;; complement) and an adverb of the same meaning (scopal or pre-predicate), and that link
+;; their clause to what went before: 一方面, 于是, 因此, 此外, 然后, 然而, 可是, 首先, 甚至, 另外,
+;; 在此之前. A clausal conjunction stands before the subject or before the predicate according
+;; to its scope (Yip & Rimmington 2004, 22.2(c), looked up). Before the predicate the adverb
+;; entry is the analysis; the connective entry now takes only a clause with its subject
+;; ([SUBJLESS na-or--] on its complement, set in the entries themselves), so 然而 来 了 and
+;; 首先 ， are no longer analysed twice. Not for the subordinators 一旦, 如果, 虽然, 不仅: after the
+;; subject their connective entry with a subjectless clause is a different structure, a
+;; subordinate clause over the next predicate (航班 [一旦 离开 美国 领空] [就 不 受 法院 管辖]),
+;; which their adverb entry does not give. Words whose two entries differ in meaning keep
+;; both as they are: 并 (并 不 'not at all' / 并 'and'), 且, 而, 只是, 只有, 连, 另, 好, 不是.

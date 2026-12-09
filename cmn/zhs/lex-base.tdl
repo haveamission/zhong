@@ -1266,6 +1266,7 @@ comma_c := conj_-_e_le &
 
 可是_sc := conj_-_sub-pre_le &
   [ STEM < "可是" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_可是_coord_rel",
     TRAITS native_token_list ].
