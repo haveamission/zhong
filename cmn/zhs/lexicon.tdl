@@ -2264,9 +2264,8 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_上升_v_1_rel" ],
     TRAITS native_token_list ].
 
-上午_n_1 := n_-_tm_le &
+上午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "上午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上午_n_1_rel",
     TRAITS native_token_list ].
@@ -2525,9 +2524,8 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM [ LKEYS.KEYREL.PRED "_下到_v_1_rel" ],
     TRAITS native_token_list ].
 
-下午_n_1 := n_-_tm_le &
+下午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "下午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_下午_n_1_rel",
     TRAITS native_token_list ].
@@ -4367,9 +4365,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "中医院",
     TRAITS native_token_list ].
 
-中午_n_1 := n_-_tm_le &
+中午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "中午" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_中午_n_1_rel",
     TRAITS native_token_list ].
@@ -11763,9 +11760,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "傅慧仪",
     TRAITS native_token_list ].
 
-傍晚_n_1 := n_-_tm_le &
+傍晚_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "傍晚" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "傍", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_傍晚_n_1_rel",
     TRAITS native_token_list ].
@@ -14667,9 +14663,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_凌厉_a_1_rel",
     TRAITS native_token_list ].
 
-凌晨_n_1 := n_-_tm_le &
+凌晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "凌晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "凌", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_凌晨_n_1_rel",
     TRAITS native_token_list ].
@@ -18335,9 +18330,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_午休_a_1_rel",
     TRAITS native_token_list ].
 
-午后_n_1 := n_-_tm_le &
+午后_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "午后" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "午", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_午后_n_1_rel",
     TRAITS native_token_list ].
@@ -28212,9 +28206,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_夜蛾_n_1_rel",
     TRAITS native_token_list ].
 
-夜里_n_1 := n_-_tm_le &
+夜里_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "夜里" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_夜里_n_1_rel",
     TRAITS native_token_list ].
@@ -51055,9 +51048,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_早_a_1_rel",
     TRAITS native_token_list ].
 
-早上_n_1 := n_-_tm_le &
+早上_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "早上" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_早上_n_1_rel",
     TRAITS native_token_list ].
@@ -51098,9 +51090,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_早早_a_1_rel",
     TRAITS native_token_list ].
 
-早晨_n_1 := n_-_tm_le &
+早晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "早晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "早", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_早晨_n_1_rel",
     TRAITS native_token_list ].
@@ -52024,9 +52015,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晚_a_1_rel",
     TRAITS native_token_list ].
 
-晚上_n_1 := n_-_tm_le &
+晚上_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "晚上" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_晚上_n_1_rel",
     TRAITS native_token_list ].
@@ -52043,9 +52033,8 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_晚明_n_1_rel",
     TRAITS native_token_list ].
 
-晚间_n_1 := n_-_tm_le &
+晚间_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "晚间" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_晚间_n_1_rel",
     TRAITS native_token_list ].
@@ -61396,9 +61385,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "深处",
     TRAITS native_token_list ].
 
-深夜_n_1 := n_-_tm_le &
+深夜_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "深夜" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_深夜_n_1_rel",
     TRAITS native_token_list ].
@@ -61583,9 +61571,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_清新_a_1_rel",
     TRAITS native_token_list ].
 
-清晨_n_1 := n_-_tm_le &
+清晨_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "清晨" >,
-    SYNSEM.LOCAL.CAT [ HEAD.TUNIT dayperiod-u, TLAST dayperiod-u, TNOTBEFORE not-day-u ],
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_清晨_n_1_rel",
     TRAITS native_token_list ].
@@ -67912,7 +67899,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_白发_a_1_rel",
     TRAITS native_token_list ].
 
-白天_n_1 := n_-_tm_le &
+白天_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "白天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "白", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_白天_n_1_rel",
@@ -99720,7 +99707,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.CARG "黄文博",
     TRAITS native_token_list ].
 
-黄昏_n_1 := n_-_tm_le &
+黄昏_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "黄昏" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "黄", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_黄昏_n_1_rel",

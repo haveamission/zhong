@@ -354,6 +354,7 @@ whole ([MODIFIABLE -]): in 已故 的 叔叔 那里 it modifies the person, [[�
 
 
 
+
 n_-_loc_le := common-noun-lex & loc-lex-item & nonque-item
 """
 This type is for 'location' nouns that should not be modified by locative nouns (e.g. 里, 上, 外, etc.).
@@ -802,6 +803,17 @@ This noun type is also being blocked from spurious ambiguity through Noun-Noun
 compounds. It was argued (to be confirmed) that these nouns cannot participate 
 in certain N-N compounds, so it is actually a useful type. This is being done 
 directly on the compound rules.
+"""
+  [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
+		   CONT.HOOK.INDEX.SORT timepoint-s ] ].
+
+n_-_tm-dayperiod_le := dayperiod-noun-lex & nonque-item &
+"""
+2026-12-09. Parts of the day: 上午, 下午, 中午, 晚上, 早上, 凌晨, 正午, 午夜 … As n_-_tm_le (time
+points, [SORT timepoint-s]), with the time-unit values of a part of the day
+(dayperiod-noun-lex).
+<ex>今天 下午 他 来 了
+<ex>下午 3 点
 """
   [ SYNSEM.LOCAL [ CAT.VAL.SPR < [ OPT + ] >,
 		   CONT.HOOK.INDEX.SORT timepoint-s ] ].

@@ -4266,7 +4266,7 @@
     TRAITS native_token_list ].
 
 ; Time noun - "midnight", directly modifies predicates (午夜时分, 距离午夜)
-午夜_n_1 := n_-_tm_le &
+午夜_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "午夜" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "午", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_午夜_n_1_rel",
@@ -14533,7 +14533,7 @@
     TRAITS native_token_list ].
 
 ; 夜间 = nighttime, time noun that can modify predicates directly (在夜间接回)
-夜间_n_1 := n_-_tm_le &
+夜间_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "夜间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_夜间_n_1_rel",
@@ -23533,7 +23533,7 @@
     TRAITS native_token_list ].
 
 ; Time noun: 正午祝福 (noon blessing); modifies predicates directly
-正午_n_1 := n_-_tm_le &
+正午_n_1 := n_-_tm-dayperiod_le &
   [ STEM < "正午" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_正午_n_1_rel",

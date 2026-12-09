@@ -662,6 +662,7 @@ The reason for this was that the lexical entries were specifying inanimate in th
 	   PUNCTUATED -,
 	   LOCAL [CAT [HEAD noun & [ LOC -,
 				     NKIND nk-empty,
+				     TUNIT nounit-u,
 				     MODIFIABLE - ],
 		       NONSUBJ +,
 		       VAL [ COMPS < >,
@@ -3383,7 +3384,8 @@ And [ EMPTY + ] on parent node to signal this NP has no head noun.
 LMC: Why was this forced as [INDEX.SORT nontime-s] ?
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD noun & [ EMPTY +,
-                                         NKIND nk-headless ],
+                                         NKIND nk-headless,
+                                         TUNIT nounit-u ],
                            VAL [ SUBJ < >,
                                  COMPS < > ],
                            POSTHEAD +,
@@ -5573,6 +5575,7 @@ a named_rel). Alone it enters no compound ([EMPTY +]); two coordinated ones do, 
   [ ; ARG-ST < #spr >,
     SYNSEM [ LOCAL [ CAT [ HEAD noun & [EMPTY +,
 					NKIND nk-name,
+					TUNIT nounit-u,
 					LOC -],
 ;			   VAL [ SPR < #spr & synsem &
 			   VAL [ SPR < synsem &
