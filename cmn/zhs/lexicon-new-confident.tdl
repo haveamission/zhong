@@ -55978,3 +55978,11 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_送_v_1_rel",
     TRAITS native_token_list ].
 
+
+;; 谈判 'to negotiate' (和 Trump 谈判); beside 谈判_n_1
+谈判_v_1 := v_-_le &
+  [ STEM < "谈判" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "谈", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_谈判_v_1_rel",
+    TRAITS native_token_list ].
+
