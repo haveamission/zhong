@@ -78145,7 +78145,9 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_脑下垂体_n_1_rel",
     TRAITS native_token_list ].
 
-脑海_n_1 := n_-_l_pn_le &
+;; 2026-12-09: retyped n_-_l_pn_le -> n_-_le, as the common place nouns of 3bd6725 (公园_n_1): 脑海
+;; "mind" is a common noun with a possessor and a localizer (她 的 脑海 里, 我 的 脑海 中), not a place name.
+脑海_n_1 := n_-_le &
   [ STEM < "脑海" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "脑", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "脑海",
