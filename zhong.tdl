@@ -1002,17 +1002,24 @@ punct := marker-or-punct &
 ;============================================================================
 +np :+ [ PFORM pform ].
 pform := avm.
-gei-or-xiang := pform.
+;; 2026-12-09: every preposition has a PFORM value: equal-std on the prepositions that
+;; introduce the standard of an equal comparison (像, 跟, 和, 同, 与, 如 + X + 一样), which
+;; 一样_p_post selects (pp-postp-equal-lex), and pform-other on all others (set on their
+;; lexical types in zhong-letypes.tdl). Before, PFORM was open on most prepositions, so a
+;; selection by PFORM let any of them in (see prep-theme-lex).
+pform-other := pform.
+equal-std := pform.
+gei-or-xiang := pform-other.
 gei := gei-or-xiang.
 xiang := gei-or-xiang.
-zai := pform.
-you := pform.
-dui := pform.
-voc := pform.
+zai := pform-other.
+you := pform-other.
+dui := pform-other.
+voc := pform-other.
 ;; 2026-12-08: 以 marking what is given (赋予 X 以 Y), see prep-theme-lex.
-yi := pform.
+yi := pform-other.
 ;; 2026-12-08: 在内 closing what is included (包括 X 在内), see within-adp-lex.
-zainei := pform.
+zainei := pform-other.
 
 
 +njd :+ 
@@ -1392,8 +1399,15 @@ POSTCOMP + == I'm after my comps
 
 LMC: added a BOUND na-or-- constrain to the NON-HEAD-DTR to prevent it 
 from picking up bound morphemes like 们.
+
+2026-12-09: the mother is [POSTCOMP na-or--]: a head takes one complement on its left, and
+what it has built takes any further complement on its right (head-comp). The mother's value
+was open, so a phrase could take a second complement on its left: 着_acc, which takes its
+verb on the left and that verb's object on the right ([[拿 着] 书]), had [他 [笑 着]] with
+他 as 笑's object.
 """
-  [ SYNSEM.LOCAL.CAT.HEAD +njrpdmo,
+  [ SYNSEM [ POSTCOMP na-or--,
+             LOCAL.CAT.HEAD +njrpdmo ],
     HEAD-DTR.SYNSEM.POSTCOMP +,
     NON-HEAD-DTR.SYNSEM [ R-PERIPH na-or--,
                           CH na-or-+,
@@ -5126,6 +5140,7 @@ nominal-pred-phrase (周三 as subject of the predicate 和 周四).
   [ SYNSEM [ LOCAL.CAT [ HEAD prep & 
 			      [ EMPTY +,
 				FRONT -,
+				PFORM pform-other,
 				MOD < [ LOCAL intersective-mod &
 					      [ CAT [ HEAD +vj,
 						      VAL [ COMPS < > ] ],
@@ -5769,9 +5784,13 @@ head-opt-comp-phrase := basic-head-opt-comp-phrase &
 LMC 2021-02-21: With the introduction of relational (locative) nouns -- which include variants with optional complements, this is no longer exclusive to verbs and prepositions. Added nouns as well.
 
 [FIXME]  Why would prepositions be able to have optional complements. Need to check this further.
+
+2026-12-09: +nvp -> +nvrp. 着 of accompanying manner (zhe-acc-lex) is an adverb that takes
+its verb's complements after the verb (argument composition), so the verb's object, when it
+is left out, is left out from 着's phrase: 他 吃 着 说, 背 对 着 说.
 """  [ SYNSEM phr-synsem,
     HEAD-DTR.SYNSEM [ ASPECTED +-or--,
-		      LOCAL.CAT.HEAD +nvp & [ DROPC + ] ] ].
+		      LOCAL.CAT.HEAD +nvrp & [ DROPC + ] ] ].
 
 
 sent-subj-phrase := head-valence-phrase & head-only &

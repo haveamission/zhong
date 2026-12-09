@@ -52169,15 +52169,11 @@ rdquot-marker-ascii := rquote &
     SYNSEM.LKEYS.KEYREL.PRED "_得_p_compl_rel",
     TRAITS native_token_list ].
 
-;;; 着 closing a background action: 他 笑 着 说, 她 哭 着 走 了 (2026-12-04).
-;;; V 着 before another verb phrase gives the manner or accompanying action of that phrase.
-;;; Same type as 时_sc: the verb phrase before 着 is a subordinate clause that modifies
-;;; the verb phrase after it. The two share a subject in meaning; that is not linked.
-着_sc := conj_-_sub-post_le &
-  [ STEM < "着" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_着_subord_rel",
-    TRAITS native_token_list ].
+;;; 着_sc (2026-12-04, 着 as a subordinator closing a clause, type of 时_sc) was removed on
+;;; 2026-12-09: 着 is a suffix of the verb, not a conjunction after a clause (Yip & Rimmington
+;;; 2004, 6.9 and 14.4, looked up), and its object follows it (喘 着 气 说, 拿 着 钱 挑选 …),
+;;; which a clause-final 着 cannot have. 着_acc (below) is the analysis of V 着 (O) before a
+;;; verb phrase; the subject is now shared, which 着_sc did not link.
 
 ;;; Approximators before a numeral (2026-12-04): 至少 50 人, 大约 三 个
 至少_r_num := adv_-_num-pre_le &
@@ -53956,7 +53952,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 和 as the comitative / comparison preposition with a noun phrase (会 和 家人 一起 庆祝,
 ;; 和 … 任何 人 都 不 一样), modelled on 与_p and 跟_p. 和_p takes a verbal complement only.
-和_p_2 := p_-_n-mod_le &
+和_p_2 := p_-_n-equal_le &
   [ STEM < "和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "和", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_和_p_2_rel",
@@ -56397,12 +56393,9 @@ tilde-marker := punctuation-end &
 
 
 
-;; 来 between two verb phrases, the second the purpose of the first (试 了 很多 办法 来 照顾 它), as 以_sc; beside 来_v_1, 来_v_2, 来_v_3
-来_sc := conj_-_sub-pre_le &
-  [ STEM < "来" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_来_subord_rel",
-    TRAITS native_token_list ].
+;; 来 between two verb phrases, the second the purpose of the first (试 了 很多 办法 来 照顾 它):
+;; 来_pur (2026-12-09, conj_-_purp-vp_le, below), which replaced 来_sc (a clause subordinator
+;; attached to the clause before it; see purp-vp-post-lex in zhong-lextypes.tdl).
 
 ;; 来看 closing a preposition phrase (从 科学 角度 来看), as 来说; beside 来看_p
 来看_post := p_pp_post_le &
@@ -57568,4 +57561,145 @@ T恤_n_1 := n_-_le &
 		       VAL.SPEC < [ OPT -, CLASSIF -, MODIFIED notmod ] > ],
     SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.PERNUM 3rd,
 	     LKEYS.KEYREL.PRED dist_dem_q_rel ],
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 一样 closing a preposition phrase of comparison into a modifier of the
+;; predicate after it: 他 像 他 爸爸 一样 高, 像 一个 奇怪 的 未知物 一样 停留 在 …, 跟 我 一样
+;; 喜欢 音乐 (Yip & Rimmington 2004, 11.2.6.3, looked up). 像_p, 跟_p, 和_p, 和_p_2, 同_p, 与_p
+;; were retyped to p_-_n-equal_le / p_-_v-equal_le (PFORM equal-std) for it to select.
+一样_p_post := p_pp-equal_post_le &
+  [ STEM < "一样" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一样_p_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 像 with an event as the standard of comparison, before 一样: 就 像 以前 升级 到
+;; Windows 10 一样, 像 是 童话 故事 一样 (kept only when 一样 follows: xiang_p_v_comparison_lfr).
+像_p_v := p_-_v-equal_le &
+  [ STEM < "像" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_像_p_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 着 of accompanying manner, the head of [V1 着 (O)] before the main verb phrase
+;; (Yip & Rimmington 2004, 6.9.3, 14.4, looked up): 笑 着 说, 喘 着 气 说, 拿 着 钱 挑选 ….
+着_acc := x_-_zhe-acc_le &
+  [ STEM < "着" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_着_x_acc_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 有 introducing the standard of comparison: 扁担 没有 板凳 宽, 约 有 一 辆 小型
+;; 汽车 那么 大 (Yip & Rimmington 2004, 16.5, looked up; you_p_cmp_lfr in lfr.tdl).
+有_p_cmp := p_-_n-cmp-adj_le &
+  [ STEM < "有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_有_p_cmp_rel",
+    TRAITS native_token_list ].
+
+;; 没有 "not as … as": 扁担 没有 板凳 宽, 我 弟弟 没有 我 (这么) 高 (Yip & Rimmington 2004, 16.5,
+;; looked up). 没 does not stand before an adjective (*没 高), so the negation is not 没 over
+;; [有 X A]: 没有 is the preposition. REPP divides 没有, so the STEM has two members.
+没有_p_cmp := p_-_n-cmp-adj_le &
+  [ STEM < "没", "有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_没有_p_cmp_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 来 and 以 of purpose between two verb phrases, one subject (Yip & Rimmington 2004,
+;; 14.2, looked up): 选择 跳海 来 躲避 火势, 采取 … 行动 来 瓦解 …, 寻求 融资 方案 以 维持 运营.
+来_pur := conj_-_purp-vp_le &
+  [ STEM < "来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来_x_purp_rel",
+    TRAITS native_token_list ].
+
+以_pur := conj_-_purp-vp_le &
+  [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以_x_purp_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 跳海 "jump into the sea" (许多 民众 不得不 选择 跳海 来 躲避 火势)
+跳海_v_1 := v_-_le &
+  [ STEM < "跳海" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跳", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_跳海_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 过 guò as a main verb "pass, cross; spend (time); (time) pass": 过 河, 过 生日, 过
+;; 日子, 年 过 八旬, 过 了 仿佛 一个 世纪, 时间 过 得 很快 (object left out). Lü Shuxiang,
+;; 现代汉语八百词, 过 (verb), recalled. Its use as a directional second verb is limited to verbs
+;; of motion (guo_dir_motion_lfr in lfr.tdl).
+过_v_1 := v_np_le &
+  [ STEM < "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "过", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_过_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 喘 with its cognate object, "pant, gasp for (breath)": 喘 着 气 说, 喘 口 气, 喘 着
+;; 粗气; beside the intransitive 喘_v_1.
+喘_v_2 := v_np_le &
+  [ STEM < "喘" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喘", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_喘_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 背对 "have one's back to" (他 背 对 着 说, 背对 着 门), which the segmenter divides;
+;; the object may be left out. The only readings were 背 "recite" + 对 "correct" as a result.
+背对_v_1 := v_np_le &
+  [ STEM < "背", "对" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "背", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_背对_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 弯 as a verb, "bend": 弯 着 腰, 弯 下 腰 (弯_j_1 and 弯_n_1 were the only entries).
+弯_v_1 := v_np_le &
+  [ STEM < "弯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "弯", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_弯_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 可能 as a modal verb graded by a degree word (很 可能, 不 太 可能, 极 可能) + verb
+;; phrase; without one it is the adverb 可能_r_1 (see subj-raise-aux-spr).
+可能_v_deg := v_vp_aux-spr_le &
+  [ STEM < "可能" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可能_v_modal_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 以 X 为由 "on the grounds of X" (pp-postp-yi-lex): 为由 closes the 以 phrase;
+;; X a noun phrase (以_p), a verb phrase (以_p_vp) or a clause (以_p_cl), as in 以 应对 “ 反 国家
+;; 势力 ” 为由 宣布 戒严, 以 Harvard 存在 反犹主义 问题 … 为由 (yi_p_v_lfr keeps the last two
+;; only before 为由 / 为).
+为由_p_post := p_pp-yi_post_le &
+  [ STEM < "为由" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为由_p_rel",
+    TRAITS native_token_list ].
+
+以_p_vp := p_-_vp-mod_le &
+  [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD [ PFORM yi,
+                            CHAR [ FCHAR "以", LENGTH one ] ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以_p_rel",
+    TRAITS native_token_list ].
+
+以_p_cl := p_-_cl-mod_le &
+  [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD [ PFORM yi,
+                            CHAR [ FCHAR "以", LENGTH one ] ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以_p_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 称 X 为 Y "call X Y" (训练员 称 他 为 “ 珍贵 的 伙伴 ”, 当地人 称 它 为 Pingu), the
+;; frame of 选 X 为 Y (选_v_2): X the object, [为 Y] said of X. 称_v_1 (v_s, 称 + clause) means
+;; "state, claim" (他 称 自己 无辜), so [称 [他 为 伙伴]] said "claims he is a partner"; the naming
+;; sense had no analysis. The verb phrase is headed by 为 (named in the entry, as verbs of
+;; giving name the PFORM of their complement). 称为 written as one word is 称为_v_1 (把 X 称为 Y, X 被 称为 Y).
+称_v_3 := v_np-vp_oequi_le &
+  [ STEM < "称" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ LOCAL.CAT.HEAD.CHAR.WCHAR "为" ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_称_v_3_rel",
     TRAITS native_token_list ].

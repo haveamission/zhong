@@ -1721,6 +1721,14 @@ v_np_you_le := v_exist-lex & nonque-item
 [FIXME] This is for 有 and 没  (but 没 was removed) for the existential 
 """.
 
+v_vp_aux-spr_le := subj-raise-aux-spr & nonque-item
+"""
+A modal verb with an obligatory degree word: 可能 in 很 可能 + verb phrase.
+<ex>升级 很 可能 在 假期 到来
+<nex>他 可能 来   (by this entry: that is the adverb 可能_r_1)
+""".
+v_vp_aux-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD [ SVC na-or--, NOBJ - ] ].
+
 v_vp_aux_le := v_aux-aux-lex & nonque-item
 """
 This type is for auxiliary verbs. In our current implementation, auxiliary 
@@ -1955,6 +1963,19 @@ p_pp_post_le := pp-postp-lex & nonque-item
 <ex>背景 对于 英国 来说 很 不 寻常
 """.
 
+p_pp-equal_post_le := pp-postp-equal-lex & nonque-item
+"""
+一样 closing a preposition phrase of comparison (像 X, 跟 X, 和 X …) into a modifier of the
+predicate after it.
+<ex>他 像 他 爸爸 一样 高
+""".
+
+p_pp-yi_post_le := pp-postp-yi-lex & nonque-item
+"""
+为由 closing a 以 phrase.
+<ex>他 以 健康 为由 辞职
+""".
+
 p_-_within_le := within-adp-lex & nonque-item
 """
 在内 after 包括 and what is included.
@@ -1971,6 +1992,19 @@ p_-_v-np_le := prep-vmod-np-lex & nonque-item
 x_-_pot_le := pot-infix-lex
 """
 得 and 不 between the verbs of a resultative or directional compound: 听 得 懂, 听 不 懂.
+""".
+
+x_-_zhe-acc_le := zhe-acc-lex & nonque-item
+"""
+着 after the first verb of a verb phrase of accompanying manner, which modifies the verb
+phrase after it.
+<ex>她 喘 着 气 说
+""".
+
+conj_-_purp-vp_le := purp-vp-post-lex & nonque-item
+"""
+来, 以 between two verb phrases, the second the purpose of the first.
+<ex>他 选择 跳海 来 躲避 火势
 """.
 
 x_-_compl-de_le := de-compl-lex & nonque-item
@@ -1991,6 +2025,72 @@ This should also include more complex postpositions like 里边儿.
 However, 里边儿 can also be used as full-locative noun.
 
  """.
+
+;;; 2026-12-09: the prepositions of these types do not introduce the standard of an
+;;; equal comparison: PFORM pform-other (see pform in zhong.tdl). The standard-of-comparison
+;;; prepositions are p_-_n-equal_le and p_-_v-equal_le, below.
+p_-_n-mod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_n-frame_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_n-topic_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_nv-mod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_v-mod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_nomod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_vp-mod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_cl-mod_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_v_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_v-np_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_-_v-pre_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+p_loc_zai_le :+ [ SYNSEM.LOCAL.CAT.HEAD.PFORM pform-other ].
+
+;;; Prepositions introducing the standard of an equal comparison (2026-12-09): 像, 跟, 和, 同,
+;;; 与, 如 + X + 一样 + predicate. Yip & Rimmington 2004, 11.2.6.3 (looked up): coverb 像
+;;; "similar to", 如 "like", 跟 "compared with" (跟 "may be used interchangeably with 和, 与,
+;;; 同") + NP + 一样 (一般 with 如) + adjectival or verbal phrase: 她 像 她 妈妈 一样 固执, 她 像
+;;; 她 爸爸 一样 不 喜欢 吃 鱼, 这 个 学期 的 功课 跟 上 学期 一样 多. The phrase modifies a
+;;; predicate like any of these prepositions (他 跟 我 去 了, 他 和 我 一样); its PFORM lets
+;;; 一样_p_post take it as its complement ([[像 X] 一样] 高).
+p_-_n-equal_le := prep-n-mod-lex & nonque-item &
+"""
+A preposition that can introduce the standard of an equal comparison (the noun phrase after
+it); otherwise as p_-_n-mod_le.
+<ex>他 像 他 爸爸 一样 高
+<ex>他 跟 我 去 了
+<nex>像 我 他 一样 高
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD [ FRONT -,
+                            PFORM equal-std ] ].
+
+;;; 有 introducing the standard of comparison (2026-12-09). Yip & Rimmington 2004, 16.5
+;;; (looked up): N1 + (没)有 + N2 + (那么/这么/那样) + adjective + (吗): 你 弟弟 有 你 (那么) 高
+;;; 吗, 我 弟弟 没有 我 (这么) 高, 那 条 狗 有 一 只 小 老虎 (那样) 大; "the capacity of 有 to
+;;; specify degree or extent leads on naturally to its function of introducing comparisons".
+;;; The formula is that of 比 (4.9: A + 比 + B + adjective), so 有 + B is analysed as 比 + B
+;;; is: a preposition phrase modifying the adjectival predicate. 没有 is 没 over that
+;;; predicate (REPP divides 没有). Only adjectives: the predicates in the formula and in the
+;;; corpus are adjectives, and 有 + noun phrase + verb phrase is the existential 有.
+p_-_n-cmp-adj_le := prep-n-mod-lex & nonque-item &
+"""
+<ex>他 没有 我 高
+<ex>它 有 一 辆 小型 汽车 那么 大
+<nex>他 有 我 喜欢 音乐   (not this preposition)
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD [ FRONT -,
+                            PFORM pform-other,
+                            MOD < [ LOCAL.CAT.HEAD adj ] > ] ].
+
+p_-_v-equal_le := prep-v-mod-lex & nonque-item &
+"""
+As p_-_n-equal_le, with an event as the standard: a clause, with its subject or with the
+subject dropped (one analysis: not also a verb phrase with an open or extracted subject, as
+p_-_v-mod_le allowed). Its phrase modifies a predicate, not a clause.
+<ex>这 和 吃饭 一样 重要
+<ex>就 像 以前 升级 到 Windows 10 一样
+<nex>像 是 童话 [故事 一样]   (a clause is not modified)
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ PFORM equal-std,
+                             MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] > ],
+                      VAL.COMPS < [ LOCAL.CAT.VAL.SUBJ < >,
+                                    NON-LOCAL.SLASH 0-dlist ] > ] ].
 
 ;; SSH 2015-04-28: This is Mandarin-specific.
 ;; Dialect-specfic Items are constrained directly.

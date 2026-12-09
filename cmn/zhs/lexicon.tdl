@@ -3435,7 +3435,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_与_coord_rel",
     TRAITS native_token_list ].
 
-与_p := p_-_n-mod_le &
+与_p := p_-_n-equal_le &
   [ STEM < "与" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "与", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_与_p_rel",
@@ -4985,11 +4985,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_为生_v_1_rel",
     TRAITS native_token_list ].
 
-为由_v_1 := v_-_le &
-  [ STEM < "为由" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_为由_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 为由_v_1 (v_-_le) removed: 为由 is not a free verb; it closes 以 X (以 X 为由 "on the
+;; grounds of X"; all six uses in the corpus), which 为由_p_post now analyses. As a verb it made
+;; [健康 为由] a clause and [以 [健康 为由]] a preposition phrase.
 
 为着_p_1 := p_-_n-frame_le &
   [ STEM < "为着" >,
@@ -8278,17 +8276,17 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_令_v_2_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-09: PFORM yi, for 为由_p_post (以 X 为由).
 以_p := p_-_n-mod_le &
   [ STEM < "以" >,
+    SYNSEM.LOCAL.CAT.HEAD.PFORM yi,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_以_p_rel",
     TRAITS native_token_list ].
 
-以_sc := conj_-_sub-pre_le &
-  [ STEM < "以" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以_coord_rel",
-    TRAITS native_token_list ].
+;; 2026-12-09: 以_sc (conj_-_sub-pre_le, a clause subordinator) removed: 以 of purpose takes a
+;; verb phrase whose subject is that of the verb phrase before it, and modifies that verb
+;; phrase (以_pur, purp-vp-post-lex; Yip & Rimmington 2004, 14.2, looked up).
 
 
 
@@ -11823,7 +11821,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_像_n_1_rel",
     TRAITS native_token_list ].
 
-像_p := p_-_n-mod_le &
+像_p := p_-_n-equal_le &
   [ STEM < "像" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "像", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_像_p_rel",
@@ -22247,7 +22245,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "吉马",
     TRAITS native_token_list ].
 
-同_p := p_-_n-mod_le &
+同_p := p_-_n-equal_le &
   [ STEM < "同" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "同", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_同_p_rel",
@@ -87716,7 +87714,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_跟_coord_rel",
     TRAITS native_token_list ].
 
-跟_p := p_-_n-mod_le &
+跟_p := p_-_n-equal_le &
   [ STEM < "跟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跟", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_跟_p_rel",
@@ -103352,7 +103350,9 @@ adv. not wishing to do anything, disinclined
     SYNSEM.LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
     TRAITS native_token_list ].
 
-愿意_v_1 := v_vp_sequi_le &
+;; 2026-12-09: retyped v_vp_sequi_le -> v_vp_sequi-spr_le (optional degree word: 很 愿意 帮 你,
+;; Yip & Rimmington 18.1.7, looked up; 很 会 说话 'be good at', recalled), as 想_v_2.
+愿意_v_1 := v_vp_sequi-spr_le &
 """
 [yuàn yì] to to be willing, be ready; to hope, to wish
 """
