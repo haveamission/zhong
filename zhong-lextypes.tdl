@@ -3630,6 +3630,26 @@ There are currently more than 170 prepositions that inherit from this type.
                        VAL [ COMPS < [ LOCAL.CAT.HEAD noun ] >,
                              SUBJ < > ] ] ].
 
+;;; 2026-12-08. A preposition whose complement is a verb phrase: 通过 学习 提高 水平, 通过 在
+;;; 网站 上 添加 徽标 进行 投资, 通过 将 动物 和 人类 团结 在 一起 来 缓解 矛盾. The verb
+;;; phrase names the means; its subject is not expressed and not linked to the subject of the
+;;; main verb, which it need not be (问题 通过 谈判 得到 解决: the ones who negotiate are not
+;;; the problem). The verb phrase is whole: nothing is extracted from it, and it is not the
+;;; copula. (Lü Shuxiang, 现代汉语八百词, 通过, preposition: 通过 + 名, 通过 + 动 / 小句;
+;;; recalled, not looked up.)
+prep-vp-mod-lex := prep-mod-lex &
+"""
+<ex>他 通过 学习 中文 了解 中国
+<ex>通过 “ 用 脚 品尝 ” ，
+<nex>他 通过 很 高兴 了解 中国
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+                       POSTHEAD -,
+                       VAL [ COMPS < [ LOCAL.CAT [ HEAD verb & [ COP - ],
+                                                   VAL.SUBJ < [ ] > ],
+                                       NON-LOCAL.SLASH <! !> ] >,
+                             SUBJ < > ] ] ].
+
 prep-nv-mod-lex := prep-mod-lex &
   [ SYNSEM.LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ LOCAL.CAT.HEAD noun ] > ] >,
                        POSTHEAD -,

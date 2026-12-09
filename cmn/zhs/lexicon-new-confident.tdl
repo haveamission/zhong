@@ -55237,3 +55237,13 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_将_p_rel",
     TRAITS native_token_list ].
 
+
+;;; 2026-12-08 coverbs. 通过 before a verb phrase: the means by which the main verb's event
+;;; comes about (Lü Shuxiang, 八百词, 通过, preposition: 通过 + 动, 通过 学习 加深 了 认识;
+;;; recalled). 通过_p_1 takes only a noun phrase. The stem is two tokens: the preprocessor
+;;; divides 通过 as it divides any verb before 过.
+通过_p_vp := p_vp_le &
+  [ STEM < "通", "过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_通过_p_means_rel",
+    TRAITS native_token_list ].

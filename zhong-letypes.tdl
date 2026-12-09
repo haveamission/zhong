@@ -1837,6 +1837,13 @@ p_-_nv-mod_le := prep-nv-mod-lex & nonque-item.
 p_-_v-mod_le := prep-v-mod-lex & nonque-item.
 p_-_nomod_le := prep-no-mod-lex & nonque-item.
 
+p_vp_le := prep-vp-mod-lex & nonque-item
+"""
+A preposition with a verb phrase as its complement, naming the means.
+<ex>他 通过 学习 中文 了解 中国
+<ex>公司 通过 在 网站 上 添加 徽标 进行 了 投资
+""".
+
 p_-_theme_le := prep-theme-lex & nonque-item
 """
 以 marking the thing given, selected by a verb of giving.
