@@ -53773,3 +53773,12 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_指责_v_2_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-08: the copula with a preposition phrase as predicate (这 是 由于 压力); see
+;; v_pp_cop_le. Tested on: 他 表示 辞职 是 由于 党内 矛盾 和 选民 不满 情绪 的 增加 。
+是_v_cop_pp := v_pp_cop_le &
+  [ STEM < "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "是", LENGTH one ],
+    SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
+             LKEYS.KEYREL.PRED "是_v_cop_rel" ],
+    TRAITS native_token_list ].
