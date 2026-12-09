@@ -614,7 +614,7 @@
     SYNSEM.LKEYS.KEYREL.PRED "_上面_p_rel",
     TRAITS native_token_list ].
 
-下_p  := p_loc_post_le &
+下_p := p_loc_post_le &
   [ STEM < "下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_下_p_rel",
@@ -7975,7 +7975,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 
-从_p_1  := p_-_v-pre_le &
+从_p_1 := p_-_v-pre_le &
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_从_p_rel",
@@ -48779,7 +48779,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_攻读_v_1_rel" ],
     TRAITS native_token_list ].
 
-放_v_1  := v_np-pp_le &
+放_v_1 := v_np-pp_le &
   [ STEM < "放" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_放_v_1_rel" ],
@@ -105176,7 +105176,7 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_连累_v_1_rel" ], 
     TRAITS native_token_list ].
 
-进_v_1  := v_np-vp_sequi_le &
+进_v_1 := v_np-vp_sequi_le &
 """
 """
   [ STEM < "进" >,
