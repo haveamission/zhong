@@ -4725,12 +4725,16 @@ rslt-marked-compound-phrase := vv-compound-phrase &
 """
 Resultative V1+V2 for marked verbal V2 (no V1 LENGTH constraint).
 V2 must be verb (HEAD verb) to block adjective V2 leaking past the LENGTH gate.
+2026-12-09: V1 is V2's INFIX-HOST, as in dir-compound-phrase, so that a result verb can say
+what its first verb is: 懂, 见, 会 follow a verb (学 会, 听 懂, 看 见), not an adjective
+(可能 会 was a compound).
 """
   [ SYNSEM [ RSLT-COMP -,
 	     DIR-COMP - ],
-    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
-				      INDEX #arg1 ],
-    NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
+    HEAD-DTR.SYNSEM #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
+					        INDEX #arg1 ] ],
+    NON-HEAD-DTR.SYNSEM [ INFIX-HOST #host,
+                          RSLT-COMP +,
 			  LOCAL [ CAT.HEAD verb,
 				  CONT.HOOK.INDEX #arg2 ] ],
     C-CONT [ HOOK [ LTOP #ltop,

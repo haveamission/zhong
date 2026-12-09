@@ -148,56 +148,56 @@ rslt-comp-醉 := rslt-comp-adj-agent-short-rule &
 rslt-comp-累 := rslt-comp-adj-theme-agent-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "累" ].   ; 走 累, 追 累 李四
 
-dir-comp-来 := dir-comp-marking-rule &
+dir-comp-来 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "来" ].
-dir-comp-去 := dir-comp-marking-rule &
+dir-comp-去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "去" ].
-dir-comp-上 := dir-comp-marking-rule &
+dir-comp-上 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上" ].
-dir-comp-下 := dir-comp-marking-rule &
+dir-comp-下 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下" ].
-dir-comp-进 := dir-comp-marking-rule &
+dir-comp-进 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进" ].
-dir-comp-出 := dir-comp-marking-rule &
+dir-comp-出 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出" ].
-dir-comp-回 := dir-comp-marking-rule &
+dir-comp-回 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回" ].
 ;; 2026-12-09: directional 过 only after a verb of motion along a path, of turning, or of
 ;; handing over (走 过 马路, 转 过 身, 接 过 书): the first verb is the INFIX-HOST of the marked 过
 ;; (dir-compound-phrase identifies them) and is [HEAD.PATHV +] (the class is lexical, see
 ;; PATHV in zhong-letypes.tdl). After any other verb 过 is the experiential suffix (去 过
 ;; 北京); with no limit the rule gave every V 过 a compound reading once 过_v_1 existed.
-dir-comp-过 := dir-comp-marking-rule &
+dir-comp-过 := dir-comp-marking-v-rule &
   [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD.PATHV +,
     DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过" ].
 dir-comp-过来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过来" ].
 dir-comp-下来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下来" ].
-dir-comp-回来 := dir-comp-marking-rule &
+dir-comp-回来 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回来" ].
-dir-comp-上来 := dir-comp-marking-rule &
+dir-comp-上来 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上来" ].
-dir-comp-出来 := dir-comp-marking-rule &
+dir-comp-出来 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出来" ].
-dir-comp-进来 := dir-comp-marking-rule &
+dir-comp-进来 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进来" ].
 dir-comp-下去 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "下去" ].
-dir-comp-上去 := dir-comp-marking-rule &
+dir-comp-上去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "上去" ].
-dir-comp-出去 := dir-comp-marking-rule &
+dir-comp-出去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "出去" ].
-dir-comp-进去 := dir-comp-marking-rule &
+dir-comp-进去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "进去" ].
-dir-comp-回去 := dir-comp-marking-rule &
+dir-comp-回去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "回去" ].
 ;; 2026-12-04: 起来, 起 and 过去 complete the set (站 起来, 流行 起来, 拿 起, 走 过去).
 dir-comp-起来 := dir-comp-marking-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "起来" ].
-dir-comp-起 := dir-comp-marking-rule &
+dir-comp-起 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "起" ].
-dir-comp-过去 := dir-comp-marking-rule &
+dir-comp-过去 := dir-comp-marking-v-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "过去" ].
 
 ;; 2026-12-07: second verbs of goal compounds that are not also resultative or directional
