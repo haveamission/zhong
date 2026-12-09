@@ -928,6 +928,14 @@ nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 sclass := sort.
 sc-overt := sclass.
 sc-none := sclass.
+;;; 2026-12-09: sc-extracted, the subject is extracted (extracted-subj: a relative clause
+;;; on its subject); sc-notextr, anything else. Read by s-coord-phrase: two clauses whose
+;;; subjects are both extracted are the predicate coordination with the subject extracted
+;;; once (聪明 、 勇敢 的 人 had both).
+sc-notextr := sclass.
+sc-overt :+ sc-notextr.
+sc-dropped := sc-none & sc-notextr.
+sc-extracted := sc-none.
 ;;; 2026-12-09: sc-nominal, a subject that is a nominal, against sc-clause, a clause or
 ;;; predicate as subject (it was in sc-plain). Read by 的 after an adjectival clause
 ;;; (de-assoc-a-lex): 我 饿 的 时候 has a nominal subject. A clause as the adjective's
@@ -1768,6 +1776,11 @@ the coordination has the SPR of its first clause, as it has its SUBJK: what read
 tell a verb clause from an adjectival one (的 after a verb clause, de-assoc-v-lex, [SPR < >])
 sees the first clause, so two adjectival clauses with dropped subjects are not a verb
 clause before 的 (聪明 、 勇敢 的 人).
+2026-12-09: the first clause has no extracted subject (SUBJK sc-notextr). Two predicates
+with one subject extracted from both are the coordination of the predicates under one
+extracted-subj (聪明 、 勇敢 的 人, 新鲜 又 好吃 的 水果); with s-coord the same relative clause
+had a second analysis, the subject extracted from each clause. A gap shared by two clauses
+with their own subjects stays (他 买 、 我 卖 的 书).
 """  [ SYNSEM [ MODIFIED #modified,
 	     LOCAL.CAT [ MC #mc,
 			 HEAD verb & [ SPR-OBLIG -,
@@ -1775,7 +1788,7 @@ clause before 的 (聪明 、 勇敢 的 人).
 			 VAL [ SUBJ < >,
 			       SPR #spr ] ] ],
     LCOORD-DTR.SYNSEM [ MODIFIED #modified,
-			LOCAL.CAT [ HEAD +vj & [ SUBJK #subjk ],
+			LOCAL.CAT [ HEAD +vj & [ SUBJK #subjk & sc-notextr ],
 				    VAL.SPR #spr & olist,
 				    MC #mc ] ],
     RCOORD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
@@ -1947,8 +1960,13 @@ num1-top-coord-rule := num-coord-phrase & monopoly-top-coord-rule &
 
 ;; 2026-12-08: two predicates side by side are not the parts of one date (今天 3 月 5 号 is not
 ;; "today is March and is the 5th"): TLAST of the first against TNOTBEFORE of the second.
+;; 2026-12-09: adjectives and adjectival predicates, not clauses ([SUBJ < [ ] >], as
+;; j1v-top-coord and vp-coord-phrase). Two adjectival clauses were joined by this rule and
+;; by s1-top-coord alike, one meaning twice: 他 很 累 、 很 饿 had [他 很 累] 、 [很 饿] as
+;; j1-top-coord and as s1-top-coord; 因为 天气 恶劣 、 能见度 差 the same.
 j1-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
-  [ SYNSEM.LOCAL.COORD-STRAT "1",
+  [ SYNSEM.LOCAL [ COORD-STRAT "1",
+		   CAT.VAL.SUBJ < [ ] > ],
     LCOORD-DTR.SYNSEM.LOCAL.CAT.TLAST #tlast,
     RCOORD-DTR.SYNSEM.LOCAL.CAT.TNOTBEFORE #tlast ].
 
@@ -2620,7 +2638,7 @@ extracted-subj-phrase := basic-extracted-subj-phrase &
 			 SUBJLESS +,
 			 VAL.SPEC < [] > ] ],    HEAD-DTR.SYNSEM [ MODIFIED #modified,
 		      BOUND na-or--,
-		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-none ],
+		      LOCAL [ CAT [ HEAD +vj & [ SUBJK sc-extracted ],
                                     VAL [ SUBJ < [ LOCAL.CAT.NONSUBJ - ] >,
                                           COMPS < > ] ],
 			      CONT.HOOK #hook ] ],
