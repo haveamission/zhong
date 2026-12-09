@@ -146,10 +146,12 @@ nominalized_a+unlicensed_lfr := lexical_filtering_rule &
 ;;; took the chunk from 13,721 to 32,506 edges. (A 的 phrase, determiner, preposition or
 ;;; conjunction before the adjective is a stronger mark and is not affected: 他 的 聪明 很
 ;;; 有名.)
+;;; 2026-12-09: nor if 的 or a preposition follows (+jrp): in 保持 良好 的 心态 the adjective
+;;; qualifies 心态 through 的 and is not a possessor noun (良好 的 as "of goodness").
 nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
-               [ SYNSEM.LOCAL.CAT.HEAD +jr ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jrp ],
                [ SYNSEM.LOCAL.CAT.HEAD +pdo ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
@@ -161,8 +163,12 @@ nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
 ;;; and when the adjective has an attributive entry of its own (重要_j_2), which gives the
 ;;; same analysis. "A noun" is a word with a noun relation of its own or a nominalized verb
 ;;; or adjective (NKIND), not the noun entries of 的.
+;;; 2026-12-09: the noun is a noun entry, not a nominalized verb or adjective: before a verb
+;;; an adjective is a manner adverbial or a predicate (可以 用来 敲开 食物 had 可以 as the
+;;; attribute of a nominalized 用来).
 attr_derived_a+no_noun_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-nomz ] ] >,
+  [ +CONTEXT < [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ] >,
     +INPUT < [ ATTR-DERIVED +,
                SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,

@@ -3228,7 +3228,7 @@ de-assoc-a-lex := de-assoc-lex &
 我 饿 的 时候, 他 高兴 的 原因, 天气 冷 的 时候, 世界 上 最 大 的 冰山.
 Split from de-assoc-v-lex, which had taken verb and adjective clauses alike since
 2026-12-08 and is a verb clause again, as it was before ([HEAD verb, SPR < >]).
-The clause has an overt subject ([SUBJK sc-overt]). A subjectless adjective before 的 and a
+The clause has an overt nominal subject ([SUBJK sc-nominal]), not a clause as subject. A subjectless adjective before 的 and a
 noun (好 的 书, 很 高 的 楼) is not a clause with a dropped subject as well: it is the
 relative clause whose gap is the adjective's subject (的_comp), or the attributive
 adjective with 的_att, and both say good(x), book(x). The dropped-subject reading said
@@ -3245,7 +3245,7 @@ subject at all. Its degree word is optional (SPR olist).
 """
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
     ARG-ST < [ LOCAL.CAT [ HEAD adj & [ MOD < >,
-					SUBJK sc-overt ],
+					SUBJK sc-nominal ],
 			   VAL.SPR olist ] ] > ].
 
 

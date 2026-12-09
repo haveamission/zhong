@@ -802,7 +802,7 @@ nk-nomz-a := nk-nomz.
 nk-de := nk-not-nomz-a & [ SCLASS sc-plain ].
 nk-part := nk-not-nomz-a & [ SCLASS sc-plain ].
 nk-headless := nk-not-nomz-a & [ SCLASS sc-plain ].
-nk-notnoun := nk-not-nomz-a & [ SCLASS sc-plain ].
+nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause ].
 
 ;;; 2026-12-08: SUBJK, what kind of subject a clause has. A head feature of the predicate,
 ;;; open in the lexicon and on the verb phrase, and fixed by the rule that discharges the
@@ -837,12 +837,20 @@ nk-notnoun := nk-not-nomz-a & [ SCLASS sc-plain ].
 sclass := sort.
 sc-overt := sclass.
 sc-none := sclass.
-sc-pron := sc-overt.
+;;; 2026-12-09: sc-nominal, a subject that is a nominal, against sc-clause, a clause or
+;;; predicate as subject (it was in sc-plain). Read by 的 after an adjectival clause
+;;; (de-assoc-a-lex): 我 饿 的 时候 has a nominal subject. A clause as the adjective's
+;;; subject there gave [[人类 就 有 了] 无限] 的 可能性, one reading for every way of
+;;; building the words before the adjective. gapless-topic-prn-phrase, which asks for
+;;; sc-plain ("a bare common noun and its predicate"), no longer takes a clausal subject.
+sc-nominal := sc-overt.
+sc-pron := sc-nominal.
 sc-nonpron := sc-overt.
-sc-rel := sc-overt.
-sc-plain := sc-nonpron.
-sc-kin := sc-nonpron.
-sc-other := sc-nonpron.
+sc-rel := sc-nominal.
+sc-plain := sc-nonpron & sc-nominal.
+sc-kin := sc-nonpron & sc-nominal.
+sc-other := sc-nonpron & sc-nominal.
+sc-clause := sc-nonpron.
 
 head :+ [ NKIND nkind,
 	  SUBJK sclass,
