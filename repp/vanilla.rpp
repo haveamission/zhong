@@ -204,6 +204,14 @@
 ; 2026-12-04: 有人 is 有 + 人 as well as a word ("someone"). Split here; the word entry
 ; 有人_n has the two-token stem, so both analyses are available (总是 有 人 说 …).
 ! 有人 							 有 人 
+; 2026-12-08: three more tokens that are a word and also two words. Whole tokens only (a
+; space on both sides); the word keeps a two-token stem in the lexicon.
+;   一块   一 + 块 (一块 大 石头)        and the adverb "together"
+;   很快   很 + 快 (跑 得 很快)          and the adverb "soon"
+;   的话   的 + 话 (同样 的话)           and the conditional particle
+! 一块 							 一 块 
+! 很快 							 很 快 
+! 的话 							 的 话 
 
 ! (新)车 							 \1 车 
 
@@ -519,7 +527,11 @@
 ;;; 
 
 ; 你 吃 吃 看
-! ([^. …]+) ?\1 ?看 						 \1々看 
+;; 2026-12-08: no longer rewritten here. A rewrite replaces the tokens, and the pattern is
+;; also a reduplicated name before the verb 看 (乐乐 看 了 看 他 became 乐々看 了 看 他 and
+;; had no lexical entry). Token mapping now adds the reading beside the tokens
+;; (tmr/redup.tdl, redup_aa_kan and the two rules after it).
+;; ! ([^. …]+) ?\1 ?看 						 \1々看 
 
 
 ;;;
@@ -624,6 +636,10 @@
 ; Order matters: thousands and decimals first, so that a range or a percentage is
 ; built from complete numbers (|2 , 500 - 4 , 000| -> |2,500-4,000|).
 ;===============================================================================
+; the non-breaking hyphen (U+2011) is written as the ordinary hyphen (2026-12-08):
+; |Coca‑ Cola| had no entry, since a Latin-script word is recognised by its letters,
+; apostrophe, period, ampersand and hyphen.
+!‑								 -
 ; thousands separator: exactly three digits after the comma. Repeated, because a
 ; match consumes the space the next group would need (|1 , 000 , 000|).
 ! ([0-9][0-9,]*) , ([0-9][0-9][0-9]) 				 \1,\2 
@@ -632,6 +648,8 @@
 ; decimal point left on the integer part, or standing alone: |1. 85|, |1 . 85|
 ! ([0-9][0-9,]*)\. ([0-9]+) 					 \1.\2 
 ! ([0-9][0-9,]*) \. ([0-9]+) 					 \1.\2 
+; the same before a per cent sign the segmenter left on the fraction (2026-12-08): |4. 2%|
+! ([0-9][0-9,]*)\. ([0-9]+[%％]) 					 \1.\2 
 ; per cent sign; the full-width sign after ASCII digits is written as the ASCII one,
 ; the form the lexicon lists (|60 ％| -> |60%|)
 ! ([0-9][0-9,.]*) ?[%％] 						 \1% 

@@ -28,11 +28,57 @@
 ;;
 ;; throw out generic whenever a native entry is available
 ;;
+;; 2026-12-08: the position was "I1@C1", which the parser reads as `the input covers the
+;; context' (lattice_mapping.rs, constraint type lpcCovers): a generic entry over a token
+;; of several lattice vertices was removed by any native entry over a part of it (the name
+;; 苏然 by 苏 or 然).  Both directions together say what the comment above says: the same
+;; chart cell.
+;; The input is a plain generic token; a reduplicated name has rules of its own below.
 generic_non_ne+native_lfr := lexical_filtering_rule &
  [ +CONTEXT < [ TRAITS native_token_list ] >,
-   +INPUT <   [ TRAITS generic_token_list ] >,
+   +INPUT <   [ TRAITS generic_token_list & < [ +TRAIT plain_generic_trait ], ... > ] >,
+   +OUTPUT < >,
+   +POSITION "I1@C1, C1@I1" ].
+
+;; A reduplicated name (乐乐, 阳阳; tmr/ne1.tdl) is removed
+;; - where the lexicon lists the word (爸爸, 谢谢, 天天): a native entry on an ordinary
+;;   token over the same span.  The reduplicated adjective built by rule (乐々AA) is on a
+;;   token of class redup_le and does not count: 乐乐 is a name far more often than
+;;   `happy, happy';
+;; - where the syllable is a verb (看看, 试试, 聊聊) or a classifier (户户, 个个).
+redup_name+native_lfr := lexical_filtering_rule &
+ [ +CONTEXT < [ TRAITS native_token_list & < [ +CLASS non_ne ], ... > ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +OUTPUT < >,
+   +POSITION "I1@C1, C1@I1" ].
+
+redup_name+verb_lfr := lexical_filtering_rule &
+ [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
+
+redup_name+cls_lfr := lexical_filtering_rule &
+ [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+   +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait ] > ] >,
+   +OUTPUT < >,
+   +POSITION "I1@C1" ].
+
+;; A name recognised by its form whose first character is a classifier, after a numeral
+;; or a determiner: 一 张牌, 这 张牌 is 张 + 牌, not a person called 张牌.
+han_name+num_cls_lfr := lexical_filtering_rule &
+ [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+              [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+   +INPUT <   [ TRAITS generic_token_list & < [ +CLASS han_name_ne ] > ] >,
+   +OUTPUT < >,
+   +POSITION "C1<I1, C1<C2, I1@C2" ].
+
+han_name+det_cls_lfr := lexical_filtering_rule &
+ [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD det ],
+              [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+   +INPUT <   [ TRAITS generic_token_list & < [ +CLASS han_name_ne ] > ] >,
+   +OUTPUT < >,
+   +POSITION "C1<I1, C1<C2, I1@C2" ].
 
 bare_cls+preceding_num_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ] >,
@@ -52,13 +98,33 @@ bare_cls+preceding_det_lfr := lexical_filtering_rule &
 ;;; noun copy a verb gets from the nominalization rules. Since transitive verbs nominalize,
 ;;; that copy of 认识, 看见, 算是 … stood before the classifier and deleted it, so a bare
 ;;; classifier parsed only after a one-syllable verb (买 个 …, 是 个 …; 他 认识 个 人 failed).
+;;; 2026-12-08 (noparse): and not where the word before the classifier is also a verb that
+;;; takes an object (C2, negated): 画 个 圈, 点 个 菜, 起 个 名字. 画, 点 and 起 have noun or
+;;; classifier entries too, and those deleted the bare classifier of the verb's object.
+;;; (Yip & Rimmington, Comprehensive Grammar, 2.11, read: 一 "is usually omitted before a
+;;; measure word and a noun which is the object of a monosyllabic verb", 买 本 书, 喝 杯 酒.)
 bare_cls+preceding_noun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
-                 SYNSEM.LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
     +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
                                   VAL.SPR < > ] ] >,
     +OUTPUT < >,
-    +POSITION "C1<I1" ].
+    +POSITION "C1<I1, !C2<I1" ].
+
+;;; The exception above is for a word that is only a classifier (个, 本, 杯, 块). A classifier
+;;; that is itself also a verb (把, 将) is still removed after a noun homograph, as before:
+;;; 将 把 时间 推迟 is not 将 + [把 时间] `a handful of time' (that reading tripled the chart of
+;;; 周四 告知 员工 将 把 恢复 … 的 时间 推迟 到 明年初, 2,754 -> 8,812 edges).
+bare_cls_verb+preceding_noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED -,
+                 SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
+                                  VAL.SPR < > ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2@I1, I1@C2" ].
 
 bare_cls+coexisting_num_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ] >,
@@ -68,11 +134,21 @@ bare_cls+coexisting_num_lfr := lexical_filtering_rule &
     +POSITION "C1@I1" ].
 
 bare_cls+preceding_cls_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ] >,
     +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
                                   VAL.SPR < > ] ] >,
     +OUTPUT < >,
-    +POSITION "C1<I1" ].
+    +POSITION "C1<I1, !C2<I1" ].
+
+bare_cls_verb+preceding_cls_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ SYNSEM.LOCAL.CAT [ HEAD classifier,
+                                  VAL.SPR < > ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2@I1, I1@C2" ].
 
 
 ;;; Verb nominalization LFRs: remove nominalized verb edges in non-compound

@@ -3513,6 +3513,65 @@ prep-theme-lex := prep-lex &
 						 CONT.HOOK.INDEX #ind2 ] ] > ] ],
 	     LKEYS.KEYREL.ARG2 #ind2 ] ].
 
+pp-postp-lex := adposition-lex &
+"""
+A word that closes a preposition phrase to make a framing adverbial: 对 他 来说, 对于 三月份
+的 英国 来说, 就 我 来说, 与 上次 选举 相比, 就 此 而言. Its complement is the preposition
+phrase, to its left; the whole modifies a predicate or a clause that follows.
+(Yip & Rimmington, Comprehensive Grammar, coverbs, 就: 就 我 来说 , 还是 不 去 好, read. Lü
+Shuxiang, 八百词, 来说 and 相比, recalled.)
+<ex>背景 对于 英国 来说 很 不 寻常
+<ex>与 去年 相比 ， 今年 更 热
+<nex>他 来说 很 好
+"""
+  [ SYNSEM [ POSTCOMP +,
+	     LOCAL [ CAT [ HEAD postp-circum &
+				[ MOD < [ LOCAL intersective-mod &
+						[ CAT [ HEAD +vj,
+							VAL.COMPS < > ],
+						  CONT.HOOK [ LTOP #ltop,
+							      INDEX #ind1 ] ] ] > ],
+			   POSTHEAD -,
+			   VAL [ SPR < >,
+				 COMPS < #comp >,
+				 SUBJ < > ] ],
+                     CONT.HOOK [ LTOP #ltop ] ],
+	     LKEYS.KEYREL [ ARG1 #ind1,
+			    ARG2 #ind2 ] ],
+    ARG-ST < [ ],
+	     #comp &
+	     [ LOCAL [ CAT [ VAL [ SPR < >,
+				   COMPS < >,
+				   SUBJ < > ],
+			     HEAD prep ],
+		       CONT.HOOK.INDEX #ind2 ],
+	       OPT - ] > ].
+
+within-adp-lex := single-rel-lex-item & basic-icons-lex-item & no-hcons-lex-item &
+"""
+在内 `within, included', which closes what 包括 (or 算, 连) includes: 包括 他 在内, 把 他 算
+在内. (Lü Shuxiang, 现代汉语八百词, entry 在内: used with 包括, 算, 连; recalled, not looked up.)
+It has no complement of its own and modifies nothing: the verb selects it by PFORM, as
+赋予 selects the 以 phrase (prep-theme-lex).
+<ex>包括 他 在 内 的 人 都 来 了
+<nex>他 在 内 来 了
+"""
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ HEAD prep & [ MOD < >,
+					 PFORM zainei ],
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < > ] ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index ],
+			    RELS <! #rel !> ] ],
+	     LKEYS.KEYREL #rel & arg1-ev-relation & [ LBL #ltop,
+						      ARG0 #index ] ],
+    ARG-ST < > ].
+
 prep-n-mod-lex := prep-mod-lex & 
 """
 In letypes this says it's supposed to modify NPs... but:

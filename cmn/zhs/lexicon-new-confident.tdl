@@ -4106,11 +4106,15 @@
     SYNSEM.LKEYS.KEYREL.PRED "_迄今_n_1_rel",
     TRAITS native_token_list ].
 
-; Classifier - "a piece/block of", used with 一 (一块空地, 一块糕)
-一块_cl := c_-_le &
-  [ STEM < "一块" >,
+; 2026-12-08: 一块_cl (c_-_le, "a classifier used with 一") is replaced. 一块 before a noun is
+; the numeral 一 and the classifier 块 (一块 大 石头, 一块 空地), and as one classifier with
+; no numeral it parsed only where a bare classifier may stand. REPP now writes the token
+; as 一 块 (vanilla.rpp), which the grammar analyses as it does 两 块. The word 一块 is the
+; adverb "together" (我们 一块 去); it has the two-token stem, like 有人_n.
+一块_r_1 := adv_-_vp-pre_le &
+  [ STEM < "一", "块" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一块_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_一块_a_1_rel",
     TRAITS native_token_list ].
 
 ; General common noun - "a few days", functions as time duration NP (争论了几天, 几天内)
@@ -51175,8 +51179,11 @@
 ;;; Round 5: YY-mode verified lexical gaps from V19 corpus
 
 ;; 在内 - postposition in "包括 X 在内" (10 sentences)
-在内_p := p_loc_post_le &
-  [ STEM < "在内" >,
+;; 2026-12-08: the entry was never reached: REPP writes 在内 as 在 内 (vanilla.rpp, `(在)内'),
+;; and its type made X 在内 a locative modifier of a verb. Now the two tokens REPP writes,
+;; and the type the verb 包括 selects (包括_v_3 at the end of this file).
+在内_p := p_-_within_le &
+  [ STEM < "在", "内" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在内_p_rel",
     TRAITS native_token_list ].
@@ -54099,8 +54106,9 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 很快 before the subject (但 很快 她 就 意识 到), as 之后_r_1.
+;; 2026-12-08: two tokens, see 很快_r_1 in lexicon.tdl.
 很快_r_2 := adv_-_s-pre-rel_le &
-  [ STEM < "很快" >,
+  [ STEM < "很", "快" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_很快_r_2_rel",
     TRAITS native_token_list ].
@@ -54484,4 +54492,557 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "交流" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
+;;;
+;;; 2026-12-08, branch noparse: words of the 500-sentence gold set that had no entry (or
+;;; lacked the category used), each checked on the chunk quoted beside it.
+;;;
+
+;; 嗜睡 "drowsiness", in a list of symptoms (发烧 、 头痛 、 头晕 、 嗜睡).
+嗜睡_n_1 := n_-_le &
+  [ STEM < "嗜睡" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嗜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_嗜睡_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 尼帕 (Nipah), the virus name (尼帕 ( Nipah) 病毒).
+尼帕_n_1 := n_-_pn_le &
+  [ STEM < "尼帕" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "尼帕",
+    TRAITS native_token_list ].
+
+;; 金价 "gold price" (金价 创下 历史 新高).
+金价_n_1 := n_-_le &
+  [ STEM < "金价" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "金", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_金价_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 矿 "a mine" (矿内 条件 恶劣: the lattice divides 矿内 into 矿 + 内 once 矿 is listed).
+矿_n_1 := n_-_le &
+  [ STEM < "矿" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "矿", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_矿_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 咨询 "consult, seek advice" (提供 咨询 意见).
+咨询_v_1 := v_np_le &
+  [ STEM < "咨询" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咨", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_咨询_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 徽标 "logo" (该 网络 的 徽标).
+徽标_n_1 := n_-_le &
+  [ STEM < "徽标" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "徽", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_徽标_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 涌向 "pour towards" (投资者们 纷纷 涌向 … 韩国 股票).
+涌向_v_1 := v_np_le &
+  [ STEM < "涌向" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "涌", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_涌向_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 超大 "super-large", attributive (超大 质量 黑洞).
+超大_j_1 := a_-_att_le &
+  [ STEM < "超大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超大_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 超高 "extremely high", attributive (超高 难度).
+超高_j_1 := a_-_att_le &
+  [ STEM < "超高" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超高_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 超 "over" before a numeral, like 超过_r_num, 逾, 近 (道指 上涨 超 425 点: 超 425 点 is the
+;; amount of the rise). A verb entry was tried first and gave only [道指 上涨] [超 425 点].
+超_r_num := adv_-_num-pre_le &
+  [ STEM < "超" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超_a_num_rel",
+    TRAITS native_token_list ].
+
+;; 超大陆 "supercontinent"; the segmenter writes 超 大陆 (更 大 的 超 大陆).
+超大陆_n_1 := n_-_le &
+  [ STEM < "超", "大陆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超大陆_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 重启 "restart" (为 重启 协议 带来 了 希望).
+重启_v_1 := v_np_le &
+  [ STEM < "重启" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_重启_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 助推 "help push (someone to do)" (助推 中国 电影 市场 创下 … 纪录).
+助推_v_pivot := v_np-vp_oequi_le &
+  [ STEM < "助推" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "助", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_助推_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 限期 "of limited term", attributive (一 项 限期 股东 权利 计划).
+限期_j_1 := a_-_att_le &
+  [ STEM < "限期" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "限", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_限期_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 毒丸 "poison pill" (通常 被 称为 “ 毒丸 ”).
+毒丸_n_1 := n_-_le &
+  [ STEM < "毒丸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_毒丸_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 盗窃 "steal" (盗窃 或 破坏 文物).
+盗窃_v_1 := v_np_le &
+  [ STEM < "盗窃" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "盗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_盗窃_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 淹 "flood, submerge" (大面积 被 淹).
+淹_v_1 := v_np_le &
+  [ STEM < "淹" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "淹", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_淹_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 监控器 "monitor (device)" (脚踝 监控器).
+监控器_n_1 := n_-_le &
+  [ STEM < "监控器" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "监", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_监控器_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 铂金 "platinum" (铂金 表链).
+铂金_n_1 := n_-_le &
+  [ STEM < "铂金" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "铂", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_铂金_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 表链 "watch chain" (一 条 漂亮 的 铂金 表链).
+表链_n_1 := n_-_le &
+  [ STEM < "表链" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "表", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_表链_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 皮瓣 "skin flap" (一块 松弛 的 皮瓣).
+皮瓣_n_1 := n_-_le &
+  [ STEM < "皮瓣" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "皮", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_皮瓣_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 井栏 "well railing" (在 井栏 上 乘凉).
+井栏_n_1 := n_-_le &
+  [ STEM < "井栏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "井", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_井栏_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 上座率 "attendance rate" (部分 场次 上座率 超过 90%).
+上座率_n_1 := n_-_le &
+  [ STEM < "上座率" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上座率_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 赦免令 "pardon (order)" (签署 了 多 项 赦免令).
+赦免令_n_1 := n_-_le &
+  [ STEM < "赦免令" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赦", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_赦免令_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 血样 "blood sample" (受害者 的 血样).
+血样_n_1 := n_-_le &
+  [ STEM < "血样" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "血", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_血样_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 公平性 "fairness" (… 的 公平性).
+公平性_n_1 := n_-_le &
+  [ STEM < "公平性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_公平性_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 甜度 "sweetness" (番茄 的 甜度).
+甜度_n_1 := n_-_le &
+  [ STEM < "甜度" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "甜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_甜度_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 快递员 "courier" (伪装 成 送礼 快递员).
+快递员_n_1 := n_-_le &
+  [ STEM < "快递员" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "快", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_快递员_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 可可 "cocoa" (可可 外壳). Without it the token was 可 + 可 or a reduplicated name.
+可可_n_1 := n_-_le &
+  [ STEM < "可可" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可可_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 托育 "childcare" (免费 托育).
+托育_n_1 := n_-_le &
+  [ STEM < "托育" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "托", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_托育_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 向好 "turn for the better" (美国 股市 整体 表现 向好).
+向好_v_1 := v_-_le &
+  [ STEM < "向好" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "向", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_向好_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 擒杀 "sack (the quarterback)" (六 次 擒杀 Patrick Mahomes).
+擒杀_v_1 := v_np_le &
+  [ STEM < "擒杀" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "擒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_擒杀_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 片 "film" beside the classifier (该片 = 该 + 片: 该片 在 海外 上映, 该片 由 郭帆 执导).
+片_n_1 := n_-_le &
+  [ STEM < "片" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "片", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_片_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 档 "release slot, season" beside the classifier (春节 档).
+档_n_1 := n_-_le &
+  [ STEM < "档" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "档", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_档_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 恐慌 "panic" is a verb beside the noun (请 大家 不要 恐慌).
+恐慌_v_1 := v_-_le &
+  [ STEM < "恐慌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恐", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恐慌_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 除外 "be excepted", predicate after what is excepted (部分 产品 除外).
+除外_v_1 := v_-_le &
+  [ STEM < "除外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "除", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_除外_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 晚期 "late period" is a time noun like 初期, 早期, 后期, 末期 (在 清朝 晚期); it had only the attributive adjective.
+晚期_n_1 := n_-_tm_le &
+  [ STEM < "晚期" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "晚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_晚期_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 可见 "visible" as a predicate (肉眼 可见); it had only the clause adverb "evidently".
+可见_j_1 := a_-_pred_le &
+  [ STEM < "可见" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可见_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 人形 "human form" as a noun (恢复 了 人形); it had only the attributive adjective.
+人形_n_1 := n_-_le &
+  [ STEM < "人形" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_人形_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 见证 "witness" is a verb beside the noun (见证 了 … 历史 事件).
+见证_v_1 := v_np_le &
+  [ STEM < "见证" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "见", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_见证_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 特别是 "especially" before a verb phrase, as 尤其是_r_1 (特别是 开发 了 … 神经 网络). Two
+;; tokens: REPP writes 特别是 as 特别 是 (vanilla.rpp).
+特别是_r_1 := adv_-_vp-pre_le &
+  [ STEM < "特别", "是" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 可惜 "unfortunately" as a movable adverb before the clause (可惜 我 只能 选 一样); it had only the adjective.
+可惜_r_1 := adv_-_s-pre-rel_le &
+  [ STEM < "可惜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可惜_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 极右翼 "the far right"; the segmenter writes 极 右翼 (极 右翼 的 德国 选择 党, 极 右翼 观点).
+极右翼_n_1 := n_-_le &
+  [ STEM < "极", "右翼" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_极右翼_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 未成年 "under age", attributive; the segmenter writes 未 成年 (未 成年 少女).
+未成年_j_1 := a_-_att_le &
+  [ STEM < "未", "成年" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "未", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_未成年_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 主 "owner" after a noun (加盟店 主, as in 店主, 车主); the segmenter cuts it off.
+主_n_1 := n_-_le &
+  [ STEM < "主" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "主", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_主_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 清晰 "clearly" as a manner adverbial, like 迅速_r_adj (卫星 图像 清晰 显示 了 这 一 现象).
+清晰_r_adj := adv_-_vp-pre_le &
+  [ STEM < "清晰" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_清晰_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 深 "deeply" as a manner adverbial (深 吸 了 几 口 气).
+深_r_adj := adv_-_vp-pre_le &
+  [ STEM < "深" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "深", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_深_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 每逢 "on every (occasion of)" takes a noun phrase, like 逢_p and 每当_p (每逢 佳节); it had only an adverb entry.
+每逢_p := p_-_n-mod_le &
+  [ STEM < "每逢" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "每", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_每逢_p_rel",
+    TRAITS native_token_list ].
+
+;; 包括 X 在内 `X included' (包括 国王 在内 的 王室 成员). The second complement is 在内
+;; (within-adp-lex), selected by form.
+包括_v_3 := v_np-pp_le &
+  [ STEM < "包括" >,
+    SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "包", LENGTH two ],
+		       VAL.COMPS < [ ], [ LOCAL.CAT.HEAD [ PFORM zainei,
+							   MOD < > ] ] > ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_包括_v_2_rel" ],
+    TRAITS native_token_list ].
+
+;; 笼罩 "shroud, envelop" is a transitive verb (雾霾 笼罩 了 巴基斯坦 东部); it had only a predicative adjective.
+笼罩_v_1 := v_np_le &
+  [ STEM < "笼罩" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "笼", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_笼罩_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 毒 "poisonous", attributive (毒 蘑菇, 毒 眼镜蛇); it had only the verb "to poison".
+毒_j_1 := a_-_att_le &
+  [ STEM < "毒" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毒", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_毒_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 大幅 "large-scale", attributive before a noun (做出 了 大幅 下调); it had only the adverb.
+大幅_j_1 := a_-_att_le &
+  [ STEM < "大幅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大幅_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 长 zhang "grow; look (like)" (大象 长 什么样); 长 had only the adjective "long".
+长_v_1 := v_np_le &
+  [ STEM < "长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 人道 "humane" as an adjective (实际 又 人道); it had only the noun.
+人道_j_1 := a_-_pred_le &
+  [ STEM < "人道" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_人道_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 寻常 "ordinary" as a predicate (很 不 寻常); it had only the attributive entry.
+寻常_j_2 := a_-_pred_le &
+  [ STEM < "寻常" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "寻", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_寻常_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 为期 "last for" with its duration (一 项 为期 90 天 的 … 协议).
+为期_v_1 := v_np_le &
+  [ STEM < "为期" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_为期_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 荣幸 "be honoured to" with a verb phrase, like 高兴_v_2 (她 很 荣幸 能 坐 在 …).
+荣幸_v_2 := v_vp_sequi-spr_le &
+  [ STEM < "荣幸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "荣", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_荣幸_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 感激 "be grateful that" with a clause (阿智 很 感激 小玉 帮助 他 …).
+感激_v_s := v_s-spr_le &
+  [ STEM < "感激" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "感", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_感激_v_s_rel",
+    TRAITS native_token_list ].
+
+;; 一直以来 "all along", a time expression; the segmenter writes 一直 以来 (一直 以来 的 目标).
+一直以来_n_1 := n_-_tm_le &
+  [ STEM < "一直", "以来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一直以来_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 币安 (Binance), a company name (币安 未能 报告 可疑 交易).
+币安_n_1 := n_-_pn_le &
+  [ STEM < "币安" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "币", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "币安",
+    TRAITS native_token_list ].
+
+;; 互联互通 "connectivity"; the segmenter writes 互联 互通 (加强 中非 互联 互通).
+互联互通_n_1 := n_-_le &
+  [ STEM < "互联", "互通" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "互", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_互联互通_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 称之为 "call it …": 之 is the thing named, so one noun phrase follows (称之为 “ 假 新闻 ”). 称之为_v_1 takes two.
+称之为_v_2 := v_np_le &
+  [ STEM < "称之为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_称之为_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 不然 "otherwise" opens its clause (不然 他 回来 以为 …); 不然_sc is typed as closing one.
+不然_sc_2 := conj_-_sub-pre_le &
+  [ STEM < "不然" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不然_subord_rel",
+    TRAITS native_token_list ].
+
+;; 要不 "otherwise; how about" opens its clause (要不 就 周六 早上 去 吧 ？); 要不_c_1 is typed as closing one.
+要不_sc := conj_-_sub-pre_le &
+  [ STEM < "要不" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要不_subord_rel",
+    TRAITS native_token_list ].
+
+;; 不仅 after the subject, like 虽然_r_1 (此次 座谈 不仅 旨在 …); 不仅_sc is clause-initial.
+不仅_r_1 := adv_-_scop-prehd_le &
+  [ STEM < "不仅" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不仅_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 拜尔斯 (Biles), a person (拜尔斯 在 赛后 新闻 发布会 上 表示).
+拜尔斯_n_1 := n_-_h_pn_le &
+  [ STEM < "拜尔斯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "拜", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "拜尔斯",
+    TRAITS native_token_list ].
+
+;; 安东尼福奇 (Anthony Fauci), written without the middle dot.
+安东尼福奇_n_1 := n_-_h_pn_le &
+  [ STEM < "安东尼福奇" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "安东尼福奇",
+    TRAITS native_token_list ].
+
+;; 方济各 (Pope Francis); the segmenter writes 方济 各 (教皇 方济 各).
+方济各_n_1 := n_-_h_pn_le &
+  [ STEM < "方济", "各" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "方", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "方济各",
+    TRAITS native_token_list ].
+
+;; 升至 "rise to", like 降至_v_1 (失业率 升至 4.2%).
+升至_v_1 := v_np_le &
+  [ STEM < "升至" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "升", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_升至_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 而 linking an adverbial of cause, means or purpose to its predicate: 因 … 而 …, 以 … 而 …, 为 … 而 … (因 高温 而 死亡, 以 其 … 皮肤 而 闻名). (Lü Shuxiang, 现代汉语八百词, 而: joins an expression of cause, purpose, basis or manner to the verb; recalled, not looked up.)
+而_r_1 := adv_-_vp-pre_le &
+  [ STEM < "而" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_而_a_1_rel",
+    TRAITS native_token_list ].
+
+;; ～ at the end of an utterance: the wave dash that draws out the last syllable in chat
+;; and dialogue (我 准备 了 三 种 不同 的 笑法 ～). An end mark like ！.
+tilde-marker := punctuation-end &
+  [ STEM < "～" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "～", LENGTH one ],
+    SYNSEM.LOCAL.CONT.HOOK.INDEX.SF prop-or-comm,
+    TRAITS native_token_list ].
+
+;; 假 "fake, false", attributive (假 新闻); 假 had only a preposition entry.
+假_j_1 := a_-_att_le &
+  [ STEM < "假" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "假", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_假_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 来说 and 相比 closing a preposition phrase (pp-postp-lex): 对于 三月份 的 英国 来说 很 不
+;; 寻常, 与 上次 选举 相比 大幅 增加 了 得票率. The older entries (来说_p before a noun phrase,
+;; 来说_v, 相比_p) gave [背景 对于 … 来说] as a clause of its own or no parse. 而言 is the same
+;; kind of word (就 此 而言); no entry is added for it until a corpus chunk needs it.
+来说_p_2 := p_pp_post_le &
+  [ STEM < "来说" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_来说_p_rel",
+    TRAITS native_token_list ].
+
+相比_p_2 := p_pp_post_le &
+  [ STEM < "相比" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "相", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_相比_p_rel",
+    TRAITS native_token_list ].
+
+;; 起 "from … on" closing a point of time: 4 月 9 日 起, 2006 年 起, usually after 从 or 自
+;; (从 4 月 9 日 起, 自 2006 年 起). (Lü Shuxiang, 八百词, 起: 从/自/由 … 起; recalled.)
+起_p := p_loc_post_le &
+  [ STEM < "起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起_p_rel",
+    TRAITS native_token_list ].
+
+;; 自 "from, since" as a preposition (自 2006 年 起, 自 去年 以来); 自 had only the conjunction
+;; and the clause-framing entry.
+自_p := p_-_n-mod_le &
+  [ STEM < "自" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_自_p_rel",
+    TRAITS native_token_list ].
+
+;; 减让 "concession, reduction" (一 项 为期 90 天 的 临时 关税 减让 协议).
+减让_n_1 := n_-_le &
+  [ STEM < "减让" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "减", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_减让_n_1_rel",
     TRAITS native_token_list ].

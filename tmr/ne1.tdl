@@ -427,6 +427,21 @@ latin_word_join_tmr := two_one_tmt &
               +PRED "_${I1:+PRED:1}+${I2:+PRED:1}_n_unknown_rel",
               +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
 
+;; two Latin-script names joined by an ampersand that the segmenter set apart: |S & P|,
+;; |Bed Bath & Beyond| (2026-12-08).  the ampersand alone has no entry; inside a name it is
+;; part of the spelling (the Latin word pattern above already allows it within a token).
+latin_word_amp_join_tmr := three_one_tmt &
+[ +INPUT < [ +FORM ^(.+)$, +CLASS #class & latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$,
+             +TRAIT #trait, +POS #pos ],
+           [ +FORM ^[&]$ ],
+           [ +FORM ^(.+)$, +CLASS latin_ne,
+             +PRED ^_(.+)_n_unknown_rel$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1} & ${I3:+FORM:1}",
+              +CARG "${I1:+FORM:1} & ${I3:+FORM:1}",
+              +PRED "_${I1:+PRED:1}+${I3:+PRED:1}_n_unknown_rel",
+              +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
+
 ;;
 ;; a Latin-script name with a number after it: |Deadpool 3|, |iPhone 15|, |Learjet 55|,
 ;; |S&P 500| (2026-12-07).  the number is part of the name.  whether it is cannot be told
@@ -467,6 +482,158 @@ dot_name_ne_tmr := add_ne_tmt &
 dot_name_drop_tagged_tmr := token_mapping_rule &
 [ +CONTEXT < [ +CLASS dot_name_ne ] >,
   +INPUT < [ +CLASS non_ne, +POS.+TAGS < string, ... > ] >,
+  +OUTPUT < >,
+  +POSITION "I1@C1" ].
+
+;; (2) a Chinese personal name: a surname and a given name of one or two characters
+;; written as one token, |苏然|, |陈默|, |杨紫琼|, |管晨辰|.
+;;
+;; precision.  the pattern also fits ordinary words that begin with a character used as a
+;; surname.  those the lexicon lists keep their entries and lose the name (王国, 张开,
+;; 高兴; see above).  for words the lexicon does not list:
+;; - a two-character token is taken for a name only if its first character is a surname
+;;   that is not also a productive word-forming morpheme.  common surnames such as 高, 白,
+;;   金, 马, 周, 黄, 万, 石, 方, 毛, 田, 江, 管 are left out for that reason (unlisted 高管,
+;;   白烟, 金价, 毛绒, 管控, 万亿 would all become names), so 马云 and 雷军 are not
+;;   recognised.
+;; - a three-character token may begin with any surname of the longer list, because an
+;;   unlisted three-character word nearly always divides into a listed word and one more
+;;   character (武侠 + 剧, 高 + 蛋白, 刘 + 医生), and that case is excluded below.
+;; - a last character that is a function word, a numeral, a localizer or a common
+;;   directional or speech verb means the segmenter cut wrongly (王 中, 刘 来, 郑 一).
+surname_name_2_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[李张刘陈杨赵吴徐孙朱胡郭林罗郑谢冯邓曹彭肖董袁潘蒋蔡杜苏吕沈姚卢崔谭汪范廖贾韦邹孟邱尹薛闫侯黎贺顾郝龚邵覃孔翟习王][一-鿿]$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS surname_name_ne ] > ].
+
+surname_name_3_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[李张刘陈杨赵吴徐孙朱胡郭林罗郑谢冯邓曹彭肖董袁潘蒋蔡杜苏吕沈姚卢崔谭汪范廖贾韦邹孟邱尹薛闫侯黎贺顾郝龚邵覃孔翟习王周高黄何梁宋唐许韩曾田于余叶程魏丁任姜钟陆金夏付方熊秦江段雷史陶毛钱严戴莫向汤管凌康梅屈穆龙][一-鿿][一-鿿]$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS surname_name_ne ] > ].
+
+;; two-character surnames: |欧阳修|, |司马光|, |诸葛亮|
+surname_name_4_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^(欧阳|司马|诸葛|上官|司徒|夏侯|皇甫|慕容|令狐|尉迟|公孙)[一-鿿][一-鿿]?$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS surname_name_ne ] > ].
+
+;; 老 or 小 before a surname, the familiar form of address: |老王|, |小李|.  (Chao 1968,
+;; A Grammar of Spoken Chinese, on the prefixes 老, 小 and 阿 before surnames and names;
+;; recalled, not looked up.)  only before a character of the surname list: an unlisted
+;; |小猫| or |老话| is 小 or 老 and a noun, which the lattice supplies.
+surname_name_prefix_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[小老][李张刘陈杨赵吴徐孙朱胡郭林罗郑谢冯邓曹彭肖董袁潘蒋蔡杜苏吕沈姚卢崔谭汪范廖贾韦邹孟邱尹薛闫侯黎贺顾郝龚邵覃孔翟习王周高黄何梁宋唐许韩曾田于余叶程魏丁任姜钟陆金夏付方熊秦江段雷史陶毛钱严戴莫向汤管凌康梅屈穆龙]$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS surname_name_ne ] > ].
+
+;; with lattice input, a surname and one more character that are pieces of one longer
+;; token the lexicon does not list: the segmenter joined the name to the next word,
+;; |苏然站| 起来, |陈默说|, |张俊带|.  the two pieces are known to come from one token of
+;; the segmenter because the first ends at the character where the second begins (tokens
+;; the segmenter separated have a space between them).  the name is added beside the
+;; pieces.  only for the shorter surname list.
+surname_name_pieces_ne_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([李张刘陈杨赵吴徐孙朱胡郭林罗郑谢冯邓曹彭肖董袁潘蒋蔡杜苏吕沈姚卢崔谭汪范廖贾韦邹孟邱尹薛闫侯黎贺顾郝龚邵覃孔翟习王])$, +CLASS non_ne, +POS null_pos,
+               +PRED #pred, +FROM #from, +TO #mid,
+               +ID [ LIST #front, LAST #middle ] ],
+             [ +FORM ^([一-鿿])$, +CLASS non_ne, +POS null_pos,
+               +FROM #mid, +TO #to,
+               +ID [ LIST #middle, LAST #back ] ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}",
+              +CARG "${C1:+FORM:1}${C2:+FORM:1}",
+              +PRED #pred, +TRAIT generic_trait, +CLASS surname_name_ne,
+              +POS null_pos, +FROM #from, +TO #to,
+              +ID [ LIST #front, LAST #back ] ] >,
+  +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+;; the two pieces are not a name where the second begins a listed word of two characters
+;; in the same token: 刘 + 医生, 刘 + 奶奶 (not 刘医 + 生).
+surname_name_pieces_not_1_2_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^.$, +CLASS non_ne, +FROM #from, +TO #mid ],
+             [ +FORM ^..$, +CLASS non_ne, +FROM #mid ] >,
+  +INPUT < [ +CLASS surname_name_ne, +FORM ^..$, +FROM #from ] >,
+  +OUTPUT < >,
+  +POSITION "C1<C2" ].
+
+surname_name_not_function_tmr := token_mapping_rule &
+[ +INPUT < [ +CLASS surname_name_ne, +FORM ^.+[的了着过是有在和与或也都就还不没很更最上下里中内外前后左右旁边来去到出入进回起开一二三四五六七八九十百千万亿两几多少半每各某个只条件位名们说问想看听叫让给被把对向从于以为而且但则这那哪我你他她它年月日天时分秒等家氏]$ ] >,
+  +OUTPUT < > ].
+
+;; with lattice input (a token the lexicon does not list arrives together with its
+;; divisions into listed words): a three-character token that divides into one character
+;; and a listed two-character word is that phrase, not a name: 刘 + 医生, 刘 + 奶奶,
+;; 武侠 + 剧, 管辖 + 区, 高 + 蛋白.  the two tokens matched as context are the pieces: they
+;; start and end exactly where the name does.
+surname_name_not_1_2_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^.$, +CLASS non_ne, +FROM #from ],
+             [ +FORM ^..$, +CLASS non_ne, +TO #to ] >,
+  +INPUT < [ +CLASS surname_name_ne, +FROM #from, +TO #to ] >,
+  +OUTPUT < >,
+  +POSITION "C1<C2" ].
+
+surname_name_not_2_1_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^..$, +CLASS non_ne, +FROM #from ],
+             [ +FORM ^.$, +CLASS non_ne, +TO #to ] >,
+  +INPUT < [ +CLASS surname_name_ne, +FROM #from, +TO #to ] >,
+  +OUTPUT < >,
+  +POSITION "C1<C2" ].
+
+;; (3) a name with the prefix 阿: |阿青|, |阿智|, |阿塔卡|.  阿 has no other use at the start
+;; of a word the lexicon does not list (阿姨, 阿拉伯 and the like are listed and keep their
+;; entries).  also as two pieces of a longer token, |阿青醒|.
+prefix_name_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^阿[一-鿿][一-鿿]?$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS prefix_name_ne ] > ].
+
+prefix_name_pieces_ne_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^(阿)$, +CLASS non_ne, +POS null_pos,
+               +PRED #pred, +FROM #from, +TO #mid,
+               +ID [ LIST #front, LAST #middle ] ],
+             [ +FORM ^([一-鿿])$, +CLASS non_ne, +POS null_pos,
+               +FROM #mid, +TO #to,
+               +ID [ LIST #middle, LAST #back ] ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}",
+              +CARG "${C1:+FORM:1}${C2:+FORM:1}",
+              +PRED #pred, +TRAIT generic_trait, +CLASS prefix_name_ne,
+              +POS null_pos, +FROM #from, +TO #to,
+              +ID [ LIST #front, LAST #back ] ] >,
+  +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+;; (4) a reduplicated given name, the usual pet name: |乐乐|, |阳阳|, |林林|, |文文|.
+;; (Chao 1968 on reduplicated names of children; recalled, not looked up.)  the form is
+;; also that of a reduplicated verb, adjective or measure (看看, 慢慢, 户户).  the name is
+;; added beside whatever else the token is; lexical filtering (lfr.tdl) removes it where
+;; the lexicon lists the word (爸爸, 谢谢) and where the syllable is a verb or a
+;; classifier.  the token is marked redup_generic_trait so that the reduplicated
+;; adjective over the same span (乐々AA) does not remove the name.
+;; also as two pieces of a longer token, |林林穿|.
+redup_name_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^([一-鿿])\1$, +POS null_pos ] >,
+  +OUTPUT < [ +CLASS redup_name_ne, +TRAIT redup_generic_trait ] > ].
+
+redup_name_pieces_ne_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM #form & ^([一-鿿])$, +CLASS non_ne, +POS null_pos,
+               +PRED #pred, +FROM #from, +TO #mid,
+               +ID [ LIST #front, LAST #middle ] ],
+             [ +FORM #form, +CLASS non_ne, +POS null_pos,
+               +FROM #mid, +TO #to,
+               +ID [ LIST #middle, LAST #back ] ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C1:+FORM:1}",
+              +CARG "${C1:+FORM:1}${C1:+FORM:1}",
+              +PRED #pred, +TRAIT redup_generic_trait, +CLASS redup_name_ne,
+              +POS null_pos, +FROM #from, +TO #to,
+              +ID [ LIST #front, LAST #back ] ] >,
+  +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+;; a token that is a name by itself and also divides into the two pieces of the rules
+;; above (|苏然| with the pieces 苏 and 然) would be a name twice; one copy is removed.
+han_name_twice_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS han_name_ne, +FORM #form, +FROM #from, +TO #to ] >,
+  +INPUT < [ +CLASS han_name_ne, +FORM #form, +FROM #from, +TO #to ] >,
+  +OUTPUT < >,
+  +POSITION "I1@C1" ].
+
+;; with PoS tags, a token recognised here and tagged NR would be a name twice (generic_name
+;; from the tag); the tagged copy is removed.  copies with any other tag stay.
+han_name_drop_nr_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS han_name_ne ] >,
+  +INPUT < [ +CLASS non_ne, +POS.+TAGS < "NR" > ] >,
   +OUTPUT < >,
   +POSITION "I1@C1" ].
 
