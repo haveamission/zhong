@@ -92,6 +92,25 @@ rslt-comp-多 := rslt-comp-adj-theme-short-rule &
                  LKEYS.KEYREL.PRED "_多_a_2_rel" ] ].   ; 吃 多 了, 放 多 了
 rslt-comp-慢 := rslt-comp-adj-theme-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "慢" ].   ; 变 慢 (地球 自转 逐渐 变慢), 钟 走 慢 了
+;; 2026-12-09: the adjectives of size and extent. Each is the state the affected thing ends
+;; up in (theme): the subject of an intransitive first verb (长 大, 变 小), the object of a
+;; transitive one (放 大 照片, 拉 大 差距, 剪 短 头发, 压 低 声音). Yip & Rimmington 10.2.1
+;; (looked up) has 放 得 大 / 放 不 大 "can (not) be enlarged"; the others recalled (Li &
+;; Thompson 1981 ch. 3). A compound with these and a bare noun after it, 拉 大 差距, is not
+;; told apart from an adjective modifying the noun, 爬 [大 山], by any form (both take a bare
+;; noun, neither needs 了): the two analyses stay.
+rslt-comp-大 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "大" ].   ; 长 大, 放 大, 变 大
+rslt-comp-小 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "小" ].   ; 缩 小, 变 小, 调 小
+rslt-comp-高 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "高" ].   ; 升 高, 抬 高, 调 高
+rslt-comp-低 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "低" ].   ; 降 低, 压 低, 调 低
+rslt-comp-长 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "长" ].   ; 拉 长, 变 长
+rslt-comp-短 := rslt-comp-adj-theme-short-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "短" ].   ; 剪 短, 缩 短
 rslt-comp-饱 := rslt-comp-adj-agent-short-rule &
   [ DTR.SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR "饱" ].   ; 吃 饱
 rslt-comp-醉 := rslt-comp-adj-agent-short-rule &

@@ -55765,3 +55765,12 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
     TRAITS native_token_list ].
+
+;;; 长 "grow", intransitive (孩子 长 大 了, 草 长 得 很 快); 长_v_1 is the transitive "grow (a
+;;; beard, leaves)". Without it 长 大 was 长_v_1 with its object left out and 大 said of that
+;;; object.
+长_v_2 := v_-_le &
+  [ STEM < "长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_长_v_2_rel",
+    TRAITS native_token_list ].
