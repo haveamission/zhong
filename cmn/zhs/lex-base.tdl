@@ -759,16 +759,6 @@ s_很多_d := d_-_nocls_le &
 
 
 
-不_intersective_r := adv_-_deg-pre_le &
-"""
-This 不 can be used as degree specifier, making sentences fully specified (and not waiting for futher degree specifiers to be licenced as correct).
-<ex> 他 不 聪明 。
-"""
-  [ STEM < "不" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED _bu_x_rel,
-    TRAITS native_token_list ].
-
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
