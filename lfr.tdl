@@ -205,6 +205,47 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1" ].
 
+;;; 2026-12-08: one nominal per verb. Each entry of a verb is nominalized on its own, and the
+;;; nominal expresses no complement, so the nominals of 下降_v_1 and 下降_v_2, or of the
+;;; three entries of 喜欢, are one noun several times over (see NOMZ-COMPS in cmn.tdl). Where
+;;; two stand on the same word:
+;;;   - the nominal of a transitive entry goes if there is one of an intransitive entry;
+;;;   - the nominal of an entry whose first complement is not a noun phrase (a clause, a
+;;;     verb phrase, a preposition phrase) goes if there is one of an entry with exactly
+;;;     one noun phrase complement;
+;;;   - the nominal of an entry with two or more complements goes if there is one of an
+;;;     entry with exactly one noun phrase complement.
+;;; Two entries with the same frame (two senses) both stay.
+nominalized_v+same_verb_intr_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS cons,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
+nominalized_v+same_verb_nonnp_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < [ LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS < [ LOCAL.CAT.HEAD +vjrpcdmo ], ... >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
+nominalized_v+same_verb_two_comps_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ NOMINALIZED +,
+                 NOMZ-COMPS < [ LOCAL.CAT.HEAD noun ] >,
+                 SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +INPUT < [ NOMINALIZED +,
+               NOMZ-COMPS < [ ], [ ], ... >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-v ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
 ;;; 2026-12-08: an adjective made into a noun (a-nominalization, [NKIND nk-nomz-a]) is the
 ;;; last word of its noun phrase and has something before it that marks it as a nominal:
 ;;;   C1  a determiner, an adposition (的, 对, 为了) or a coordinating conjunction precedes it

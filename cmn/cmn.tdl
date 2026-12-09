@@ -41,6 +41,15 @@ sign :+ [ NOMINALIZED bool ].
 lex-item :+ [ NOMINALIZED - ].
 phrase :+ [ NOMINALIZED - ].
 
+;;; NOMZ-COMPS (2026-12-08): on a nominalized verb, the COMPS list of the verb entry it was
+;;; made from. A verb with several entries (下降_v_1 intransitive and 下降_v_2 transitive;
+;;; 喜欢_v_1 with a noun phrase, _v_2 with a clause, _v_3 with a verb phrase) got one noun
+;;; from each, and since the nominal expresses no complement the nouns were the same word
+;;; with the same behaviour: every analysis with the nominal came once per entry (此 次 下降
+;;; twice, 他 喜欢 猫 as a noun phrase three times). The filtering rules in lfr.tdl
+;;; (nominalized_v+same_verb_*_lfr) keep one, and need to see which frame each came from.
+sign :+ [ NOMZ-COMPS list ].
+
 ;;; ATTR-DERIVED (2026-12-08): + on the attributive form that a-attributive-lex-rule makes of
 ;;; a predicative adjective, - on every lexical entry and phrase. It is what the two
 ;;; filtering rules for that form (lfr.tdl) recognize it by, as NOMINALIZED is for the
@@ -382,8 +391,13 @@ had a second analysis (mod-head-int (comp-marker (紧张_j_2) (的_crs)) (工作
 classifier-lex :+ no-spr-classifier-rule-dtr & 
   [ SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] > ].
 
-no-spr-classifier-lex-rule := const-val-change-only-lex-rule & 
- [ SYNSEM.LOCAL.CAT [ NONSUBJ +,
+;; 2026-12-08: [ASPECT-MARKING -]. The value is on SYNSEM and the rule copies only LOCAL
+;; and NON-LOCAL parts, so the bare classifier came out with it open and modified its noun
+;; twice over, by mod-head-int and by mod-head-int-aspect (the rule for 正在 and 在): every
+;; 对 人, 等 巨头, 种 方法 had two derivations with one meaning.
+no-spr-classifier-lex-rule := const-val-change-only-lex-rule &
+ [ SYNSEM.ASPECT-MARKING -,
+   SYNSEM.LOCAL.CAT [ NONSUBJ +,
 		      HEAD.MOD < [ LOCAL [ CAT.HEAD.GENERIC -,
 					   CONT.HOOK.INDEX.COG-ST type-id ] ] >,
 		      VAL [ SUBJ <>,
@@ -424,16 +438,23 @@ _ting_x_rel := intensifier_x_rel.
 ;;; Overgeneration is controlled by forward-looking LFRs in lfr.tdl.
 ;;; See the NOMINALIZED feature documentation at the top of this file.
 
+;;; 2026-12-08: the three nominalization rules give [TUNIT nounit-u]: a verb or adjective
+;;; used as a noun is not a unit of time and not a series designation (号). The value was
+;;; open (the rules build a new noun HEAD), so name-desig (阿波罗 11 号), which asks for
+;;; [TUNIT desig-u], took any nominalized verb as its head and doubled every name +
+;;; nominalized verb that prp-n-compound builds (中非 合作): two derivations, one MRS.
 v-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS < >,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb,
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
@@ -456,14 +477,16 @@ v-nominalization-tr-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
+    NOMZ-COMPS #comps,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
                                                        CHAR.LENGTH more-than-one ],
-                                          VAL [ COMPS cons,
+                                          VAL [ COMPS #comps & cons,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-v ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
@@ -507,6 +530,7 @@ a-nominalization-lex-rule := const-lex-rule &
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
+                                       TUNIT nounit-u,
                                        NKIND nk-nomz-a ],
                          VAL [ SPR < synsem >,
                                COMPS < >,

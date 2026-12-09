@@ -223,7 +223,12 @@ local := local-min &
 ; (These types are used in the MOD value of modifiers, and 
 ; referenced by the scopal/intersective head-adjunct rules.)
 
-scopal-mod := local.
+;; 2026-12-08 (Zhong): scopal-mod-min is what the scopal modifier rules ask for; scopal-mod
+;; is the MOD value of ordinary scopal modifiers and utt-scopal-mod that of interjections
+;; (see SUBJLESS in zhong.tdl).
+scopal-mod-min := local.
+scopal-mod := scopal-mod-min.
+utt-scopal-mod := scopal-mod-min.
 intersective-mod := local.
 
 non-local-min := avm.
@@ -2349,7 +2354,7 @@ head-adj-phrase := basic-head-mod-phrase-simple & head-initial & phrasal &
 ; we delay construction of intersective modification, but not scopal.
 
 scopal-mod-phrase := basic-head-mod-phrase-simple &
-  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod ] >,
+  [ NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod-min ] >,
 				CONT.HOOK #hook ],
     C-CONT [ HOOK #hook,
 	     HCONS <! !>,
@@ -3128,6 +3133,15 @@ basic-verb-lex := norm-sem-lex-item &
 
 scopal-mod-lex := lex-item &
   [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod &
+					    [ CONT.HOOK.LTOP #larg ]] >,
+		     CONT.HCONS <! qeq & 
+				 [ HARG #harg,
+				   LARG #larg ] !> ],
+	     LKEYS.KEYREL.ARG1 #harg ]].
+
+;; 2026-12-08 (Zhong): the same for a modifier of utterances (an interjection).
+utt-scopal-mod-lex := lex-item &
+  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL utt-scopal-mod &
 					    [ CONT.HOOK.LTOP #larg ]] >,
 		     CONT.HCONS <! qeq & 
 				 [ HARG #harg,

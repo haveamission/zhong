@@ -438,13 +438,18 @@ prev-month-u := tunit.
 prev-day-u := tunit.
 nondate-u := tunit.
 unit-u := tunit.
+;;; 2026-12-08: nondesig-u, everything but desig-u (the 号 of 阿波罗 11 号). prp-n-compound asks
+;;; it of its head: a name and its number in a series is name-desig and was also
+;;; prp-n-compound (two derivations, one MRS), since that rule no longer tests the head's
+;;; first relation.
+nondesig-u := tunit.
 desig-u := nondate-u.
-nounit-u := nondate-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
-free-unit-u := nondate-u & unit-u & not-year-u & not-month-u & not-day-u.
+nounit-u := nondate-u & nondesig-u & prev-century-u & prev-year-u & prev-month-u & prev-day-u & not-year-u & not-month-u & not-day-u.
+free-unit-u := nondate-u & nondesig-u & unit-u & not-year-u & not-month-u & not-day-u.
 free-month-u := free-unit-u & prev-month-u.
 free-year-u := free-unit-u & prev-year-u.
-dayperiod-u := nondate-u & not-year-u & not-month-u.
-date-u := unit-u.
+dayperiod-u := nondate-u & nondesig-u & not-year-u & not-month-u.
+date-u := unit-u & nondesig-u.
 century-u := date-u & prev-century-u & not-year-u & not-month-u & not-day-u.
 year-u := date-u & prev-year-u & not-month-u & not-day-u.
 month-u := date-u & prev-month-u & not-year-u & not-day-u.
@@ -475,10 +480,16 @@ A numbered unit of the calendar or the clock: 年 in 2025 年, 月 in 9 月, 日
 - [MEASURE -] keeps it out of the numeral + noun rule (rbst-meas-np).
 - [HC-LIGHT +]: numeral + unit is [LIGHT +], which date-seq asks of its head, so a date
   has one bracketing.
+- 2026-12-08: [NKIND nk-time]. The type did not say its NKIND, and an open value passes
+  every test: 2020年 and 1 月 were the first member of a compound as a name (prp-n-compound),
+  as a relational place noun (loc-n-compound) and as a pronoun possessor
+  (prn-n-compound-ns) at once, three derivations with one MRS for 1 月 6 日 事件 and
+  2020年 6月 30日 第二 季度.
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
 	     LOCAL [ CAT [ HEAD noun & [ TUNIT date-u,
+					 NKIND nk-time,
 					 EMPTY -,
 					 MEASURE - ],
 			   HC-LIGHT +,
@@ -1970,7 +1981,7 @@ tag-adv-lex := scop-adv-posthd-lex &
 
 
 
-interjection-lex := basic-scopal-adv-lex &
+interjection-lex := basic-adv-lex & utt-scopal-mod-lex & raise-index-mod-lex-item &
 """
 Lexical type for interjections (which may appear at the beginning or the end of a sentence).
 Interjections are being treated as sentencial adverbs. (e.g. 哎. 哦, 嗯, 噢, 哎呀)
@@ -1991,10 +2002,16 @@ These sentences are then licensed by a strict root condition through 'np-voc-adp
 
 
 [INTERJECTED +] makes anything modified by an interjection also [INTERJECTED +].
+
+2026-12-08: no longer a subtype of basic-scopal-adv-lex. Its MOD value is utt-scopal-mod
+(utt-scopal-mod-lex), so that it still attaches to a clause with no subject (对 ， 来 了);
+see SUBJLESS in zhong.tdl. [PAREN -] and [SPR < >] came from basic-scopal-adv-lex.
 """
   [ SYNSEM [ L-PERIPH +,
 	     INTERJECTED +,
-	     LOCAL.CAT [ HEAD.MOD < [ L-PERIPH -,
+	     PAREN -,
+	     LOCAL.CAT [ VAL.SPR < >,
+			 HEAD.MOD < [ L-PERIPH -,
 				      R-PERIPH +,
 				      INTERJECTED +,
 ; 				      PUNCTUATED na-or--,
@@ -4529,3 +4546,13 @@ v_weather_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cop-verb-cpsubj-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cop-verb-cpcomp-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 shi-emph-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+
+;;; 2026-12-08: lexical rules whose output left COORD open (see the note at ENCLOSED in
+;;; zhong.tdl). A word is [COORD -].
+tentative-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+v_aux_ell-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+anota-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+vp-aux-ellipsis-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
+attr-to-pred-adj-aspect-lex-rule :+ [ SYNSEM.LOCAL.COORD - ].
