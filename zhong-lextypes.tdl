@@ -3153,12 +3153,20 @@ This a supertype of the Associative DE. It will be further defined for
 NP-NP association and CLAUSE-NP association.
 
 ZZF/FB 29-2-2016: associative phrase should precede specifiers in NP
+
+2026-12-09: [SPR olist] on the modified noun removed. It was meant to keep a 的 phrase
+outside the determiner, and it did so by making the noun's specifier `unexpressed', so no
+demonstrative could stand before noun phrase + 的 + noun or clause + 的 + noun at all. That
+holds for possessors (我 的 这 个 朋友) and not for the 的 phrases that describe: "post-
+numeral-and-measure attributives" of state or activity, characteristics, shape, colour,
+material (那些 她 做 的 菜, 一 顶 伞形 的 帽子, 一 条 天蓝色 的 裙子: Yip & Rimmington 2004,
+5.2, looked up), to which 这位 58 岁 的 演员 and 那 个 他 写 书 的 地方 belong. The grammar
+does not tell a possessor from a describing noun phrase, so both orders are open to both.
 """
   [ SYNSEM [ LOCAL [ CAT [ HEAD postp-assoc & 
                                 [ MOD < [ BARE -,
-                                        LOCAL [ CONT.HOOK [ LTOP #ltop,
-                                                          INDEX #ind ],
-                                                CAT.VAL.SPR olist ]  ] > ],
+                                        LOCAL.CONT.HOOK [ LTOP #ltop,
+                                                          INDEX #ind ] ] > ],
 			   VAL.COMPS < #comps >,
                            POSTHEAD - ],
                       CONT.HOOK.LTOP #ltop ],
