@@ -1628,7 +1628,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_视力_n_1_rel",
     TRAITS native_token_list ].
 
-体重_n_1 := n_-_le &
+体重_n_1 := n_-_rel_le &
 """
 [] weight; body weight; 
 """

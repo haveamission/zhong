@@ -3097,6 +3097,8 @@ e.g.     classifier := head
            CLASSIFIED luk ].
 and then try to find the other features currently breaking the grammar.
 """.
+;;; 2026-12-09: not a 的 attributive (DEATTR, see zhong.tdl).
+classifier :+ [ DEATTR - ].
 
 ;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
 ;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
@@ -3559,9 +3561,18 @@ does not tell a possessor from a describing noun phrase, so both orders are open
 de-assoc-n-lex := de-assoc-lex &
 """
 Associative DE combining two noun phrases.
+
+2026-12-09: DEATTR (see zhong.tdl) is the SETTING of the noun phrase before 的. A noun phrase
+of time or place before 的 (早期 的, 门 上 的, 明天 的) is an attributive of time or location,
+and the possessor stands before it, keeping or dropping its own 的: 她 早期 的 唱片 目录,
+"possession" before "location" and "time" (Yip & Rimmington 2004, 5.2, looked up: 他 的 一
+个 朋友; 门 上 的 那 层 油漆; 明天 的 三 节 课). Any other noun phrase before 的 is itself
+of the possessor kind, and a second possessor before it without 的 would be a second
+bracketing of [[我们 学校] 的 老师].
+<ex>她 早期 的 唱片 目录
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n,
-    ARG-ST < [ LOCAL.CAT [ HEAD noun,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-n & [ DEATTR #setting ],
+    ARG-ST < [ LOCAL.CAT [ HEAD noun & [ NKIND.SETTING #setting ],
 			   VAL.SPR < > ] ] > ].
 
 de-assoc-v-lex := de-assoc-lex &
@@ -3572,7 +3583,7 @@ with an adjectival predicate takes de-assoc-a-lex (below). The supertype used to
 on de-assoc-n-lex.
 <ex>他 写 书 的 地方
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR - ],
     ARG-ST < [ LOCAL.CAT [ HEAD verb,
 			   VAL.SPR < > ] ] > ].
 
@@ -3597,7 +3608,7 @@ subject at all. Its degree word is optional (SPR olist).
 <ex>他 高兴 的 原因
 <nex>非法 的 活动   (by this 的)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v,
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR - ],
     ARG-ST < [ LOCAL.CAT [ HEAD adj & [ MOD < >,
 					SUBJK sc-nominal ],
 			   VAL.SPR olist ] ] > ].
@@ -3616,7 +3627,8 @@ on the slash. So it's not clear why it allows opt-subj-decl  in relative clauses
 """
   [ SYNSEM [ PAREN -,
              LOCAL [ CAT [ HEAD postp-comp &
-                                [  MOD < [ LOCAL.CONT.HOOK [ INDEX #slash,
+                                [  DEATTR -,
+                                   MOD < [ LOCAL.CONT.HOOK [ INDEX #slash,
                                                              LTOP #ltop ] ] > ] ,
                            VAL [ COMPS < [ LOCAL [ CAT [ HEAD +vj & [ COP - ],
                                                          VAL [ SUBJ < > ] ] ],
@@ -3650,7 +3662,8 @@ the headless use (0-nom-p) works as for a relative clause.
 """
   [ SYNSEM [ PAREN -,
              LOCAL.CAT [ HEAD postp-comp &
-			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+			      [ DEATTR +,
+				MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
 							  LTOP #ltop ] ] > ],
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
@@ -3688,7 +3701,8 @@ before. A noun phrase standing as a time adverbial (np-time-adp, also [HEAD prep
 """
   [ SYNSEM [ PAREN -,
              LOCAL.CAT [ HEAD postp-comp &
-			      [ MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
+			      [ DEATTR +,
+				MOD < [ LOCAL.CONT.HOOK [ INDEX #ind,
 							  LTOP #ltop ] ] > ],
 			 VAL [ SUBJ < >,
 			       COMPS < [ OPT -,
