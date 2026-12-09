@@ -57464,3 +57464,11 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_导致_v_1_rel",
     TRAITS native_token_list ].
 
+
+;; 600d L1180: Ronin 的 训练员 称 他 为 “ 珍贵 的 伙伴 ”. 训练员 'trainer' (of an animal) was not in the lexicon, so the token divided into 训练 + 员 (训练 [员 来]) (recalled: 现代汉语词典 训练员; typed as 送货员_n_1, a human noun)
+训练员_n_1 := n_-_h_le &
+  [ STEM < "训练员" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "训", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_训练员_n_1_rel",
+    TRAITS native_token_list ].
+
