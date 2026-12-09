@@ -7021,7 +7021,9 @@ question-phrase :+
 ;;; no gap: not a clause, so no topic and no sentence particle comes inside. It is a phrase
 ;;; ([LIGHT -]: a verb with its object, a coordination; not a verb word by itself, which as
 ;;; subject of a verb phrase was the head of a serial or directional verb phrase: 跑 [到
-;;; 外面 去]), and its complement is in place ([DROPC na-or--]). The mother is a complete noun phrase (SPR < >, with its own quantifier),
+;;; 外面 去]), and its complement is in place ([DROPC na-or--]). It is unmodified ([MODIFIED
+;;; notmod]: "an unmarked, unmodified verb predicate", Y&R 19.3): an adverb before it is the
+;;; adverb of the clause it belongs to (已经 有 …, 不 觉得 …, 仍 下跌 … were subjects). The mother is a complete noun phrase (SPR < >, with its own quantifier),
 ;;; headless ([EMPTY +]), so it takes no determiner, classifier, modifier or possessor and is
 ;;; no member of a noun compound (those want a specifier still to find). Its relation is
 ;;; nominalize_rel over the verb's event, as for the nouns of the verb nominalization rules.
@@ -7058,6 +7060,7 @@ vp-nominal-phrase := unary-phrase & inner-unary-phrase &
                                  INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
              NON-LOCAL #nonlocal ],
     ARGS < [ SYNSEM [ LIGHT -,
+                      MODIFIED notmod,
                       LOCAL [ CAT [ HEAD verb & [ AUX -, DROPC na-or-- ],
                                     VAL [ SUBJ < [ NON-LOCAL [ SLASH 0-dlist,
                                                                REL 0-dlist,
@@ -7134,3 +7137,9 @@ quote-vp-noun-compound-phrase := head-final & c-cont-1 &
                                            ARG2 #nhind ] !>,
              HCONS <! !>,
              ICONS <! !> ] ].
+;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
+;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
+;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of
+;;; verb phrases is vp-coord, whose result can then be the noun phrase.
+n1-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
+n1bar-top-coord-rule :+ [ LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
