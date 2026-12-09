@@ -54608,3 +54608,11 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-09: 排除 with the place after it and the thing excluded as 把/将 object or passive
+;; subject: 将 宗教 学校 排除 在外, 学校 被 排除 在外. 排除_v_1 has the thing excluded as object.
+排除_v_2 := v_np-np_goal_le &
+  [ STEM < "排除" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
+    TRAITS native_token_list ].
