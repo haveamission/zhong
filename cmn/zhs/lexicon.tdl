@@ -29843,8 +29843,11 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.CARG "奈良县",
     TRAITS native_token_list ].
 
+;; 2026-12-09: 奉 X 为 Y "regard X as Y" (奉 他 为 师): the verb phrase is headed by 为, as for
+;; 称_v_3. (选, 任命, 聘请 take any verb phrase of purpose: 任命 新 指挥官 填补 空缺.)
 奉_v_1 := v_np-vp_oequi_le &
-  [ STEM < "奉" >,
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ ], [ LOCAL.CAT.HEAD.CHAR.WCHAR "为" ] >,
+    STEM < "奉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "奉", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_奉_v_1_rel",
     TRAITS native_token_list ].
