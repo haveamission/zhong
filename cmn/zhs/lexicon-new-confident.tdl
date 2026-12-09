@@ -54547,3 +54547,68 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_交流_v_1_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-09: frames and categories that were missing; each tested on the chunk named.
+;; 应 "should", the short form of 应该 (该 法案 应 在 明年 1 月份 进行 表决 。); it had only an adverb entry.
+应_v_aux := v_vp_aux_le &
+  [ STEM < "应" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "应", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_应_v_aux_rel",
+    TRAITS native_token_list ].
+
+;; 怎么办 after a modal (我 该 怎么办 ？): a verb phrase, 怎么 + 办; the adjective entry cannot follow 该.
+怎么办_v_1 := v_-_le &
+  [ STEM < "怎么办" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怎", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_怎么办_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 暴跌 + amount (Netflix 股价 暴跌 近 20% ，), as 上涨_v_2 and 下跌_v_2.
+暴跌_v_2 := v_np_le &
+  [ STEM < "暴跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暴跌_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 检测 + clause (以 检测 是否 存在 砷 中毒 。).
+检测_v_2 := v_s_le &
+  [ STEM < "检测" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "检", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_检测_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 起源 as a verb, with 于 after it (它 通常 被 认为 起源于 19 世纪 的 中国 ，); it had only the noun.
+起源_v_1 := v_-_le &
+  [ STEM < "起源" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起源_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 提出 + clause (在 Elon Musk 提出 希望 以 430 亿 美元 收购 Twitter 的 第二 天 ，).
+提出_v_2 := v_s_le &
+  [ STEM < "提出" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_提出_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 鼓励 + noun phrase (一系列 鼓励 生育 的 家庭 友好 政策); it had only the pivot frame.
+鼓励_v_2 := v_np_le &
+  [ STEM < "鼓励" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "鼓", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_鼓励_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 要求 + verb phrase with no object before it (并 要求 对 受害者 进行 尸检 和 医疗 记录 保存 。).
+要求_v_3 := v_s_le &
+  [ STEM < "要求" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_要求_v_3_rel",
+    TRAITS native_token_list ].
+
+;; 确保 + noun phrase (她 为 确保 世界 的 和平 做出 了 …); it had only the clause frame, so 世界 的 和平 was read as a clause with 和平 as predicate.
+确保_v_2 := v_np_le &
+  [ STEM < "确保" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "确", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_确保_v_2_rel",
+    TRAITS native_token_list ].
+
