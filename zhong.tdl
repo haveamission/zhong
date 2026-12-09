@@ -4074,8 +4074,20 @@ rslt-compound-phrase := vv-compound-phrase &
 Resultative V1+V2 with CHAR.LENGTH one on V1 (monosyllabic gate).
 Adjective V2 only (RSLT-COMP + from basic-adjective-lex, HEAD adj gate).
 Marked verbal V2 routes through rslt-marked-compound-phrase instead.
+
+2026-12-08: the mother is [RSLT-COMP -, DIR-COMP -] on the resultative and goal compounds,
+and [RSLT-COMP -] on the directional ones. vv-compound-phrase left both open (for 走 [进 来],
+a directional compound as directional second verb, which stays), so any compound was at
+once a resultative and a directional second verb of the verb before it: 来 [吃 不同] and
+中 [上 涨] were built by dir-12_12 and by rslt-marked-12_12 (the same for 1_12 and 12_1),
+two derivations of a structure the language does not have. The second member of a
+resultative or directional compound is one verb or adjective, or a directional verb with
+来 / 去 (Li & Thompson 1981, 3.2.3, recalled, not looked up); a verb with its own result
+complement is not a complement.
 """
-  [ HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH one,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH one,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
@@ -4093,7 +4105,9 @@ rslt-marked-compound-phrase := vv-compound-phrase &
 Resultative V1+V2 for marked verbal V2 (no V1 LENGTH constraint).
 V2 must be verb (HEAD verb) to block adjective V2 leaking past the LENGTH gate.
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
 			  LOCAL [ CAT.HEAD verb,
@@ -4112,7 +4126,8 @@ V2 gated by DIR-COMP + (closed set of 19 directional verbs).
 2026-12-07: V1 is V2's INFIX-HOST, which is how the 了 of 走 了 出去 reaches V1 (see
 pfv-dir-compl-phrase).
 """
-  [ HEAD-DTR.SYNSEM #host &
+  [ SYNSEM.RSLT-COMP -,
+    HEAD-DTR.SYNSEM #host &
 		    [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
     NON-HEAD-DTR.SYNSEM [ DIR-COMP +,
@@ -4404,7 +4419,9 @@ goal-compound-phrase := vv-compound-phrase &
 """
 V2 gated by GOAL-COMP + (到, 成, 为, 作, 在, 给, 入).
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
+  [ SYNSEM [ RSLT-COMP -,
+	     DIR-COMP - ],
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #arg1 ],
     NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
 			  LOCAL [ CAT.HEAD verb,
