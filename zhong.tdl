@@ -730,6 +730,12 @@ vp-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SPR-OBLIG - ].
 ;;; (聪明 、 勇敢, 又 高 又 帅). This was on the conjunction + conjunct rule
 ;;; (bottom-coord-rule) until today; see there.
 event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.VAL.SPR olist ].
+;;; 2026-12-09: a coordination of predicates or clauses has the subject kind (SUBJK) of its
+;;; first conjunct. The mother's head is not a daughter's, so SUBJK was open on every
+;;; coordination and passed both "has its subject" and "has none": 聪明 、 勇敢 的 人 had the
+;;; reading with two subjectless clauses before 的_assoc_a, which asks for a subject.
+event-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SUBJK #subjk,
+			LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK #subjk ].
 
 ;;; 2026-12-08: NKIND, the kind of noun the head word of a nominal is.
 ;;; The compound rules that take a pronoun, a name or "a real noun" as a member used to
@@ -1758,6 +1764,38 @@ j1-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
   [ SYNSEM.LOCAL.COORD-STRAT "1",
     LCOORD-DTR.SYNSEM.LOCAL.CAT.TLAST #tlast,
     RCOORD-DTR.SYNSEM.LOCAL.CAT.TNOTBEFORE #tlast ].
+
+;;; 2026-12-09: two adjectives side by side with no conjunction: 帅气 勇敢 的 年轻人, 一 个
+;;; 聪明 伶俐 的 孩子 (the second is Yip & Rimmington's own example, 2004, 4.4, looked up).
+;;; Both are adjective words of two or more syllables that can be predicates; a one-syllable
+;;; adjective before another adjective is something else (好 聪明, 大 红). The second one
+;;; alone is the conjunct that carries the coordination relation (strategy "1a", the Matrix
+;;; pattern for coordination without a conjunction: a unary bottom rule), the top rule joins
+;;; the first to it. The result is an adjective predicate with the one subject of both, so
+;;; it is relativized or takes a subject as a single adjective does.
+;;; <ex>他 是 一 个 帅气 勇敢 的 年轻人
+;;; <nex>他 很 高 帅气   (one syllable)
+j1a-bottom-coord-rule := unary-bottom-coord-rule & adj-bottom-coord-phrase &
+  [ SYNSEM [ LOCAL [ COORD-STRAT "1a",
+		     COORD-REL.PRED "_and_coord_rel",
+		     CAT.MC - ],
+	     NON-LOCAL #nonloc ],
+    C-CONT [ HOOK.LTOP #ltop,
+	     ICONS <! !> ],
+    ARGS < word-or-lexrule &
+	   [ SYNSEM [ LOCAL [ CAT.HEAD adj & [ MOD < >,
+					       CHAR.LENGTH more-than-one ],
+			      CONT.HOOK.LTOP #ltop ],
+		      NON-LOCAL #nonloc,
+		      PUNCTUATED na-or-- ] ] > ].
+
+j1a-top-coord-rule := basic-adj-top-coord-rule & apoly-top-coord-rule &
+  [ SYNSEM.LOCAL.COORD-STRAT "1a",
+    C-CONT.ICONS <! !>,
+    LCOORD-DTR word-or-lexrule &
+	       [ SYNSEM [ LOCAL.CAT.HEAD adj & [ MOD < >,
+						 CHAR.LENGTH more-than-one ],
+			  PUNCTUATED na-or-- ] ] ].
 
 ; #|
 ; vp1-bottom-coord-rule := conj-first-bottom-coord-rule & 
