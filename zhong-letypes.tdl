@@ -1116,6 +1116,14 @@ v_-_le := v_intrans-verb-lex & nonque-item
 Simple intransitive verbs.
 """.
 
+v_-_vo_le := v_vo-verb-lex & nonque-item
+"""
+2026-12-08. Intransitive verbs that are a verb and its object in one word (罚款, 判刑, 撤职).
+As v_-_le, but they passivize with the affected person or thing as subject: 他 被 罚款.
+<ex>他 被 罚款 了
+<ex>公司 被 罚款 500 万
+""".
+
 v_np_le := v_trans-verb-lex & nonque-item & norm-comps1-lex
 """
 Simple transitive verbs (i.e. taking one NP as complement).

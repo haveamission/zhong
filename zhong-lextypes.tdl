@@ -1282,6 +1282,20 @@ v_intrans-verb-spr-lex := intransitive-verb-lex & verb-spr-item
 
 """.
 
+v_vo-verb-lex := intransitive-verb-lex & verb-no-spr-item &
+"""
+2026-12-08. A verb-object verb written as one word: 罚款 (罚 + 款), 判刑, 撤职, 裁员, 纵火.
+It takes no object, its object being part of the word, but it has one, and in the
+passive it behaves as a verb with a retained object does: the subject of 被 is the one
+affected (他 被 罚款 = 他 被 罚 了 款). So it is [NOBJ +], which the retained-object passive
+asks for (v_bei_retobj_type_lex); an ordinary intransitive verb is [NOBJ -] (他 被 来 了).
+Chao 1968 on verb-object compounds and their "inner object" (recalled, not looked up).
+<ex>他 被 罚款 了
+<ex>他 罚款 了
+<nex>他 被 来 了
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NOBJ + ].
+
 v_trans-verb-lex := transitive-verb-lex & verb-no-spr-item
 """
 
@@ -4171,7 +4185,8 @@ ditrans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ + ].           ; 给, 偷
 trans-loc-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ + ].         ; 放 (书) 在 …
 v_light-verb-lexeme :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ + ].        ; 进行
 v_ba_type_lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ + ].              ; 被 妹妹 把 封面 撕 掉 了
-intransitive-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+v_intrans-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
+v_intrans-verb-spr-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 cp-subj-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 s-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].
 vp-comp-verb-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NOBJ - ].

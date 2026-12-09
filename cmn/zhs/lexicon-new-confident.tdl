@@ -2538,7 +2538,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb meaning "to sentence (legally)" (被判刑, 因犯罪被判刑)
-判刑_v_1 := v_-_le &
+判刑_v_1 := v_-_vo_le &
   [ STEM < "判刑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "判", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_判刑_v_1_rel" ],
@@ -2720,7 +2720,7 @@
     TRAITS native_token_list ].
 
 ; Intransitive verb meaning "to lay off workers" (宣布将裁员, 大规模裁员); also noun
-裁员_v_1 := v_-_le &
+裁员_v_1 := v_-_vo_le &
   [ STEM < "裁员" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "裁", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_裁员_v_1_rel" ],
@@ -11651,7 +11651,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb - takes NP object (纵火烧毁了一个邮箱), also intransitive (投票箱被纵火)
-纵火_v_1 := v_-_le &
+纵火_v_1 := v_-_vo_le &
   [ STEM < "纵火" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纵", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_纵火_v_1_rel" ],
@@ -37641,7 +37641,7 @@
     TRAITS native_token_list ].
 
 ; "sent to hospital" - transitive verb (被送医检查)
-送医_v_1 := v_-_le &
+送医_v_1 := v_-_vo_le &
   [ STEM < "送医" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_送医_v_1_rel" ],
@@ -47077,7 +47077,7 @@
     TRAITS native_token_list ].
 
 ; "dismiss from office" - transitive verb (被撤职)
-撤职_v_1 := v_-_le &
+撤职_v_1 := v_-_vo_le &
   [ STEM < "撤职" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "撤", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_撤职_v_1_rel" ],
@@ -53749,4 +53749,86 @@ hyphen-dash-marker := appositive-dash &
   [ STEM < "视为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: verbs that occur in the passive and had no entry with a noun phrase object
+;; (禁止, 回溯, 淹死, 烧焦, 噎住, 停飞) or no verb entry at all (罚款, 禁赛, 保密, 淹, 卷, 起源); 毒丸.
+;; The commit message has the chunk each one makes parse.
+
+罚款_v_1 := v_-_vo_le &
+  [ STEM < "罚款" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_罚款_v_1_rel",
+    TRAITS native_token_list ].
+
+禁赛_v_1 := v_-_vo_le &
+  [ STEM < "禁赛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_禁赛_v_1_rel",
+    TRAITS native_token_list ].
+
+保密_v_1 := v_-_vo_le &
+  [ STEM < "保密" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保密_v_1_rel",
+    TRAITS native_token_list ].
+
+禁止_v_2 := v_np_le &
+  [ STEM < "禁止" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_禁止_v_2_rel",
+    TRAITS native_token_list ].
+
+回溯_v_2 := v_np_le &
+  [ STEM < "回溯" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_回溯_v_2_rel",
+    TRAITS native_token_list ].
+
+淹死_v_2 := v_np_le &
+  [ STEM < "淹死" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "淹", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_淹死_v_2_rel",
+    TRAITS native_token_list ].
+
+烧焦_v_2 := v_np_le &
+  [ STEM < "烧焦" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "烧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_烧焦_v_2_rel",
+    TRAITS native_token_list ].
+
+噎住_v_2 := v_np_le &
+  [ STEM < "噎住" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "噎", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_噎住_v_2_rel",
+    TRAITS native_token_list ].
+
+停飞_v_2 := v_np_le &
+  [ STEM < "停飞" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停飞_v_2_rel",
+    TRAITS native_token_list ].
+
+淹_v_1 := v_np_le &
+  [ STEM < "淹" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "淹", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_淹_v_1_rel",
+    TRAITS native_token_list ].
+
+卷_v_1 := v_np_le &
+  [ STEM < "卷" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卷", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_卷_v_1_rel",
+    TRAITS native_token_list ].
+
+起源_v_1 := v_-_le &
+  [ STEM < "起源" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起源_v_1_rel",
+    TRAITS native_token_list ].
+
+毒丸_n_1 := n_-_le &
+  [ STEM < "毒丸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_毒丸_n_1_rel",
     TRAITS native_token_list ].
