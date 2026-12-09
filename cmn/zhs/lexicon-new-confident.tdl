@@ -57960,6 +57960,20 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_那里_n_loc_rel",
     TRAITS native_token_list ].
 
+;;; 2026-12-09: 由 introducing the one who acts, the subject being what the verb acts on: 这 件
+;;; 事 由 他 负责, 会议 由 他 主持, 犯罪 由 … 偏见 (所) 导致, 该 公司 由 Lynch 的 妻子 拥有 (Lü
+;;; Shuxiang, 现代汉语八百词, 由: introduces the agent, 这 件 事 由 你 负责; recalled, not looked
+;;; up). The frame is that of 让_bei and 叫_bei (the one who acts is named); its verb phrase
+;;; may be 所 + verb (由 … 所 导致), so no second entry as 为_bei is needed. 由_p_2 left the verb's object unbound: its phrase modified a verb whose
+;;; object opt-comp had dropped, so the subject was the one responsible and the verb's object
+;;; nobody. 由_p_2 stays for the source and for 由 before a verb with its object in place
+;;; (由 北京 出发, 由 他 负责 这 件 事).
+;;; Tested on: 犯罪 由 非世俗 偏见 所 导致 ; 该 公司 由 Lynch 的 妻子 拥有 ; 这 件 事 由 他 负责
+由_bei := x_bei-agt_le &
+  [ STEM < "由" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH one ],
+    TRAITS native_token_list ].
+
 ;; 2026-12-09: 计划 'plan' with a clause of its own subject as complement: 计划 [从 2024 年 起 所有
 ;; 设备 都 使用 自家 操作 系统] (the planner dropped, the devices the subject of the plan's
 ;; content); 计划_v_1 takes a verb phrase whose subject is the planner, 计划_v_2 a noun phrase.
