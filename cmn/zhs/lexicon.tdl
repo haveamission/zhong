@@ -10213,7 +10213,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_使然_a_1_rel",
     TRAITS native_token_list ].
 
-使用_v_1 := v_np_le &
+使用_v_1 := v_np_ser_le &
   [ STEM < "使用" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_使用_v_1_rel" ],
