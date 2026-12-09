@@ -55172,16 +55172,6 @@ tilde-marker := punctuation-end &
     SYNSEM.LKEYS.KEYREL.PRED "_减让_n_1_rel",
     TRAITS native_token_list ].
 
-;; 2026-12-08: kept on purpose. The no-parse work replaced this entry by 一块_r_1 ("together",
-;; a two-token stem), judging the July entry mistaken: 一块 in 一块 石头 is 一 + 块, and REPP
-;; writes it as two tokens, so this one-token entry cannot be reached. Removing an entry
-;; needs Andy's approval of the exact item, so it stays until then.
-一块_cl := c_-_le &
-  [ STEM < "一块" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一块_x_rel",
-    TRAITS native_token_list ].
-
 ;; 2026-12-09: 排除 with the place after it and the thing excluded as 把/将 object or passive
 ;; subject: 将 宗教 学校 排除 在外, 学校 被 排除 在外. 排除_v_1 has the thing excluded as object.
 排除_v_2 := v_np-np_goal_le &
@@ -55189,51 +55179,3 @@ tilde-marker := punctuation-end &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
-
-;; 2026-12-08: kept on purpose. The passives work removed these six entries as wrong (bound
-;; morphemes or a mis-analysis with no use as a free word in 9,752 corpus sentences; see commits
-;; 06eb001, 5d896cf, 9a46603). Removing an entry needs Andy's approval of the exact item, so
-;; they are restored here, unchanged, until then. With them present the wrong readings they
-;; produce are present too.
-;; (from lexicon.tdl)
-将_n_1 := n_-_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_n_1_rel",
-    TRAITS native_token_list ].
-
-;; (from lexicon.tdl)
-由_n_1 := n_-_le &
-  [ STEM < "由" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_由_n_1_rel",
-    TRAITS native_token_list ].
-
-;; (from lexicon.tdl)
-都_n_1 := n_-_le &
-  [ STEM < "都" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_都_n_1_rel",
-    TRAITS native_token_list ].
-
-;; (from lexicon.tdl)
-最_n_1 := n_-_le &
-  [ STEM < "最" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_最_n_1_rel",
-    TRAITS native_token_list ].
-
-;; (from lexicon.tdl)
-中_n_1 := n_-_le &
-  [ STEM < "中" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_中_n_1_rel",
-    TRAITS native_token_list ].
-
-;; (from lexicon.tdl)
-将_p := p_-_n-mod_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_p_rel",
-    TRAITS native_token_list ].
-
