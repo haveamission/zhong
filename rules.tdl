@@ -432,6 +432,10 @@ vp-extent := vp-extent-phrase.
 ;; 2026-12-08: serial verb phrases, see zhong.tdl.
 serial-vp := serial-vp-phrase.
 
+;; 2026-12-09: correlative subordination (一 … 就, 越 … 越), see zhong.tdl.
+corr-yi-jiu := corr-yi-jiu-phrase.
+corr-yue-yue := corr-yue-yue-phrase.
+
 v-extent := v-extent-phrase.
 
 ap-extent := ap-extent-phrase.

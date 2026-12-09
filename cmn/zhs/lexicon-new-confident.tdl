@@ -57795,3 +57795,24 @@ T恤_n_1 := n_-_le &
 ;; subordinate clause over the next predicate (航班 [一旦 离开 美国 领空] [就 不 受 法院 管辖]),
 ;; which their adverb entry does not give. Words whose two entries differ in meaning keep
 ;; both as they are: 并 (并 不 'not at all' / 并 'and'), 且, 而, 只是, 只有, 连, 另, 好, 不是.
+
+;; 2026-12-09: 一经 'once, as soon as' (written), first member of 一经 … 便/就, as 一 in 一 … 就
+;; (Yip & Rimmington 2004, 14.5 and 22.3.7(c), looked up: 便 is the written alternative to
+;; 就; the pair 一 … 就 'as soon as'). Corpus: 一经 出版 便 广受 好评 。
+一经_r_1 := adv_-_vp-yi_le &
+  [ STEM < "一经" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一经_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-09: 越来越 'more and more' before a verb phrase (越来越 担心, 越来越 依赖于 远程
+;; 工具, 越来越 具有 挑战性, 越来越 受 欢迎). 越来越 is 越 来 越 with the dummy verb 来 'become'
+;; filling the first predicate (Yip & Rimmington 2004, 22.4 and its note, looked up); as one
+;; word it is a degree adverb. Before an adjective it is the degree specifier 越来越_r_1
+;; (越来越 大); this entry modifies verbs only, so an adjective is not analysed twice.
+越来越_r_2 := adv_-_vp-pre_le &
+  [ STEM < "越来越" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD verb ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "越", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_越来越_a_1_rel",
+    TRAITS native_token_list ].

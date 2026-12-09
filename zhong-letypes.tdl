@@ -1090,6 +1090,33 @@ Intersective pre-VP adverb.
 These adverbs can only occure in pre-VP position (i.e. never before the subject).
 """.
 
+adv_-_vp-yi_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-09. A pre-VP adverb that is the first member of 一 … 就 'as soon as' (一, 刚, 一经);
+as adv_-_vp-pre_le otherwise. Its predicate is marked (LINKED yi-link) so that corr-yi-jiu
+can join it to a predicate marked by 就 or 便.
+<ex>他 一 来 就 走
+<ex>他 一 来   (the adverb alone)
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yi-link ] > ].
+
+adv_-_vp-jiu_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-09. The linking adverb 就 / 便 'then'; as adv_-_vp-pre_le otherwise. Its predicate
+is marked (LINKED jiu-link) for corr-yi-jiu.
+<ex>他 一 来 就 走
+<ex>他 就 走
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT jiu-link ] > ].
+
+adv_-_vp-yue_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-09. 越 'the more', both members of 越 … 越; as adv_-_vp-pre_le otherwise. Its
+predicate is marked (LINKED yue-link) for corr-yue-yue.
+<ex>雨 越 下 越 大
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yue-link ] > ].
+
 adv_-_vp-pre-norel_le := int-adv-vp-pre-no-rel & nonque-item
 """
 Intersective (strictly) pre-VP adverb introducing no semantic relations. 

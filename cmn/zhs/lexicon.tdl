@@ -851,7 +851,7 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
     SYNSEM.LKEYS.KEYREL.CARG "JlnＢｕｋｉｔＢｉｎｔａｎｇ",
     TRAITS native_token_list ].
 
-一_r_1 := adv_-_vp-pre_le &
+一_r_1 := adv_-_vp-yi_le &
   [ STEM < "一" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_一_a_1_rel",
@@ -10497,7 +10497,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM [ LKEYS.KEYREL.PRED "_侵蚀_v_1_rel" ],
     TRAITS native_token_list ].
 
-便_r_1 := adv_-_vp-pre_le &
+便_r_1 := adv_-_vp-jiu_le &
   [ STEM < "便" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "便", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_便_a_1_rel",
@@ -15824,7 +15824,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_则_a_1_rel",
     TRAITS native_token_list ].
 
-刚_r_1 := adv_-_vp-pre_le &
+刚_r_1 := adv_-_vp-yi_le &
   [ STEM < "刚" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "刚", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_刚_a_1_rel",
@@ -34501,7 +34501,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_就_p_rel",
     TRAITS native_token_list ].
 
-就_r_1 := adv_-_vp-pre_le &
+就_r_1 := adv_-_vp-jiu_le &
   [ STEM < "就" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
 	SYNSEM.LKEYS.KEYREL.PRED "_就_a_1_rel",
@@ -87424,7 +87424,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_超额_a_1_rel",
     TRAITS native_token_list ].
 
-越_r_1 := adv_-_vp-pre_le &
+越_r_1 := adv_-_vp-yue_le &
   [ STEM < "越" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "越", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_越_a_1_rel",

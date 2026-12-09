@@ -237,6 +237,52 @@ cat :+ [ CORR luk ].
 intersective-mod :+ [ CAT.SUBJLESS na-or-- ].
 scopal-mod :+ [ CAT.SUBJLESS na-or-- ].
 
+;;; LINKED and LINKOUT (2026-12-09), features of CAT. Correlative pairs of adverbs that stand
+;;; one before each of two predicates, the first predicate subordinate to the second: 一 … 就
+;;; 'as soon as' (他 一 来 就 走, 我 一 说 他 就 明白 了), 刚 … 就, 一经 … 便, 越 … 越 'the more
+;;; … the more' (雨 越 下 越 大, 越 来 越 好). Yip & Rimmington 2004, 22.3.7(c) and 14.5 (looked
+;;; up): 一 … 就 "may be regarded as a pair of conjunctives placed respectively before the
+;;; verb in the first and second clause"; 便 is the written alternative to 就; 22.4: in
+;;; correlatives the two clauses share a lexical item (越 … 越; with no verb after the first
+;;; 越 the dummy 来 'become' fills the gap: 越 来 越 热).
+;;; LINKED says which linking adverb a predicate or clause carries outermost: nolink on every
+;;; word, yi-link after 一/刚/一经, jiu-link after 就/便, yue-link after 越. Phrases with a
+;;; head and its complement, subject, filler, or alone take LINKED from the head; a
+;;; head-modifier phrase takes it from the modifier's MOD value, LINKOUT: an ordinary
+;;; modifier's MOD value has LINKOUT = LINKED (intersective-mod, scopal-mod, utt-scopal-mod,
+;;; clause-intersective-mod), so the mark passes through it (他 一 到 家 [马上 [就 睡 了]]);
+;;; the linking adverbs have their own MOD type, link-int-mod, that sets LINKOUT. The rules
+;;; corr-yi-jiu and corr-yue-yue (corr-subord-phrase) join a predicate or clause marked by
+;;; the first member to one marked by the second. A value only a rule sets would be open on
+;;; everything else and pass any test; here every word says nolink and every headed phrase
+;;; computes the value.
+link := sort.
+nolink := link.
+corr-link := link.
+yi-link := corr-link.
+jiu-link := corr-link.
+yue-link := corr-link.
+cat :+ [ LINKED link, LINKOUT link ].
+word-or-lexrule :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+intersective-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
+clause-intersective-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
+scopal-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
+utt-scopal-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
+link-int-mod := intersective-mod-min &
+  [ CAT [ SUBJLESS na-or--,
+	  LINKED nolink ] ].
+head-valence-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
+			 HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-unary-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
+			ARGS < [ SYNSEM.LOCAL.CAT.LINKED #l ] > ].
+basic-head-filler-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
+			      HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+;;; Phrases that carry no mark of their own: a verb compound is a word-level unit, and a
+;;; coordination or a serial verb phrase is not marked by a linking adverb inside one of its
+;;; parts (an adverb over the whole attaches above it).
+coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
 ;;; The directional compound rules identify it with their first verb. Open on every
@@ -2914,10 +2960,12 @@ basic-head-mod-phrase-simple := head-mod-phrase & binary-headed-phrase &
 Added [NONSUBJ] feature to the copying.
 Added [INTERJECTED] feature to the copying.
 2026-12-08: SUBJLESS of the head is what the modifier's MOD value sees (see SUBJLESS above).
-2026-12-09: CORR too (see CORR above).
+2026-12-09: CORR too (see CORR above). LINKED of the head is the MOD value's LINKED; the
+mother's LINKED is the MOD value's LINKOUT (see LINKED above).
 """
   [ SYNSEM [ INTERJECTED #interjected,
-	     LOCAL.CAT.MKG #mkg,
+	     LOCAL.CAT [ MKG #mkg,
+			 LINKED #linkout ],
 	     NON-LOCAL [ SLASH [ LIST #first,
 				 LAST #last ],
 			 REL 0-dlist ] ],
@@ -2929,6 +2977,7 @@ Added [INTERJECTED] feature to the copying.
 			   MC #hmc,
 			   SUBJLESS #subjless,
 			   CORR #corr,
+			   LINKED #linkin,
 			   HC-LIGHT - ],
 		     CONT.HOOK #hdhook & [ ICONS-KEY.IARG1 #clause,
 					   CLAUSE-KEY #clause ],  
@@ -2947,7 +2996,9 @@ Added [INTERJECTED] feature to the copying.
 							POSTHEAD #ph,
 							MC #hmc,
 							SUBJLESS #subjless,
-							CORR #corr ],
+							CORR #corr,
+							LINKED #linkin,
+							LINKOUT #linkout ],
 						  AGR #agr,
 						  CONT.HOOK #hdhook ],
 					  NON-LOCAL #nonloc,
@@ -5816,6 +5867,98 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 	     ICONS <! serial & [ IARG1 #e1,
 				 IARG2 #e2 ] !> ] ].
 
+;;; Correlative subordination (2026-12-09). Two predicates, or two clauses, each with one
+;;; member of a pair of linking adverbs before its verb; the first is subordinate to the
+;;; second. See LINKED above for the source (Yip & Rimmington 2004, 22.3.7(c), 22.4).
+corr-subord-phrase := head-final & head-nexus-phrase & phrasal &
+"""
+One subject for both predicates (he arrives, he leaves), or a subject in each clause. The
+second member is outermost on the head (就 before the verb, after any other adverb it
+follows: 马上 就); the first is outermost on the first predicate. The phrase is a subordinate
+relation with the first clause on its left handle and the second on its right, as the
+subordinating conjunctions have (basic-subord-conjunction-lex); its PRED is the rule's.
+<ex>他 一 来 就 走
+<ex>我 一 说 他 就 明白 了
+<ex>一 看 就 知道
+<ex>雨 越 下 越 大
+<ex>能力 越 强 责任 越 大
+<nex>他 一 来 走   (no second member)
+<nex>他 一 来 马上 走
+"""
+  [ SYNSEM [ LOCAL [ CAT [ VAL #val,
+			   MC #mc,
+			   POSTHEAD #ph,
+			   NONSUBJ #ns,
+			   NONCOMP #nc,
+			   MKG #mkg,
+			   LINKED nolink,
+			   SUBJLESS na-or-- ] ],
+	     NON-LOCAL.SLASH [ LIST #first,
+			       LAST #last ],
+	     INTERJECTED #interj,
+	     MODIFIED lmod-nonaspect,
+	     LIGHT - ],
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD +vj,
+				    VAL #val & [ SUBJ #subj,
+						 COMPS < > ],
+				    MC #mc,
+				    POSTHEAD #ph,
+				    NONSUBJ #ns,
+				    NONCOMP #nc,
+				    MKG #mkg,
+				    SUBJLESS na-or-- ],
+			      COORD -,
+			      CONT.HOOK [ LTOP #hltop,
+					  INDEX #e1,
+					  XARG #xarg ] ],
+		      NON-LOCAL [ SLASH [ LIST #mid,
+					  LAST #last ],
+				  QUE 0-dlist ],
+		      INTERJECTED #interj,
+		      PUNCTUATED na-or--,
+		      BOUND na-or-- ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD +vj,
+					VAL [ SUBJ #subj,
+					      COMPS < > ],
+					SUBJLESS na-or-- ],
+				  COORD -,
+				  CONT.HOOK.LTOP #nltop ],
+			  NON-LOCAL [ SLASH [ LIST #first,
+					      LAST #mid ],
+				      REL 0-dlist,
+				      QUE 0-dlist ],
+			  INTERJECTED na-or--,
+			  PUNCTUATED na-or--,
+			  BOUND na-or-- ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #e1,
+		    XARG #xarg ],
+	     RELS <! subord-relation & [ LBL #ltop,
+					 L-HNDL #nltop,
+					 R-HNDL #hltop ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+corr-yi-jiu-phrase := corr-subord-phrase &
+"""
+一 … 就 'as soon as', and 刚 … 就, 一经 … 便 (first members yi-link, second jiu-link).
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED jiu-link,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yi-link,
+    C-CONT.RELS <! [ PRED "_一_就_x_subord_rel" ] !> ].
+
+corr-yue-yue-phrase := corr-subord-phrase &
+"""
+越 … 越 'the more … the more'.
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yue-link,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yue-link,
+    C-CONT.RELS <! [ PRED "_越_越_x_subord_rel" ] !> ].
+
+;;; (LINKED: see above.)
+vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+serial-vp-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+
 ;;; Measure phrases with adjectives (2026-12-07).
 ;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
 ;;; 厘米, 他 比 我 大 三 岁, 这 件 贵 十 块. Before a dimension adjective it is the amount
@@ -6986,3 +7129,53 @@ question-phrase :+
   [ SYNSEM.LOCAL.CAT.PCOORD #pc,
     HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
 
+
+;;; LINKED (2026-12-09; see the note at LINKED): the binary phrases that are not head-
+;;; complement, head-subject, head-filler or head-modifier phrases. Those with a head take
+;;; the value of their head; the others (verb compounds with 得/不/了 inside, fragments and
+;;; labels) carry no mark.
+gapless-topic-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-prn-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-de-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-def-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+propernoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-proper-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+loc-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+clock-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+time-frame-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dayperiod-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+vp-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+v-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+ap-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+measure-ap-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+speaker-label-s-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+speaker-label-s-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+speaker-label-frag-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+field-label-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+conj-np-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+conj-s-fragment-plain-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+conj-s-fragment-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+subconj-mod-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+subconj-np-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+subconj-alone-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].

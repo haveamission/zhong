@@ -2055,6 +2055,29 @@ int-adv-vp-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;;; Linking adverbs of correlative pairs (2026-12-09; see LINKED in zhong.tdl): 一, 刚, 一经
+;;; (first members of 'as soon as'), 就, 便 (second members), 越 (both members of 'the more …
+;;; the more'). As int-adv-vp-pre in every respect but the type of the MOD value, which is
+;;; link-int-mod (sets LINKOUT, the mark the phrase carries) instead of intersective-mod
+;;; (passes the head's mark through); so the type does not inherit intersective-mod-lex and
+;;; states its content here.
+link-adv-vp-pre := basic-adv-lex & no-hcons-lex-item & norm-hook-lex-item &
+  [ SYNSEM [ PAREN -,
+	     ASPECT-MARKING -,
+	     LOCAL [ CAT [ HEAD.MOD < [ LOCAL link-int-mod &
+					      [ CAT [ HEAD +vj & [ MODIFIABLE + ],
+						      VAL [ SUBJ < [] >,
+							    COMPS < > ] ],
+						CONT.HOOK.INDEX #ind ] ] >,
+			   VAL [ SUBJ < >,
+				 COMPS < >,
+				 SPEC < >,
+				 SPR < > ],
+			   POSTHEAD - ],
+		     CONT.HOOK.XARG #ind ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL.ARG1 #ind ] ].
+
 ;; SSH 2014-09-02: Originally used [MODIFIED notmod] to block self-stacking
 ;; (e.g., 狗 在 在 在 ... 叫). Replaced with MODIFIED not-aspect-lmod and
 ;; ASPECT-MARKING + so that aspect-marking is blocked after prior aspect
