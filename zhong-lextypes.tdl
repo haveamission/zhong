@@ -1850,6 +1850,105 @@ basic-int-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
 
 ;; WWJ 2015-04-07: Added such that modified item has to be [ MODIFIABLE + ]
 
+;;; 着 of accompanying manner or circumstance (2026-12-09). Yip & Rimmington 2004, 6.9.3 and
+;;; 14.4 (looked up): "A verb phrase marked by 着 describing accompanying manner ... always
+;;; comes before the main verb"; 着 is "suffixed to an action verb": 他 笑 着 朝 我 走 了 过来,
+;;; 孩子 流 着 眼泪 向 妈妈 认错, 我 带 着 所有 的 文件 去 见 律师, 他 抄 着 手 站 在 一边.
+;;; So [V1 着 (O)] is a verb phrase that modifies the verb phrase after it, with one subject.
+;;; Its object follows 着 (喘 着 气 说), so 着 cannot close a clause (着_sc, which took the
+;;; clause before it, had no analysis for these).
+;;; A durative-marked verb phrase is not told apart from an unmarked one by any feature
+;;; (the aspect marker is not the head of comp-marker, and an unmarked verb's ASPECT is
+;;; open), so this 着 is the head of the modifier: it takes the verb to its left as its
+;;; first complement and then that verb's own complements (argument composition), as the
+;;; verb would. The verb's event is durative and is the ARG2 of 着's relation, whose ARG1
+;;; is the event of the verb phrase modified; the verb's subject is the subject of that
+;;; verb phrase. [笑 着] [说], [[喘 着] 气] [说], [[拿 着] 钱] [挑选 …].
+zhe-acc-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
+"""
+<ex>他 笑 着 说
+<ex>她 喘 着 气 说
+<ex>他 拿 着 书 走 进来
+<nex>他 笑 着          (no verb phrase after it: 着 is the aspect marker 着_dur)
+"""
+  [ SYNSEM [ PAREN -,
+             ASPECT-MARKING -,
+             POSTCOMP +,
+             LOCAL [ CAT [ HEAD adv-other &
+                                [ MOD < [ LOCAL intersective-mod &
+                                                [ CAT [ HEAD verb & [ MODIFIABLE + ],
+                                                        VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #subj ] >,
+                                                              COMPS < > ] ],
+                                                  CONT.HOOK [ LTOP #ltop,
+                                                              INDEX #e2 ] ] ] > ],
+                           POSTHEAD -,
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 SPEC < >,
+                                 COMPS < #v1 . #comps > ] ],
+                     CONT.HOOK [ LTOP #ltop,
+                                 XARG #e2 ] ],
+             NON-LOCAL.SLASH 0-dlist,
+             LKEYS.KEYREL arg12-ev-relation & [ ARG1 #e2,
+                                                ARG2 #e1 ] ],
+    ARG-ST < #v1 & [ LIGHT +,
+                     BOUND na-or--,
+                     PUNCTUATED na-or--,
+                     LOCAL [ CAT [ HEAD verb & [ AUX -,
+                                                 COP -,
+                                                 LZG zhe-mei-asp ],
+                                   VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #subj ] >,
+                                         COMPS #comps ] ],
+                             CONT.HOOK [ LTOP #ltop,
+                                         INDEX #e1 & [ E.ASPECT durative ] ] ],
+                     NON-LOCAL.SLASH 0-dlist ] . #comps > ].
+
+;;; 来 and 以 of purpose between two verb phrases (2026-12-09). Yip & Rimmington 2004, 14.2
+;;; (looked up): in a chain construction the second verb gives the purpose of the first; 来
+;;; and 去 "are usually placed before the second verb", and 以 "so as to" is an explicit
+;;; indicator of purpose (他 … 画 了 一 条 红线 ， 以 引起 读者 的 注意). Lü Shuxiang,
+;;; 现代汉语八百词, 来: between two verb phrases, the second the purpose of the first (recalled,
+;;; not looked up). One subject does both: [选择 跳海 [来 躲避 火势]], [采取 … 行动 [来 瓦解 …]].
+;;; So [来 VP2] modifies VP1 from the right, before the subject is attached, and VP2's subject
+;;; is VP1's. (来_sc and 以_sc took a clause and modified the clause before them, which put
+;;; the purpose outside an adverb or auxiliary over VP1: [需要 [采取 … 来 瓦解 …]] had no
+;;; analysis.) A chunk that begins with 以 + VP (after a comma) is the same phrase standing
+;;; as a fragment that modifies the clause before the comma.
+purp-vp-post-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
+"""
+<ex>他 选择 跳海 来 躲避 火势
+<ex>需要 采取 行动 来 瓦解 网络
+<ex>他 寻求 方案 以 维持 运营
+<nex>他 来 我 帮助 他     (the purpose has no subject of its own)
+"""
+  [ SYNSEM [ PAREN -,
+             ASPECT-MARKING -,
+             POSTCOMP -,
+             LOCAL [ CAT [ HEAD adv-other &
+                                [ MOD < [ LOCAL intersective-mod &
+                                                [ CAT [ HEAD verb,
+                                                        VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #subj ] >,
+                                                              COMPS < > ] ],
+                                                  CONT.HOOK [ LTOP #ltop,
+                                                              INDEX #e1 ] ] ] > ],
+                           POSTHEAD +,
+                           VAL [ SUBJ < >,
+                                 SPR < >,
+                                 SPEC < >,
+                                 COMPS < #vp > ] ],
+                     CONT.HOOK [ LTOP #ltop,
+                                 XARG #e1 ] ],
+             NON-LOCAL.SLASH 0-dlist,
+             LKEYS.KEYREL arg12-ev-relation & [ ARG1 #e1,
+                                                ARG2 #e2 ] ],
+    ARG-ST < #vp & [ OPT -,
+                     LOCAL [ CAT [ HEAD verb & [ COP - ],
+                                   VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #subj ] >,
+                                         COMPS < > ] ],
+                             CONT.HOOK [ LTOP #ltop,
+                                         INDEX #e2 ] ],
+                     NON-LOCAL.SLASH 0-dlist ] > ].
+
 ;; Degree words after an adjective (2026-12-07): 高兴 极 了, 美好 极 了.
 deg-adv-post-lex := basic-int-adv-lex &
 """
@@ -2391,6 +2490,40 @@ v_aux-aux-lex := subj-raise-aux-with-pred &
 						     HEAD.FORM finite ],
                                          OPT -],
                    CONT.HOOK.INDEX.SF prop-or-ques ] ].
+
+;;; A modal verb that is graded by a degree word (2026-12-09): 很 可能 会 来, 不 太 可能 出现,
+;;; 很 可能 在 假期 期间 到来. Yip & Rimmington 2004, 18.1.3 (looked up) list 可能 'be possible'
+;;; among the modal verbs (probability: 北极 的 冰山 可能 融化 吗); 18.1.6-7 (looked up): the
+;;; modal verbs 想 and 愿意 "may be modified by degree adverbs like 很" (我 很 想 去 看看 他, 她
+;;; 很 愿意 帮 你 的 忙). That 很 grades 可能 the same way is recalled (Li & Thompson 1981, ch.
+;;; 6), not looked up. Without a degree word 可能 before a verb phrase is the adverb 可能_r_1
+;;; (他 可能 不 会 去), which has no specifier; so this entry requires its degree word
+;;; (SPR-OBLIG +, as v_np-spr-oblig_le, 很 有 力量) and the two never give the same string a
+;;; second analysis. Raising, like the other modal verbs (v_vp_aux_le): 很 可能 下雨. The degree
+;;; word stands right before 可能 (the phrase it specifies is [MODIFIED notmod]): in 他们 最 早
+;;; 可能 … 获得 假释, 最 grades 早, not 可能.
+subj-raise-aux-spr := aux-lex & trans-first-arg-raising-lex-item & norm-sem-lex-item &
+		      trans-first-arg-raising-lex-item-1 &
+  [ SYNSEM [ PAREN -,
+	     LOCAL [ CAT [ HEAD.SPR-OBLIG +,
+			   VAL [ SUBJ < #subj >,
+				 COMPS < #comps >,
+				 SPR < [ LOCAL.CAT [ HEAD adv,
+						     VAL.SPEC < [ LOCAL.CAT.HEAD verb,
+								  MODIFIED notmod ] > ] ] > ] ],
+		     CONT.HOOK [ XARG #xarg,
+				 INDEX.SF prop-or-ques ] ] ],
+    ARG-ST < #subj &
+             [ LOCAL [ CONT.HOOK.INDEX #xarg,
+                       CAT [ VAL [ SPR < >,
+                                   COMPS < > ],
+                             HEAD noun ] ] ],
+             #comps &
+             [ OPT -,
+	       LOCAL.CAT [ VAL [ SUBJ < unexpressed >,
+                                 COMPS < > ],
+			   MC +,
+                           HEAD verb & [ FORM finite ] ] ] > ].
 
 imperative-aux-lex := subj-raise-aux-with-pred &
   [ SYNSEM.LOCAL [ CAT.VAL.COMPS.FIRST [ LOCAL.CAT.HEAD.FORM finite,
@@ -3901,6 +4034,35 @@ Shuxiang, 八百词, 来说 and 相比, recalled.)
 			     HEAD prep ],
 		       CONT.HOOK.INDEX #ind2 ],
 	       OPT - ] > ].
+
+;;; 一样 closing the preposition phrase of the standard of an equal comparison (2026-12-09):
+;;; [[像 他 爸爸] 一样] 高, [[跟 我] 一样] 喜欢 音乐, [[和 往常] 一样] ， … Yip & Rimmington
+;;; 2004, 11.2.6.3 (looked up): coverb 像/跟/如 + NP + 一样 (一般) + adjectival or verbal
+;;; phrase; 跟 interchangeable with 和, 与, 同. As 来说 and 相比 close a preposition phrase into
+;;; a modifier of the predicate or clause after it (pp-postp-lex), 一样 does, but only for a
+;;; preposition of comparison (PFORM equal-std): *在 家 一样 努力 as "as hard as at home".
+;;; 一样 as the predicate ([他 [和 我 一样]], 一样_j_1) is not this entry: this one modifies.
+pp-postp-equal-lex := pp-postp-lex &
+"""
+<ex>他 像 他 爸爸 一样 高
+<ex>他 跟 我 一样 喜欢 音乐
+<nex>他 在 家 一样 努力
+"""
+  [ ARG-ST < [ ], [ LOCAL.CAT.HEAD.PFORM equal-std ] > ].
+
+;;; 为由 closing a 以 phrase: 以 X 为由 "on the grounds of X" (2026-12-09): 以 国家 安全 为由 ，,
+;;; 以 外交 为由 拒绝, 以 应对 “ 反 国家 势力 ” 为由 宣布 戒严, 以 Harvard 存在 反犹主义 问题 … 为由.
+;;; Lü Shuxiang, 现代汉语八百词, 以 (以 … 为 …) and 为由 (recalled, not looked up). The frame
+;;; closes the preposition phrase as 来说 closes 对 X (pp-postp-lex), and the whole modifies
+;;; the predicate or clause after it; only a 以 phrase that modifies (PFORM yi, MOD not empty:
+;;; not 以_p_theme). X is a noun phrase (以_p), a verb phrase (以_p_vp) or a clause (以_p_cl).
+pp-postp-yi-lex := pp-postp-lex &
+"""
+<ex>他 以 健康 为由 辞职
+<nex>他 对 健康 为由 辞职
+"""
+  [ ARG-ST < [ ], [ LOCAL.CAT.HEAD [ PFORM yi,
+                                     MOD < [ ] > ] ] > ].
 
 within-adp-lex := single-rel-lex-item & basic-icons-lex-item & no-hcons-lex-item &
 """

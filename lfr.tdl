@@ -576,6 +576,46 @@ he_p_comparison_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1>>I1, !C2>>I1, !C3>>I1, !C4>>I1, !C5>>I1, !C6>>I1, !C7>>I1, !C8>>I1, !C9>>I1" ].
 
+;;; 2026-12-09: 像 with a verb phrase or clause as its complement (像_p_v, p_-_v-equal_le).
+;;; The standard of an equal comparison can be an event (就 像 以前 升级 到 Windows 10 一样, 像
+;;; 是 童话 故事 一样, 像 抱 着 妈妈 一样); Yip & Rimmington 2004, 11.2.6.3, looked up, give 像 +
+;;; NP + 一样, and the corpus has 像 + clause + 一样. Without 一样 after it, 像 before a verb
+;;; phrase is the verb 像 "resemble, seem" (像_v_2) or the coverb with a noun phrase, so, as
+;;; for 和_p above, the entry is removed unless 一样 follows it in the chunk.
+xiang_p_v_comparison_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "一样" > ] >,
+    +INPUT < [ STEM < "像" >,
+               SYNSEM.LOCAL.CAT [ HEAD prep,
+                                  VAL.COMPS < [ LOCAL.CAT.HEAD verb ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>>I1" ].
+
+;;; 2026-12-09: 有 introducing the standard of comparison (有_p_cmp: 它 有 一 辆 汽车 那么 大;
+;;; Yip & Rimmington 2004, 16.5, looked up). The positive comparison carries 那么, 这么 or 那样
+;;; before the adjective in nearly every use; a bare positive 有 X A (你 弟弟 有 你 高 吗) is
+;;; rare beside the existential 有 + noun phrase + predicate (有 人 很 高兴, 有 些 地方 很 冷),
+;;; which this entry would read as a comparison. So 有_p_cmp is removed unless 那么, 这么 or
+;;; 那样 follows it in the chunk. (The negated comparison is 没有_p_cmp, not filtered.)
+you_p_cmp_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "那么" > ], [ STEM < "这么" > ], [ STEM < "那样" > ] >,
+    +INPUT < [ STEM < "有" >,
+               SYNSEM.LOCAL.CAT.HEAD prep ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>>I1, !C2>>I1, !C3>>I1" ].
+
+;;; 2026-12-09: 以 with a verb phrase or a clause as its complement (以_p_vp, 以_p_cl) is the
+;;; 以 of 以 X 为由 and 以 X 为/作为 Y (以 应对 … 为由, 以 帮助 别人 为 乐, 以 承担 … 费用 作为 公司
+;;; 重组 的 一部分; Lü Shuxiang 八百词 以, recalled). Before a verb phrase
+;;; elsewhere 以 is the purpose 以_pur (寻求 方案 以 维持 运营), so these are removed unless
+;;; 为由, 为 or 作为 follows in the chunk.
+yi_p_v_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "为由" > ], [ STEM < "为" > ], [ STEM < "作为" > ] >,
+    +INPUT < [ STEM < "以" >,
+               SYNSEM.LOCAL.CAT [ HEAD prep,
+                                  VAL.COMPS < [ LOCAL.CAT.HEAD verb ] > ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>>I1, !C2>>I1, !C3>>I1" ].
+
 ;;; 2026-12-09: the answer words 是 "yes", 对 "right", 不 "no", 没有 "no" (是_ij, 对_ij, 不_ij,
 ;;; s_没有_ij_1). As answers they are utterances of their own, set off from what follows by
 ;;; a pause (是 ， 我 去 。 不 ！ 对 。): Chao 1968, 8.5, interjections "are always free" and
