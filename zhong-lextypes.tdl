@@ -2412,10 +2412,15 @@ Shows that the previous [ OPT - ] on COMPS was incorrect.
   [ SYNSEM.LOCAL.CAT [ HEAD.COP +,
                        VAL [ SPR < > ] ] ].
 
+;;; 2026-12-09: the clausal subject is [OPT -]. Dropped, it left 是 + noun phrase with an
+;;; understood subject, which the ordinary copula (cop-verb-lex, 是_v_cop_1) already is: 也
+;;; 就是 村子 所在 的 这 片 土地 and every subjectless 是 + noun phrase were built with both
+;;; (是_v_2 / 是_v_cop_1: 3,244 extra readings in 54 gold chunks at 300 per chunk).
 cop-verb-cpsubj-lex :=  main-verb-lex & basic-two-arg-no-hcons &
                         basic-icons-lex-item & verb-no-spr-item &
    [ SYNSEM [ LOCAL.CAT [ HEAD.COP +,
-                          VAL [ SUBJ < [ LOCAL.CAT.HEAD +vjp & [EMPTY -] ] >,
+                          VAL [ SUBJ < [ OPT -,
+                                         LOCAL.CAT.HEAD +vjp & [EMPTY -] ] >,
                                 COMPS < #comp & canonical-synsem &
                                         [ LOCAL.CAT [ VAL [ SPR < >,
                                                             COMPS < > ],
