@@ -6808,6 +6808,37 @@ phrase as set off from a clause still to come.
 		    INDEX #index ],
 	     RELS <! !> ] ].
 
+subconj-alone-fragment-phrase := connective-fragment-phrase &
+"""
+2026-12-09. A clause connective that takes its clause as a complement (conj_-_sub-pre_le:
+但是, 而且, 所以, 因为, 并且 …) alone before a comma: the clause it introduces is the whole
+next chunk. 但是 ， opens 219 chunks of the corpus (test_sentences_spacy.txt), the gold sets
+have it three times, and it had no analysis (然而 ， and 此外 ， had, through their
+sentence-adverb entries, frag-vmod-scop). Clausal conjunctions are followed by a pause
+before their clause (Yip & Rimmington 2004, 22.2; looked up for the position of clausal
+conjunctions, the pause recalled). As in the other connective fragments, the connective
+keeps its relation and the clause it is about is not there (its argument is unbound).
+Only with the comma, and only a word that has no complement at all: nothing else in the
+chunk. A connective that stands before its clause ([POSTCOMP -]), not one that closes it
+(以来, 之后, 时 with the comma after them close a clause in the same chunk).
+<ex>但是 ，
+<ex>而且 ，
+<nex>但是 。   (no comma)
+<nex>但是 他 ，   (by this rule)
+"""
+  [ ARGS < [ SYNSEM [ POSTCOMP -,
+		     LOCAL [ CAT [ HEAD adv,
+				   VAL.COMPS < [ OPT -,
+						 LOCAL.CAT [ HEAD +vj,
+							     MC - ] ] > ],
+			     CONT.HOOK [ LTOP #ltop,
+					 INDEX #index ] ] ] ],
+	   word-or-lexrule & [ SYNSEM [ PUNCTUATED comma+,
+					LOCAL.CAT.HEAD punct ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! !> ] ].
+
 field-label-phrase := labelled-line-phrase &
 """
 A term, a colon, and the noun phrase that fills it: an identity statement without a verb.

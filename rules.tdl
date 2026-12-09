@@ -542,6 +542,8 @@ conj-s-frag := conj-s-fragment-plain-phrase.
 conj-s-spr-frag := conj-s-fragment-spr-phrase.
 subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
+;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
+subconj-alone-frag := subconj-alone-fragment-phrase.
 
 
 
