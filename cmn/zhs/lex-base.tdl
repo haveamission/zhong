@@ -811,7 +811,7 @@ Being a bit more strict with 在 since it competes a lot with other entries.
 ;; [2] ordinary preposition 在 (ex. 我 在 教室 哭 了 。)
 ;; This item constitutes a PP and the PP modifies a VP or an S.
 ;;;;;;;;;;;;;;;;;;;;;;;;;; 
-在_p_2 := p_-_n-mod_le &
+在_p_2 := p_-_n-frame_le &
   [ STEM < "在" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH one ],
     SYNSEM.LOCAL.CAT.HEAD.PFORM zai,
@@ -1254,7 +1254,7 @@ comma_c := conj_-_e_le &
     SYNSEM.LKEYS.KEYREL.PRED "_可是_coord_rel",
     TRAITS native_token_list ].
 
-因为_p := p_-_n-mod_le &
+因为_p := p_-_n-frame_le &
   [ STEM < "因为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因为_p_rel",
