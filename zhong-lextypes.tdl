@@ -4075,9 +4075,16 @@ prep-vmod-np-lex := adposition-lex &
 2026-12-08. As prep-vmod-lex, but the noun phrase after the preposition may be a single word
 or a date: 生 于 北京, 建 于 去年, 成立 于 2010 年 (the complement of prep-vmod-lex is
 phr-synsem, which a name, a bare time noun and a numbered unit are not). For 于 after a verb.
+2026-12-09: after the verb word itself ([POSTHEAD +], MOD lex-synsem), as the complement
+marker 得 (de-compl-lex). The phrase was free to stand before or after anything, so 他 生
+于 北京 had [于 北京] after 生, after 生 with its complement dropped, after the clause 他 生
+and after the topic clause, eight readings of one structure; and before the verb (该 公司
+于 2010 年 成立) it doubled 于_p, which is the preposition before the predicate.
 """
-  [ SYNSEM[LOCAL.CAT [ HEAD prep & [ MOD <[ LOCAL intersective-mod &
-                                                  [ CONT.HOOK.INDEX #ind ] ] > ],
+  [ SYNSEM[LOCAL.CAT [ POSTHEAD +,
+                       HEAD prep & [ MOD <lex-synsem & [ LOCAL intersective-mod &
+                                                  [ CAT.HEAD +vj,
+                                                    CONT.HOOK.INDEX #ind ] ] > ],
                VAL [ SPR < >,
                  COMPS < #comps >,
                  SUBJ < > ] ],
