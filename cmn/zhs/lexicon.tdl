@@ -2628,7 +2628,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     SYNSEM.LKEYS.KEYREL.PRED "_下挫_a_1_rel",
     TRAITS native_token_list ].
 
-下放到_v_1 := v_np_le &
+下放到_v_1 := v_np-np_goal_le &
   [ STEM < "下放到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_下放到_v_1_rel" ],
@@ -4264,11 +4264,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_个股_n_1_rel",
     TRAITS native_token_list ].
 
-中_n_1 := n_-_le &
-  [ STEM < "中" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_中_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 中_n_1 (n_-_le) removed. 中 is not a free common noun. After a noun it is the
+;; place word (活动 中, 研究 中: 中_n_loc, 中_p); in 中 美, 中 日 it is the name (中_n_2); as
+;; "middle" it lives in words (中间, 中心, 中部, 其中), which have their own entries.
 
 中_n_2 := n_-_l_pn_le &
   [ STEM < "中" >,
@@ -6514,7 +6512,8 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.CARG "二０岛",
     TRAITS native_token_list ].
 
-于_n_1 := n_-_pn_le &
+;; 2026-12-08: a surname (was n_-_pn_le, the unsorted proper names).
+于_n_1 := n_-_s_pn_le &
   [ STEM < "于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "于",
@@ -15780,13 +15779,13 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_列_n_1_rel",
     TRAITS native_token_list ].
 
-列为_v_1 := v_np_le &
+列为_v_1 := v_np-np_goal_le &
   [ STEM < "列为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "列", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_列为_v_1_rel" ],
     TRAITS native_token_list ].
 
-列入_v_1 := v_np_le &
+列入_v_1 := v_np-np_goal_le &
   [ STEM < "列入" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "列", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_列入_v_1_rel",
@@ -32523,7 +32522,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM.LKEYS.KEYREL.PRED "_定_v_2_rel",
     TRAITS native_token_list ].
 
-定为_v_1 := v_np_le &
+定为_v_1 := v_np-np_goal_le &
   [ STEM < "定为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "定", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_定为_v_1_rel" ],
@@ -33992,17 +33991,14 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     SYNSEM [ LKEYS.KEYREL.PRED "_射落_v_1_rel" ],
     TRAITS native_token_list ].
 
-将_n_1 := n_-_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 将_n_1 (n_-_le) removed. 将 jiàng "general" is not a free word in modern
+;; Mandarin; it lives in words (将军, 大将, 名将, 老将, 主将, 将士), which have their own entries.
+;; As a free noun it made a compound with any noun before 将 "will" or 将 = 把.
 
-将_p := p_-_n-mod_le &
-  [ STEM < "将" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_将_p_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 将_p (p_-_n-mod_le) removed. 将 before a noun phrase and a verb is the disposal
+;; marker, 将 = 把 (将_v_ba): the noun phrase is the object of the verb. As a preposition
+;; its phrase was an adjunct and the verb's object was left unbound, a second and wrong
+;; analysis of every 将 sentence; 把 has no such entry.
 
 将_r_1 := adv_-_vp-pre_le &
   [ STEM < "将" >,
@@ -39292,7 +39288,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_归功_v_1_rel",
     TRAITS native_token_list ].
 
-归因于_v_1 := v_np_le &
+归因于_v_1 := v_np-np_goal_le &
   [ STEM < "归因于" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "归", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_归因于_v_1_rel",
@@ -39408,7 +39404,7 @@ nphr. small town
 
 
 
-当成_v_1 := v_np_le &
+当成_v_1 := v_np-np_goal_le &
   [ STEM < "当成" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_当成_v_1_rel" ],
@@ -46129,7 +46125,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 
-指定为_v_1 := v_np_le &
+指定为_v_1 := v_np-np_goal_le &
   [ STEM < "指定为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_指定为_v_1_rel" ],
@@ -48813,7 +48809,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_放出_v_1_rel" ],
     TRAITS native_token_list ].
 
-放到_v_1 := v_np_le &
+放到_v_1 := v_np-np_goal_le &
   [ STEM < "放到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_放到_v_1_rel" ],
@@ -52961,11 +52957,7 @@ Japanese Person
     SYNSEM [ LKEYS.KEYREL.PRED "_替换_v_1_rel" ], 
     TRAITS native_token_list ].
 
-最_n_1 := n_-_le &
-  [ STEM < "最" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_最_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 最_n_1 (n_-_le) removed. 最 has no noun use in modern Mandarin.
 
 最_r_1 := adv_-_deg-pre_le &
   [ STEM < "最" >,
@@ -67156,11 +67148,8 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.CARG "田野",
     TRAITS native_token_list ].
 
-由_n_1 := n_-_le &
-  [ STEM < "由" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "由", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_由_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 由_n_1 (n_-_le) removed. 由 "cause" is not a free word; it lives in words
+;; (理由, 由来), which have their own entries.
 
 由_p := p_-_nomod_le &
   [ STEM < "由" >,
@@ -69762,7 +69751,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_看得见_v_1_rel" ],
     TRAITS native_token_list ].
 
-看成_v_1 := v_np_le &
+看成_v_1 := v_np-np_goal_le &
   [ STEM < "看成" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_看成_v_1_rel" ],
@@ -83754,7 +83743,7 @@ one of us, someone that's on one's own side
     SYNSEM [ LKEYS.KEYREL.PRED "_视_v_1_rel" ],
     TRAITS native_token_list ].
 
-视为_v_1 := v_np_le &
+视为_v_1 := v_np-np_goal_le &
   [ STEM < "视为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_视为_v_1_rel" ],
@@ -90882,7 +90871,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM [ LKEYS.KEYREL.PRED "_送入_v_1_rel" ],
     TRAITS native_token_list ].
 
-送到_v_1 := v_np_le &
+送到_v_1 := v_np-np_goal_le &
   [ STEM < "送到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_送到_v_1_rel" ],
@@ -92270,11 +92259,8 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 
-都_n_1 := n_-_le &
-  [ STEM < "都" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "都", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_都_n_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-08: 都_n_1 (n_-_le) removed. 都 dū "capital" is not a free word; it lives in words
+;; (首都, 国都, 都市), which have their own entries.
 
 
 都_r_1 := adv_-_scop-prehd_le &
@@ -106561,7 +106547,7 @@ i.e.
     TRAITS native_token_list ].
 
 
-当作_v_1 := v_np_le &
+当作_v_1 := v_np-np_goal_le &
 """
 [dàng zuò] to treat as; to regard as;
 """

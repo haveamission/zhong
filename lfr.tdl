@@ -273,3 +273,182 @@ attr_derived_a+native_attr_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD adj & [ MOD < [ LOCAL.CAT.HEAD noun ] > ] ] >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].
+
+;;; 2026-12-08: three free nouns that are spelled like a frequent function word: 被 'quilt'
+;;; (passive 被), 会 'meeting' (auxiliary 会), 用 'use' (用 'with, to use').
+;;; The nouns are real words and stay in the lexicon (现代汉语词典 has each as a noun; recalled,
+;;; not looked up. CC-CEDICT, read: 被 "quilt", 会 "union/group/association", 用 "usefulness").
+;;; No rule of the grammar separates the two uses: 杯子 被 打破 了 with 被 'quilt' is the
+;;; string noun noun verb 了, which has to parse (杯子 孩子 打破 了; 羽绒 被 卖 完 了). The
+;;; rhythm of the compound does not help either: 杯子 + 被 is two syllables plus one, the
+;;; favoured shape of a noun compound (手表 厂, 蔬菜 区); the restricted shape is one plus two
+;;; (Lu & Duanmu 2002, Rhythm and syntax in Chinese; recalled, not looked up), and even
+;;; that has real members (县 政府, 纸 老虎).
+;;; What does separate them is where the word stands. In the 9,752 corpus sentences 被 is
+;;; never the noun (843 tokens), 会 is the noun twice (445 tokens: 会 上, 会 后) and 用 once
+;;; (122 tokens: 还有 什么 用). As nouns the three are found after a classifier, a
+;;; determiner, an adjective, 的 or the verb whose object they are (一 床 被, 开 个 会,
+;;; 这 次 会, 我 的 被, 盖 被, 没 什么 用), and before a place word (会 上, 被 里). The rules
+;;; below remove the noun edge only where both hold: the next word is what the function
+;;; word wants there, and nothing before the word or after it marks it as a noun.
+;;;   I1   the noun: a common noun with that STEM (the noun half of a separable verb, 会 in
+;;;        开 会, is [NKIND nk-empty] and is not touched). The word is identified by STEM,
+;;;        not by HEAD.CHAR: an entry that leaves CHAR open (the generic entries, some
+;;;        seventy lexical entries) would match any FCHAR.
+;;;   C1   the next word: for 被 a verb with a complement (被 打破), a noun (被 老师 …), a
+;;;        determiner or numeral (被 一 名 工人 …); for 会 a verb, adjective, adverb or
+;;;        preposition (会 来, 会 很 高兴, 会 在 …); for 用 a noun, determiner or numeral
+;;;        (用 筷子, 用 这 种 方法)
+;;;   not C2  an adjective, determiner or classifier before it
+;;;   not C3  的 or another postposition before it
+;;;   not C4  a verb with a noun phrase object before it (盖 被, 把 被 叠 好, 有 用)
+;;;   not C5  a place word after it (会 上, 被 里: 上 is also a verb)
+;;; What is lost: the noun as a bare subject or topic, or after another noun, directly
+;;; before such a word (被 叠 好 了 'the quilt has been folded', 羽绒 被 卖 完 了, 会 开 完 了).
+;;; Those get the function-word analysis only. With a determiner, classifier, adjective or
+;;; 的 before the noun they are untouched (这 床 被 叠 好 了, 这 个 会 开 完 了).
+;;; What is not caught: the noun after a transitive verb homograph (会 被 …, with 会 'know
+;;; how to'; 将 被 …, with 将 = 把) and before an adverb (被 立即 送往 …).
+
+fw_noun_bei+verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD verb,
+                                    VAL.COMPS cons ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "被" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_bei+noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD noun & [ NKIND nk-nominal ],
+                                    VAL.COMPS < > ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "被" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_bei+det_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +dm ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "被" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_hui+pred_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +vjr ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "会" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_hui+prep_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD prep ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "会" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_yong+noun_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD noun & [ NKIND nk-nominal ],
+                                    VAL.COMPS < > ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "用" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+fw_noun_yong+det_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD +dm ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb & [ NOBJ + ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ] >,
+    +INPUT < [ STEM < "用" >,
+               NOMINALIZED -,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-common ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5>I1" ].
+
+;;; 2026-12-08: 中 'China' (中_n_2, a place name) is a bound short form. It stands next to
+;;; another name: 中 美 关系, 美 中 关系, 中 日, 中 越 两 国. (After a verb or preposition
+;;; the short form of China is 华: 访 华, 驻 华, 在 华; 中 方 is one word and has its own
+;;; entry.) Everywhere else 中 after a noun is the place word (一 次 民意测验 中, 声明 中),
+;;; where the name was read as an apposition to the noun before it or as the subject of
+;;; what follows. The name edge is removed unless a name stands directly before or after
+;;; it. In the corpus (726 tokens of 中) every 中 'China' found is next to a name
+;;; (context search for 中 beside 美, 日, 俄, 越, 印, 韩, 法, 德, 英, 欧 … and after 对, 访,
+;;; 驻, 在, 赴; hits read).
+fw_name_zhong_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +INPUT < [ STEM < "中" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1>I1, !C2<I1" ].
+
+;;; 2026-12-08: the surname 于 before a date. 于 'at, on, in' takes a time or a place (于
+;;; 2025 年, 于 周日, 于 北京); the surname is followed by a given name or a title (于 先生).
+;;; A numeral or a time word directly after it is the complement of the preposition, never
+;;; part of a name, unless 老 or 小 stands before (老 于 今天 来). In the corpus (261 tokens
+;;; of 于) none is the surname (the words before and after each were listed and read).
+;;; Before a place name the two cannot be told apart by position (于 北京 / 于 丹), and the
+;;; surname edge stays.
+fw_name_yu+num_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD num ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ] >,
+    +INPUT < [ STEM < "于" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1" ].
+
+fw_name_yu+time_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-time ] ],
+               [ SYNSEM.LOCAL.CAT.HEAD +jd ] >,
+    +INPUT < [ STEM < "于" >,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-name ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1>I1, !C2<I1" ].
+
+;;; 2026-12-08: 而 as the connective before a verb phrase (而_r_1) follows an adverbial: 因
+;;; 健康 问题 而 受到 …, 依照 情况 而 定 (Yip & Rimmington 2004, ch. 11, note under 11.2.5:
+;;; "placed between the coverb expression and the verb"). The adverbial ends in its noun
+;;; phrase, so the word before 而 is a noun, a place word or a closing mark after one. At
+;;; the start of a chunk, and after a verb, an adverb or a particle, 而 joins clauses
+;;; (而_c, 而_sc) and the adverb edge is removed.
+connective_er+no_adverbial_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun ],
+               [ SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ SYNSEM.LOCAL.CAT.HEAD punct ] >,
+    +INPUT < [ STEM < "而" >,
+               SYNSEM [ LOCAL.CAT.HEAD adv,
+                        LKEYS.KEYREL.PRED "_而_r_1_rel" ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1, !C3<I1" ].

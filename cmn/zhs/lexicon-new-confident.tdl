@@ -2538,7 +2538,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb meaning "to sentence (legally)" (被判刑, 因犯罪被判刑)
-判刑_v_1 := v_-_le &
+判刑_v_1 := v_-_vo_le &
   [ STEM < "判刑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "判", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_判刑_v_1_rel" ],
@@ -2720,7 +2720,7 @@
     TRAITS native_token_list ].
 
 ; Intransitive verb meaning "to lay off workers" (宣布将裁员, 大规模裁员); also noun
-裁员_v_1 := v_-_le &
+裁员_v_1 := v_-_vo_le &
   [ STEM < "裁员" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "裁", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_裁员_v_1_rel" ],
@@ -9576,7 +9576,7 @@
     TRAITS native_token_list ].
 
 ; 用作 "to use as" - transitive verb (用作空军一号)
-用作_v_1 := v_np_le &
+用作_v_1 := v_np-np_goal_le &
   [ STEM < "用作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "用", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_用作_v_1_rel" ],
@@ -11655,7 +11655,7 @@
     TRAITS native_token_list ].
 
 ; Transitive verb - takes NP object (纵火烧毁了一个邮箱), also intransitive (投票箱被纵火)
-纵火_v_1 := v_-_le &
+纵火_v_1 := v_-_vo_le &
   [ STEM < "纵火" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纵", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_纵火_v_1_rel" ],
@@ -19047,7 +19047,7 @@
     TRAITS native_token_list ].
 
 ; 看作 "regard as/consider as" - transitive verb (把X看作Y)
-看作_v_1 := v_np_le &
+看作_v_1 := v_np-np_goal_le &
   [ STEM < "看作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_看作_v_1_rel" ],
@@ -24799,7 +24799,7 @@
     TRAITS native_token_list ].
 
 ; 评为 "to be rated as" - transitive verb taking NP complement (评为最佳新人)
-评为_v_1 := v_np_le &
+评为_v_1 := v_np-np_goal_le &
   [ STEM < "评为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "评", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_评为_v_1_rel" ],
@@ -26745,7 +26745,7 @@
     TRAITS native_token_list ].
 
 ; 称作 "to call/refer to as" - transitive verb (被称作是...)
-称作_v_1 := v_np_le &
+称作_v_1 := v_np-np_goal_le &
   [ STEM < "称作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "称", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_称作_v_1_rel" ],
@@ -37645,7 +37645,7 @@
     TRAITS native_token_list ].
 
 ; "sent to hospital" - transitive verb (被送医检查)
-送医_v_1 := v_-_le &
+送医_v_1 := v_-_vo_le &
   [ STEM < "送医" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_送医_v_1_rel" ],
@@ -47081,7 +47081,7 @@
     TRAITS native_token_list ].
 
 ; "dismiss from office" - transitive verb (被撤职)
-撤职_v_1 := v_-_le &
+撤职_v_1 := v_-_vo_le &
   [ STEM < "撤职" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "撤", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_撤职_v_1_rel" ],
@@ -51308,7 +51308,7 @@
 ;;; spaCy merge fixes - tokens merged by spaCy that grammar expects split
 
 ;; 送往 - merge of 送+往 (2 sentences)
-送往_v := v_np_le &
+送往_v := v_np-np_goal_le &
   [ STEM < "送往" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_送往_v_1_rel",
@@ -54235,6 +54235,129 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_指责_v_2_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-08: 视为 with an adjective phrase (被 夏威夷 土著 视为 神圣 的 地方); with a noun
+;; phrase it is 视为_v_1.
+视为_v_2 := v_np-ap_goal_le &
+  [ STEM < "视为" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "视", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_视为_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: verbs that occur in the passive and had no entry with a noun phrase object
+;; (淹死, 烧焦, 噎住, 停飞; 禁止_v_2 and 回溯_v_2 are further up, from the category-gaps batch) or
+;; no verb entry at all (罚款, 禁赛, 保密, 淹, 卷, 起源); 毒丸.
+;; The commit message has the chunk each one makes parse.
+
+罚款_v_1 := v_-_vo_le &
+  [ STEM < "罚款" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_罚款_v_1_rel",
+    TRAITS native_token_list ].
+
+禁赛_v_1 := v_-_vo_le &
+  [ STEM < "禁赛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_禁赛_v_1_rel",
+    TRAITS native_token_list ].
+
+保密_v_1 := v_-_vo_le &
+  [ STEM < "保密" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保密_v_1_rel",
+    TRAITS native_token_list ].
+
+
+
+淹死_v_2 := v_np_le &
+  [ STEM < "淹死" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "淹", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_淹死_v_2_rel",
+    TRAITS native_token_list ].
+
+烧焦_v_2 := v_np_le &
+  [ STEM < "烧焦" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "烧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_烧焦_v_2_rel",
+    TRAITS native_token_list ].
+
+噎住_v_2 := v_np_le &
+  [ STEM < "噎住" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "噎", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_噎住_v_2_rel",
+    TRAITS native_token_list ].
+
+停飞_v_2 := v_np_le &
+  [ STEM < "停飞" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_停飞_v_2_rel",
+    TRAITS native_token_list ].
+
+淹_v_1 := v_np_le &
+  [ STEM < "淹" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "淹", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_淹_v_1_rel",
+    TRAITS native_token_list ].
+
+卷_v_1 := v_np_le &
+  [ STEM < "卷" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卷", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_卷_v_1_rel",
+    TRAITS native_token_list ].
+
+起源_v_1 := v_-_le &
+  [ STEM < "起源" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "起", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_起源_v_1_rel",
+    TRAITS native_token_list ].
+
+毒丸_n_1 := n_-_le &
+  [ STEM < "毒丸" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毒", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_毒丸_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 大面积 before a verb, "over a large area" (使 Kathmandu 大面积 被 淹 ，).
+大面积_r_1 := adv_-_vp-pre_le &
+  [ STEM < "大面积" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大面积_r_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 中 after a verb, "in progress" (该 事件 正在 调查 中 。 调查 仍 在 进行 中 ，). The verb
+;; stays a verb; 中 marks the action as going on, as 着 does. Lü Shuxiang, 八百词, 中: verb + 中
+;; "expresses a continuing state", often after 在 (recalled, not looked up).
+中_dur := dur-marker_le &
+  [ STEM < "中" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 2026-12-08: verb + 回 with the place after it and the thing moved as 把/将 object or passive
+;; subject (然后 将 其 放回 母亲 身边 ， 将 被 送回 它 以前 的 …). 放回_v_1 and 送回_v_1 (v_np_le)
+;; have the thing moved as object (放回 书).
+放回_v_2 := v_np-np_goal_le &
+  [ STEM < "放回" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_放回_v_1_rel",
+    TRAITS native_token_list ].
+
+送回_v_2 := v_np-np_goal_le &
+  [ STEM < "送回" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "送", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_送回_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-08: 而 between an adverbial of cause, purpose or manner and the verb phrase: 因 … 而
+;; 受到 称赞, 为 … 而 努力, 依照 情况 而 定. Yip & Rimmington 2004, ch. 11 (coverbs), note under
+;; 11.2.5: "ér 'and (under these circumstances)' is placed between the coverb expression and
+;; the verb" (looked up in the OCR text). It stands where 则, 便 and 就 stand, before the verb
+;; phrase, and is entered as they are. (而_sc takes a clause and modifies the next one;
+;; with it 因 X 而 受到 称赞 had [而 受到] as a clause and 称赞 as the main verb.)
+而_r_1 := adv_-_vp-pre_le &
+  [ STEM < "而" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_而_r_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-08: the copula with a preposition phrase as predicate (这 是 由于 压力); see
 ;; v_pp_cop_le. Tested on: 他 表示 辞职 是 由于 党内 矛盾 和 选民 不满 情绪 的 增加 。
 是_v_cop_pp := v_pp_cop_le &
@@ -55057,4 +55180,10 @@ tilde-marker := punctuation-end &
   [ STEM < "一块" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一块_x_rel",
+;; 2026-12-09: 排除 with the place after it and the thing excluded as 把/将 object or passive
+;; subject: 将 宗教 学校 排除 在外, 学校 被 排除 在外. 排除_v_1 has the thing excluded as object.
+排除_v_2 := v_np-np_goal_le &
+  [ STEM < "排除" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "排", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_排除_v_1_rel",
     TRAITS native_token_list ].
