@@ -867,7 +867,11 @@ hasmod := xmod.
 lmod := hasmod & notmod-or-lmod & noncoord-mod.
 lmod-nonaspect := lmod & not-aspect-lmod.
 lmod-aspect := lmod.
-rmod := hasmod & notmod-or-rmod & noncoord-mod.
+;; 2026-12-09 (Zhong): a phrase with a modifier on its right, or a serial verb phrase (which
+;; is [MODIFIED rmod]), is not one already modified by an aspect adverb, so it is
+;; not-aspect-lmod like notmod and lmod-nonaspect. Without this 正在 and progressive 在, which
+;; ask for [MODIFIED not-aspect-lmod], could not stand before a series: 正在 部署 资源 进行 搜救.
+rmod := hasmod & notmod-or-rmod & noncoord-mod & not-aspect-lmod.
 
 ;; 2026-12-08 (Zhong): coord-notmod is the MODIFIED value of a coordination of nouns that
 ;; still lack their determiner (n1bar-top-coord in zhong.tdl); noncoord-mod is every other
