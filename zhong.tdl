@@ -260,21 +260,27 @@ link := sort.
 non-yy-link := link.
 no-cd-link := link.
 nolink-or-dou := non-yy-link & no-cd-link.
-nolink := nolink-or-dou.
+;;; nondou-link (2026-12-15): every value but dou-link. A clause with a dropped subject whose
+;;; predicate carries 都/也 outermost and has an object gap is built once, with the object as
+;;; the preposed object of obj-front-phrase ((我) 什么 都 吃: Yip & Rimmington 4.2.2, the object
+;;; stands after the subject, which here is not expressed); filler-head-ns, which would build
+;;; the same string as topic + subjectless clause with the same gap, asks for this value.
+nondou-link := link.
+nolink := nolink-or-dou & nondou-link.
 ;;; dou-link (2026-12-09): after 都 or 也 (adv_-_scop-dou_le). A predicate so marked can take a
 ;;; preposed object before 都/也 (obj-front-phrase: 他 什么 都 吃). Wherever a rule asks that a
 ;;; predicate carry no linking adverb it asks for nolink-or-dou, which this mark satisfies.
 dou-link := nolink-or-dou.
-corr-link := non-yy-link & no-cd-link.
+corr-link := non-yy-link & no-cd-link & nondou-link.
 ;;; corr-done: a phrase built by a correlative rule (corr-subord-phrase). It is not the
 ;;; clause of a subordinating conjunction (如果 [你 来 我 就 去] is not 'if you come I go';
 ;;; the conjunction's clause is 你 来), and the subordinators that are adverbs (一旦, 如果,
 ;;; 虽然, 只有, 不仅, 不但) do not modify it.
-corr-done := non-yy-link.
+corr-done := non-yy-link & nondou-link.
 ;;; yy-link: after the adverb 一样 'equally' (一样_r_1); a preposition phrase of equal
 ;;; comparison (像 X, 跟 X, 和 X) does not modify such a predicate: with the standard
 ;;; expressed, 一样 closes the preposition phrase (像 X 一样, p_pp-equal_post_le).
-yy-link := link & no-cd-link.
+yy-link := no-cd-link & nondou-link.
 yi-link := corr-link.
 jiu-cai-link := corr-link.
 jiu-link := jiu-cai-link.
@@ -991,8 +997,8 @@ nk-rel := nk-far & nk-possessor & nk-noun & [ SCLASS sc-rel ].
 nk-kin := nk-nominal & nk-possessor & nk-noun & [ SCLASS sc-kin ].
 nk-time := nk-far & nk-noun & [ SCLASS sc-other, SETTING + ].
 nk-loc := nk-far & [ SCLASS sc-other, SETTING + ].
-nk-wh := nk-far & nk-possessor & [ SCLASS sc-pron ].
-nk-indef := nk-name-or-indef & [ SCLASS sc-pron ].
+nk-wh := nk-far & nk-possessor & [ SCLASS sc-opron ].
+nk-indef := nk-name-or-indef & [ SCLASS sc-opron ].
 nk-nomz := nk-nominal-or-nomz & [ SCLASS sc-plain ].
 nk-nomz-v := nk-nomz & nk-possessor & nk-not-nomz-a.
 ;;; 2026-12-08 (coverbs): the noun made from an intransitive verb (爆炸, 到来) and the one
@@ -1054,11 +1060,19 @@ sc-extracted := sc-none.
 ;;; sc-plain ("a bare common noun and its predicate"), no longer takes a clausal subject.
 sc-nominal := sc-overt.
 sc-pron := sc-nominal.
-sc-nonpron := sc-overt.
+;;; 2026-12-15: sc-nonppron, every overt class but a personal pronoun (sc-ppron). A personal
+;;; pronoun is no place: as the goal of 来/去 it needs a place word after it (去 他 那儿, 来
+;;; 我 这儿; recalled: Li & Thompson 1981 on locative phrases, Chao 1968), so 来_v_2 and 去_v_2
+;;; ask their object for this class. The other pronominals (place pronouns 这里/那儿,
+;;; interrogatives 哪儿, quantifying 大家) are sc-opron, in both classes.
+sc-nonppron := sc-overt.
+sc-ppron := sc-pron.
+sc-opron := sc-pron & sc-nonppron.
+sc-nonpron := sc-nonppron.
 ;;; 2026-12-09: sc-noun, a nominal subject headed by a noun, not a pronoun: every nominal
 ;;; class but sc-pron, sc-rel included (read by gapless-topic-loc-phrase).
 sc-noun := sc-nominal.
-sc-rel := sc-noun.
+sc-rel := sc-noun & sc-nonppron.
 sc-plain := sc-nonpron & sc-noun.
 sc-kin := sc-nonpron & sc-noun.
 sc-other := sc-nonpron & sc-noun.
@@ -2588,9 +2602,13 @@ filler-head-ns-phrase := basic-filler-head-phrase &
 <ex>鸡 吃 了
 <ex>信 寄 走 了
 <nex>学生 是   (with 学生 as the fronted complement of 是)
+2026-12-15: not over a predicate with 都/也 outermost ([LINKED nondou-link]): there the noun
+phrase is the preposed object after the dropped subject (obj-front-phrase), one analysis.
+<nex>什么 都 吃   (only obj-front)
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [ SUBJK sc-none,
-				     COP - ] ].
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD [ SUBJK sc-none,
+					COP - ],
+				 LINKED nondou-link ] ].
 
 ;; SSH 2015-07-13 : [MC +]
 basic-filler-head-phrase := basic-head-filler-phrase & head-final &

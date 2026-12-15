@@ -756,7 +756,8 @@ Pronouns don't have NON-LOCAL.SLASH and REL
 
 
 personal-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & non-loc-lex-item &
-  [ SYNSEM.LKEYS.ALTKEYREL.PRED pronoun_q_rel ].
+  [ SYNSEM [ LOCAL.CAT.HEAD.NKIND.SCLASS sc-ppron,
+	     LKEYS.ALTKEYREL.PRED pronoun_q_rel ] ].
 
 
 super-wh-pronoun := quant-pronproper-lex &
@@ -796,7 +797,8 @@ This type is for locative interrogative pronouns, such as 哪里 and 哪儿.
 
 
 
-loc-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & loc-lex-item.
+loc-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & loc-lex-item &
+  [ SYNSEM.LOCAL.CAT.HEAD.NKIND.SCLASS sc-opron ].
 ;  [ SYNSEM.LKEYS.ALTKEYREL.PRED pronoun_q_rel ].
 
 quant-noun-lex := quant-nom-lex & basic-icons-lex-item &

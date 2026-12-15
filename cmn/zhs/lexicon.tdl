@@ -103807,11 +103807,15 @@ originally 'no lzg' but there is plenty of evidence otherwise.
 
 ;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 来_v_1, and
 ;; opt-comp over this entry gave a second analysis of the same use.
+;; 2026-12-15: the object is no personal pronoun (SCLASS sc-nonppron): as a goal a person
+;; needs a place word after it (来 我 这儿), and the presentative object (来 了 客人) is
+;; indefinite. 他 也 来 / 他 来 了 had a reading with 他 as the fronted goal.
 来_v_2 := v_np_le &
 """
 """
   [ STEM < "来" >,
-    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT -,
+				   LOCAL.CAT.HEAD.NKIND.SCLASS sc-nonppron ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_来_v_2_rel" ],
@@ -105634,12 +105638,15 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-15: the goal is no personal pronoun (去 他 那儿, not *去 他): SCLASS sc-nonppron.
 去_v_2 := v_np_le &
 """
 [qù] to go;
 <ex> 我 去 北京 。
+<nex> 我 去 他 。
 """
   [ STEM < "去" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD.NKIND.SCLASS sc-nonppron ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "去", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
 	     LKEYS.KEYREL.PRED "_去_v_2_rel" ],
