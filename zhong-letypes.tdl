@@ -974,6 +974,17 @@ This type refers to numbers, percentages and a couple other special numeral entr
 They are marked as  [CARDINAL +].
 """.
 
+a_-_num-att_le := attr-adj-lex & nonque-item
+"""
+2026-12-15. 零 'zero' directly before a noun with no classifier, as an attributive (零 关税,
+零 出口 配额, 零 排放 汽车): a quantity of none is not counted in units, and the noun may be a
+compound. Recalled: 现代汉语词典 零 (数词; 零 + 名/动 'zero ...' in newer usage); the gold
+annotation takes the word as a numeral. As a cardinal numeral before a classifier or in a
+number 零 is 零_j (a_-_num_le).
+<ex>被 设定 为 零 出口 配额
+<ex>零 排放 汽车
+""".
+
 a_-_num-frac_le := frac-num-adj-lex & nonque-item
 """
 半 as a numeral.

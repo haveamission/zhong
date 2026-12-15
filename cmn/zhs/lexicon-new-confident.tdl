@@ -58815,3 +58815,11 @@ T恤_n_1 := n_-_le &
 	     LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-15: 零 as an attributive before a noun or compound (一些 …… 物种 也 被 设定 为 零 出口
+;; 配额, 推动 零 排放 汽车); see a_-_num-att_le.
+零_j_att := a_-_num-att_le &
+  [ STEM < "零" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD.NKIND nk-not-nomz-a ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_零_a_att_rel",
+    TRAITS native_token_list ].
