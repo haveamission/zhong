@@ -7121,7 +7121,6 @@
     SYNSEM.LKEYS.KEYREL.PRED "_哺乳_a_1_rel",
     TRAITS native_token_list ].
 
-; before this - pre-head subordinating conjunction (在此之前)
 在此之前_sc := conj_-_sub-pre_le &
   [ STEM < "在此之前" >,
     SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
@@ -7129,6 +7128,7 @@
     SYNSEM.LKEYS.KEYREL.PRED "_在此之前_subord_rel",
     TRAITS native_token_list ].
 
+; before this - pre-head subordinating conjunction (在此之前)
 ; gain/increase - general common noun (能量增益, 实现了增益)
 增益_n_1 := n_-_le &
   [ STEM < "增益" >,
@@ -52138,26 +52138,42 @@ rdquot-marker-ascii := rquote &
 
 ;;; 因此, 然而, 此外 and 在此之前 also stand before a comma with the clause following
 ;;; (因此 ， …), which the comma-splitting pipeline sees as a chunk of their own.
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 因此_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 因此_r_1 := conj_-_scop_le &
   [ STEM < "因此" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "因", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_因此_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 然而_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 然而_r_1 := conj_-_scop_le &
   [ STEM < "然而" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然而_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 此外_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 此外_r_1 := conj_-_scop_le &
   [ STEM < "此外" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "此", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_此外_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 在此之前_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 在此之前_r_1 := adv_-_s-pre-rel_le &
   [ STEM < "在此之前" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在此之前_a_1_rel",
     TRAITS native_token_list ].
@@ -54094,7 +54110,9 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 一旦 after the subject (该 休战 协议 一旦 获得 各方 批准), as 如果_r_1 and 虽然_r_1.
-一旦_r_1 := adv_-_scop-prehd_le &
+;; 2026-12-15: retyped adv_-_scop-prehd_le -> conj_-_scop-prehd_le: a conjunction (Yip &
+;; Rimmington 22.3.3, with 如果 and 万一), not the first part of corr-zero.
+一旦_r_1 := conj_-_scop-prehd_le &
   [ STEM < "一旦" >,
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
@@ -56497,8 +56515,12 @@ tilde-marker := punctuation-end &
 ;; (来看 in this use is 来看_post, above.)
 
 ;; 一方面 standing alone before a comma, as 然而_r_1; beside 一方面_sc
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 一方面_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 一方面_r_1 := adv_-_scop_le &
   [ STEM < "一方面" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一方面_a_1_rel",
     TRAITS native_token_list ].
@@ -58793,3 +58815,11 @@ T恤_n_1 := n_-_le &
 	     LKEYS.KEYREL.PRED "是_v_cop_rel" ],
     TRAITS native_token_list ].
 
+;; 2026-12-15: 零 as an attributive before a noun or compound (一些 …… 物种 也 被 设定 为 零 出口
+;; 配额, 推动 零 排放 汽车); see a_-_num-att_le.
+零_j_att := a_-_num-att_le &
+  [ STEM < "零" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD.NKIND nk-not-nomz-a ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_零_a_att_rel",
+    TRAITS native_token_list ].

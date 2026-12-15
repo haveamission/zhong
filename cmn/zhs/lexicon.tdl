@@ -21138,9 +21138,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_只是_coord_rel",
     TRAITS native_token_list ].
 
-只有_r_1 := adv_-_vp-pre_le &
+;; 2026-12-15: retyped adv_-_vp-pre_le -> adv_-_vp-conj_le (not the first part of corr-zero).
+只有_r_1 := adv_-_vp-conj_le &
   [ STEM < "只有" >,
-    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_只有_a_1_rel",
     TRAITS native_token_list ].
@@ -63722,8 +63722,12 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_然_coord_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 然后_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 然后_r_1 := adv_-_scop_le &
   [ STEM < "然后" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然后_a_1_rel",
     TRAITS native_token_list ].
@@ -103807,11 +103811,15 @@ originally 'no lzg' but there is plenty of evidence otherwise.
 
 ;; 2026-12-09: the object is always there (COMPS < [OPT -] >): without it the verb is 来_v_1, and
 ;; opt-comp over this entry gave a second analysis of the same use.
+;; 2026-12-15: the object is no personal pronoun (SCLASS sc-nonppron): as a goal a person
+;; needs a place word after it (来 我 这儿), and the presentative object (来 了 客人) is
+;; indefinite. 他 也 来 / 他 来 了 had a reading with 他 as the fronted goal.
 来_v_2 := v_np_le &
 """
 """
   [ STEM < "来" >,
-    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT -,
+				   LOCAL.CAT.HEAD.NKIND.SCLASS sc-nonppron ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "来", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_来_v_2_rel" ],
@@ -105634,12 +105642,15 @@ the polite version to answer this is: 免贵姓...
     TRAITS native_token_list ].
 
 
+;; 2026-12-15: the goal is no personal pronoun (去 他 那儿, not *去 他): SCLASS sc-nonppron.
 去_v_2 := v_np_le &
 """
 [qù] to go;
 <ex> 我 去 北京 。
+<nex> 我 去 他 。
 """
   [ STEM < "去" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD.NKIND.SCLASS sc-nonppron ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "去", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
 	     LKEYS.KEYREL.PRED "_去_v_2_rel" ],

@@ -571,13 +571,14 @@ v-nominalization-tr-lex-rule := const-lex-rule &
     DTR lex-item & [ VNOUN #vnoun,
                      SYNSEM.LOCAL [ CAT [ HEAD verb & [ AUX -,
                                                        COP -,
-                                                       CHAR.LENGTH more-than-one ],
+                                                       CHAR #char ],
                                           VAL [ COMPS #comps & canon-cons,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
                                        TUNIT nounit-u,
+                                       CHAR #char,
                                        NKIND nk-nomz-vt ],
                          VAL [ SPR < synsem >,
                                COMPS < >,
@@ -593,6 +594,12 @@ v-nominalization-tr-lex-rule := const-lex-rule &
              HCONS <! !>,
              ICONS <! !> ] ].
 
+;;; 2026-12-15: one-syllable transitive verbs and adjectives are taken in too; the noun keeps
+;;; the word's CHAR. They stand as nouns only after the attributive 之 (失恋 之 痛, Bush 和
+;;; Gore 之 争, 山水 之 妙: the literary 之 takes a one-syllable head, Lü Shuxiang, 现代汉语八百词,
+;;; 之, recalled), and the adjectives also after 的 (外表 的 美, Yip & Rimmington 2004, 1.6,
+;;; looked up by an earlier agent); elsewhere the filtering rule nominalized_mono+unlicensed_lfr
+;;; (lfr.tdl) removes them (*此 次 买).
 ;;; 2026-12-08: adjectives as nouns. "A verb or an adjective may be taken as a noun ... only
 ;;; in a given context" (Yip & Rimmington 2004, 1.6, looked up; their example is 外表 的 美
 ;;; 不 等于 内心 的 美), and "the presence of an attributive makes any item it qualifies ...
@@ -615,13 +622,14 @@ a-nominalization-lex-rule := const-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
     DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
-                                                      CHAR.LENGTH more-than-one ],
+                                                      CHAR #char ],
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
                                    CONT.HOOK [ LTOP #ltop,
                                                INDEX #e ] ] ],
     SYNSEM.LOCAL [ CAT [ HEAD noun & [ EMPTY -,
                                        TUNIT nounit-u,
+                                       CHAR #char,
                                        NKIND nk-nomz-a ],
                          VAL [ SPR < synsem >,
                                COMPS < >,

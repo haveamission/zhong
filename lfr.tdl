@@ -236,6 +236,11 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;; following noun names: the verbs listed are names of acts (盗窃 、 抢劫 等 行为, 涉嫌 欺诈
 ;;; 等 罪名) (C7); and before 商 'dealer, firm', which like 者 makes a noun of the one who
 ;;; does what the verb says (提供 商, 开发 商, 制造 商: words the segmenter splits) (C8).
+;;; 2026-12-15: and directly after the attributive 之 (C9), the literary counterpart of 的
+;;; (Lü Shuxiang, 现代汉语八百词, 之, recalled: between an attribute and the head noun, as 的):
+;;; 失恋 之 痛, Sinwar 之 死, Bush 和 Gore 之 争, 版权 之 争. The word is the postposition 之
+;;; (之_ASSOC_d, 之_comp, 之_att: HEAD postp), not the pronoun 之 'it' (与 之 相比).
+;;; A constituent 之 + V is no noun phrase by itself: 之 takes the nominal on its left first.
 ;;; An intransitive verb is kept before any noun (nominalized_vi+not_vnoun_lfr, whose C4 is
 ;;; every noun entry): an intransitive verb directly before a noun cannot take it as its object, and is
 ;;; its attributive, 滞留 旅客, 取暖 季节, 就职 演讲, 退休 生活 (Y&R 5.1.2.1, looked up: "if a
@@ -252,12 +257,14 @@ nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
                [ STEM < "等" > ],
-               [ STEM < "商" > ] >,
+               [ STEM < "商" > ],
+               [ STEM < "之" >,
+                 SYNSEM.LOCAL.CAT.HEAD postp ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1, !C9<I1" ].
 
 nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
@@ -269,12 +276,14 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
                [ STEM < "等" > ],
-               [ STEM < "商" > ] >,
+               [ STEM < "商" > ],
+               [ STEM < "之" >,
+                 SYNSEM.LOCAL.CAT.HEAD postp ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vi ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1, !C9<I1" ].
 
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
@@ -320,6 +329,29 @@ nominalized_v+after_ba_lfr := lexical_filtering_rule &
 ;;; a generic verb was wrong (太太 [双手合十]N, [吃梨]N 对_cl 牙齿, [帮王]N 爷爷).
 ;;; The input is matched by its token list (TRAITS), which the lexical rule shares with the
 ;;; generic entry.
+;;; 2026-12-15: a one-syllable transitive verb or adjective made a noun (see the note at
+;;; a-nominalization-lex-rule in cmn/cmn.tdl) is kept only directly after the attributive 之
+;;; (C1: the postposition, not the pronoun 之 'it'), and an adjective also after 的 (C2).
+nominalized_mono_vt+unlicensed_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "之" >,
+                 SYNSEM.LOCAL.CAT.HEAD postp ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt,
+                                              CHAR.LENGTH one ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1" ].
+
+nominalized_mono_a+unlicensed_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ STEM < "之" >,
+                 SYNSEM.LOCAL.CAT.HEAD postp ],
+               [ STEM < "的" >,
+                 SYNSEM.LOCAL.CAT.HEAD postp ] >,
+    +INPUT < [ NOMINALIZED +,
+               SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a,
+                                              CHAR.LENGTH one ] ] >,
+    +OUTPUT < >,
+    +POSITION "!C1<I1, !C2<I1" ].
+
 nominalized_v+generic_lfr := lexical_filtering_rule &
   [ +INPUT < [ NOMINALIZED +,
                TRAITS generic_token_list,

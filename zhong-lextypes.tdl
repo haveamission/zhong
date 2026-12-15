@@ -756,7 +756,8 @@ Pronouns don't have NON-LOCAL.SLASH and REL
 
 
 personal-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & non-loc-lex-item &
-  [ SYNSEM.LKEYS.ALTKEYREL.PRED pronoun_q_rel ].
+  [ SYNSEM [ LOCAL.CAT.HEAD.NKIND.SCLASS sc-ppron,
+	     LKEYS.ALTKEYREL.PRED pronoun_q_rel ] ].
 
 
 super-wh-pronoun := quant-pronproper-lex &
@@ -796,7 +797,8 @@ This type is for locative interrogative pronouns, such as 哪里 and 哪儿.
 
 
 
-loc-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & loc-lex-item.
+loc-pronoun-lex := basic-pronoun-lex & zero-arg-nonque & loc-lex-item &
+  [ SYNSEM.LOCAL.CAT.HEAD.NKIND.SCLASS sc-opron ].
 ;  [ SYNSEM.LKEYS.ALTKEYREL.PRED pronoun_q_rel ].
 
 quant-noun-lex := quant-nom-lex & basic-icons-lex-item &
@@ -1646,26 +1648,36 @@ v_s-pp_cop-lex := basic-two-arg & main-verb-lex & basic-icons-lex-item & verb-no
 ;;ZZF & FB 2016-3-23: defining a special "verb-particle" for SUO
 ;; 2026-12-08: 所 names itself in HEAD.PRED-KEY (it has no relation, so the value was open):
 ;; the passive marker 为 takes only a verb phrase that 所 heads (v_bei_suo_type_lex).
+;;; 2026-12-15: the complement is a verb phrase whose object is a gap (SLASH), not a verb
+;;; still looking for its object: 所 stands before the whole verb phrase, adverbs and
+;;; auxiliaries included (人 所 不 知, 前 所 未 有, 我 所 能 做 的, 这 是 昨晚 所 没 有 的 with
+;;; 没有 split by REPP; recalled: Lü Shuxiang, 现代汉语八百词, 所). The gap is the phrase's
+;;; (SLASH), filled by the noun the 的 clause modifies, as before. Was COMPS < verb & [AUX -]
+;;; with COMPS < object > >, so nothing could stand between 所 and the verb. The understood
+;;; subject of the verb phrase is no gap ([SLASH 0-dlist]): its SLASH was open, and the
+;;; verb phrase's SLASH, which takes in its subject's, then passed for the object gap with
+;;; the object merely left out (所 + opt-comp 写).
 v_suo_lex := basic-one-arg-no-hcons & verb-lex & basic-icons-lex-item &
 [ SYNSEM [ LOCAL [ CONT [ HOOK #hook,
                           RELS <!!> ],
                    CAT [ MC +,
                          HEAD [ SPR-OBLIG -,
                                 PRED-KEY "suo_marker_rel" ],
-                         VAL [  SUBJ < [ LOCAL [ CAT [ HEAD noun,
-						       VAL [ SPR <>, 
-							    COMPS <> ] ],
-                                                 CONT.HOOK.INDEX #isubj ],
-					 OPT +] >,
-                               COMPS < [ LOCAL [ CAT [ HEAD verb & [ AUX - ],
-						       VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #isubj ] >,
-							     COMPS < [ LOCAL #slash & 
-                                                                          [ CAT [ HEAD noun,
-								            VAL [ SPR <>,
-								                  COMPS <>]]]]> ]],
-                                                 CONT.HOOK #hook ] ] > ] ] ],
-            NON-LOCAL.SLASH <! #slash !>
-             ] ].
+                         VAL [ SUBJ < [ LOCAL [ CAT [ HEAD noun,
+                                                      VAL [ SPR <>,
+                                                            COMPS <> ] ],
+                                                CONT.HOOK.INDEX #isubj ],
+                                        OPT + ] >,
+                               COMPS < [ LOCAL [ CAT [ HEAD verb,
+                                                       VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX #isubj,
+                                                                      NON-LOCAL.SLASH 0-dlist ] >,
+                                                             COMPS < > ] ],
+                                                 CONT.HOOK #hook ],
+                                         NON-LOCAL.SLASH <! #slash &
+                                                            [ CAT [ HEAD noun,
+                                                                    VAL [ SPR <>,
+                                                                          COMPS <> ] ] ] !> ] > ] ] ],
+           NON-LOCAL.SLASH <! #slash !> ] ].
 
 
 ;; SSH 2014-09-02: To block overgeneration (e.g. *李四 被 了 张三 追赶),
