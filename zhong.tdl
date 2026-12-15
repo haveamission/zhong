@@ -281,6 +281,13 @@ corr-done := non-yy-link & nondou-link.
 ;;; comparison (像 X, 跟 X, 和 X) does not modify such a predicate: with the standard
 ;;; expressed, 一样 closes the preposition phrase (像 X 一样, p_pp-equal_post_le).
 yy-link := no-cd-link & nondou-link.
+;;; conj-link (2026-12-15): after a clause connective that stands after the subject (如果,
+;;; 虽然, 一旦, 之所以, 于是: conj_-_scop-prehd_le) or after 只有 'have no choice but'
+;;; (adv_-_vp-conj_le). Such a predicate is not the first part of corr-zero: the connective
+;;; itself relates its clause to the next one (Yip & Rimmington 2004, 22.3.3, looked up: 如果 …
+;;; 就 is a "conjunction + conjunctive" pair; 只有 … 才 'only if', same section (b)), so
+;;; corr-zero over [如果 VP] [就 VP] gave a second analysis of the same string.
+conj-link := non-yy-link & no-cd-link & nondou-link.
 yi-link := corr-link.
 jiu-cai-link := corr-link.
 jiu-link := jiu-cai-link.
@@ -6164,6 +6171,11 @@ obj-front-phrase := head-final & head-nexus-phrase & phrasal & binary-rule-right
 ;;; <ex>他 请 了 假 回家 探望 父母
 ;;; <nex>他 是 学生 喜欢 书
 ;;; <nex>他 很 高兴 看 书
+;;; 2026-12-15: the second verb phrase carries no linking adverb of a correlative pair
+;;; ([LINKED nolink-or-dou]): a second predicate marked by 就, 才 or 便 is the consequent of
+;;; the first (corr-zero, Yip & Rimmington 22.5 and 22.3.7(c), looked up), and the serial
+;;; reading of the same string ([离开 美国 领空] [就 不 受 ……]) was a second analysis.
+;;; <nex>他 来 就 走   (with this rule)
 serial := pred-pred.
 
 ;;; 2026-12-09: the understood subject of the second verb phrase is coindexed with the first
@@ -6220,7 +6232,8 @@ serial-vp-phrase := head-initial & head-nexus-phrase & phrasal &
 						       NON-LOCAL [ SLASH 0-dlist,
 								   REL 0-dlist,
 								   QUE 0-dlist ] ] >,
-					      COMPS < > ] ],
+					      COMPS < > ],
+					LINKED nolink-or-dou ],
 				  COORD -,
 				  CONT.HOOK [ LTOP #ltop,
 					      INDEX #e2 ] ],

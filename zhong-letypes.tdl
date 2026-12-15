@@ -1160,6 +1160,19 @@ predicate is marked (LINKED cai-link) for corr-zero.
 """ 
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT cai-link ] > ].
 
+adv_-_vp-conj_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-15. 只有 'have no choice but' before a verb phrase (我们 只有 等待); as adv_-_vp-pre_le
+otherwise. Its predicate is marked (LINKED conj-link) so that it is not the first part of
+corr-zero: before 才 or 就, 只有 is the conjunction 'only if' (只有_sc; Yip & Rimmington 2004,
+22.3.3 (b), looked up: "the first-clause conjunction being flexible in positioning", 你 只有
+懂得 这 一点 才 能 进步), and corr-zero over [只有 VP] [才 VP] was a second analysis.
+<ex>我们 只有 等待
+<nex>他 只有 来 才 走   (with this entry)
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ LINKED no-cd-link,
+					      LINKOUT conj-link ] ] > ].
+
 adv_-_vp-yy_le := link-adv-vp-pre & nonque-item &
 """
 2026-12-09. 一样 'equally' before an adjective or verb with no standard of comparison
@@ -1961,12 +1974,18 @@ the clause in the next chunk.
 <ex>然而 ，
 """.
 
-conj_-_scop-prehd_le := scop-adv-prehd-lex & nonque-item
+conj_-_scop-prehd_le := link-scopal-adv-lex & nonque-item &
 """
 A subordinating conjunction after the subject of its clause.
+2026-12-15: as scop-adv-prehd-lex but for the type of the MOD value (link-scopal-adv-lex): the
+predicate is marked (LINKOUT conj-link), so that it is not also the first part of corr-zero
+(他 一旦 来 就 走 is 一旦_sc with the subject dropped in its clause, one analysis; see conj-link
+in zhong.tdl); it is not a correlative phrase (LINKED no-cd-link, as the entries said).
 <ex>他 如果 不 来 ，
 <ex>他 虽然 很 累 ，
-""".
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ LINKED no-cd-link,
+					      LINKOUT conj-link ] ] > ].
 
 conj_-_s-pre-rel_le := int-adv-s-pre-rel & nonque-item &
 """

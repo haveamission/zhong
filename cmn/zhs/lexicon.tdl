@@ -21138,9 +21138,9 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_只是_coord_rel",
     TRAITS native_token_list ].
 
-只有_r_1 := adv_-_vp-pre_le &
+;; 2026-12-15: retyped adv_-_vp-pre_le -> adv_-_vp-conj_le (not the first part of corr-zero).
+只有_r_1 := adv_-_vp-conj_le &
   [ STEM < "只有" >,
-    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKED no-cd-link ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_只有_a_1_rel",
     TRAITS native_token_list ].
@@ -63722,8 +63722,12 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_然_coord_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-15: before the predicate only ([SUBJ < [ ] >] on what it modifies). Before a clause with
+;; its subject the connective is 然后_sc (coord3 divided the positions so: Yip & Rimmington
+;; 22.2(c)); the adverb over the same clause was a second analysis of the string.
 然后_r_1 := adv_-_scop_le &
   [ STEM < "然后" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然后_a_1_rel",
     TRAITS native_token_list ].
