@@ -1146,8 +1146,9 @@ xmod :+ [ DEMOD luk ].
 ;;; 'a two-letter nickname').
 ;;; - NPMOD (head feature): + on the heads of 的 and 之 phrases (postp); open on every other
 ;;;   head.
-;;; - NPM (on MODIFIED): the NPMOD of the outermost modifier of a noun, copied by the
-;;;   intersective modifier rules (adj-head-int-mc), as DEMOD is.
+;;; - NPM (on MODIFIED): + when a modifier of the noun is a 的 or 之 phrase: the intersective
+;;;   modifier rules (adj-head-int-mc) identify the modifier's NPMOD, the head's NPM and the
+;;;   mother's NPM, so [大规模 [最 严重 的 枪击]] is + as well as [最 严重 的 [大规模 枪击]].
 ;;; - NPHOST (head feature of nouns): whether the noun takes a whole noun phrase before it as
 ;;;   the first member: + on 之一 and 期间 (n_-_np-host_le: [最 重要 的 关系] 之一, [中国 的
 ;;;   重要 高考] 期间), open on place nouns ([他 的 王国] 郊外, [主流 娱乐 公司] 门外) and time
@@ -2538,6 +2539,9 @@ This is being split into classifiers/non-classifier below, so we can pass the fe
                       BARE - ],
     SYNSEM.MODIFIED [ DEMOD #deattr,
                       NPM #npmod ],
+    ;; 2026-12-16: NPM is also the head's: + once any modifier on the way to the noun is a
+    ;; 的 or 之 phrase (see NPMOD). The values are + and open, so the identity never fails.
+    HEAD-DTR.SYNSEM.MODIFIED.NPM #npmod,
     NON-HEAD-DTR.SYNSEM [ BOUND na-or--,
 			  LOCAL.CAT [ HEAD [ MEASURE #meas,
 					     DEATTR #deattr,
