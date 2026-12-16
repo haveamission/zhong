@@ -2373,6 +2373,16 @@ x_-_pp-de_le := de-pp-lex
 
 x_suo_le := v_suo_lex & nonque-item.
 
+x_-_le-amt_le := le-amount-lex & nonque-item
+"""
+2026-12-16. 了 between an adjective and an amount (see le-amount-lex).
+<ex>这 比 去年 早 了 五 天
+""".
+x_-_le-deg_le := le-degree-lex & nonque-item
+"""
+2026-12-16. 了 between an adjective and a degree word (see le-degree-lex).
+<ex>她 感觉 轻松 了 许多
+""".
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
 x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
 x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.

@@ -6827,14 +6827,17 @@ timepoint-s := time-s.
 ;;; a common noun (房间 里) or an amount of time (一 个 星期 里, 三 年 中), not a pronoun, a
 ;;; name or a time point.
 thing-or-extent-s := semsort.
-extent-s := time-s & thing-or-extent-s.
+;;; amount-s (2026-12-16): an amount, of time (extent-s) or of a unit of measure (measure-s):
+;;; what 了 takes after an adjective (早 了 五 天, 胖 了 三 公斤; see le-amount-lex).
+amount-s := semsort.
+extent-s := time-s & thing-or-extent-s & amount-s.
 
 ;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
 ;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
 ;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
 ;;; plain-s: the other classifiers (三 本, 两 个): a thing.
 ;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
-measure-s := nontime-s.
+measure-s := nontime-s & amount-s.
 ;;; length-s (2026-12-09): a unit of length (c_-_length_le: 米, 公里, 英里 …). With a numeral
 ;;; and no noun it is a distance, which follows a verb of motion (vp-distance: 他 走 了 15
 ;;; 英里). nonlength-s: every other unit of measure (c_-_measure_le).

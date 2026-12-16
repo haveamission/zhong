@@ -467,17 +467,23 @@ nominalized_a+unlicensed_lfr := lexical_filtering_rule &
 ;;; 有名.)
 ;;; 2026-12-09: nor if 的 or a preposition follows (+jrp): in 保持 良好 的 心态 the adjective
 ;;; qualifies 心态 through 的 and is not a possessor noun (良好 的 as "of goodness").
+;;; 2026-12-16: 了 between an adjective and its amount (le-adj-cmp-lex, 早 了 五 天) is [HEAD
+;;; adj] but is no adjective that continues a phrase: where such a 了 follows (C5, a word whose
+;;; first complement is an adjective), the rule does not apply, since the same token is also
+;;; sentence-final 了 (有 一点 放射性 了 。).
 nominalized_a+verb_then_adv_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM.LOCAL.CAT [ HEAD verb,
                                     VAL.COMPS cons ] ],
                [ SYNSEM.LOCAL.CAT.HEAD +jrp ],
                [ SYNSEM.LOCAL.CAT.HEAD +pd ],
                [ SYNSEM [ LOCAL.CAT.HEAD conj,
-                          LKEYS.KEYREL.L-INDEX ref-ind ] ] >,
+                          LKEYS.KEYREL.L-INDEX ref-ind ] ],
+               [ SYNSEM.LOCAL.CAT [ HEAD adj,
+                                    VAL.COMPS < [ LOCAL.CAT.HEAD adj ], [ ] > ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-a ] ] >,
     +OUTPUT < >,
-    +POSITION "C1<I1, C2>I1, !C3<I1, !C4<I1" ].
+    +POSITION "C1<I1, C2>I1, !C3<I1, !C4<I1, !C5>I1" ].
 
 ;;; 2026-12-08: the attributive form of a predicative adjective (a-attributive, see cmn.tdl)
 ;;; stands directly before the noun it qualifies. It is removed when no noun follows it,
