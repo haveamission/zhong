@@ -59455,13 +59455,6 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_变更_n_1_rel",
     TRAITS native_token_list ].
 
-;; 胜利: en.wiktionary Noun "victory; success"; zdic 名 动; CCL 2022 名动词表; classifier: 这 场 胜利 (corpus x7)
-胜利_n_1 := n_-_le &
-  [ STEM < "胜利" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_胜利_n_1_rel",
-    TRAITS native_token_list ].
-
 ;; 主演: en.wiktionary Noun "leading role (in a performance)": 该片 主演 杨紫琼
 主演_n_1 := n_-_le &
   [ STEM < "主演" >,
