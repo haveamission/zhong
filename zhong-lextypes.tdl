@@ -5128,6 +5128,64 @@ fused-loc-lex-rule := lex-rule &
 		     LAST #lhlast ],
 	     ICONS #licons ] ].
 
+;;; 2026-12-16: a verb and 于 written as one token (起源于, 专注于, 归咎于, 痴迷于). Written as
+;;; two tokens, 于 heads a phrase with the noun phrase after it that modifies the verb (于_loc,
+;;; p_-_v-np_le: 他 生 于 北京, head-mod-int). In one token the verb and 于 are one word that
+;;; takes the noun phrase as its complement; CC-CEDICT lists such words as verbs (属于, 位于,
+;;; 等于 …; read 2026-12-16), and the gold gives them the category v. The meaning is the same
+;;; as the two words': --FY2 is 于's entry, written out in the generated rule
+;;; (cmn/zhs/irules-fused.tdl); its MOD is the verb (as head-mod-int identifies them), its
+;;; complement becomes the word's first complement, and its relation is added.
+fused-yu-lex-rule := lex-rule & same-head-lex-rule & same-cont-lex-rule & same-ctxt-lex-rule & same-agr-lex-rule &
+  same-modified-lex-rule & same-light-lex-rule & same-non-local-lex-rule &
+  [ --FY2 sign &
+	  [ STEM [ FROM #from,
+		   TO #to ],
+	    SYNSEM [ LOCAL [ CAT [ HEAD.MOD < #v >,
+				   VAL.COMPS < #np > ],
+			     CONT [ HOOK.LTOP #ltop,
+				    RELS #rels,
+				    HCONS #hcons,
+				    ICONS #icons ] ] ] ],
+    STEM [ FROM #from,
+	   TO #to ],
+    SYNSEM [ COMP-MARKED na-or--,
+	     LOCAL.CAT [ VAL [ SUBJ #subj,
+			       SPR #spr,
+			       SPEC #spec,
+			       COMPS < #np . #vcomps > ],
+			 MC #mc,
+			 MKG #mkg,
+			 HC-LIGHT #hcl,
+			 POSTHEAD #ph,
+			 NONSUBJ #nsubj ] ],
+    DTR word-or-lexrule &
+	[ SYNSEM #v & lex-synsem &
+		 [ COMP-MARKED na-or--,
+		   LOCAL [ CAT [ HEAD verb,
+				 VAL [ SUBJ #subj,
+				       SPR #spr,
+				       SPEC #spec,
+				       COMPS #vcomps ],
+				 MC #mc,
+				 MKG #mkg,
+				 HC-LIGHT #hcl,
+				 POSTHEAD #ph,
+				 NONSUBJ #nsubj ],
+			   CONT.HOOK [ LTOP #ltop ] ] ] ],
+    C-CONT [ RELS #rels,
+	     HCONS #hcons,
+	     ICONS #icons ] ].
+
+;;; The verb has no object (起源于 中国, 专注于 家庭), or one that does not stand after the word:
+;;; the 被 subject, the 把 object, a topic (这次 事故 被 归咎于 人为 错误; as V1's object in the
+;;; goal compounds, vv-12_13-phrase).
+fused-yu-intr-lex-rule := fused-yu-lex-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+fused-yu-tr-lex-rule := fused-yu-lex-rule &
+  [ DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < non-canonical > ].
+
+
 
 ;;; Lexical rule types for aspect
 

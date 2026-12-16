@@ -1090,3 +1090,19 @@ fused-loc-lex-rule &
 [ --FL2 n-opt-rel-loc_le & [ STEM < "里面" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "里面", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_里面_n_loc_rel" ] ].
+
+;;; A verb and 于 in one token (起源于, 专注于): fused-yu-lex-rule.
+
+fused-yu-intr-于_loc :=
+%suffix (* 于)
+fused-yu-intr-lex-rule &
+[ --FY2 p_-_v-np_le & [ STEM < "于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_于_p_rel" ] ].
+
+fused-yu-tr-于_loc :=
+%suffix (* 于)
+fused-yu-tr-lex-rule &
+[ --FY2 p_-_v-np_le & [ STEM < "于" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "于", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_于_p_rel" ] ].

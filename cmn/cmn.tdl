@@ -769,6 +769,7 @@ v-nominalization-tr-lex-rule :+ [ ATTR-DERIVED - ].
 a-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
 fused-v1-lex-rule :+ [ ATTR-DERIVED -, NOMINALIZED - ].
 fused-loc-lex-rule :+ [ ATTR-DERIVED -, NOMINALIZED - ].
+fused-yu-lex-rule :+ [ ATTR-DERIVED -, NOMINALIZED - ].
 ;;; REDUPLICATED: see its declaration above.
 redup-lex-rule :+ [ REDUPLICATED + ].
 tentative-lex-rule :+ [ REDUPLICATED + ].

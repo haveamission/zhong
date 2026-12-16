@@ -1059,3 +1059,22 @@ fused_loc+place_piece_lfr := lexical_filtering_rule &
     +INPUT < relational-noun-lex >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].
+
+;;; 2026-12-16: the same two filters for a verb and 于 in one token (起源于: see
+;;; fused-yu-lex-rule): no fused analysis of a listed token (属于, 位于, 等于, 由于, 关于 are
+;;; entries), and no second analysis from the lattice pieces (起源 + 于_loc).
+fused_yu+listed_word_lfr := lexical_filtering_rule &
+  [ +CONTEXT < lex-item & [ STEM < #form > ] >,
+    +INPUT < [ --FY2 sign,
+               TRAITS < [ +FORM #form ] > ] >,
+    +OUTPUT < >,
+    +POSITION "I1@C1, C1@I1" ].
+;;; The piece 于 stays where an adjective stands before it: 高于, 低于, 多于 compare (the
+;;; standard after 于), which the fused verb + 于 word does not cover; with a verb homograph of
+;;; the adjective the piece was removed and the comparison lost.
+fused_yu+yu_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FY2 sign ],
+               [ SYNSEM.LOCAL.CAT.HEAD adj ] >,
+    +INPUT < p_-_v-np_le >,
+    +OUTPUT < >,
+    +POSITION "C1@I1, !C2<I1" ].

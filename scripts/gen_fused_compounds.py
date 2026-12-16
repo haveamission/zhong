@@ -94,5 +94,15 @@ for stem, lst in sorted(ents.items()):
         out.append(f'{rn} :=\n%suffix (* {stem})\nfused-loc-lex-rule &\n'
                    f'[ --FL2 {etyp} & {ebody} ].\n')
         m += 1
+# A verb and 于 in one token (起源于): fused-yu-lex-rule over the verb, with 于's entry of the
+# type that heads the phrase after a verb (p_-_v-np_le).
+out.append(';;; A verb and 于 in one token (起源于, 专注于): fused-yu-lex-rule.')
+out.append('')
+k = 0
+for ename, etyp, ebody, epred in ents.get('于', []):
+    if etyp != 'p_-_v-np_le': continue
+    for kind in ('intr', 'tr'):
+        out.append(f'fused-yu-{kind}-{ename} :=\n%suffix (* 于)\nfused-yu-{kind}-lex-rule &\n[ --FY2 {etyp} & {ebody} ].\n')
+        k += 1
 open(os.path.join(Z, 'irules-fused.tdl'), 'w', encoding='utf-8').write('\n'.join(out))
-print(n, 'compound rules,', m, 'place-word rules')
+print(n, 'compound rules,', m, 'place-word rules,', k, 'yu rules')
