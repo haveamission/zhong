@@ -50782,11 +50782,13 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     TRAITS native_token_list ].
 
-; 一家 — numeral+classifier "one (company)" (spaCy merges)
-一家_j := a_-_num_le &
-  [ STEM < "一家" >,
-    SYNSEM.LKEYS.KEYREL.CARG "1",
-    TRAITS native_token_list ].
+;; 2026-12-16: 一家_j (a_-_num_le, the numeral "1" with STEM 一家) removed. The token 一家 that
+;; the segmenter writes is the numeral 一 and the classifier 家 ("Classifier for families,
+;; businesses and companies": 一家餐厅, 两家商店; Wiktionary 家, Chinese, sense 5, looked up
+;; 2026-12-16). As a numeral word it counted the noun with no classifier (rbst-meas-np) and
+;; could not take a modifier before the noun inside the noun phrase ([一家 [濒临 破产 的
+;; 纺织厂]] had no analysis). Without the entry the lattice divides the token into 一 + 家
+;; (家_cl), as it does 一个 into 一 + 个.
 
 ; 年前 — "years ago" time noun (spaCy merges): "三 年前"
 年前_n := n_-_tm_le &
@@ -59157,4 +59159,216 @@ T恤_n_1 := n_-_le &
  [ STEM < "的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _de_p_assoc_rel,
+;; 2026-12-16 (noparse2): 例如 / 比如 "for example" as a sentence connective: alone before a comma
+;; with the example in the next chunk (例如 ， / 比如 ，), and 比如 before a whole clause (比如 吃 梨
+;; 对 牙齿 好). Wiktionary 例如 and 比如 (verb, "for example, for instance, such as"; read
+;; 2026-12-16); Youdao dictionary examples 例如，我的邻居是个木工大师 and 例如，丑小鸭为世界各地的
+;; 人们所熟知 (the connective before a clause, comma after it; read 2026-12-16). Same division as
+;; 因此_r_1 / 因此_sc: alone (or before the predicate) conj_-_scop_le, before a clause
+;; conj_-_sub-pre_le. 例如_p and 比如_p_1 (before a noun phrase) stay.
+例如_r_1 := conj_-_scop_le &
+  [ STEM < "例如" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "例", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_例如_a_1_rel",
+    TRAITS native_token_list ].
+
+比如_r_1 := conj_-_scop_le &
+  [ STEM < "比如" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比如_a_1_rel",
+    TRAITS native_token_list ].
+
+比如_sc := conj_-_sub-pre_le &
+  [ STEM < "比如" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比如_coord_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 大 / 小 between numeral and classifier (一 小 包, 一 大 片 庄园, 一 大 群
+;; 鲸); see classifier-adj-lex for the construction and its source. Same predicate as the
+;; attributive 大_j_1 / 小_j_1.
+大_j_cl := a_-_cl-att_le &
+  [ STEM < "大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大_a_1_rel",
+    TRAITS native_token_list ].
+
+小_j_cl := a_-_cl-att_le &
+  [ STEM < "小" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_小_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 就 "only, just" directly before a noun phrase of small quantity (就 一
+;; 小 包; 我 就 一 个 哥哥; 就 这 两 个 菜 有点 咸; 就 你 聪明). Chinese Grammar Wiki, "Expressing
+;; 'small quantity' with 'jiu'" (resources.allsetlearning.com/chinese/grammar/"Just"_with_"jiu"),
+;; read 2026-12-16: Subj. + 就 + Number + [Measure Word] + Noun, with no verb (就有 would not be
+;; correct); 就 also before a demonstrative phrase or a pronoun. A focus adverb before a noun
+;; phrase as 尤其是_r_2, in its own type adv_-_qnp-pre_le because the noun phrase may have no noun
+;; (一 小 包, 这些); 就_r_1 is the pre-VP adverb, 就_p the preposition "concerning".
+就_r_np := adv_-_qnp-pre_le &
+  [ STEM < "就" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_就_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): words with no entry, or with no entry of the class a failing chunk
+;; needs. Sources read 2026-12-16 (Wiktionary unless said otherwise):
+;; 妙 adjective "subtle; wonderful, exquisite" (描绘 桂林 山水 之 妙: the adjective as the noun
+;; after 之, by a-nominalization as 之 美).
+妙_j_1 := a_-_pred_le &
+  [ STEM < "妙" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妙", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_妙_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 灾 noun "calamity, disaster; personal misfortune", literary or in compounds; 牢狱之灾 and
+;; 无妄之灾 listed (他 仍 可能 面临 数 年 的 牢狱 之 灾).
+灾_n_1 := n_-_le &
+  [ STEM < "灾" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灾", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灾_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 现年 noun "current age" (现年 88 岁 的 教皇: [现年 [88 岁]] as 今年 88 岁, the amount as the
+;; predicate of the noun). 现年_r_1 (an adverb) stays.
+现年_n_1 := n_-_le &
+  [ STEM < "现年" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "现", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_现年_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 擅长 verb "to be good at, skilled in" with a noun object (Youdao 新汉英大辞典: 他擅长摄影,
+;; 我擅长水墨丹青); the object may be left out when it is given (但是 我 不 太 擅长). 擅长_v_1
+;; (with a verb phrase) stays.
+擅长_v_2 := v_np-spr_le &
+  [ STEM < "擅长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "擅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_擅长_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 前去 "to go to" with a verb phrase of purpose after it, as 去_v_3
+;; (他们 决定 前去 一探究竟). Wiktionary 前去 verb "to advance on; to move toward; to go to";
+;; Youdao (牛津词典) 我们前去救助那艘失事的船. Read 2026-12-16. 前去_v_1 (with a place) stays.
+前去_v_2 := v_vp_sequi_le &
+  [ STEM < "前去" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前去_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 呆 "dull, wooden, blank" before a verb of posture as a manner
+;; adverbial (他们 敬畏 地 呆 站 在 原地, "stood there blankly"). Wiktionary 呆 (adjective "dull,
+;; wooden"; compounds 呆坐, 呆立 listed); read 2026-12-16. As the adjectives entered as manner
+;; adverbials (迅速_r_adj).
+呆_r_adj := adv_-_vp-pre_le &
+  [ STEM < "呆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呆", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_呆_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 敬畏 verb "to revere, be in awe of" (Wiktionary 敬畏, Chinese: verb;
+;; read 2026-12-16); it had only the noun 敬畏_n_1, so 敬畏 地 (the verb before 地_r_v, as 恳求 地)
+;; had no analysis: 他们 敬畏 地 呆 站 在 原地. Degree-modifiable (很 敬畏), as 喜欢_v_1.
+敬畏_v_1 := v_np-spr_le &
+  [ STEM < "敬畏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敬", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敬畏_v_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 2026-12-16: the approximators before a quantifier phrase, numeral + classifier:
+;; [大约 [180 枚]] 导弹, 超 [425 点], 共 [128 层], 超过 [24 小时], [约 [40 万 公顷]] 土地.
+;; Each modifies the phrase the numeral and classifier make (数量短语); see int-adv-numcl-pre
+;; in zhong-lextypes.tdl for the analysis and its sources. The _r_num entries of the same
+;; words stay for a number with no classifier (约 3%, 至少 50 人); a classifier no longer takes
+;; a numeral an approximator has modified, so the two never give the same string two
+;; analyses. Same predicates as the _r_num entries. All fourteen: every _r_num word stood
+;; before numeral + classifier through its _r_num entry until now, and keeps that use here.
+;; Tested on: 道指 上涨 超 425 点 ， / 共 128 层 ， / 当时 客人 已 错过 退房 时间 超过 24 小时 。
+;; / 伊朗 向 以色列 发射 了 大约 180 枚 导弹 ， / 烧毁 约 40 万 公顷 土地 ，
+至少_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "至少" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "至", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_至少_a_num_rel",
+    TRAITS native_token_list ].
+
+大约_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "大约" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大约_a_num_rel",
+    TRAITS native_token_list ].
+
+约_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "约" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "约", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_约_a_num_rel",
+    TRAITS native_token_list ].
+
+近_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "近" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "近", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_近_a_num_rel",
+    TRAITS native_token_list ].
+
+将近_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "将近" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "将", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_将近_a_num_rel",
+    TRAITS native_token_list ].
+
+不到_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "不到" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不到_a_num_rel",
+    TRAITS native_token_list ].
+
+超过_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "超过" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超过_a_num_rel",
+    TRAITS native_token_list ].
+
+多达_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "多达" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多达_a_num_rel",
+    TRAITS native_token_list ].
+
+不足_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "不足" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不足_a_num_rel",
+    TRAITS native_token_list ].
+
+共_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "共" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "共", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_共_a_num_rel",
+    TRAITS native_token_list ].
+
+又_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "又" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "又", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_又_a_1_rel",
+    TRAITS native_token_list ].
+
+超_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "超" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_超_a_num_rel",
+    TRAITS native_token_list ].
+
+整整_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "整整" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "整", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_整整_a_num_rel",
+    TRAITS native_token_list ].
+
+仿佛_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "仿佛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仿", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_仿佛_a_num_rel",
     TRAITS native_token_list ].

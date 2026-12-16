@@ -2103,6 +2103,38 @@ int-adv-num-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;;; Approximators before a quantifier phrase (2026-12-16): [大约 [180 枚]] 导弹, 超 [425 点],
+;;; 共 [128 层], 超过 [24 小时], [约 [40 万 公顷]] 土地, [超过 [600 万 个]] 新 的 业务 申请.
+;;; As an adverb, 大约 "modifies the clausal element or the quantifier phrase directly
+;;; following it" (Tseng 2024, "Investigating dayue: an LFG-OT approach to its subcategorization
+;;; and structure", Journal of Chinese Linguistics 52.3, abstract, looked up 2026-12-16); the
+;;; quantifier phrase is the numeral with its classifier (数量短语), which then counts the noun.
+;;; The adverb is placed before the numeral, "adverb of quantity / numeral / measure word /
+;;; (noun)" (laoshi.io grammar 55, "Expressing approximate quantity", looked up 2026-12-16).
+;;; So the approximator modifies the phrase the classifier heads once its numeral is there
+;;; (spr-head-cl, [SPR < >]); the result is still a classifier phrase and counts a noun
+;;; (mod-head-int) or stands as a noun (0-nom-cls) as before. Until now it modified the numeral
+;;; alone ([[大约 180] 枚]), which gave no constituent to the quantifier phrase 425 点, 24 小时,
+;;; 128 层 that the approximator is about.
+;;; The numeral-level approximator (int-adv-num-pre) stays for a number with no classifier: a
+;;; bare number as a noun phrase (np-num-approx: 下跌 约 3%) and a numeral directly before a
+;;; measure noun (rbst-meas-np: 至少 50 人). A classifier no longer takes a numeral that an
+;;; approximator has modified ([APPROX na-or--] on its specifier, basic-classifier-lex), so the
+;;; two never give one string two analyses.
+int-adv-numcl-pre := basic-int-adv-lex &
+"""
+<ex>大约 180 枚 导弹
+<ex>超 425 点
+<nex>大约 学生 来 了
+<nex>大约 个 人   (no numeral)
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD classifier,
+						  VAL.SPR < > ] ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
 ;; An approximator before a number that stands alone as a nominal (2026-12-09): 暴跌 近 20%,
 ;; 上涨 约 12.5%, 占 约 一半. With a classifier or noun after the numeral the approximator
 ;; modifies the numeral (int-adv-num-pre: 近 20 人). A bare number becomes a nominal by
@@ -2149,6 +2181,11 @@ int-adv-np-pre := int-adv-xp-pre &
 
 int-adv-pp-pre := int-adv-xp-pre &
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD prep ] > ].
+
+;; 2026-12-16: before a nominal that may also be a numeral-classifier or demonstrative phrase
+;; standing without a noun (就 一 小 包, 就 这些): 就 "only".
+int-adv-qnp-pre := int-adv-xp-pre &
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-headless ] ] > ].
 
 ;; 2026-12-04: MOD verb -> +vj and [SPEC < >]. A VP adverb modifies an adjectival predicate
 ;; as a modifier (他 又 高, 他 已经 很 累); it is not that adjective's degree specifier.
@@ -3268,6 +3305,39 @@ specifier by lexical rule is still a word ([LIGHT +]); numeral + classifier is a
                    [ ARG0 #arg0,
                      ARG1 #index ] ] ].
 
+classifier-adj-lex := basic-int-mod-adj-lex & zero-arg-nonslash &
+"""
+2026-12-16. A one-syllable size adjective between the numeral and the classifier: 一 小 包, 一 大
+片 庄园, 一 大 群 鲸, 两 大 碗 面. Number + adjective + measure word + noun; the adjective (大, 小,
+also 整 with time words) describes the amount the measure word gives, not the noun; only the
+one-syllable adjective, with no 很 and no 的; the number is nearly always 一; best with container
+and piece measure words, seldom with 个 or 本 (*一 大 个 苹果); the phrase may stand without the
+noun (一 小 杯 就 行). Source: Mandarin Temple grammar, HSK 6 "Number + Adjective + Measure word"
+(mandarintemple.com/chinese-grammar/hsk-6/number-adjective-measure), read 2026-12-16.
+The adjective modifies the classifier word before the numeral is found ([LIGHT +], SPR not yet
+empty), so the numeral takes [adjective classifier] as its head (一 [小 包]). Not with the
+general classifier 个 ([GENERAL-CL -]).
+<ex>就 一 小 包
+<ex>她 继承 了 一 大 片 庄园
+<nex>一 大 个 苹果
+<nex>一 很 大 片 庄园
+"""
+  [ SYNSEM [ PUNCTUATED -,
+             LOCAL [ CAT [ POSTHEAD -,
+                           HEAD.MOD < [ LIGHT +,
+                                        LOCAL [ CAT [ HEAD classifier & [ GENERAL-CL - ],
+                                                      VAL.SPR < [ ] > ],
+                                                CONT.HOOK.INDEX #index ] ] >,
+                           VAL [ COMPS < >,
+                                 SPR < >,
+                                 SUBJ < > ] ],
+                     CONT [ HOOK.INDEX #arg0,
+                            RELS <! #rel !>,
+                            ICONS <! !> ] ],
+             LKEYS.KEYREL #rel &
+                   [ ARG0 #arg0,
+                     ARG1 #index ] ] ].
+
 dir-name-adj-lex := basic-attr-adj-lex & zero-arg-nonslash &
 """
 2026-12-09. A compass word before a place name: the eastern, southern or northern part of
@@ -3432,6 +3502,9 @@ and then try to find the other features currently breaking the grammar.
 """.
 ;;; 2026-12-09: not a 的 attributive (DEATTR, see zhong.tdl).
 classifier :+ [ DEATTR - ].
+;;; 2026-12-16: GENERAL-CL, + on the general classifier 个, which takes no size adjective between
+;;; numeral and classifier (*一 大 个 苹果; see classifier-adj-lex). Open on every other classifier.
+classifier :+ [ GENERAL-CL bool ].
 
 ;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
 ;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
@@ -3578,7 +3651,8 @@ use KEYS.ALTKEY instead for classifiers.
 			   VAL [ SPR < [ LOCAL [ CAT [ VAL [ COMPS < >,
 							     SUBJ < > ],
 						       HEAD num &
-							   [ MOD < > ] ],
+							   [ MOD < >,
+							     APPROX na-or-- ] ],
 						 CONT.HOOK [ LTOP #ltop,
 							     INDEX #index ]]]>,
 				 SUBJ < >,

@@ -1046,6 +1046,13 @@ A modifier before a numeral-classifier phrase: 最后 一 次, 新 一 轮.
 <ex>这 是 新 一 轮 谈判
 """.
 
+a_-_cl-att_le := classifier-adj-lex & nonque-item
+"""
+A size adjective between numeral and classifier (2026-12-16): 一 小 包, 一 大 片.
+<ex>就 一 小 包
+<nex>一 大 个 苹果
+""".
+
 a_-_att_le := attr-adj-lex & nonque-item
 """
 This type refers to adjectives that can directly modify a noun without a 
@@ -1142,6 +1149,12 @@ An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
 """.
 
+adv_-_numcl-pre_le := int-adv-numcl-pre & nonque-item
+"""
+An approximator before a quantifier phrase, numeral + classifier: 大约, 至少, 超.
+<ex>大约 180 枚 导弹
+""".
+
 adv_-_numnp-pre_le := int-adv-numnp-pre & nonque-item
 """
 An approximator before a number standing alone as a nominal: 近.
@@ -1152,6 +1165,13 @@ adv_-_np-pre_le := int-adv-np-pre & nonque-item
 """
 A focus adverb before a noun phrase: 尤其是.
 <ex>尤其是 苹果
+""".
+
+adv_-_qnp-pre_le := int-adv-qnp-pre & nonque-item
+"""
+2026-12-16. 就 "only" before a noun phrase, also one with no noun after its numeral and
+classifier or demonstrative (就 一 小 包, 我 就 一 个 哥哥, 就 你 聪明).
+<ex>就 一 小 包
 """.
 
 adv_-_pp-pre_le := int-adv-pp-pre & nonque-item

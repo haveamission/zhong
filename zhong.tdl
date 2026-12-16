@@ -407,6 +407,10 @@ unmarked-unary-phrase := inner-unary-phrase &
 
 coord-phrase :+ [ LCOORD-DTR.SYNSEM.COMP-MARKED na-or--,
 		  RCOORD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+;;; 2026-12-16: the first conjunct is not at the right edge of the sentence ([R-PERIPH
+;;; na-or--]): a phrase that must end the sentence (the colon and its list, colon-np-phrase)
+;;; has no conjunct after it.
+coord-phrase :+ [ LCOORD-DTR.SYNSEM.R-PERIPH na-or-- ].
 ;;; 2026-12-07: a coordination is not a directional or goal second verb. DIR-COMP was open
 ;;; on coordinations, so 饰演 [亲切 又 犀利] passed as verb + directional complement.
 ;;; 2026-12-09: and as a result complement it follows a monosyllabic verb only, as its
@@ -977,7 +981,11 @@ nk-not-nomz-a := nkind.
 nk-nominal-or-empty := nk-not-nomz-a.
 nk-nominal-or-nomz := nkind.
 nk-nominal-or-nomz-v := nk-nominal-or-nomz.
-nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
+;;; 2026-12-16: nk-nominal-or-headless, a nominal with a noun head word or one built on a
+;;; numeral-classifier or demonstrative phrase (一 小 包, 这些): what 就 "only" stands before
+;;; (int-adv-qnp-pre).
+nk-nominal-or-headless := nk-not-nomz-a.
+nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v & nk-nominal-or-headless.
 nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain, SETTING - ].
 ;;; 2026-12-09: nk-possessor, the nominals that can be the possessor without 的 before a
 ;;; noun with a 的 attributive (possessor-de-noun-phrase): every kind of nk-nominal except
@@ -1016,7 +1024,7 @@ nk-nomz-vt := nk-nomz-v.
 nk-nomz-a := nk-nomz & [ SETTING - ].
 nk-de := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
 nk-part := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
-nk-headless := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
+nk-headless := nk-not-nomz-a & nk-nominal-or-headless & [ SCLASS sc-plain, SETTING - ].
 nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 
 ;;; 2026-12-08: SUBJK, what kind of subject a clause has. A head feature of the predicate,
@@ -3979,7 +3987,12 @@ dash-appos-phrase := head-initial & c-cont-1 &
 ;;; is a clause that does not open with a quotation mark or bracket (a quotation after a
 ;;; colon is the complement of the verb of saying before it, 他 说 ： “ …… ”).
 ;;; Semantics as bracket-aside-phrase: colon_rel(first clause, second clause).
-basic-colon-expl-phrase := head-initial & c-cont-1 &
+basic-colon-phrase := head-initial & c-cont-1 &
+"""
+2026-12-16: the first clause, its colon, and colon_rel(first, second), shared by the
+clause after the colon (basic-colon-expl-phrase) and the noun phrase after it
+(colon-np-phrase).
+"""
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
 	     INTERJECTED #interj ],
@@ -3995,10 +4008,7 @@ basic-colon-expl-phrase := head-initial & c-cont-1 &
 					  INDEX #hind ] ],
 		      NON-LOCAL #nonloc & [ SLASH <! !> ] ],
     NON-HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
-			  LOCAL [ CAT [ HEAD +vj & [ MOD < > ],
-					VAL [ SUBJ < >,
-					      COMPS < > ] ],
-				  CONT.HOOK.INDEX #nhind ],
+			  LOCAL.CONT.HOOK.INDEX #nhind,
 			  NON-LOCAL [ REL <! !>,
 				      QUE <! !>,
 				      SLASH <! !> ] ],
@@ -4010,6 +4020,11 @@ basic-colon-expl-phrase := head-initial & c-cont-1 &
 					   ARG2 #nhind ] !>,
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
+
+basic-colon-expl-phrase := basic-colon-phrase &
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+				    VAL [ SUBJ < >,
+					  COMPS < > ] ] ].
 
 colon-expl-phrase := basic-colon-expl-phrase &
 """
@@ -4038,6 +4053,36 @@ colon-quote-phrase := basic-colon-expl-phrase &
 			  ENCLOSED +,
 			  OPEN -,
 			  PUNCTUATED quote+ ] ].
+
+;;; 2026-12-16: a clause, a colon, and the noun phrase that spells out what it announces:
+;;;   北京 紫禁城 有 四 座 城门 ： 午门 、 神武门 、 东华门 和 西华门
+;;;   她 看见 三 个 可爱 的 小 植物 ： 一个 绿色 的 仙人掌 ， ...
+;;; GB/T 15834-2011 (标点符号用法) 4.7.3.1 (looked up 2026-12-16): the colon "用于总说性或提示性
+;;; 词语 ... 之后，表示提示下文", with 示例1 北京紫禁城有四座城门：午门、神武门、东华门和西华门。
+;;; What follows the colon there is a list of noun phrases, not a clause, and colon-expl-phrase
+;;; took only a clause after the colon; the speaker-label rules take a noun phrase BEFORE the
+;;; colon, so a clause that announces a list had no analysis but as a label.
+;;; The conditions on the first clause are those of colon-expl-phrase (basic-colon-phrase):
+;;; complete, subject present, no gap and no complement left out, so a verb of saying keeps
+;;; its quotation or object as its complement. The noun phrase after the colon is complete
+;;; ([SPR < >]), does not open with a quotation mark or bracket ([LPAREN na-or--]; a quotation after a colon
+;;; is colon-quote-phrase or the complement of a verb of saying), and ends in no mark or in a
+;;; closing quote or bracket ([PUNCTUATED unmarked-or-paren]).
+;;; The colon's scope runs to the end of the sentence ("冒号提示范围 ... 在该范围的末尾要用句号
+;;; 点断", GB/T 15834-2011 A.6.2, looked up), so the phrase is at the right edge ([R-PERIPH +],
+;;; which the roots accept and the subject, relative-clause and other embedding rules refuse):
+;;; it is not the subject of a further predicate or a clause before 的.
+colon-np-phrase := basic-colon-phrase &
+"""
+<ex>北京 紫禁城 有 四 座 城门 ： 午门 、 神武门 、 东华门 和 西华门 。
+<nex>他 说 ： 苹果 。   (说 takes what follows as its complement)
+"""
+  [ SYNSEM.R-PERIPH +,
+    NON-HEAD-DTR.SYNSEM [ LPAREN na-or--,
+			  PUNCTUATED unmarked-or-paren,
+			  LOCAL.CAT [ HEAD noun,
+				      VAL [ SPR < >,
+					    COMPS < > ] ] ] ].
 
 ;;; 2026-12-08: a clause and a bracketed clause that comments on it.
 ;;;   票房 收入 2220 万 美元 （ 下降 56% ）      收入 很 高 （ 下降 56% ）
