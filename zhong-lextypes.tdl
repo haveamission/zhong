@@ -5010,6 +5010,47 @@ dir-comp-marking-rule := const-lex-rule & add-only-no-ccont-rule &
 dir-comp-marking-v-rule := dir-comp-marking-rule &
   [ SYNSEM.INFIX-HOST.LOCAL.CAT.HEAD verb ].
 
+;;; 2026-12-16: the first verb of a compound written as one token with its second member
+;;; (抱起, 卷住, 系好; see "FUSED VERB COMPOUNDS" in zhong.tdl). An orthographic rule of
+;;; cmn/zhs/irules-fused.tdl strips the second member from the token and applies this type
+;;; to the first verb's entry. --FV1 is the first verb (the daughter); --FV2 is the second
+;;; member as the two-token compound has it: the marking rule (rslt-comp-住, dir-comp-起 …)
+;;; over that word's entry, written out in the generated rule. Its relations are added here,
+;;; so the word carries both verbs' meaning; the compound rules (vv-fused-compound) relate
+;;; the two. The word is [COMP-MARKED +], not a result, directional or goal complement, so no
+;;; rule but vv-fused-compound takes it.
+fused-v1-lex-rule := add-only-rule &
+  [ --FV1 #v1,
+    --FV2 sign & [ STEM [ FROM #from,
+			  TO #to ],
+		   SYNSEM.LOCAL.CONT [ RELS #rels,
+				       HCONS #hcons,
+				       ICONS #icons ] ],
+    STEM [ FROM #from,
+	   TO #to ],
+    SYNSEM lex-synsem &
+	   [ COMP-MARKED +,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LKEYS #lkeys,
+	     ASPECTED #asp,
+	     SPART #spart,
+	     BOUND #bound,
+	     INTERJECTED #interj ],
+    DTR word-or-lexrule &
+	[ SYNSEM #v1 & lex-synsem &
+		 [ LOCAL.CAT.HEAD +vj,
+		   COMP-MARKED na-or--,
+		   LKEYS #lkeys,
+		   ASPECTED #asp,
+		   SPART #spart,
+		   BOUND #bound,
+		   INTERJECTED #interj ] ],
+    C-CONT [ RELS #rels,
+	     HCONS #hcons,
+	     ICONS #icons ] ].
+
 ;;; Lexical rule types for aspect
 
 

@@ -1003,3 +1003,44 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1<I1, C2@C1, C2@I1" ].
 
+
+;;; 2026-12-16: fused verb compounds (抱起, 卷住: see "FUSED VERB COMPOUNDS" in zhong.tdl).
+;;; (1) The orthographic rules of cmn/zhs/irules-fused.tdl strip a second member from any
+;;; token that ends in one, also from a word the lexicon lists (引起 'cause' -> 引 + 起,
+;;; 想起 'recall' -> 想 + 起). A listed word is the word; it is not analysed again as a
+;;; compound made in the token (the lattice does not divide a listed token either). The
+;;; fused word is removed where a lexical entry spells the token.
+fused_v1+listed_word_lfr := lexical_filtering_rule &
+  [ +CONTEXT < lex-item & [ STEM < #form > ] >,
+    +INPUT < [ --FV2 sign,
+               TRAITS < [ +FORM #form ] > ] >,
+    +OUTPUT < >,
+    +POSITION "I1@C1, C1@I1" ].
+
+;;; (2) A token the lexicon does not list is also divided by the lattice (抱起 -> 抱 + 起),
+;;; and the two pieces built the same compound a second time with the binary rules: one
+;;; meaning, two readings. The marked second member over a piece (rslt-comp-住 over 住,
+;;; dir-comp-起 over 起) is removed where a fused word covers it; the pieces' other readings
+;;; stay (起 as a classifier, 住 'live'). The marked word is matched by the type of the rule
+;;; that made it: a word from the lexicon leaves COMP-MARKED open, and some (classifiers,
+;;; auxiliaries) RSLT-COMP too, so a match by those features removed them as well.
+fused_v1+rslt_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FV2 sign ] >,
+    +INPUT < rslt-comp-marking-rule >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+fused_v1+dir_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FV2 sign ] >,
+    +INPUT < dir-comp-marking-rule >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+fused_v1+goal_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FV2 sign ] >,
+    +INPUT < goal-comp-marking-rule >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+fused_v1+rslt_adj_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FV2 sign ] >,
+    +INPUT < rslt-comp-adj-marking-rule >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].

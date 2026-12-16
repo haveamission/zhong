@@ -315,18 +315,12 @@
 ;===============================================================================
 ; VERB + DIRECTIONAL COMPLEMENT
 ;===============================================================================
+; 2026-12-16: a verb and its directional or result complement written as one token (派来,
+; 捡起, 排成) is one word, analysed as a compound inside the token (cmn/zhs/irules-fused.tdl,
+; "FUSED VERB COMPOUNDS" in zhong.tdl); it is no longer divided here. Divided are only those
+; whose second member is not a marked complement of the grammar (往, 远).
 ! (送)往 							 \1 往 
-! (派)来 							 \1 来 
-; 2026-12-16: 放入 is no longer divided: it is a word (CC-CEDICT 放入 "to put in, to insert";
-; entry 放入_v_1), as 放到 and 放进 are.
-! (流)下 							 \1 下 
-! (接)回 							 \1 回 
 ! (走)远 							 \1 远 
-! (端)起 							 \1 起 
-! (捡)起 							 \1 起 
-! (排)成 							 \1 成 
-! (砸)去 							 \1 去 
-! (飞)来 							 \1 来 
 
 
 ;===============================================================================

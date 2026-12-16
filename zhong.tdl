@@ -5195,7 +5195,58 @@ set NOM-CMPD-HD - on nouns that should not participate).
 ; }
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-vv-compound-phrase := head-initial &
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; FUSED VERB COMPOUNDS (2026-12-16)
+;;
+;; A resultative, directional or goal compound is one word: "Result complements form verbal
+;; compounds that behave exactly the same as normal verbs ... It behaves as a single verb,
+;; and can't be divided into separate units" (Chinese Grammar Wiki, "Result complement",
+;; resources.allsetlearning.com, read 2026-12-16; Li & Thompson 1981 ch. 3.2.3 treat
+;; resultative verb compounds as compounds, recalled). When the two verbs are written as
+;; two tokens (抱 起), the compound is built from the two words, as before. When the
+;; segmenter writes them as one token (抱起, 派来, 卷住, 炸出, 系好), the token is one word and
+;; one leaf: an orthographic rule over the token (cmn/zhs/irules-fused.tdl, generated from the
+;; marking rules of cmn/zhs/lrules.tdl) analyses 抱起 as the first verb 抱 with the second
+;; member 起 inside it (fused-v1-lex-rule), and a unary rule builds the compound from that one
+;; word, with the same orientation rules and the same meaning as the two-token compound.
+;; Until now such a token, which the lexicon does not list, was only divided by the lattice
+;; into its two words, so no leaf was spelled like it.
+;;
+;; For this the compound types below say what they say of the two members on --V1 and --V2
+;; (the synsems of the first and the second member), not on HEAD-DTR and NON-HEAD-DTR:
+;; vv-binary-compound identifies them with the two daughters of a binary rule,
+;; vv-fused-compound with the first verb inside the fused word and the second member it
+;; carries (--FV1, --FV2). The rules (rules.tdl) combine each orientation type with one of
+;; the two.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+compound-core := phrase &
+  [ --V1 synsem,
+    --V2 synsem ].
+
+vv-binary-compound := head-initial & compound-core &
+  [ --V1 #v1,
+    --V2 #v2,
+    HEAD-DTR word-or-lexrule & [ SYNSEM #v1 ],
+    NON-HEAD-DTR.SYNSEM #v2 ].
+
+;;; The compound from one fused word. Not a headed phrase: its daughter is the fused word,
+;;; [COMP-MARKED +] (no other rule takes it), and the first verb is the one inside it; what
+;;; headed-phrase passes from head to mother is passed from that verb here.
+vv-fused-compound := unary-phrase & compound-core &
+  [ SYNSEM.LOCAL [ AGR #agr,
+		   COORD -,
+		   COORD-REL #crel ],
+    C-CONT.HOOK.ICONS-KEY #ikey,
+    --V1 #v1 & [ LOCAL [ AGR #agr,
+			 COORD-REL #crel,
+			 CONT.HOOK.ICONS-KEY #ikey ] ],
+    --V2 #v2,
+    ARGS < fused-v1-lex-rule &
+	   [ --FV1 #v1,
+	     --FV2.SYNSEM #v2 ] > ].
+
+vv-compound-phrase := compound-core &
 """
 Structural base for V1+V2 compound constructions (resultative, directional).
 No C-CONT, no V2 gate (RSLT-COMP/DIR-COMP), no V1 LENGTH constraint.
@@ -5227,8 +5278,7 @@ directional complement (看 不 清楚 had 46 readings). The first member is a w
 			 POSTHEAD #posthead,
 			 NONSUBJ #nonsubj ],
 	     NON-LOCAL #nonloc ],
-    HEAD-DTR word-or-lexrule &
-	     [ SYNSEM lex-synsem &
+    --V1 lex-synsem &
                 [ BOUND na-or--,
                   LIGHT +,
                   BARE na-or--,
@@ -5247,8 +5297,8 @@ directional complement (看 不 清楚 had 46 readings). The first member is a w
 				NONSUBJ #nonsubj ],
 			  CONT [ HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ] ],
-                  NON-LOCAL #nonloc ] ],
-    NON-HEAD-DTR.SYNSEM lex-synsem &
+                  NON-LOCAL #nonloc ],
+    --V2 lex-synsem &
 	        [ LIGHT +,
 		  BOUND na-or--,
                   ASPECTED na-or--,
@@ -5694,10 +5744,10 @@ complement is not a complement.
 """
   [ SYNSEM [ RSLT-COMP -,
 	     DIR-COMP - ],
-    HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
+    --V1.LOCAL [ CAT.HEAD.CHAR.LENGTH #len,
 			    CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
-    NON-HEAD-DTR.SYNSEM [ RSLT-COMP +,
+    --V2 [ RSLT-COMP +,
 			  RSLT-V1LEN #len,
 			  LOCAL [ CAT.HEAD adj,
 				  CONT.HOOK.INDEX #arg2 ] ],
@@ -5718,9 +5768,9 @@ what its first verb is: 懂, 见, 会 follow a verb (学 会, 听 懂, 看 见),
 """
   [ SYNSEM [ RSLT-COMP -,
 	     DIR-COMP - ],
-    HEAD-DTR.SYNSEM #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
+    --V1 #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					        INDEX #arg1 ] ],
-    NON-HEAD-DTR.SYNSEM [ INFIX-HOST #host,
+    --V2 [ INFIX-HOST #host,
                           RSLT-COMP +,
 			  LOCAL [ CAT.HEAD verb,
 				  CONT.HOOK.INDEX #arg2 ] ],
@@ -5739,10 +5789,10 @@ V2 gated by DIR-COMP + (closed set of 19 directional verbs).
 pfv-dir-compl-phrase).
 """
   [ SYNSEM.RSLT-COMP -,
-    HEAD-DTR.SYNSEM #host &
+    --V1 #host &
 		    [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					INDEX #arg1 ] ],
-    NON-HEAD-DTR.SYNSEM [ DIR-COMP +,
+    --V2 [ DIR-COMP +,
 			  INFIX-HOST #host,
 			  LOCAL.CONT.HOOK.INDEX #arg2 ],
     C-CONT [ HOOK [ LTOP #ltop,
@@ -5757,7 +5807,7 @@ rslt-on-object-phrase := vv-compound-phrase &
 2026-12-09. The result complement is predicated of the first verb's object, the thing the
 action affects (RSLT-OBJ +): 打 破 杯子, 洗 干净 衣服, 哭 红 了 眼睛, 杯子 打 破 了.
 """
-  [ NON-HEAD-DTR.SYNSEM.RSLT-OBJ + ].
+  [ --V2.RSLT-OBJ + ].
 
 rslt-on-agent-phrase := vv-compound-phrase &
 """
@@ -5766,26 +5816,26 @@ verb has an object (RSLT-TRANS-SBJ +): the inverted, causative form 这 种 药 
 ("this medicine, you eat it and die") has the same orientation as 你 吃 死 了, which
 complements of the 打 破 class do not have (*这 个 杯子 打 破 了 他).
 """
-  [ NON-HEAD-DTR.SYNSEM.RSLT-TRANS-SBJ + ].
+  [ --V2.RSLT-TRANS-SBJ + ].
 
 rslt-x_12-phrase := rslt-compound-phrase & 
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL [ SUBJ < #subj >,
 					COMPS < #comp > ] ].
 
 rslt-1_1-phrase := rslt-compound-phrase & 
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
 rslt-12_1-phrase := rslt-compound-phrase & 
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [] >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < [] >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
-subject-oriented-phrase := head-initial & 
+subject-oriented-phrase := compound-core & 
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 ;;; 2026-12-09: the object need not be animate (it was [ANIMACY animate]). What a result
 ;;; complement is said of through the object is typically a thing: 打 破 杯子, 洗 干净 衣服,
@@ -5793,35 +5843,35 @@ subject-oriented-phrase := head-initial &
 ;;; a directional compound too: 拿 出 书. Nouns rarely carry an animacy value, so the
 ;;; constraint seldom applied, but where one did (an [ANIMACY inanimate] noun) a correct
 ;;; compound failed.
-object-oriented-phrase := head-initial & 
+object-oriented-phrase := compound-core & 
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #comp > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #comp > ].
 
 ;;; 2026-12-09: the causee of the inverted form is expressed ([OPT -]): 这 种 药 吃 死 你,
 ;;; 这 瓶 酒 喝 醉 了 他. Without it the clause is the plain one (我 吃 饱 了 "I ate my fill",
 ;;; not "I (the food) made someone full"), and every agent complement with its object left
 ;;; out had this second reading.
-inverse-oriented-phrase := head-initial & 
+inverse-oriented-phrase := compound-core & 
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj & [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
 			   COMPS < #comp & [ OPT -,
 					     LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY animate ] > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #comp >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #comp >,
 				    COMPS < #subj > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #comp > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #comp > ].
 
 
 rslt-1_12-phrase := rslt-x_12-phrase & subject-oriented-phrase &
 """Type 2 (lee:13)
 <ex>张三 玩 忘 了 责任
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < > ].
 
 rslt-12_12-phrase := rslt-x_12-phrase & subject-oriented-phrase &
 """Type 1 (lee:13)
 <ex>张三 下 赢 棋
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps ].
+  [ --V1.LOCAL.CAT.VAL.COMPS #comps,
+    --V2.LOCAL.CAT.VAL.COMPS #comps ].
 
 ;;it should not take degree specifier anymore.
 rslt-1_1-sbj-phrase := rslt-1_1-phrase & subject-oriented-phrase &
@@ -5834,9 +5884,9 @@ This is a subject-oriented construction, where the subject of the first predicat
 Referred to as Type 10 in (lee:13).
 """
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
                                     SPR < > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 
 rslt-1_1-obj-phrase := rslt-1_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
@@ -5853,7 +5903,7 @@ Referred to as Type 5 in (lee:13).
 The TDL here states that the SUBJ of the resultative construction will be the subject of the HEAD-DTR of this construction (which is HEAD-INITIAL, so it refers to the verb).
 """
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 
 rslt-1_1-noshare-phrase := rslt-1_1-phrase & subject-oriented-phrase & rslt-on-object-phrase &
@@ -5866,7 +5916,7 @@ Referred to as Type 11 in (lee:13)
 """
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
 			   COMPS < > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
 
 
 rslt-12_1-sbj-phrase := rslt-12_1-phrase & subject-oriented-phrase &
@@ -5874,9 +5924,9 @@ rslt-12_1-sbj-phrase := rslt-12_1-phrase & subject-oriented-phrase &
 <ex> 张三 追 累 了 李四
 """
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #comp > ],
-    NON-HEAD-DTR.SYNSEM [ RSLT-TRANS-SBJ +,
+    --V2 [ RSLT-TRANS-SBJ +,
 			  LOCAL.CAT.VAL.SUBJ < #subj > ] ]. 
 
 
@@ -5887,7 +5937,7 @@ Type 3 (lee:13) (Zhangsan chased Lisi to the extent of making Lisi tired.)
 """
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
+    --V1.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
 				    COMPS < #comp >] ].
 
 rslt-12_1-inv-phrase := rslt-12_1-phrase & inverse-oriented-phrase & rslt-on-agent-phrase
@@ -5904,51 +5954,51 @@ Type 12 (lee:13)
 rslt-marked-x_12-phrase := rslt-marked-compound-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL [ SUBJ < #subj >,
 					COMPS < #comp > ] ].
 
 rslt-marked-1_1-phrase := rslt-marked-compound-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
 rslt-marked-12_1-phrase := rslt-marked-compound-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [] >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < [] >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
 rslt-marked-1_12-phrase := rslt-marked-x_12-phrase & subject-oriented-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < > ].
 
 rslt-marked-12_12-phrase := rslt-marked-x_12-phrase & subject-oriented-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps ].
+  [ --V1.LOCAL.CAT.VAL.COMPS #comps,
+    --V2.LOCAL.CAT.VAL.COMPS #comps ].
 
 rslt-marked-1_1-sbj-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
                                     SPR < > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 rslt-marked-1_1-obj-phrase := rslt-marked-1_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 rslt-marked-1_1-noshare-phrase := rslt-marked-1_1-phrase & subject-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY inanimate ] >,
 			   COMPS < > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < unexpressed & [ OPT + ] > ].
 
 rslt-marked-12_1-sbj-phrase := rslt-marked-12_1-phrase & subject-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #comp > ],
-    NON-HEAD-DTR.SYNSEM [ RSLT-TRANS-SBJ +,
+    --V2 [ RSLT-TRANS-SBJ +,
 			  LOCAL.CAT.VAL.SUBJ < #subj > ] ].
 
 rslt-marked-12_1-obj-phrase := rslt-marked-12_1-phrase & object-oriented-phrase & rslt-on-object-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
+    --V1.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
 				    COMPS < #comp > ] ].
 
 rslt-marked-12_1-inv-phrase := rslt-marked-12_1-phrase & inverse-oriented-phrase & rslt-on-agent-phrase.
@@ -5960,37 +6010,37 @@ rslt-marked-12_1-inv-phrase := rslt-marked-12_1-phrase & inverse-oriented-phrase
 dir-x_12-phrase := dir-compound-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL [ SUBJ < #subj >,
 					COMPS < #comp > ] ].
 
 dir-1_1-phrase := dir-compound-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
 dir-12_1-phrase := dir-compound-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < [] >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < [] >,
+    --V2.LOCAL.CAT.VAL.COMPS < > ].
 
 dir-12_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS #comps ].
+  [ --V1.LOCAL.CAT.VAL.COMPS #comps,
+    --V2.LOCAL.CAT.VAL.COMPS #comps ].
 
 dir-12_1-obj-phrase := dir-12_1-phrase & object-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #comp > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
+    --V1.LOCAL.CAT.VAL [ SUBJ.FIRST #subj,
 				    COMPS < #comp > ] ].
 
 dir-12_1-sbj-phrase := dir-12_1-phrase & subject-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #comp >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #comp > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V2.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 dir-1_1-obj-phrase := dir-1_1-phrase & object-oriented-phrase &
   [ SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 dir-1_1-sbj-phrase := dir-1_1-phrase & subject-oriented-phrase &
 """
@@ -6002,8 +6052,8 @@ The directional family had no rule for it; 他 走 进来 failed.
 <ex>天气 热 起来 了
 """
   [ SYNSEM.LOCAL.CAT.VAL.COMPS < >,
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj >,
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.SUBJ < #subj > ].
+    --V1.LOCAL.CAT.VAL.SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL.SUBJ < #subj > ].
 
 dir-1_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
 """
@@ -6011,7 +6061,7 @@ dir-1_12-phrase := dir-x_12-phrase & subject-oriented-phrase &
 <ex>他 走 进 教室
 <ex>他 跑 回 家
 """
-  [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS < > ].
+  [ --V1.LOCAL.CAT.VAL.COMPS < > ].
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; GOAL COMPOUNDS (2026-12-07)
@@ -6044,10 +6094,10 @@ as a 把 clause.
 """
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #goal, #theme > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #theme & non-canonical &
 					    [ LOCAL.CONT.HOOK.INDEX #tind ] > ],
-    NON-HEAD-DTR.SYNSEM [ COMP-MARKED +,
+    --V2 [ COMP-MARKED +,
 			  LOCAL.CAT.VAL [ SUBJ < expressed-synsem &
 						 [ LOCAL.CONT.HOOK.INDEX #tind ] >,
 					  COMPS < #goal & canonical-synsem &
@@ -6062,9 +6112,9 @@ their first verb is (ASV, see goal-comp-为).
 """
   [ SYNSEM [ RSLT-COMP -,
 	     DIR-COMP - ],
-    HEAD-DTR.SYNSEM #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
+    --V1 #host & [ LOCAL.CONT.HOOK [ LTOP #ltop,
 					        INDEX #arg1 ] ],
-    NON-HEAD-DTR.SYNSEM [ GOAL-COMP +,
+    --V2 [ GOAL-COMP +,
 			  INFIX-HOST #host,
 			  LOCAL [ CAT.HEAD verb,
 				  CONT.HOOK.INDEX #arg2 ] ],
@@ -6093,9 +6143,9 @@ given, and both verbs share the subject.
 """
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS < #rec, #theme > ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS < #theme > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL [ SUBJ < #subj >,
 					COMPS < #rec, #theme > ] ].
 
 goal-123_123-phrase := goal-compound-phrase &
@@ -6105,11 +6155,66 @@ V1 ditransitive + 给: the two verbs share subject and both objects.
 """
   [ SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
 			   COMPS #comps ],
-    HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V1.LOCAL.CAT.VAL [ SUBJ < #subj >,
 				    COMPS #comps & < [ LOCAL.CAT.HEAD noun ],
 						     [ LOCAL.CAT.HEAD noun ] > ],
-    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.VAL [ SUBJ < #subj >,
+    --V2.LOCAL.CAT.VAL [ SUBJ < #subj >,
 					COMPS #comps ] ].
+
+;;; 2026-12-16: each compound type with the two daughters of a binary rule and with the one
+;;; fused word (see "FUSED VERB COMPOUNDS" above); the rules in rules.tdl are these.
+rslt-1_12-binary-phrase := rslt-1_12-phrase & vv-binary-compound.
+rslt-1_12-fused-phrase := rslt-1_12-phrase & vv-fused-compound.
+rslt-12_12-binary-phrase := rslt-12_12-phrase & vv-binary-compound.
+rslt-12_12-fused-phrase := rslt-12_12-phrase & vv-fused-compound.
+rslt-1_1-sbj-binary-phrase := rslt-1_1-sbj-phrase & vv-binary-compound.
+rslt-1_1-sbj-fused-phrase := rslt-1_1-sbj-phrase & vv-fused-compound.
+rslt-1_1-obj-binary-phrase := rslt-1_1-obj-phrase & vv-binary-compound.
+rslt-1_1-obj-fused-phrase := rslt-1_1-obj-phrase & vv-fused-compound.
+rslt-1_1-noshare-binary-phrase := rslt-1_1-noshare-phrase & vv-binary-compound.
+rslt-1_1-noshare-fused-phrase := rslt-1_1-noshare-phrase & vv-fused-compound.
+rslt-12_1-sbj-binary-phrase := rslt-12_1-sbj-phrase & vv-binary-compound.
+rslt-12_1-sbj-fused-phrase := rslt-12_1-sbj-phrase & vv-fused-compound.
+rslt-12_1-obj-binary-phrase := rslt-12_1-obj-phrase & vv-binary-compound.
+rslt-12_1-obj-fused-phrase := rslt-12_1-obj-phrase & vv-fused-compound.
+rslt-12_1-inv-binary-phrase := rslt-12_1-inv-phrase & vv-binary-compound.
+rslt-12_1-inv-fused-phrase := rslt-12_1-inv-phrase & vv-fused-compound.
+rslt-marked-1_12-binary-phrase := rslt-marked-1_12-phrase & vv-binary-compound.
+rslt-marked-1_12-fused-phrase := rslt-marked-1_12-phrase & vv-fused-compound.
+rslt-marked-12_12-binary-phrase := rslt-marked-12_12-phrase & vv-binary-compound.
+rslt-marked-12_12-fused-phrase := rslt-marked-12_12-phrase & vv-fused-compound.
+rslt-marked-1_1-sbj-binary-phrase := rslt-marked-1_1-sbj-phrase & vv-binary-compound.
+rslt-marked-1_1-sbj-fused-phrase := rslt-marked-1_1-sbj-phrase & vv-fused-compound.
+rslt-marked-1_1-obj-binary-phrase := rslt-marked-1_1-obj-phrase & vv-binary-compound.
+rslt-marked-1_1-obj-fused-phrase := rslt-marked-1_1-obj-phrase & vv-fused-compound.
+rslt-marked-1_1-noshare-binary-phrase := rslt-marked-1_1-noshare-phrase & vv-binary-compound.
+rslt-marked-1_1-noshare-fused-phrase := rslt-marked-1_1-noshare-phrase & vv-fused-compound.
+rslt-marked-12_1-sbj-binary-phrase := rslt-marked-12_1-sbj-phrase & vv-binary-compound.
+rslt-marked-12_1-sbj-fused-phrase := rslt-marked-12_1-sbj-phrase & vv-fused-compound.
+rslt-marked-12_1-obj-binary-phrase := rslt-marked-12_1-obj-phrase & vv-binary-compound.
+rslt-marked-12_1-obj-fused-phrase := rslt-marked-12_1-obj-phrase & vv-fused-compound.
+rslt-marked-12_1-inv-binary-phrase := rslt-marked-12_1-inv-phrase & vv-binary-compound.
+rslt-marked-12_1-inv-fused-phrase := rslt-marked-12_1-inv-phrase & vv-fused-compound.
+dir-12_12-binary-phrase := dir-12_12-phrase & vv-binary-compound.
+dir-12_12-fused-phrase := dir-12_12-phrase & vv-fused-compound.
+dir-12_1-obj-binary-phrase := dir-12_1-obj-phrase & vv-binary-compound.
+dir-12_1-obj-fused-phrase := dir-12_1-obj-phrase & vv-fused-compound.
+dir-12_1-sbj-binary-phrase := dir-12_1-sbj-phrase & vv-binary-compound.
+dir-12_1-sbj-fused-phrase := dir-12_1-sbj-phrase & vv-fused-compound.
+dir-1_1-obj-binary-phrase := dir-1_1-obj-phrase & vv-binary-compound.
+dir-1_1-obj-fused-phrase := dir-1_1-obj-phrase & vv-fused-compound.
+dir-1_1-sbj-binary-phrase := dir-1_1-sbj-phrase & vv-binary-compound.
+dir-1_1-sbj-fused-phrase := dir-1_1-sbj-phrase & vv-fused-compound.
+dir-1_12-binary-phrase := dir-1_12-phrase & vv-binary-compound.
+dir-1_12-fused-phrase := dir-1_12-phrase & vv-fused-compound.
+goal-12_123-binary-phrase := goal-12_123-phrase & vv-binary-compound.
+goal-12_123-fused-phrase := goal-12_123-phrase & vv-fused-compound.
+goal-123_123-binary-phrase := goal-123_123-phrase & vv-binary-compound.
+goal-123_123-fused-phrase := goal-123_123-phrase & vv-fused-compound.
+goal-12_13-binary-phrase := goal-12_13-phrase & vv-binary-compound.
+goal-12_13-fused-phrase := goal-12_13-phrase & vv-fused-compound.
+dir-12_13-binary-phrase := dir-12_13-phrase & vv-binary-compound.
+dir-12_13-fused-phrase := dir-12_13-phrase & vv-fused-compound.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
