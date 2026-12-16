@@ -59541,3 +59541,13 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_使得_v_1_rel",
     SYNSEM.LOCAL.CAT.HEAD.LZG bu-asp,
     TRAITS native_token_list ].
+
+;; 2026-12-16: 多 after an adjective, 'much (more)', the degree of a difference: 我 的 感冒 好 多
+;; 了, 你们 比 我们 幸运 多 了, 这样 买卖 就 方便 多 了 (Chinese Grammar Wiki, "Expressing 'much
+;; more' in comparisons", read 2026-12-16: "Noun 1 + 比 + Noun 2 + Adj. + 很多 / 得多 / 多了" and
+;; the short form "Subj. + Adj. + 多了"). As 极了_r and 一点_r_1 (adv_-_deg-post_le).
+多_r_deg := adv_-_deg-post_le &
+  [ STEM < "多" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_多_r_deg_rel",
+    TRAITS native_token_list ].
