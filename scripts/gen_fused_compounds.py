@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the fused-compound orthographic rules (cmn/zhs/irules-fused.tdl) from the marking rules
-in cmn/zhs/lrules.tdl and the lexicon entries of the complement words."""
+"""Generate the fused orthographic rules (cmn/zhs/irules-fused.tdl): verb compounds from the marking
+rules in cmn/zhs/lrules.tdl and the lexicon entries of the complement words; place words after a
+noun from the entries of the relational place nouns."""
 import re, glob, os, sys
 G = sys.argv[1]  # worktree
 # entries whose lexical type does not unify with the marking rule's daughter (an attributive-only
@@ -76,5 +77,22 @@ for name, word, typ, body, pred in rules:
         out.append(f'{rn} :=\n%suffix (* {word})\nfused-v1-lex-rule &\n'
                    f'[ --FV2 {typ} & {body} &\n        [ DTR {etyp} & {ebody} ] ].\n')
         n += 1
+# Place words after a noun in one token (床上): the one-character place words and their -边 / -面
+# forms, entries of the relational place-noun types.
+LOC_TYPES = ('n-rel-loc_le', 'n-opt-rel-loc_le')
+LOC_ONE = set('东西南北前后左右上下里外')
+out.append(';;; Place words after a noun in one token (床上, 船上): fused-loc-lex-rule.')
+out.append('')
+m = 0
+for stem, lst in sorted(ents.items()):
+    if not (len(stem) == 1 and stem in LOC_ONE or len(stem) == 2 and stem[0] in LOC_ONE and stem[1] in '边面' or stem == '旁边'):
+        continue
+    for ename, etyp, ebody, epred in lst:
+        if etyp not in LOC_TYPES: continue
+        rn = f'fused-loc-{ename}'
+        if rn in EXCLUDE: continue
+        out.append(f'{rn} :=\n%suffix (* {stem})\nfused-loc-lex-rule &\n'
+                   f'[ --FL2 {etyp} & {ebody} ].\n')
+        m += 1
 open(os.path.join(Z, 'irules-fused.tdl'), 'w', encoding='utf-8').write('\n'.join(out))
-print(n, 'rules')
+print(n, 'compound rules,', m, 'place-word rules')

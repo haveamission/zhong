@@ -5051,6 +5051,84 @@ fused-v1-lex-rule := add-only-rule &
 	     HCONS #hcons,
 	     ICONS #icons ] ].
 
+;;; 2026-12-16: a noun and the place word after it written as one token (床上, 船上, 脸上, 树上,
+;;; 桌子上). The one-character place words are "rarely used on their own" and "usually attach
+;;; to other nouns, e.g. 屋子里" (Chinese Grammar Wiki, "Location word", resources.allsetlearning.com,
+;;; read 2026-12-16); the segmenter writes the pair as one token, and the gold takes it as
+;;; one noun. When the noun and the place word are two tokens (床 上), the place word
+;;; (relational-noun-lex: 上_n_loc …) takes the noun phrase as its complement (comp-head-final
+;;; over bare-np); this rule gives the same analysis inside one token, as fused-v1-lex-rule
+;;; does for verb compounds. An orthographic rule of cmn/zhs/irules-fused.tdl strips the place
+;;; word from the token and applies this type to the noun's entry; --FL2 is the place word's
+;;; entry, written out in the generated rule. The result is the place word's phrase: its head
+;;; and valence with the complement taken, its relations (the place relation and its
+;;; quantifier), and the noun's, quantified as bare-np quantifies it (exist_q_rel).
+fused-loc-lex-rule := lex-rule &
+  [ --FL2 sign &
+	  [ STEM [ FROM #from,
+		   TO #to ],
+	    SYNSEM [ LOCAL [ CAT [ HEAD #head,
+				   VAL [ COMPS < [ LOCAL [ CAT.HEAD #nhead,
+							   CONT.HOOK.INDEX #nidx ] ] >,
+					 SPEC #spec ],
+				   MC #mc,
+				   MKG #mkg,
+				   HC-LIGHT #hcl,
+				   POSTHEAD #ph,
+				   NONSUBJ #nsubj ],
+			     CONT [ HOOK #hook,
+				    RELS [ LIST #lrels,
+					   LAST #lrlast ],
+				    HCONS [ LIST #lhcons,
+					    LAST #lhlast ],
+				    ICONS #licons ],
+			     AGR #agr,
+			     CTXT #ctxt ],
+		     NON-LOCAL #nonloc,
+		     LKEYS #lkeys ] ],
+    STEM [ FROM #from,
+	   TO #to ],
+    SYNSEM lex-synsem &
+	   [ COMP-MARKED na-or--,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     MODIFIED notmod,
+	     LOCAL [ CAT [ HEAD #head,
+			   VAL [ SUBJ < >,
+				 SPR < >,
+				 COMPS < >,
+				 SPEC #spec ],
+			   MC #mc,
+			   MKG #mkg,
+			   HC-LIGHT #hcl,
+			   POSTHEAD #ph,
+			   NONSUBJ #nsubj ],
+		     AGR #agr,
+		     CTXT #ctxt ],
+	     NON-LOCAL #nonloc,
+	     LKEYS #lkeys ],
+    DTR word-or-lexrule &
+	[ SYNSEM lex-synsem &
+		 [ COMP-MARKED na-or--,
+		   LOCAL [ CAT [ HEAD #nhead & noun,
+				 VAL [ SPR < [ OPT + ] >,
+				       COMPS < > ] ],
+			   CONT.HOOK [ INDEX #nidx & [ COG-ST activ-or-less ],
+				       LTOP #nltop ] ] ] ],
+    C-CONT [ HOOK #hook,
+	     RELS [ LIST < quant-relation &
+			   [ PRED exist_q_rel,
+			     ARG0 #nidx,
+			     RSTR #harg ] . #lrels >,
+		    LAST #lrlast ],
+	     HCONS [ LIST < qeq &
+			    [ HARG #harg,
+			      LARG #nltop ] . #lhcons >,
+		     LAST #lhlast ],
+	     ICONS #licons ] ].
+
+
 ;;; Lexical rule types for aspect
 
 

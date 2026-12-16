@@ -172,23 +172,16 @@
 ! 跟(他) 							 跟 \1 
 ! 跟(您) 							 跟 \1 
 
-! (河)里 							 \1 里 
-! (家)里 							 \1 里 
-! (花园)里 							 \1 里 
-! (城)里 							 \1 里 
+; 2026-12-16: a noun and the place word after it written as one token (床上, 脸上, 家里) are
+; no longer divided here: the token is analysed as the place phrase inside one word
+; (fused-loc-lex-rule, cmn/zhs/irules-fused.tdl), as the gold takes it. The rules that
+; divided 河里, 家里, 花园里, 城里, 世界上, 床上, 墙上, 脸上, 班上, 树上, 街上 are removed.
 
 ! (在)家 							 \1 家 
 ! (在)内 							 \1 内 
 
 ! (对)此 							 \1 此 
 
-! (世界)上 							 \1 上 
-! (床)上 							 \1 上 
-! (墙)上 							 \1 上 
-! (脸)上 							 \1 上 
-! (班)上 							 \1 上 
-! (树)上 							 \1 上 
-! (街)上 							 \1 上 
 ;===============================================================================
 ; There are many bound morphemes that should not be split. We need to come up
 ; with a better more consistent treament.

@@ -829,3 +829,264 @@ fused-v1-lex-rule &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "入", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_入_v_1_rel" ] ] ] ].
+
+;;; Place words after a noun in one token (床上, 船上): fused-loc-lex-rule.
+
+fused-loc-上_n_loc :=
+%suffix (* 上)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "上" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上_n_loc_rel" ] ].
+
+fused-loc-上边_n_loc :=
+%suffix (* 上边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "上边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上边_n_loc_rel" ] ].
+
+fused-loc-上面_n_loc :=
+%suffix (* 上面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "上面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_上面_n_loc_rel" ] ].
+
+fused-loc-下_n_loc :=
+%suffix (* 下)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "下" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下_n_loc_rel" ] ].
+
+fused-loc-下边_n_loc :=
+%suffix (* 下边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "下边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下边_n_loc_rel" ] ].
+
+fused-loc-下面_n_loc :=
+%suffix (* 下面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "下面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下面_n_loc_rel" ] ].
+
+fused-loc-东_n_loc :=
+%suffix (* 东)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "东" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_东_n_loc_rel" ] ].
+
+fused-loc-东边_n_loc :=
+%suffix (* 东边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "东边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_东边_n_loc_rel" ] ].
+
+fused-loc-东面_n_loc :=
+%suffix (* 东面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "东面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_东面_n_loc_rel" ] ].
+
+fused-loc-前_n_loc :=
+%suffix (* 前)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "前" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前_n_loc_rel" ] ].
+
+fused-loc-前边_n_loc :=
+%suffix (* 前边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "前边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前边_n_loc_rel" ] ].
+
+fused-loc-前面_n_loc :=
+%suffix (* 前面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "前面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前面_n_loc_rel" ] ].
+
+fused-loc-北_n_loc :=
+%suffix (* 北)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "北" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北_n_loc_rel" ] ].
+
+fused-loc-北边_n_loc :=
+%suffix (* 北边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "北边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北边_n_loc_rel" ] ].
+
+fused-loc-北面_n_loc :=
+%suffix (* 北面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "北面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_北面_n_loc_rel" ] ].
+
+fused-loc-南_n_loc :=
+%suffix (* 南)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "南" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_南_n_loc_rel" ] ].
+
+fused-loc-南边_n_loc :=
+%suffix (* 南边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "南边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_南边_n_loc_rel" ] ].
+
+fused-loc-南面_n_loc :=
+%suffix (* 南面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "南面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_南面_n_loc_rel" ] ].
+
+fused-loc-右_n_loc :=
+%suffix (* 右)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "右" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "右", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_右_n_loc_rel" ] ].
+
+fused-loc-右边_n_loc :=
+%suffix (* 右边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "右边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "右边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_右边_n_loc_rel" ] ].
+
+fused-loc-右面_n_loc :=
+%suffix (* 右面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "右面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "右面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_右面_n_loc_rel" ] ].
+
+fused-loc-后_n_loc :=
+%suffix (* 后)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "后" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_后_n_loc_rel" ] ].
+
+fused-loc-后边_n_loc :=
+%suffix (* 后边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "后边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_后边_n_loc_rel" ] ].
+
+fused-loc-后面_n_loc :=
+%suffix (* 后面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "后面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_后面_n_loc_rel" ] ].
+
+fused-loc-外_n_loc :=
+%suffix (* 外)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "外" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外_n_loc_rel" ] ].
+
+fused-loc-外边_n_loc :=
+%suffix (* 外边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "外边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外边_n_loc_rel" ] ].
+
+fused-loc-外面_n_loc :=
+%suffix (* 外面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "外面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_外面_n_loc_rel" ] ].
+
+fused-loc-左_n_loc :=
+%suffix (* 左)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "左" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "左", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_左_n_loc_rel" ] ].
+
+fused-loc-左边_n_loc :=
+%suffix (* 左边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "左边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "左边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_左边_n_loc_rel" ] ].
+
+fused-loc-左面_n_loc :=
+%suffix (* 左面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "左面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "左面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_左面_n_loc_rel" ] ].
+
+fused-loc-旁边_n :=
+%suffix (* 旁边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "旁边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旁", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_旁边_n_rel" ] ].
+
+fused-loc-西_n_loc :=
+%suffix (* 西)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "西" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_西_n_loc_rel" ] ].
+
+fused-loc-西边_n_loc :=
+%suffix (* 西边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "西边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_西边_n_loc_rel" ] ].
+
+fused-loc-西面_n_loc :=
+%suffix (* 西面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "西面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_西面_n_loc_rel" ] ].
+
+fused-loc-里_n_loc :=
+%suffix (* 里)
+fused-loc-lex-rule &
+[ --FL2 n-rel-loc_le & [ STEM < "里" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "里", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_里_n_loc_rel" ] ].
+
+fused-loc-里边_n_loc :=
+%suffix (* 里边)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "里边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "里边", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_里边_n_loc_rel" ] ].
+
+fused-loc-里面_n_loc :=
+%suffix (* 里面)
+fused-loc-lex-rule &
+[ --FL2 n-opt-rel-loc_le & [ STEM < "里面" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "里面", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_里面_n_loc_rel" ] ].

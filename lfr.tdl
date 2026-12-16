@@ -1044,3 +1044,18 @@ fused_v1+rslt_adj_piece_lfr := lexical_filtering_rule &
     +INPUT < rslt-comp-adj-marking-rule >,
     +OUTPUT < >,
     +POSITION "C1@I1" ].
+
+;;; 2026-12-16: the same two filters for a noun and place word in one token (床上, 船上: see
+;;; fused-loc-lex-rule): no fused analysis of a token the lexicon lists (家里, 楼上, 头上 are
+;;; entries), and no second analysis from the lattice pieces of the token (船 + 上_n_loc).
+fused_loc+listed_word_lfr := lexical_filtering_rule &
+  [ +CONTEXT < lex-item & [ STEM < #form > ] >,
+    +INPUT < [ --FL2 sign,
+               TRAITS < [ +FORM #form ] > ] >,
+    +OUTPUT < >,
+    +POSITION "I1@C1, C1@I1" ].
+fused_loc+place_piece_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ --FL2 sign ] >,
+    +INPUT < relational-noun-lex >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
