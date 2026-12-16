@@ -455,6 +455,7 @@ serial-vp := serial-vp-phrase.
 ;; 2026-12-09: correlative subordination (一 … 就, 越 … 越), see zhong.tdl.
 corr-yi-jiu := corr-yi-jiu-phrase.
 corr-yue-yue := corr-yue-yue-phrase.
+corr-yibian := corr-yibian-phrase.
 corr-zero := corr-zero-phrase.
 
 v-extent := v-extent-phrase.
@@ -575,6 +576,11 @@ subconj-alone-frag := subconj-alone-fragment-phrase.
 subj-mod-frag := subj-mod-fragment-phrase.
 mod-frag-int := mod-fragment-adv-int-phrase.
 mod-frag-scop := mod-fragment-adv-scop-phrase.
+;; 2026-12-16, see zhong.tdl
+clause-zai-advl-frag := clause-zai-adverbial-fragment-phrase.
+clause-dang-advl-frag := clause-dang-adverbial-fragment-phrase.
+clause-zi-advl-frag := clause-zi-adverbial-fragment-phrase.
+mod-advl-frag := mod-opening-adverbial-fragment-phrase.
 
 
 

@@ -1009,3 +1009,8 @@ join_新+南+威尔士州_tmr := three_one_join_tmt &
 join_麻婆+豆腐_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^麻婆$ ], [ +FORM ^豆腐$ ] >,
   +OUTPUT < [ +FORM "麻婆豆腐" ] > ].   ; 麻婆豆腐_n_1
+
+;; 2026-12-16 (cats3): 二副 'second mate' (zdic.net 二副: 名), written 二 副 by the segmenter.
+join_二+副_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^二$ ], [ +FORM ^副$ ] >,
+  +OUTPUT < [ +FORM "二副" ] > ].   ; 二副_n_1
