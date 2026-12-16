@@ -1203,10 +1203,10 @@ comma_c := conj_-_e_le &
     SYNSEM.LKEYS.KEYREL.PRED "_不但_coord_rel",
     TRAITS native_token_list ].
 
-以后_sc := conj_-_sub-post_le &
+以后_sc := n_-_cl-loc_le &
   [ STEM < "以后" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以后_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_以后_n_loc_rel",
     TRAITS native_token_list ].
 
 可是_r_1 := adv_-_vp-pre_le &

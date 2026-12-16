@@ -51870,16 +51870,16 @@
     TRAITS native_token_list ].
 
 ; 时/时候 as clause-final temporal subordinator in 当...时(候) construction
-时_sc := conj_-_sub-post_le &
+时_sc := n_-_cl-loc_le &
   [ STEM < "时" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_时_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_时_n_loc_rel",
     TRAITS native_token_list ].
 
-时候_sc := conj_-_sub-post_le &
+时候_sc := n_-_cl-loc_le &
   [ STEM < "时候" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_时候_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_时候_n_loc_rel",
     TRAITS native_token_list ].
 
 ; Dual-category entries for tokens blocking as wrong POS
@@ -52172,52 +52172,43 @@ rdquot-marker-ascii := rquote &
 
 
 ;;; Clause-final temporal words (2026-12-04): 他 死 后 ，  离任 前 ，  他 来 之前 ，
-;;; Same type as 时_sc and 以后_sc.
-后_sc := conj_-_sub-post_le &
+;;; 2026-12-16: temporal localizer nouns with a clause as complement (n_-_cl-loc_le, see
+;;; clausal-loc-noun-lex), as 时_sc and 以后_sc; 在 before them is 在_p_2. They were
+;;; clause-final subordinating conjunctions with a framing 在_sc_frame (removed).
+后_sc := n_-_cl-loc_le &
   [ STEM < "后" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_后_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_后_n_loc_rel",
     TRAITS native_token_list ].
 
-前_sc := conj_-_sub-post_le &
+前_sc := n_-_cl-loc_le &
   [ STEM < "前" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_前_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_前_n_loc_rel",
     TRAITS native_token_list ].
 
-之后_sc := conj_-_sub-post_le &
+之后_sc := n_-_cl-loc_le &
   [ STEM < "之后" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_之后_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_之后_n_loc_rel",
     TRAITS native_token_list ].
 
-之前_sc := conj_-_sub-post_le &
+之前_sc := n_-_cl-loc_le &
   [ STEM < "之前" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_之前_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_之前_n_loc_rel",
     TRAITS native_token_list ].
 
-以前_sc := conj_-_sub-post_le &
+以前_sc := n_-_cl-loc_le &
   [ STEM < "以前" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以前_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_以前_n_loc_rel",
     TRAITS native_token_list ].
 
-以来_sc := conj_-_sub-post_le &
+以来_sc := n_-_cl-loc_le &
   [ STEM < "以来" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以来_subord_rel",
-    TRAITS native_token_list ].
-
-;;; The preposition that opens such a clause: 在 他 死 后 ，  当 他 来 时 ，
-在_sc_frame := conj_-_sub-frame_le &
-  [ STEM < "在" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH one ],
-    TRAITS native_token_list ].
-
-当_sc_frame := conj_-_sub-frame_le &
-  [ STEM < "当" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "当", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_以来_n_loc_rel",
     TRAITS native_token_list ].
 
 
@@ -54131,12 +54122,6 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_深思熟虑_v_1_rel",
     TRAITS native_token_list ].
 
-;; 自 opening a temporal clause closed by 以来 (自 周日 早上 的 动乱 开始 以来), as 在_sc_frame and 当_sc_frame.
-自_sc_frame := conj_-_sub-frame_le &
-  [ STEM < "自" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH one ],
-    TRAITS native_token_list ].
-
 ;; 很快 before the subject (但 很快 她 就 意识 到), as 之后_r_1.
 ;; 2026-12-08: two tokens, see 很快_r_1 in lexicon.tdl.
 很快_r_2 := adv_-_s-pre-rel_le &
@@ -55860,10 +55845,10 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;;; 期间 closing a clause, as 时 and 后 do: 在 访问 釜山 期间, 在 被 警方 拘留 期间.
-期间_sc := conj_-_sub-post_le &
+期间_sc := n_-_cl-loc_le &
   [ STEM < "期间" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "期", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_期间_x_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_期间_n_loc_rel",
     TRAITS native_token_list ].
 
 ;;; 视为 before a verb phrase (此举 被 视为 蓄意 挑衅); 视为_v_1 takes a noun phrase, 视为_v_2 an
@@ -56465,10 +56450,10 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 之际 closing a clause (在 … 面临 诸多 挑战 与 分歧 之际); beside 之际_n_1
-之际_sc := conj_-_sub-post_le &
+之际_sc := n_-_cl-loc_le &
   [ STEM < "之际" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_之际_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_之际_n_loc_rel",
     TRAITS native_token_list ].
 
 
@@ -56983,10 +56968,10 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 600d L1098: 并 在 被 直升机 送往 墨西哥城 途中 身亡 。 -- 途中 closing a clause inside 在 …, "on the way while …", as 期间_sc and 之际_sc; beside the noun 途中_n_1 (recalled: 现代汉语词典, 在 … 途中)
-途中_sc := conj_-_sub-post_le &
+途中_sc := n_-_cl-loc_le &
   [ STEM < "途中" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "途", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_途中_subord_rel",
+    SYNSEM.LKEYS.KEYREL.PRED "_途中_n_loc_rel",
     TRAITS native_token_list ].
 
 ;; 600d L1128: 而 尽管 第一 场 Messi 带领 的 Argentina 输给 了 Saudi Arabia ， -- 带领 + NP "lead (a team)" without a following VP; only the object-control entry existed (recalled)

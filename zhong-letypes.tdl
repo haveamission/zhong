@@ -324,6 +324,16 @@ This is a relational locative noun (that expects a noun complement). This includ
 """.
 
 
+n_-_cl-loc_le := clausal-loc-noun-lex & nonque-item
+"""
+2026-12-16. A temporal localizer noun with a clause (or a predicate whose subject is dropped)
+as its complement: 后, 前, 以后, 之后, 以前, 之前, 以来, 时, 时候, 期间, 之际, 途中. See
+clausal-loc-noun-lex in zhong-lextypes.tdl for the analysis and its sources.
+<ex> 在 他 死 后 ，
+<ex> 他 回 家 以后 睡觉 了 。
+<nex> 他 后 。
+""".
+
 ; n-opt-rel-loc_le := relational-opt-comp-noun-lex
 n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex & nonque-item
 """
