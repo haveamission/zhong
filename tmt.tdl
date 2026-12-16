@@ -228,6 +228,13 @@ alphabetic := alphanumeric.
 numeric := alphanumeric.
 
 ;;
+;; 2026-12-16 (noparse4): a token joined across a segmenter boundary from the edge piece of a
+;; divided token (tmr/reseg.tdl). Not non_ne: the rules that recognise names and other
+;; patterns from the pieces of a token (tmr/ne1.tdl, which ask for non_ne) do not take it for
+;; a word of the segmenter's text.
+reseg_join := token_class.
+
+;;
 ;; in parsing partially bracketed inputs, we introduce special-purpose bracket
 ;; tokens, e.g. |the ¦[0 parking lot 0]¦ attendant arrived.|  these are parsed
 ;; in token mapping, using a custom +CLASS value.
