@@ -564,6 +564,10 @@ subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
 ;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
 subconj-alone-frag := subconj-alone-fragment-phrase.
+;;; 2026-12-16: subject and adverbials before a comma, the predicate in the next chunk.
+subj-mod-frag := subj-mod-fragment-phrase.
+mod-frag-int := mod-fragment-adv-int-phrase.
+mod-frag-scop := mod-fragment-adv-scop-phrase.
 
 
 

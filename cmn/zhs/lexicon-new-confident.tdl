@@ -59349,3 +59349,9 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_仿佛_a_num_rel",
     TRAITS native_token_list ].
+
+一边_n_1 := n-opt-rel-loc_le &
+  [ STEM < "一边" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一边_n_rel",
+    TRAITS native_token_list ].
