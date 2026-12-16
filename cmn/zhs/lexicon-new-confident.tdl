@@ -59334,3 +59334,215 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仿", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_仿佛_a_num_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-16: verbs that are also nouns (名动词), by Zhu Dexi's tests or a dictionary noun
+;;; class (see the commit message); the nominal reading of N 的 V alone is not counted.
+;; 覆盖: en.wiktionary Noun "cover; plant cover; vegetation"; zdic 名 (地面的植被); 云层 覆盖 'cloud cover'
+覆盖_n_1 := n_-_le &
+  [ STEM < "覆盖" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "覆", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_覆盖_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 变更: Zhu: head of a nominal with a noun modifier and no 的, after a determiner: 任何 配方 变更 (corpus)
+变更_n_1 := n_-_le &
+  [ STEM < "变更" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_变更_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 胜利: en.wiktionary Noun "victory; success"; zdic 名 动; CCL 2022 名动词表; classifier: 这 场 胜利 (corpus x7)
+胜利_n_1 := n_-_le &
+  [ STEM < "胜利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_胜利_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 主演: en.wiktionary Noun "leading role (in a performance)": 该片 主演 杨紫琼
+主演_n_1 := n_-_le &
+  [ STEM < "主演" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "主", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_主演_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 考虑: Zhu: noun modifier without 的: 出于 国家 安全 考虑 'out of national-security considerations' (corpus)
+考虑_n_1 := n_-_le &
+  [ STEM < "考虑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "考", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_考虑_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 对抗: zdic 名 动 "双方对立相持不下": 降低 对抗
+对抗_n_1 := n_-_le &
+  [ STEM < "对抗" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对抗_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 往来: Zhu: noun modifier without 的: 商业 往来, 人员 往来 (corpus)
+往来_n_1 := n_-_le &
+  [ STEM < "往来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "往", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_往来_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 犯罪: Zhu: noun modifier without 的: 仇恨 犯罪, 武器 犯罪, 网络 犯罪 (corpus)
+犯罪_n_1 := n_-_le &
+  [ STEM < "犯罪" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "犯", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_犯罪_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 购物: Zhu: noun modifier without 的: 手机 购物 的 增长, 线上 购物 (corpus)
+购物_n_1 := n_-_le &
+  [ STEM < "购物" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "购", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_购物_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 制裁: Zhu: noun modifier without 的, object of the frame 在 … 下: 在 美国 制裁 下 (corpus)
+制裁_n_1 := n_-_le &
+  [ STEM < "制裁" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "制", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_制裁_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 测量: Zhu: noun modifier without 的: 血压 测量 等 新 功能 (corpus)
+测量_n_1 := n_-_le &
+  [ STEM < "测量" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "测", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_测量_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 运营: Zhu: noun modifier without 的: 专注于 业务 运营 (corpus)
+运营_n_1 := n_-_le &
+  [ STEM < "运营" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "运", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_运营_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 使用: CCL 2022 名动词表 (2022.ccl-1.11, 表1); noun modifier without 的: 社交 媒体 使用 (corpus)
+使用_n_1 := n_-_le &
+  [ STEM < "使用" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_使用_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 发生: CCL 2022 名动词表 (2022.ccl-1.11, 表1)
+发生_n_1 := n_-_le &
+  [ STEM < "发生" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发生_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 邀请: Zhu: noun modifier without 的: 发出 访问 邀请 (corpus)
+邀请_n_1 := n_-_le &
+  [ STEM < "邀请" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "邀", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_邀请_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 审核: Zhu: noun modifier without 的: 内容 审核 (corpus x2)
+审核_n_1 := n_-_le &
+  [ STEM < "审核" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "审", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_审核_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 中断: Zhu: noun modifier without 的: 供应链 中断 的 情况 (corpus)
+中断_n_1 := n_-_le &
+  [ STEM < "中断" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_中断_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 逮捕: Zhu: object of 进行: 进行 逮捕; demonstrative-classifier: 这次 逮捕 (corpus x4)
+逮捕_n_1 := n_-_le &
+  [ STEM < "逮捕" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "逮", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_逮捕_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 对峙: Zhu: noun modifier without 的: 能源 对峙, 贸易 对峙 (corpus)
+对峙_n_1 := n_-_le &
+  [ STEM < "对峙" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对峙_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 转移: Zhu: noun modifier without 的: 权力 转移 (corpus)
+转移_n_1 := n_-_le &
+  [ STEM < "转移" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_转移_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 渴望: zdic 动 名 "迫切地希望"
+渴望_n_1 := n_-_le &
+  [ STEM < "渴望" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渴", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_渴望_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 存在: en.wiktionary Noun "existence; being; presence"; zdic 名
+存在_n_1 := n_-_le &
+  [ STEM < "存在" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "存", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_存在_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 团结: Zhu: noun modifier without 的: 促进 全球 团结, 人类 团结 (corpus)
+团结_n_1 := n_-_le &
+  [ STEM < "团结" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "团", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_团结_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 侵略: zdic 名 "一切对他国领土、主权的侵犯 … 的行动" (例 侵略战争)
+侵略_n_1 := n_-_le &
+  [ STEM < "侵略" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "侵", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_侵略_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 观察: CCL 2022 名动词表 (2022.ccl-1.11, 表1)
+观察_n_1 := n_-_le &
+  [ STEM < "观察" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_观察_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 忧虑: zdic 动 名 "忧愁思虑"
+忧虑_n_1 := n_-_le &
+  [ STEM < "忧虑" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "忧", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_忧虑_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 震惊: zdic 名 动 "震撼惊骇"
+震惊_n_1 := n_-_le &
+  [ STEM < "震惊" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "震", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_震惊_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 互动: Zhu: noun modifier without 的: 内容 互动, 用户 互动 (corpus)
+互动_n_1 := n_-_le &
+  [ STEM < "互动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "互", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_互动_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 短缺: Zhu: noun modifier without 的: 应对 全球 芯片 短缺 的 影响 (corpus)
+短缺_n_1 := n_-_le &
+  [ STEM < "短缺" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_短缺_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 到来: CCL 2022 名动词表 (2022.ccl-1.11, 表1)
+到来_n_1 := n_-_le &
+  [ STEM < "到来" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "到", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_到来_n_1_rel",
+    TRAITS native_token_list ].
