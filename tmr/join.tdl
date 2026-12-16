@@ -859,3 +859,102 @@ join_小+梅_tmr := two_one_join_tmt &
 join_一+些_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^些$ ] >,
   +OUTPUT < [ +FORM "一些" ] > ].   ; 一些_d, 一些_r_1
+
+;;; Words REPP divides that have a one-token entry and nothing that joined them, so the entry was
+;;; never reached (2026-12-16): 变得 and 送往 (REPP: (变)得, (送)往), the answers 是的 and 好的 (REPP:
+;;; X的), and the separable verbs (离合词) of the REPP section "Splitting Verbs + Nouns". A separable
+;;; verb written together is one verb (Chinese Grammar Wiki, "Separable verb"); the tokens stay for
+;;; the divided form. Divisions REPP makes on purpose and that have no other analysis as one word are
+;;; not joined here: determiner + classifier (这些, 这种, 每次), noun + localizer (家里, 街上).
+
+join_变+得_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^变$ ], [ +FORM ^得$ ] >,
+  +OUTPUT < [ +FORM "变得" ] > ].   ; 变得_v_1
+
+join_送+往_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^送$ ], [ +FORM ^往$ ] >,
+  +OUTPUT < [ +FORM "送往" ] > ].   ; 送往_v
+
+join_是+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^是$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "是的" ] > ].   ; 是的_ij
+
+join_好+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^好$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "好的" ] > ].   ; 好的_ij
+
+join_上+班_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^上$ ], [ +FORM ^班$ ] >,
+  +OUTPUT < [ +FORM "上班" ] > ].   ; 上班_v_1
+
+join_下+雪_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^下$ ], [ +FORM ^雪$ ] >,
+  +OUTPUT < [ +FORM "下雪" ] > ].   ; 下雪_v_1
+
+join_值+班_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^值$ ], [ +FORM ^班$ ] >,
+  +OUTPUT < [ +FORM "值班" ] > ].   ; 值班_v_1
+
+join_做+饭_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^做$ ], [ +FORM ^饭$ ] >,
+  +OUTPUT < [ +FORM "做饭" ] > ].   ; 做饭_v_1
+
+join_关+门_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^关$ ], [ +FORM ^门$ ] >,
+  +OUTPUT < [ +FORM "关门" ] > ].   ; 关门_v_1
+
+join_出+院_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^出$ ], [ +FORM ^院$ ] >,
+  +OUTPUT < [ +FORM "出院" ] > ].   ; 出院_v_1
+
+join_喝+酒_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^喝$ ], [ +FORM ^酒$ ] >,
+  +OUTPUT < [ +FORM "喝酒" ] > ].   ; 喝酒_v_1
+
+join_怀+孕_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^怀$ ], [ +FORM ^孕$ ] >,
+  +OUTPUT < [ +FORM "怀孕" ] > ].   ; 怀孕_v_1
+
+join_撒+谎_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^撒$ ], [ +FORM ^谎$ ] >,
+  +OUTPUT < [ +FORM "撒谎" ] > ].   ; 撒谎_v_1
+
+join_毕+业_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^毕$ ], [ +FORM ^业$ ] >,
+  +OUTPUT < [ +FORM "毕业" ] > ].   ; 毕业_v_1
+
+join_洗+澡_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^洗$ ], [ +FORM ^澡$ ] >,
+  +OUTPUT < [ +FORM "洗澡" ] > ].   ; 洗澡_v_1
+
+join_滑+冰_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^滑$ ], [ +FORM ^冰$ ] >,
+  +OUTPUT < [ +FORM "滑冰" ] > ].   ; 滑冰_v_1
+
+join_滑+雪_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^滑$ ], [ +FORM ^雪$ ] >,
+  +OUTPUT < [ +FORM "滑雪" ] > ].   ; 滑雪_v_1
+
+join_生+病_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^生$ ], [ +FORM ^病$ ] >,
+  +OUTPUT < [ +FORM "生病" ] > ].   ; 生病_v_1
+
+join_签+字_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^签$ ], [ +FORM ^字$ ] >,
+  +OUTPUT < [ +FORM "签字" ] > ].   ; 签字_v_1
+
+join_结+婚_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^结$ ], [ +FORM ^婚$ ] >,
+  +OUTPUT < [ +FORM "结婚" ] > ].   ; 结婚_v_1
+
+join_聊+天_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^聊$ ], [ +FORM ^天$ ] >,
+  +OUTPUT < [ +FORM "聊天" ] > ].   ; 聊天_v_1
+
+join_说+谎_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^说$ ], [ +FORM ^谎$ ] >,
+  +OUTPUT < [ +FORM "说谎" ] > ].   ; 说谎_v_1
+
+join_跑+步_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^跑$ ], [ +FORM ^步$ ] >,
+  +OUTPUT < [ +FORM "跑步" ] > ].   ; 跑步_v_1

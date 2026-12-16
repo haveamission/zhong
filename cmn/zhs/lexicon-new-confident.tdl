@@ -58789,3 +58789,27 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_零_a_att_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16: 没有 as a verb, "not have; there is no" (没有 钱, 没有 益处, 扁担 没有 板凳 宽). The
+;; word is a verb and an adverb (Wiktionary 沒有, read 2026-12-16); 没 is its short form "without
+;; altering its meaning" (Chinese Grammar Wiki, "Negation of 'you' with 'mei'", read 2026-12-16),
+;; so this entry is 没_v_2 with the full form and the same predicate. The adverb is 没有_r_2.
+没有_v_1 := v_np_le &
+  [ STEM < "没有" >,
+    SYNSEM [ BARE +,
+	     LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
+	     LKEYS.KEYREL.PRED "_没有_v_2_rel",
+	     LOCAL.CAT.HEAD.LZG no-lzg-asp,
+	     NON-LOCAL.SLASH 0-dlist],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: 变得 + adjective "become, come to be" (情况 会 变得 更 糟, 变得 更加 困难). Subject +
+;; 变得 + Adj. is the pattern (Wiktionary 變得, verb "to come to be"; laoshi.io grammar 590 and
+;; the ChinesePod dictionary entry 变得, read 2026-12-16: 变得 is placed before an adjective,
+;; 变成 before a noun). 变得_v_1 takes a verb phrase; this is the adjectival complement, as
+;; 显得_v_ap.
+变得_v_ap := v_ap_sequi_le &
+  [ STEM < "变得" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_变得_v_1_rel",
+    TRAITS native_token_list ].
