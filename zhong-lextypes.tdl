@@ -3480,6 +3480,43 @@ pred-adj-optspr-lex := pred-adj-lex &
 						       VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ] ],
 					 OPT bool ] > ] ] ] ] ].
 
+;;; 2026-12-16: adjectives with a verb phrase complement: 容易 使用 'easy to use', 容易 发生
+;;; 'likely to happen', 伤口 容易 感染 'the wound easily gets infected', 难 做 'hard to do'.
+;;; Source (read 2026-12-16): en.wiktionary 容易, Chinese: Adjective, "easy; simple", "likely;
+;;; liable; prone", with the examples 容易 使用, 容易 發生, 容易 鬧 洪水, 傷口 容易 感染. The words
+;;; were verb entries (v_vp_sequi_le, and v_vp_sequi-spr_le for a degree word); as adjectives
+;;; they take a degree word as other adjectives do (很 容易 受到 影响), so one entry does both.
+;;; The VP's subject is the adjective's subject (trans-first-arg-control-lex-item: ARG1 the
+;;; subject, ARG2 the VP's handle), as with the verbs they replace.
+;;; It is not a basic-adjective-lex, which has one argument (basic-one-arg); it states that
+;;; type's other constraints itself.
+pred-adj-vp-lex := single-rel-lex-item & norm-hook-lex-item &
+		   trans-first-arg-control-lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < >,
+				  PRED-KEY #key ],
+			   VAL [ SUBJ < #subj >,
+				 COMPS < #comp >,
+				 SPR < [ LOCAL.CAT [ HEAD adv,
+						     VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ],
+					 OPT bool ] > ] ],
+		     CONT.HOOK.XARG #xarg ],
+	     LKEYS.KEYREL event-relation & [ PRED #key ] ],
+    ARG-ST < #subj & [ LOCAL [ CAT [ HEAD +nv,
+				     VAL.SPR < > ],
+			       CONT.HOOK.INDEX #xarg & [ SF prop-or-ques ] ] ],
+	     #comp & [ OPT -,
+		       LOCAL.CAT [ HEAD verb,
+				   MC na-or--,
+				   VAL [ SUBJ < unexpressed >,
+					 SPR < >,
+					 COMPS < > ] ] ] > ].
+
 pred-adj-spr-lex := pred-adj-optspr-lex &
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ OPT - ] > ] ] ] ] ].
 

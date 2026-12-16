@@ -1089,6 +1089,16 @@ a_-_opt_spr
 a_-_no_spr
 """.
 
+a_vp_sequi_le := pred-adj-vp-lex & nonque-item
+"""
+2026-12-16. An adjective with a verb phrase as its complement, whose subject is the
+adjective's subject: 容易 'easy to; liable to', 难 'hard to'. See pred-adj-vp-lex.
+<ex>这 本 书 很 容易 读
+<ex>伤口 容易 感染
+<ex>更 容易 被 散射
+<nex>容易 他 来
+""".
+
 a_-_aabb_le := adj-aabb-lex & nonque-item.
 
 a_-_abb_le := adj-abb-lex & nonque-item.

@@ -50120,7 +50120,9 @@
 
 ; 容易 — existing entry is a_-_pred_le (predicative adjective).
 ; VP complement: "容易 做", "容易 忘记".
-容易_v_1 := v_vp_sequi_le &
+; 2026-12-16: an adjective with a VP complement (a_vp_sequi_le; en.wiktionary 容易: Adjective,
+; 容易 使用, 容易 發生); it takes a degree word itself, so 容易_v_spr is removed.
+容易_v_1 := a_vp_sequi_le &
   [ STEM < "容易" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_容易_v_1_rel",
@@ -50128,7 +50130,8 @@
 
 ; 难 — existing entry is a_-_pred_le (predicative adjective).
 ; VP complement: "难 做", "难 忘记".
-难_v_1 := v_vp_sequi_le &
+; 2026-12-16: an adjective with a VP complement (a_vp_sequi_le), as 容易_v_1; 难_v_spr removed.
+难_v_1 := a_vp_sequi_le &
   [ STEM < "难" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_难_v_1_rel",
@@ -53429,18 +53432,6 @@ s_更多_d := d_-_nocls_le &
 ;;; entries could not simply be retyped: the topic rule (filler-head) rejects a
 ;;; degree-taking verb that has no degree word (这 本 书 我 喜欢 fails), so retyping would lose
 ;;; 狗 他 害怕.
-难_v_spr := v_vp_sequi-spr_le &
-  [ STEM < "难" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
-    SYNSEM [ LKEYS.KEYREL.PRED "_难_v_1_rel" ],
-    TRAITS native_token_list ].
-
-容易_v_spr := v_vp_sequi-spr_le &
-  [ STEM < "容易" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
-    SYNSEM [ LKEYS.KEYREL.PRED "_容易_v_1_rel" ],
-    TRAITS native_token_list ].
-
 受_v_spr := v_np-spr_le &
   [ STEM < "受" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH one ],
@@ -59545,4 +59536,13 @@ T恤_n_1 := n_-_le &
   [ STEM < "到来" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "到", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_到来_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16: 使得 with an adjective phrase, as 使_v_3, 让_v_5, 令_v_3 (v_np-ap_oequi_le): 这 使得
+;; 它 很 容易 受到 …… 的 影响 (600d), now that 容易 + VP is an adjective (a_vp_sequi_le).
+使得_v_ap := v_np-ap_oequi_le &
+  [ STEM < "使得" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_使得_v_1_rel",
+    SYNSEM.LOCAL.CAT.HEAD.LZG bu-asp,
     TRAITS native_token_list ].
