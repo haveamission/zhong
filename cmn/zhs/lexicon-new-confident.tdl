@@ -59181,10 +59181,46 @@ T恤_n_1 := n_-_le &
 ;; 小 包; 我 就 一 个 哥哥; 就 这 两 个 菜 有点 咸; 就 你 聪明). Chinese Grammar Wiki, "Expressing
 ;; 'small quantity' with 'jiu'" (resources.allsetlearning.com/chinese/grammar/"Just"_with_"jiu"),
 ;; read 2026-12-16: Subj. + 就 + Number + [Measure Word] + Noun, with no verb (就有 would not be
-;; correct); 就 also before a demonstrative phrase or a pronoun. Same type as 尤其是_r_2 (a focus
-;; adverb before a noun phrase); 就_r_1 is the pre-VP adverb, 就_p the preposition "concerning".
+;; correct); 就 also before a demonstrative phrase or a pronoun. A focus adverb before a noun
+;; phrase as 尤其是_r_2, in its own type adv_-_qnp-pre_le because the noun phrase may have no noun
+;; (一 小 包, 这些); 就_r_1 is the pre-VP adverb, 就_p the preposition "concerning".
 就_r_np := adv_-_qnp-pre_le &
   [ STEM < "就" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_就_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): words with no entry, or with no entry of the class a failing chunk
+;; needs. Sources read 2026-12-16 (Wiktionary unless said otherwise):
+;; 妙 adjective "subtle; wonderful, exquisite" (描绘 桂林 山水 之 妙: the adjective as the noun
+;; after 之, by a-nominalization as 之 美).
+妙_j_1 := a_-_pred_le &
+  [ STEM < "妙" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "妙", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_妙_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 灾 noun "calamity, disaster; personal misfortune", literary or in compounds; 牢狱之灾 and
+;; 无妄之灾 listed (他 仍 可能 面临 数 年 的 牢狱 之 灾).
+灾_n_1 := n_-_le &
+  [ STEM < "灾" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灾", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_灾_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 现年 noun "current age" (现年 88 岁 的 教皇: [现年 [88 岁]] as 今年 88 岁, the amount as the
+;; predicate of the noun). 现年_r_1 (an adverb) stays.
+现年_n_1 := n_-_le &
+  [ STEM < "现年" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "现", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_现年_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 擅长 verb "to be good at, skilled in" with a noun object (Youdao 新汉英大辞典: 他擅长摄影,
+;; 我擅长水墨丹青); the object may be left out when it is given (但是 我 不 太 擅长). 擅长_v_1
+;; (with a verb phrase) stays.
+擅长_v_2 := v_np-spr_le &
+  [ STEM < "擅长" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "擅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_擅长_v_1_rel",
     TRAITS native_token_list ].

@@ -65624,7 +65624,10 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 
-现场_n_1 := n_-_l_pn_le &
+;; 2026-12-16 (noparse2): a common noun "scene (of a crime, accident); site, spot" (Wiktionary
+;; 現場, noun; 犯罪現場, 事发现场; read 2026-12-16), not a place name: 多 个 相关 现场, 犯罪 现场.
+;; Missed by the retyping of common place nouns (3bd6725); CARG kept as there.
+现场_n_1 := n_-_le &
   [ STEM < "现场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "现", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.CARG "现场",
