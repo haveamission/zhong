@@ -1009,3 +1009,16 @@ join_新+南+威尔士州_tmr := three_one_join_tmt &
 join_麻婆+豆腐_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^麻婆$ ], [ +FORM ^豆腐$ ] >,
   +OUTPUT < [ +FORM "麻婆豆腐" ] > ].   ; 麻婆豆腐_n_1
+
+;;; 2026-12-16 (noparse4): words the segmenter writes as two tokens.
+join_古+埃及_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^古$ ], [ +FORM ^埃及$ ] >,
+  +OUTPUT < [ +FORM "古埃及" ] > ].   ; 古埃及_n_1
+
+join_古埃+及_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^古埃$ ], [ +FORM ^及$ ] >,
+  +OUTPUT < [ +FORM "古埃及" ] > ].   ; 古埃及_n_1
+
+join_标准+普尔_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^标准$ ], [ +FORM ^普尔$ ] >,
+  +OUTPUT < [ +FORM "标准普尔" ] > ].   ; 标准普尔_n_1

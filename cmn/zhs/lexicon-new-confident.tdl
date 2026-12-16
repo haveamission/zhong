@@ -59482,3 +59482,50 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_可_coord_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-16 (noparse4). 做成 "to make; to produce" with its product as the object (Wiktionary 做成,
+;; verb: "to successfully complete; to finish; to make", "to do; to make; to produce"; read
+;; 2026-12-16), as 做_v_1. 做成_v_1 is the two-object "make X into Y" (v_np-np_goal_le). Needed by
+;; 火药 是 由 硝石 、 硫磺 和 木炭 做成 的 。 (400c): 是 [由 …] 做成 的, as 是 由 木炭 做 的.
+做成_v_2 := v_np_le &
+  [ STEM < "做成" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "做", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_做成_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse4). 古埃及 "Ancient Egypt" (Wiktionary 古埃及, proper noun; read 2026-12-16), a
+;; place name; the segmenter writes it 古 埃及 or 古埃 及 (joins in tmr/join.tdl). Needed by 在 古
+;; 埃及 的 医学 文献 里 ， (400c).
+古埃及_n_1 := n_-_l_pn_le &
+  [ STEM < "古埃及" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "古", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "古埃及",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse4). 标准普尔 "Standard & Poor's", the full form of 标普 (标普_n_1); its index is
+;; 标准普尔 500 指数, short 标普 500 (S&P 500): web search 2026-12-16, mg21.com "标准普尔500指数(英语:
+;; Standard & Poor's 500),简称S&P 500、标普500". The segmenter writes 标准 普尔 (join in
+;; tmr/join.tdl). Needed by 标准 普尔 500 指数 (S PX ) 经历 了 … (600d) and 但 标准 普尔 500 指数 、
+;; 道琼斯 指数 和 纳斯达克 指数 小幅 走高 。 (600d).
+标准普尔_n_1 := n_-_pn_le &
+  [ STEM < "标准普尔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "标", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.CARG "标准普尔",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse4). 走高 "(of prices, indices) to go up" (Wiktionary 走高, verb; antonym 走低;
+;; read 2026-12-16). Intransitive. Needed by 但 标准 普尔 500 指数 、 … 小幅 走高 。 (600d), whose gold
+;; line asks for the leaf 走高 (it was divided into 走 + 高).
+走高_v_1 := v_-_le &
+  [ STEM < "走高" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_走高_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse4). 连连 "repeatedly; again and again" (Wiktionary 連連, adverb; read
+;; 2026-12-16), before the verb. Needed by 浩浩羞 愧难 当 , 连连 道歉 : " … " (400c), which the
+;; re-division rules (tmr/reseg.tdl) let parse and whose gold line asks for the leaf 连连.
+连连_r_1 := adv_-_vp-pre_le &
+  [ STEM < "连连" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "连", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_连连_a_1_rel",
+    TRAITS native_token_list ].
