@@ -565,6 +565,11 @@ subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
 ;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
 subconj-alone-frag := subconj-alone-fragment-phrase.
+;; 2026-12-16, see zhong.tdl
+clause-zai-advl-frag := clause-zai-adverbial-fragment-phrase.
+clause-dang-advl-frag := clause-dang-adverbial-fragment-phrase.
+clause-zi-advl-frag := clause-zi-adverbial-fragment-phrase.
+mod-advl-frag := mod-opening-adverbial-fragment-phrase.
 
 
 

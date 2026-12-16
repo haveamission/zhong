@@ -7804,6 +7804,90 @@ conj-np-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 conj-s-fragment-plain-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 conj-s-fragment-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 subconj-mod-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+;;; 2026-12-16: an adverbial closed by a comma at the end of a chunk that opens the clause of
+;;; the next chunk, after something complete of its own in the same chunk: a clause (这 起
+;;; 案件 说明 了 | 在 涉及 私人 关系 时 ，) or another adverbial of that next clause (以后 | 无论
+;;; 遇到 什么 困难 ，, 以后 | 如果 你 有 时间 ，). A time or place frame stands at the head of its
+;;; clause, before the subject (Yip & Rimmington 2004, 11, as cited at prep-n-frame-lex; Liou
+;;; 2003, MSU thesis, 1.4, read 2026-12-16: a 以前/以后 clause with or without 在 stands
+;;; sentence-initially), so in such a chunk the adverbial belongs to what follows the comma,
+;;; not to the clause before it; the chunk is cut there (chunks are split at commas). As in the
+;;; other connective fragments, nothing in the chunk is the clause the adverbial modifies: the
+;;; two parts are joined by a relation of sequence with each part on one handle. These
+;;; chunks were parsed before only by the clause-final subordinators (后_sc, 时_sc …) and
+;;; the framing words (在_sc_frame …) attached after the clause they did not modify (head-mod-
+;;; scop), or with 以后_sc as the connective of the 无论 clause; those entries are nouns now
+;;; (n_-_cl-loc_le) and the framing words are gone.
+opening-adverbial-fragment-phrase := binary-phrase & binary-edges-phrase &
+"""
+<ex>这 起 案件 说明 了 在 涉及 私人 关系 时 ，
+<ex>以后 无论 遇到 什么 困难 ，
+<nex>这 起 案件 说明 了 在 涉及 私人 关系 时 。   (no comma: no fragment)
+"""
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD connective_fragment_head & [ MOD < > ],
+			   VAL super-saturated ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < [ INFLECTED infl-satisfied,
+	     SYNSEM [ PUNCTUATED -,
+		      PAREN -,
+		      LOCAL [ COORD -,
+			      CONT.HOOK [ LTOP #lh,
+					  INDEX #e ] ],
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ],
+	   [ INFLECTED infl-satisfied,
+	     SYNSEM [ PAREN #paren,
+		      PUNCTUATED comma+,
+		      LOCAL [ COORD -,
+			      CONT.HOOK.LTOP #rh ],
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #e ],
+	     RELS <! subord-relation & [ PRED "_seq_x_rel",
+					 LBL #ltop,
+					 L-HNDL #lh,
+					 R-HNDL #rh ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; The first part is a whole clause with its subject expressed ([SUBJK sc-overt]); the
+;;; second the phrase of a preposition that opens a temporal clause frame ([FRONT +]): 在, 当,
+;;; 自 / 自从, the words that had the framing entries (在_sc_frame, 当_sc_frame, 自_sc_frame).
+;;; The preposition is named by its first character (HEAD.CHAR.FCHAR, set on every entry and
+;;; passed up as a head feature), one rule for each.
+clause-opening-adverbial-fragment-phrase := opening-adverbial-fragment-phrase &
+  [ ARGS < [ SYNSEM.LOCAL.CAT [ HEAD +vjc & [ FORM finite,
+					    SUBJK sc-overt ],
+				MC +,
+				VAL [ SUBJ < >,
+				      COMPS < > ] ] ],
+	   [ SYNSEM.LOCAL.CAT [ HEAD prep & [ FRONT +,
+					      MOD < [ ] > ],
+				VAL saturated ] ] > ].
+clause-zai-adverbial-fragment-phrase := clause-opening-adverbial-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.CHAR.FCHAR "在" ] > ].
+clause-dang-adverbial-fragment-phrase := clause-opening-adverbial-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.CHAR.FCHAR "当" ] > ].
+clause-zi-adverbial-fragment-phrase := clause-opening-adverbial-fragment-phrase &
+  [ ARGS < [ ], [ SYNSEM.LOCAL.CAT.HEAD.CHAR.FCHAR "自" ] > ].
+
+;;; The first part is an adverbial of the same next clause that stands before a clause (a time
+;;; word: 以后, 之后, 以前; MOD of a clause with its subject, so not an adverb or preposition
+;;; phrase of the predicate), and the second a subordinate clause standing alone (如果, 无论,
+;;; 虽然 …: frag-vmod-scop).
+mod-opening-adverbial-fragment-phrase := opening-adverbial-fragment-phrase &
+  [ ARGS < [ SYNSEM.LOCAL.CAT [ HEAD +rp & [ MOD < [ LOCAL.CAT.VAL.SUBJ < > ] > ],
+				VAL saturated ] ],
+	   frag-vmod-scop-rule & [ SYNSEM.LOCAL.CAT [ HEAD mod_fragment_head,
+						      VAL super-saturated ] ] > ].
+
 subconj-np-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 subconj-alone-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 
