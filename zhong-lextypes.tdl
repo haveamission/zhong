@@ -324,6 +324,15 @@ that were n_-_h_le say [ANIMACY human] themselves.
   [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-kin,
 		   CONT.HOOK.INDEX.SORT common-s ] ].
 
+suffix-noun-lex := noun-lex & non-loc-lex-item &
+"""
+2026-12-16. A bound noun that makes a noun of the verb before it: 者 (守护 者), 商 (提供 商),
+症 (厌食 症). [NKIND nk-suffix], otherwise as nonloc-common-noun-lex.
+"""
+  [ SYNSEM.LOCAL [ CAT.HEAD [ NKIND nk-suffix,
+			      NPHOST na-or-- ],
+		   CONT.HOOK.INDEX.SORT common-s ] ].
+
 inalienable-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
 kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
 

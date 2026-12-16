@@ -172,6 +172,14 @@ first member of the compound it heads (NPHOST +, see zhong.tdl); otherwise as n_
 <ex>在 中国 的 重要 高考 期间
 """.
 
+n_-_suffix_le := suffix-noun-lex & nonque-item
+"""
+2026-12-16. A bound noun after a verb that makes a noun of it: the one who does what the verb
+says (者: 守护 者, 参与 者; 商: 提供 商, 开发 商) or the condition it names (症: 厌食 症, 健忘 症,
+失忆 症). The verb before it is kept as a noun (lfr.tdl, nominalized_v+not_vnoun_lfr).
+<ex>他 是 守护 者
+""".
+
 n_-_le := nonloc-common-noun-lex & nonque-item
 """
 Currently, general nouns such as dongxi (东西), shi (事).

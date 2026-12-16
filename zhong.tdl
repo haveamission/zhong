@@ -1008,6 +1008,11 @@ nk-name := nk-name-or-indef & [ SCLASS sc-plain ].
 ;;; with the number 两 as a noun.
 nk-noun := nkind.
 nk-common := nk-far & nk-possessor & nk-noun & [ SCLASS sc-plain ].
+;;; 2026-12-16: nk-suffix, the bound nouns that make a noun of a verb before them: the one
+;;; who does it (者 守护 者, 商 提供 商) or the condition it names (症 厌食 症, 健忘 症).
+;;; Otherwise as nk-common; a kind of its own so that the filtering rules for nominalized
+;;; verbs (lfr.tdl) can name the class in one context.
+nk-suffix := nk-far & nk-possessor & nk-noun & [ SCLASS sc-plain ].
 nk-rel := nk-far & nk-possessor & nk-noun & [ SCLASS sc-rel ].
 nk-kin := nk-nominal & nk-possessor & nk-noun & [ SCLASS sc-kin ].
 nk-time := nk-far & nk-noun & [ SCLASS sc-other, SETTING + ].

@@ -24159,7 +24159,7 @@ Mostly used after 得!
     SYNSEM [ LKEYS.KEYREL.PRED "_啄食_v_1_rel" ],
     TRAITS native_token_list ].
 
-商_n_1 := n_-_le &
+商_n_1 := n_-_suffix_le &
   [ STEM < "商" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "商", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_商_n_1_rel",
@@ -76990,7 +76990,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM [ LKEYS.KEYREL.PRED "_考验_v_1_rel" ],
     TRAITS native_token_list ].
 
-者_n_1 := n_-_le &
+者_n_1 := n_-_suffix_le &
   [ STEM < "者" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "者", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_者_n_1_rel",
