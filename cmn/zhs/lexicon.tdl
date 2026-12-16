@@ -4927,6 +4927,7 @@ Mostly used after 得!
   [ STEM < "为" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_为_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 为主_v_1 := v_-_le &
@@ -7904,6 +7905,7 @@ Mostly used after 得!
   [ STEM < "从" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_从_v_1_rel",
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 从一而终_j_1 := a_-_pred_le &
@@ -33485,6 +33487,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
   [ STEM < "对" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_对_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 
@@ -52621,6 +52624,7 @@ Japanese Person
   [ STEM < "替" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "替", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_替_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 替代_v_1 := v_np_le &
@@ -57481,6 +57485,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
   [ STEM < "比" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_比_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 比上去_v_1 := v_np_le &
@@ -71176,6 +71181,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
   [ STEM < "离" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "离", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_离_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 离乡_v_1 := v_-_le &
@@ -87723,6 +87729,7 @@ one of us, someone that's on one's own side
   [ STEM < "跟" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跟", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_跟_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 跟到_v_1 := v_np_le &
@@ -105987,6 +105994,7 @@ i.e.
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "往", LENGTH one ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG bu-asp,
              LKEYS.KEYREL.PRED "_往_v_1_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ].
 
 当心_v_1 := v_np_le &

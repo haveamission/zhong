@@ -780,6 +780,7 @@ Being a bit more strict with 在 since it competes a lot with other entries.
              BARE +,
 	     NON-LOCAL.SLASH 0-dlist,
              LKEYS.KEYREL.PRED "_在_v_rel" ],
+    SYNSEM.LOCAL.CAT.HEAD.COVERB +,
     TRAITS native_token_list ]. 
 
 
