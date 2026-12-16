@@ -313,6 +313,8 @@ poss-de-n := possessor-de-noun-phrase.
 poss-def-n := possessor-def-noun-phrase.
 prp-n-compound := propernoun-noun-compound-phrase.
 n-prp-compound := noun-proper-compound-phrase.
+latin-name-cpd := latin-name-compound-phrase.
+latin-name-num-cpd := latin-name-num-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
 
 ;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.

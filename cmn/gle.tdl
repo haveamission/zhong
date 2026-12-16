@@ -271,6 +271,28 @@ generic_latin_name_ne := proper-name-lex & nonque-item &
     TOKENS.+LIST generic_token_list & < [ +CARG #carg,
 					  +CLASS latin_ne ] > ].
 
+;;; 2026-12-16: a Latin-script word that another Latin-script word follows (tmr/ne1.tdl,
+;;; latin_word_nonfinal_tmr): a part of a longer name, Joe in Joe Biden.  It stands only as
+;;; the first daughter of latin-name-cpd (see latin-name-part-lex).
+generic_latin_name_nf_ne := latin-name-part-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD name-pre-part,
+    SYNSEM.LKEYS.KEYREL [ PRED named_rel,
+                          CARG #carg ],
+    STEM < "_generic_latin_name_nf_ne_" >,
+    TOKENS.+LIST generic_token_list & < [ +CARG #carg,
+					  +CLASS latin_nf_ne ] > ].
+
+;;; 2026-12-16: the copy of a number after a Latin-script name (tmr/ne1.tdl,
+;;; latin_word_number_tmr): 14 in iPhone 14.  It stands only as the second daughter of
+;;; latin-name-num-cpd.
+generic_latin_name_num_ne := latin-name-part-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD name-num-part,
+    SYNSEM.LKEYS.KEYREL [ PRED named_rel,
+                          CARG #carg ],
+    STEM < "_generic_latin_name_num_ne_" >,
+    TOKENS.+LIST generic_token_list & < [ +CARG #carg,
+					  +CLASS latin_num_ne ] > ].
+
 ;;; Names of people written in Chinese characters that the lexicon does not list, recognised
 ;;; by form (tmr/ne1.tdl): 乔·拜登.  The same lexical type as the listed names of people.
 generic_han_name_ne := n_-_h_pn_le &

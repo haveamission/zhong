@@ -1088,6 +1088,15 @@ sc-clause := sc-nonpron.
 head :+ [ NKIND nkind,
 	  SUBJK sclass,
 	  DROPC luk ].
+
+;;; 2026-12-16: name-part, the head of a word of a multi-word Latin-script name that is not
+;;; its last word (latin-name-part-lex, latin-name-compound-phrase). It is none of the
+;;; parts of speech, so no rule that selects a noun, verb, adjective ... takes it.
+name-part := head & [ SPR-OBLIG -, NKIND nk-notnoun ].
+;;; name-pre-part: a word before the last word (Joe in Joe Biden); name-num-part: the number
+;;; after a Latin-script name (14 in iPhone 14, latin-name-num-cpd).
+name-pre-part := name-part.
+name-num-part := name-part.
 ;;; SVC (2026-12-08): + on a verb that can be the first verb of a serial verb phrase
 ;;; (serial-vp-phrase); na-or-- on every other verb type (zhong-letypes.tdl).
 head :+ [ SVC luk ].
@@ -4426,6 +4435,110 @@ member may now begin with a determiner or a modifier (这 个 学生 张三, 著
 				           ARG2 #nhind ] !>,
              HCONS <! !> ] ].
 
+
+;;; 2026-12-16: a name written in Latin script of several words: Joe Biden, Palisades Fire,
+;;; Charles III, Louis Vuitton Moët Hennessy, Champions League.
+;;; Chinese text keeps foreign names in their own script, with the spaces between their
+;;; words (W3C, Requirements for Chinese Text Layout, 3.2.2 and 3.2.4, read 2026-12-16:
+;;; Western words in Chinese text are separated by word spaces, and a Western word is not
+;;; broken). Each word reaches the grammar as a token of its own, and the name is built from
+;;; them, as the ERG builds Pat Browne (np-hdn_nme-cpd_c, np_name_cmpnd_phr in its
+;;; syntax.tdl, read 2026-12-16: two names, the right one the head, compound_rel between
+;;; them). In a personal name the given names come first and the family name last (James
+;;; Smith: Wikipedia, Personal name, read 2026-12-16), so the last word is the head.
+;;; One bracketing, right-branching: the first daughter is one word that is not the last
+;;; word of its name (latin-name-part-lex, HEAD name-part), the head is the rest of the name,
+;;; [Louis [Vuitton [Moët Hennessy]]]. A title or noun before the name and a noun after it
+;;; take the whole name (n-prp-compound: 总统 [Joe Biden]; prp-n-compound: [Prime Day] 促销),
+;;; since the name parts are no nominals: CFO [Gustavo Arnal] with the Latin-script title
+;;; inside the run is the only right-branching case where the head is not the whole run.
+;;; The result is a name: LIGHT + like a name word, so the title and compound rules take it.
+;;; NUMBERED: + on the result of latin-name-num-cpd (below), open elsewhere. The number goes with the whole name, not with its
+;;; last part: [[S & P] 500], not [S [& [P 500]]]; so latin-name-cpd does not take a numbered
+;;; name as its head, and a numbered name takes no second number.
+synsem :+ [ NUMBERED luk ].
+
+latin-name-compound-phrase := head-final & c-cont-1 &
+"""
+<ex>美国 总统 Joe Biden 来 了 。
+<ex>Louis Vuitton Moët Hennessy 宣布 。
+<nex>Joe 来 了 Biden 。
+"""
+  [ SYNSEM phr-synsem-min &
+	   [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     LIGHT +,
+	     INTERJECTED #interj,
+	     MODIFIED #mod ],
+    HEAD-DTR.SYNSEM [ LIGHT +,
+		      NUMBERED na-or--,
+		      PAREN #paren & nonbracket,
+		      INTERJECTED #interj & na-or--,
+		      MODIFIED #mod,
+		      LOCAL [ CAT #cat & [ HEAD noun & [ NKIND nk-name ],
+					   VAL [ SPR < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED -,
+			  LOCAL [ CAT.HEAD name-pre-part,
+				  CONT.HOOK.INDEX #nhind ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+					   PRED compound_p_rel,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-16: a Latin-script name and the number after it that belongs to the name:
+;;; iPhone 14, Nord Stream 1, Windows 10, S & P 500, Pier 17. The name is the head and the
+;;; number the second member, as in the ERG's compound of a noun and a number (np-hdn_num-cpd_c,
+;;; np_num_cmpnd_phr in its syntax.tdl, read 2026-12-16: "Compound from noun+number, problem
+;;; 6"). The number is a copy of the number token that the token mapping adds after the last
+;;; word of a Latin-script name (latin_word_number_tmr); the number token itself stays, so
+;;; Ed Sheeran 2014 年 keeps 2014 年 as a date. These were one token before (|iPhone 14|).
+;;; The result is a name like latin-name-cpd's.
+latin-name-num-compound-phrase := head-initial & c-cont-1 &
+"""
+<ex>他 升级 到 Windows 10 。
+<ex>Nord Stream 1 停止 了 。
+<nex>张三 10 。
+"""
+  [ SYNSEM phr-synsem-min &
+	   [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     PAREN #paren,
+	     LIGHT +,
+	     NUMBERED +,
+	     INTERJECTED #interj,
+	     MODIFIED #mod ],
+    HEAD-DTR.SYNSEM [ LIGHT +,
+		      NUMBERED na-or--,
+		      PAREN nonbracket,
+		      PUNCTUATED -,
+		      INTERJECTED #interj & na-or--,
+		      MODIFIED #mod,
+		      LOCAL [ CAT #cat & [ HEAD noun & [ NKIND nk-name ],
+					   VAL [ SPR < >,
+						 COMPS < > ] ],
+			      CONT.HOOK [ LTOP #ltop,
+					  INDEX #hind ] ],
+		      NON-LOCAL #nonloc ],
+    NON-HEAD-DTR.SYNSEM [ PAREN #paren,
+			  LOCAL [ CAT.HEAD name-num-part,
+				  CONT.HOOK.INDEX #nhind ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+					   PRED compound_p_rel,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
 
 ;;; 2026-12-08: a place expression and the noun it locates, without 的.
 ;;;   世界 上 所有 的 孩子   周边 地区   唐山 及 周边 地区

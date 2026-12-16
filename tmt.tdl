@@ -110,6 +110,12 @@ generic_trait := token_trait.
 ;; that name to rules of its own.
 plain_generic_trait := generic_trait.
 redup_generic_trait := generic_trait.
+;; 2026-12-16: the copy of a number that a Latin-script name may end in (|1| in |Artemis 1|,
+;; tmr/ne1.tdl latin_word_number_tmr).  It stands beside the number token, whose native
+;; entry (1_j) covers the same span; the copy is a part of the name, not an alternative to
+;; the numeral, so generic_non_ne+native_lfr (which asks for plain_generic_trait) must
+;; not remove it.
+name_num_generic_trait := generic_trait.
 
 native_token_list := list.
 native_token_cons := native_token_list & cons &
@@ -146,7 +152,17 @@ token_class := sort.
 no_class := token_class.
 named_entity := token_class.
 proper_ne := named_entity.
-latin_ne := named_entity.
+;; 2026-12-16: a word in Latin script (tmr/ne1.tdl).  latin_ne is a word that is the last
+;; (or only) word of its name and activates generic_latin_name_ne; latin_nf_ne is a word
+;; that another Latin-script word follows, a part of a longer name, and activates
+;; generic_latin_name_nf_ne.
+latin_word_ne := named_entity.
+latin_ne := latin_word_ne.
+latin_nf_ne := latin_word_ne.
+;; a copy of a number after the last word of a Latin-script name (iPhone 14): it activates
+;; generic_latin_name_num_ne.  Not a latin_word_ne: the word before it stays the last word
+;; of its name.
+latin_num_ne := named_entity.
 ;; a name written in Chinese characters that the lexicon does not list, recognised by its
 ;; form (tmr/ne1.tdl).  it activates generic_han_name_ne.  subtypes by pattern:
 ;; a transliterated foreign name with a middle dot (乔·拜登);

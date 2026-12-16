@@ -450,52 +450,60 @@ latin_word_pred_tmr := token_mapping_rule &
               +POS #pos ] >,
   +POSITION "O1@I1" ].
 
-latin_word_join_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^(.+)$, +CLASS #class & latin_ne,
-             +PRED ^_(.+)_n_unknown_rel$,
-             +TRAIT #trait, +POS #pos ],
-           [ +FORM ^(.+)$, +CLASS latin_ne,
-             +PRED ^_(.+)_n_unknown_rel$ ] >,
-  +OUTPUT < [ +FORM "${I1:+FORM:1} ${I2:+FORM:1}",
-              +CARG "${I1:+FORM:1} ${I2:+FORM:1}",
-              +PRED "_${I1:+PRED:1}+${I2:+PRED:1}_n_unknown_rel",
-              +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
+;; 2026-12-16: step (4) was a rule that joined two adjacent Latin-script words into one
+;; token (latin_word_join_tmr, "${I1:+FORM:1} ${I2:+FORM:1}"), applied repeatedly, so a
+;; name of several words was one leaf |Joe Biden| whose surface has a space in it, and no
+;; constituent could begin or end inside it.  The rules that joined a name with an
+;; ampersand (latin_word_amp_join_tmr, |S & P|) and with a number after it
+;; (latin_word_number_tmr, |iPhone 14|) made such leaves too.  Now each word stays a token
+;; of its own and the grammar builds the name (latin-name-cpd, latin-name-num-cpd in
+;; zhong.tdl):
+;; (4) an ampersand or a number between two Latin-script words is a word of the name
+;;     (|S & P|, |Bed Bath & Beyond|, |Shift 4 Payments|, |R 1 A I|): it becomes a name
+;;     part (latin_nf_ne), with itself as +CARG;
+;; (5) a Latin-script word that another word of the name follows is marked as a part of a
+;;     longer name (latin_nf_ne, which activates generic_latin_name_nf_ne); the last word
+;;     stays latin_ne.  As before, adjacent Latin-script words are taken to be one name;
+;; (6) a number after the last word of a name may be the name's number (|iPhone 14|,
+;;     |Nord Stream 1|, |S & P 500|) or the start of something else (|Ed Sheeran 2014 年|,
+;;     |Musk 5 月|): a copy of the number (latin_num_ne, which activates
+;;     generic_latin_name_num_ne) is added beside it and the grammar decides.
+latin_word_amp_part_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS latin_word_ne ], [ +CLASS latin_word_ne ] >,
+  +INPUT < [ +FORM #form & ^[&]$,
+             +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT generic_trait, +CLASS latin_nf_ne,
+              +PRED "_&_n_unknown_rel", +CARG "&",
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "C1<I1, I1<C2, O1@I1" ].
 
-;; two Latin-script names joined by an ampersand that the segmenter set apart: |S & P|,
-;; |Bed Bath & Beyond| (2026-12-08).  the ampersand alone has no entry; inside a name it is
-;; part of the spelling (the Latin word pattern above already allows it within a token).
-latin_word_amp_join_tmr := three_one_tmt &
-[ +INPUT < [ +FORM ^(.+)$, +CLASS #class & latin_ne,
-             +PRED ^_(.+)_n_unknown_rel$,
-             +TRAIT #trait, +POS #pos ],
-           [ +FORM ^[&]$ ],
-           [ +FORM ^(.+)$, +CLASS latin_ne,
-             +PRED ^_(.+)_n_unknown_rel$ ] >,
-  +OUTPUT < [ +FORM "${I1:+FORM:1} & ${I3:+FORM:1}",
-              +CARG "${I1:+FORM:1} & ${I3:+FORM:1}",
-              +PRED "_${I1:+PRED:1}+${I3:+PRED:1}_n_unknown_rel",
-              +TRAIT #trait, +CLASS #class, +POS #pos ] > ].
+latin_word_inner_number_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS latin_word_ne ], [ +CLASS latin_word_ne ] >,
+  +INPUT < [ +FORM #form & ^([0-9]+)$, +CLASS non_ne, +POS null_pos,
+             +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT generic_trait, +CLASS latin_nf_ne,
+              +PRED "_${I1:+FORM:1}_n_unknown_rel", +CARG "${I1:+FORM:1}",
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "C1<I1, I1<C2, O1@I1" ].
 
-;;
-;; a Latin-script name with a number after it: |Deadpool 3|, |iPhone 15|, |Learjet 55|,
-;; |S&P 500| (2026-12-07).  the number is part of the name.  whether it is cannot be told
-;; from the form (Musk 5 月 表示 has a name and then a date), so the joined name is added
-;; beside the two tokens and the grammar decides; the lexical filtering rules do not
-;; remove it, since no lexicon entry spans the same two tokens.
+latin_word_nonfinal_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS latin_word_ne ] >,
+  +INPUT < [ +FORM #form, +TRAIT #trait, +CLASS latin_ne,
+             +PRED #pred, +CARG #carg,
+             +ID #id, +FROM #from, +TO #to, +POS #pos ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT #trait, +CLASS latin_nf_ne,
+              +PRED #pred, +CARG #carg,
+              +ID #id, +FROM #from, +TO #to, +POS #pos ] >,
+  +POSITION "I1<C1, O1@I1" ].
+
 latin_word_number_tmr := token_mapping_rule &
-[ +CONTEXT < [ +FORM ^(.+)$, +CLASS latin_ne,
-               +PRED ^_(.+)_n_unknown_rel$,
-               +TRAIT #trait, +POS #pos, +FROM #from,
-               +ID [ LIST #front, LAST #middle ] ],
-             [ +FORM ^([0-9]+)$, +CLASS non_ne, +POS null_pos, +TO #to,
-               +ID [ LIST #middle, LAST #back ] ] >,
-  +OUTPUT < [ +FORM "${C1:+FORM:1} ${C2:+FORM:1}",
-              +CARG "${C1:+FORM:1} ${C2:+FORM:1}",
-              +PRED "_${C1:+PRED:1}+${C2:+FORM:1}_n_unknown_rel",
-              +TRAIT #trait, +CLASS latin_ne, +POS #pos,
-              +FROM #from, +TO #to,
-              +ID [ LIST #front, LAST #back ] ] >,
-  +POSITION "C1<C2, O1@C1, O1@C2" ].
+[ +CONTEXT < [ +CLASS latin_ne ],
+             [ +FORM #form & ^([0-9]+)$, +CLASS non_ne, +POS null_pos,
+               +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT name_num_generic_trait, +CLASS latin_num_ne,
+              +PRED "_${C2:+FORM:1}_n_unknown_rel", +CARG "${C2:+FORM:1}",
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "C1<C2, O1@C2" ].
 
 ;; names written in Chinese characters that the lexicon does not list, recognised by form
 ;; (2026-12-07).  each rule adds a name token beside the original one (add_ne_tmt), so a

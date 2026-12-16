@@ -695,6 +695,20 @@ One could select this by saying it's a named relation;
 
 
 
+;;; 2026-12-16: a word of a name written in Latin script that is not the name's last word:
+;;; Joe in Joe Biden, Louis, Vuitton and Moët in Louis Vuitton Moët Hennessy (the token
+;;; mapping rule latin_word_nonfinal_tmr marks such a word by its position: another
+;;; Latin-script word follows it). Its semantics are those of a name (named_rel with the
+;;; word as CARG, proper_q_rel), but its head is name-part, not noun: it is no noun phrase of
+;;; its own in the Chinese sentence and stands only as the first daughter of
+;;; latin-name-compound-phrase, which joins it to the rest of the name. Every rule that
+;;; takes a nominal asks for a noun head, so no other rule takes it.
+latin-name-part-lex := quant-nom-min-lex & zero-arg-nonque & non-loc-lex-item &
+  [ SYNSEM [ LOCAL [ CAT.HEAD name-part & [ MOD < > ],
+		     CONT.HOOK.INDEX.SORT pronproper-s ],
+	     LKEYS [ KEYREL named-relation,
+		     ALTKEYREL.PRED proper_q_rel ] ] ].
+
 loc-name-lex := proper-name-lex & loc-lex-item & non-human-lex-item
 """
 SSH 2014-09-11: Locative Proper Names (e.g. 北京).
@@ -713,16 +727,21 @@ For Surnames. Usually one character long.
 
 
 
-quant-nom-lex := norm-hook-lex-item & zero-arg-nonslash & zero-arg-nonrel &
+;;; 2026-12-16: quant-nom-lex is now quant-nom-min-lex with [HEAD noun]. The min type is
+;;; also the supertype of latin-name-part-lex (a word of a multi-word Latin-script name that
+;;; is not its last word), which has the same semantics as a name and HEAD name-part.
+quant-nom-lex := quant-nom-min-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD noun ].
+
+quant-nom-min-lex := norm-hook-lex-item & zero-arg-nonslash & zero-arg-nonrel &
 """
-SSH 2014-11-13: pronouns introduce a quant-relation. 
+SSH 2014-11-13: pronouns introduce a quant-relation.
 Pronouns don't have NON-LOCAL.SLASH and REL.
 Pronouns are not of SORT 'pronproper-s' (pronoun or proper name).
 """
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,
-	     LOCAL [ CAT [ HEAD noun,
-			   VAL [ COMPS < >,
+	     LOCAL [ CAT [ VAL [ COMPS < >,
 				 SUBJ < >,
 				 SPR < > ] ],
 		     CONT [ HOOK.INDEX #index,
