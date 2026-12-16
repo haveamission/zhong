@@ -55256,8 +55256,8 @@ hyphen-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_升至_v_1_rel",
     TRAITS native_token_list ].
 
-;; 而 linking an adverbial of cause, means or purpose to its predicate: 因 … 而 …, 以 … 而 …, 为 … 而 … (因 高温 而 死亡, 以 其 … 皮肤 而 闻名). (Lü Shuxiang, 现代汉语八百词, 而: joins an expression of cause, purpose, basis or manner to the verb; recalled, not looked up.)
-而_r_1 := adv_-_vp-pre_le &
+;; 而 linking an adverbial of cause, means or purpose to its predicate: 因 … 而 …, 以 … 而 …, 为 … 而 … (因 高温 而 死亡, 以 其 … 皮肤 而 闻名). (Lü Shuxiang, 现代汉语八百词, 而: joins an expression of cause, purpose, basis or manner to the verb; recalled, not looked up.) 2026-12-16: a conjunction (conj_-_vp-pre_le; zdic.net 而 连词 ⑥, en.wiktionary 而 senses 7-8).
+而_r_1 := conj_-_vp-pre_le &
   [ STEM < "而" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "而", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_而_a_1_rel",

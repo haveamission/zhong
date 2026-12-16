@@ -2006,6 +2006,23 @@ conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
 ;;; before the predicate; 22.3.2: 那么 'then' opens the second clause and shortens to 那. The
 ;;; syntax is that of the scopal and sentence modifiers these types share supertypes with; the
 ;;; words are conjunctions (连词), and the type name says so.
+;;; 2026-12-16: 而 joining an adverbial of cause, purpose, basis or manner to the verb
+;;; (因 健康 问题 而 受到 …, 为 和平 而 努力). Sources (read 2026-12-16): zdic.net 而, 连词 (as
+;;; quoted in a web search result; the page itself did not load): "⑥连接状语和中心词表修饰";
+;;; the Taiwan MOE dictionary (moedict 而, as quoted in a search result): "連接狀語中心前項表示
+;;; 目的原因依據方式狀態"; en.wiktionary 而 senses 7 and 8: "used to connect an adverbial
+;;; expression of time, manner, cause, or circumstance to the action or state it modifies"
+;;; (她 含淚 而 笑), "to connect an expression of purpose … especially in 為……而……". The word is
+;;; a conjunction (连词); its syntax is that of a pre-VP modifier (int-adv-vp-pre): it stands
+;;; before the predicate and the adverbial modifies [而 VP]. Same constraints as
+;;; adv_-_vp-pre_le; the type name says what the word is.
+conj_-_vp-pre_le := int-adv-vp-pre & nonque-item
+"""
+A conjunction that links a preceding adverbial to the predicate it stands before.
+<ex>他 因 病 而 休学
+<ex>为 和平 而 努力
+""".
+
 conj_-_scop_le := scop-adv-lex & nonque-item
 """
 A clausal conjunction before the clause or before the predicate, or alone before a comma with
