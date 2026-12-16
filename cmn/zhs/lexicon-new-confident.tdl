@@ -59159,8 +59159,6 @@ T恤_n_1 := n_-_le &
  [ STEM < "的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _de_p_assoc_rel,
-    TRAITS native_token_list ].
-
 ;; 2026-12-16 (noparse2): 例如 / 比如 "for example" as a sentence connective: alone before a comma
 ;; with the example in the next chunk (例如 ， / 比如 ，), and 比如 before a whole clause (比如 吃 梨
 ;; 对 牙齿 好). Wiktionary 例如 and 比如 (verb, "for example, for instance, such as"; read
