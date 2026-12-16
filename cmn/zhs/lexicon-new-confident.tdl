@@ -50785,11 +50785,13 @@
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     TRAITS native_token_list ].
 
-; 一家 — numeral+classifier "one (company)" (spaCy merges)
-一家_j := a_-_num_le &
-  [ STEM < "一家" >,
-    SYNSEM.LKEYS.KEYREL.CARG "1",
-    TRAITS native_token_list ].
+;; 2026-12-16: 一家_j (a_-_num_le, the numeral "1" with STEM 一家) removed. The token 一家 that
+;; the segmenter writes is the numeral 一 and the classifier 家 ("Classifier for families,
+;; businesses and companies": 一家餐厅, 两家商店; Wiktionary 家, Chinese, sense 5, looked up
+;; 2026-12-16). As a numeral word it counted the noun with no classifier (rbst-meas-np) and
+;; could not take a modifier before the noun inside the noun phrase ([一家 [濒临 破产 的
+;; 纺织厂]] had no analysis). Without the entry the lattice divides the token into 一 + 家
+;; (家_cl), as it does 一个 into 一 + 个.
 
 ; 年前 — "years ago" time noun (spaCy merges): "三 年前"
 年前_n := n_-_tm_le &
