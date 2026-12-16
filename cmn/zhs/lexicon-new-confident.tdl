@@ -59133,3 +59133,31 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_变得_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 例如 / 比如 "for example" as a sentence connective: alone before a comma
+;; with the example in the next chunk (例如 ， / 比如 ，), and 比如 before a whole clause (比如 吃 梨
+;; 对 牙齿 好). Wiktionary 例如 and 比如 (verb, "for example, for instance, such as"; read
+;; 2026-12-16); Youdao dictionary examples 例如，我的邻居是个木工大师 and 例如，丑小鸭为世界各地的
+;; 人们所熟知 (the connective before a clause, comma after it; read 2026-12-16). Same division as
+;; 因此_r_1 / 因此_sc: alone (or before the predicate) conj_-_scop_le, before a clause
+;; conj_-_sub-pre_le. 例如_p and 比如_p_1 (before a noun phrase) stay.
+例如_r_1 := conj_-_scop_le &
+  [ STEM < "例如" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "例", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_例如_a_1_rel",
+    TRAITS native_token_list ].
+
+比如_r_1 := conj_-_scop_le &
+  [ STEM < "比如" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.VAL.SUBJ < [ ] > ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比如_a_1_rel",
+    TRAITS native_token_list ].
+
+比如_sc := conj_-_sub-pre_le &
+  [ STEM < "比如" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比如_coord_rel",
+    TRAITS native_token_list ].
