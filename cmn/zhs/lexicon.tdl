@@ -1667,7 +1667,7 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
     SYNSEM.LKEYS.KEYREL.PRED "_一路_a_1_rel",
     TRAITS native_token_list ].
 
-一边_r_1 := adv_-_vp-pre_le &
+一边_r_1 := adv_-_vp-yb_le &
   [ STEM < "一边" >,
     SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.CORR na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
