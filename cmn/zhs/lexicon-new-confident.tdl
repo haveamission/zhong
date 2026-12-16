@@ -51291,11 +51291,8 @@
     TRAITS native_token_list ].
 
 ;; 想象 - "imagine" verb (2 sentences)
-想象_v := v_s_le &
-  [ STEM < "想象" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "想", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_想象_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-16: 想象_v removed: an exact twin of 想象_v_1 (above, the same type v_s_le, stem and predicate _想象_v_1_rel);
+;; every use of the verb was built twice with one MRS.
 
 ;; 意味 - "imply/mean" (used as "意味 而 引发")
 ;; 2026-12-09: 意味_n removed: 意味_n_1 (lexicon.tdl) is the same entry (n_-_le, _意味_n_1_rel).
@@ -51558,11 +51555,8 @@
     TRAITS native_token_list ].
 
 ;; 以为 - "assume/think wrongly" verb
-以为_v := v_s_le &
-  [ STEM < "以为" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "以", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_以为_v_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-16: 以为_v removed: an exact twin of 以为_v_1 (lexicon.tdl, the same type v_s_le, stem and predicate _以为_v_1_rel);
+;; every use of the verb was built twice with one MRS.
 
 ;; 根本性 - "fundamental" attributive adj
 根本性_j := a_-_att_le &
