@@ -5173,13 +5173,13 @@ tm_分_cl := tm_cl_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分_n_1_rel",
     TRAITS native_token_list ].
 
-tm_天_cl := tm_cl_le &
+tm_天_cl := c_-_time-unit_le &
   [ STEM < "天" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _天_x_rel,
     TRAITS native_token_list ].
 
-tm_次_cl := tm_cl_le &
+tm_次_cl := c_-_time-unit_le &
   [ STEM < "次" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "次", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _次_x_rel,
@@ -5191,11 +5191,16 @@ tm_次_cl := tm_cl_le &
     SYNSEM.LKEYS.KEYREL.PRED _岁_x_rel,
     TRAITS native_token_list ].
 
-次_cl := ntm_cl_le &
-  [ STEM < "次" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "次", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED _次_x_rel,
-    TRAITS native_token_list ].
+;; 2026-12-16: 次_cl (ntm_cl_le) removed and tm_次_cl retyped tm_cl_le -> c_-_time-unit_le.
+;; The two had the same predicate and differed in the sort of the noun they classify (MOD:
+;; nontime-s / time-s) and in the sort of 次 with a numeral and no noun (BARE-SORT: plain-s /
+;; time-s). With a noun, 次 classifies any event noun (一 次 会议, 三 次 地震, 两 次 拦截); bare,
+;; 三 次 'three times' counts how often an action happens: 次 is the basic verbal measure word
+;; (动量词), verb + number + 次 (说 三 次, 我 找 过 他 两 次) (Chinese Grammar Wiki, "Verb measure
+;; word"; elon.io, "Frequency Complements: 次, 遍, 趟, 下"; both via search summaries read
+;; 2026-12-16), a frequency expression, which time-s licenses, and no plain amount. That is
+;; c_-_time-unit_le: MOD sort open, BARE-SORT time-s. Every bare use was built twice before
+;; where the sort played no part (470 readings of one chunk had an exact twin).
 
 
 点_cl := ntm_cl_le &
@@ -5213,11 +5218,10 @@ tm_次_cl := tm_cl_le &
     SYNSEM.LKEYS.KEYREL.PRED "_分_n_1_rel",
     TRAITS native_token_list ].
 
-天_cl := ntm_cl_le &
-  [ STEM < "天" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "天", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED _天_x_rel,
-    TRAITS native_token_list ].
+;; 2026-12-16: 天_cl (ntm_cl_le) removed and tm_天_cl retyped tm_cl_le -> c_-_time-unit_le
+;; (as tm_次_cl above): 天 'day' is a unit of time, which is what c_-_time-unit_le is for (年,
+;; 月, 周, 小时): it classifies a noun (三 天 时间) and, bare, is a time expression (他 等 了 三 天,
+;; 三 天 后), never a plain amount.
 
 
 ;============================================================================
