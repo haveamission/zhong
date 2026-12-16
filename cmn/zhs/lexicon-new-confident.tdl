@@ -59083,6 +59083,8 @@ T恤_n_1 := n_-_le &
   [ STEM < "熟悉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "熟", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_熟悉_a_1_rel",
+    TRAITS native_token_list ].
+
 ;; 2026-12-16: 没有 as a verb, "not have; there is no" (没有 钱, 没有 益处, 扁担 没有 板凳 宽). The
 ;; word is a verb and an adverb (Wiktionary 沒有, read 2026-12-16); 没 is its short form "without
 ;; altering its meaning" (Chinese Grammar Wiki, "Negation of 'you' with 'mei'", read 2026-12-16),
