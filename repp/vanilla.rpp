@@ -678,6 +678,11 @@
 ; between Chinese words (公里 / 小时, 国家 / 地区) is left alone: between two units it is the
 ; word slash_per_p (2026-12-16, unit-per-lex).
 ! ([0-9A-Za-z][0-9A-Za-z,.%-]*) / ([0-9A-Za-z][0-9A-Za-z,.%-]*) 		 \1/\2 
+; zero-width spaces (U+200B) left in the text (2026-12-16): a word the segmenter cut where
+; one stood (|Horizo<ZWSP> <ZWSP>n|) is put back together, and any other one is dropped:
+; it is no character of the text's words.
+!​ ​								
+!​								
 ; English contractions and French elisions inside Latin-script names (2026-12-16): the
 ; segmenter writes the apostrophe apart, |Let 's Get It On|, |Don 't Say Gay|, |Cortina
 ; d ’ Ampezzo|. Each is one word of the name (|Let's|, |Don't|, |d’Ampezzo|), as a

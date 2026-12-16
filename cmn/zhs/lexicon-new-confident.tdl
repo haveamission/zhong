@@ -59440,3 +59440,10 @@ slash_per_p := p_-_unit-per_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "圈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_圈养_v_1_rel",
     TRAITS native_token_list ].
+
+endash-dash-marker := appositive-dash &
+  [ STEM < "–" >,
+    STYLE robust,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "–", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.CARG "——",
+    TRAITS native_token_list ].
