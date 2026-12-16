@@ -25,6 +25,21 @@
 ;;; +TRAIT: `generic_trait' vs. `native_trait'.
 ;;;
 
+;;; 2026-12-16: a reduplicated form written as one token (看看, 想了想, 好不好) is one word,
+;;; analysed by the orthographic rules in irules.tdl. When the lexicon does not list the
+;;; token, the lattice also offers it divided into pieces (看 + 看, 好 + 不 + 好), and the
+;;; copy token that tmr/redup.tdl adds over the second piece built the same form a second
+;;; time in syntax (redup-tent over 看 + copy): one meaning, two readings. The copy is
+;;; removed where a token spelled as a reduplicated form covers it; a form written as
+;;; separate tokens (看 看, 好 不 好) has no such token and keeps its copy. This rule comes
+;;; first: the copy is a verb, and redup_name+verb_lfr below would otherwise take the copy
+;;; over the second piece of a name (乐乐 -> 乐 + 乐) as the verb that removes the name.
+redup_copy+one_token_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ TRAITS < [ +FORM ^(.+)(了|一|了一|不|没)?\1$ ] > ] >,
+    +INPUT < [ TRAITS < [ +CLASS redup_copy ] > ] >,
+    +OUTPUT < >,
+    +POSITION "C1@I1" ].
+
 ;;
 ;; throw out generic whenever a native entry is available
 ;;
@@ -42,9 +57,10 @@ generic_non_ne+native_lfr := lexical_filtering_rule &
 
 ;; A reduplicated name (乐乐, 阳阳; tmr/ne1.tdl) is removed
 ;; - where the lexicon lists the word (爸爸, 谢谢, 天天): a native entry on an ordinary
-;;   token over the same span.  The reduplicated adjective built by rule (乐々AA) is on a
-;;   token of class redup_le and does not count: 乐乐 is a name far more often than
-;;   `happy, happy';
+;;   token over the same span.  The reduplicated adjective built by rule does not count
+;;   (2026-12-16: the orthographic rule over the token 乐乐 itself, [REDUPLICATED +], see
+;;   cmn/cmn.tdl; until then it was on a token 乐々AA of class redup_le): 乐乐 is a name far
+;;   more often than `happy, happy';
 ;; - where the syllable is a verb (看看, 试试, 聊聊) or a classifier (户户, 个个).
 ;; The input is named by its token class as well as its trait.  The trait alone does not
 ;; pick it out: every other generic token (a PoS-tagged token, a number, a name) carries
@@ -54,13 +70,17 @@ generic_non_ne+native_lfr := lexical_filtering_rule &
 ;; without tags a number over several lattice vertices (数十亿 over the verb 数).  A token
 ;; class is always one specific class, so +CLASS redup_name_ne matches that name only.
 redup_name+native_lfr := lexical_filtering_rule &
- [ +CONTEXT < [ TRAITS native_token_list & < [ +CLASS non_ne ], ... > ] >,
+ [ +CONTEXT < [ REDUPLICATED -,
+                TRAITS native_token_list & < [ +CLASS non_ne ], ... > ] >,
    +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1, C1@I1" ].
 
+;; 2026-12-16: not the copy of a reduplicated verb (tmr/redup.tdl, [COMP-MARKED +]): 可 可豆
+;; has the copy token over 可 (可 + the piece 可 of 可豆), which is no verb of its own.
 redup_name+verb_lfr := lexical_filtering_rule &
- [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+ [ +CONTEXT < [ SYNSEM [ LOCAL.CAT.HEAD verb,
+                         COMP-MARKED na-or-- ] ] >,
    +INPUT <   [ TRAITS < [ +TRAIT redup_generic_trait, +CLASS redup_name_ne ] > ] >,
    +OUTPUT < >,
    +POSITION "I1@C1" ].
@@ -982,3 +1002,4 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
                         LKEYS.KEYREL.PRED #key & selected_comp_rel ] ] >,
     +OUTPUT < >,
     +POSITION "C1<I1, C2@C1, C2@I1" ].
+

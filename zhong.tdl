@@ -5369,6 +5369,290 @@ potential-rslt-phrase := potential-compl-phrase &
 potential-dir-phrase := potential-compl-phrase &
   [ ARGS < [ ], [ SYNSEM.DIR-COMP + ] > ].
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; VERBAL REDUPLICATION AND A-NOT-A QUESTIONS (2026-12-16)
+;;
+;; The forms (Chinese Grammar Wiki, "Verb reduplication" and "Affirmative-negative
+;; question", resources.allsetlearning.com; dailyzhongwen.com, "Verb Reduplication"; all
+;; read 2026-12-16):
+;;   AA, A一A, A了A, A了一A   one-syllable verbs: 看看, 笑 一 笑, 看 了 看, 笑 了 一 笑
+;;   ABAB, AB了AB            two-syllable verbs: 考虑 考虑
+;;   A了AB                   separable verbs: 摇 了 摇头, 点 了 点头
+;;   A不A, A没A, A不AB        questions: 是 不 是, 好 不 好 (A没A only as one token here)
+;; The reduplicated verb says the action is brief or tentative ("delimitative": Chao 1968,
+;; Li & Thompson 1981, as cited by Lu & Mueller 2021); with 了 it is also completed. Lu &
+;; Mueller (2021, "Verbal reduplication in Mandarin Chinese: an HPSG account", HPSG 2021,
+;; read 2026-12-16): the first element is the verb, since the perfective le that stands
+;; between the two follows it as le follows a verb; the second element is a copy; yi in
+;; A-yi-A is "a dangling phonological unit" without meaning of its own; the reduplicated
+;; form has the distribution of a verb and keeps the verb's valence.
+;;
+;; Until now these forms were made one token by REPP and token mapping (看 了 看 ->
+;; 看了々) and analysed by orthographic rules, so the words in them were not leaves. Now the
+;; words stay tokens and the form is built here:
+;; - the copy is a word of its own, found on a token that tmr/redup.tdl adds beside the
+;;   second occurrence of the word (generic_vv_copy, generic_va_copy: redup-copy-lex). It
+;;   has the HEAD of the word it repeats (the rules identify the two, CHAR included, so it
+;;   is the same word) and no relation of its own; its index is the verb's;
+;; - 一 and 不 between the two are words with no relation of their own either
+;;   (redup-infix-lex: 一_redup, 不_anota), 了 is the perfective 了 (了_pfv) and
+;;   marks the verb, as in V 了; the infix and the copy form one unit first (like 了 + the
+;;   directional complement in pfv-dir-compl-phrase), [了 看], [一 笑], [不 是], [了 [一 笑]];
+;; - the verb and the copy (or the unit) form a word-level verb: redup-tent-phrase
+;;   (tentative aspect, with 了 tentative and perfective), redup-anota-phrase (a question:
+;;   the verb's index on QUE, as anota-lex-rule did), redup-adj-phrase (高 高, as
+;;   redup-adj-lex-rule), redup-a-le-ab-phrase (摇 了 摇头: copy first, then the separable
+;;   verb whose first character it repeats).
+;; The copy and the infix words are COMP-MARKED +, so no other rule takes them (see
+;; COMP-MARKED above). The forms written as one token (看看, 想了想, 好不好) are one word
+;; and analysed by the orthographic rules in cmn/zhs/irules.tdl.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+reduplicant := sign.
+
+redup-infix-phrase := plain-binary-phrase & reduplicant &
+"""
+An infix (一, 了, 不) and the copy after it: [一 笑], [了 看], [不 是].
+"""
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     COMP-MARKED +,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT #cat & [ LINKED nolink ],
+		     CONT.HOOK #hook ],
+	     NON-LOCAL [ SLASH #slash,
+			 REL #rel ] ],
+    ARGS < [ SYNSEM [ LOCAL.CONT [ RELS <! !>,
+				   HCONS <! !>,
+				   ICONS <! !> ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist ] ] ],
+	   reduplicant &
+	   [ SYNSEM [ LOCAL [ CAT #cat,
+			      CONT.HOOK #hook ],
+		      NON-LOCAL [ SLASH #slash,
+				  REL #rel ] ] ] >,
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+redup-yi-infix-phrase := redup-infix-phrase &
+"""
+一 and the copy of a one-syllable verb.
+<ex>你 笑 一 笑
+"""
+  [ ARGS < redup-yi-lex,
+	   redup-copy-lex & [ SYNSEM.LOCAL.CAT.HEAD verb & [ CHAR.LENGTH one ] ] > ].
+
+redup-le-infix-phrase := redup-infix-phrase &
+"""
+The perfective 了 and the copy, or 一 and the copy. 了 selects the verb it marks through its
+COMPS; the unit keeps that verb in INFIX-HOST, and the rule that joins the unit to the verb
+identifies the two (as pfv-dir-compl-phrase does), which makes the verb's event perfective.
+<ex>他 看 了 看
+<ex>她 笑 了 一 笑
+"""
+  [ SYNSEM.INFIX-HOST #host,
+    ARGS < pfv-marker &
+	   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #host > ],
+	   [ SYNSEM [ LOCAL.CAT.HEAD verb,
+		      NON-LOCAL.QUE 0-dlist ] ] > ].
+
+redup-anota-infix-phrase := redup-infix-phrase &
+"""
+不 and the copy. 不 carries the question: its QUE holds the index of the copy, which
+is the verb's.
+<ex>你 是 不 是 学生
+"""
+  [ ARGS < redup-anota-lex &
+	   [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index ],
+	   redup-copy-lex &
+	   [ SYNSEM.LOCAL.CONT.HOOK.INDEX #index ] > ].
+
+redup-copy-le-phrase := plain-binary-phrase & reduplicant &
+"""
+The copy before the perfective 了, in A 了 AB: [摇 了] 摇头. 了 marks the copy, whose index
+is the separable verb's.
+"""
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     COMP-MARKED +,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     INFIX-HOST anti-synsem,
+	     LOCAL [ CAT #cat & [ LINKED nolink ],
+		     CONT.HOOK #hook ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist ] ],
+    ARGS < redup-copy-lex &
+	   [ SYNSEM #copy & [ LOCAL [ CAT #cat & [ HEAD verb & [ CHAR.LENGTH one ] ],
+				      CONT.HOOK #hook ] ] ],
+	   pfv-marker &
+	   [ SYNSEM.LOCAL.CAT.VAL.COMPS < #copy > ] >,
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; The verb and its reduplicant.
+redup-phrase := head-initial &
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     COMP-MARKED na-or--,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL.CAT [ MC luk,
+			 LINKED nolink,
+			 MKG #mkg,
+			 HC-LIGHT #hclight,
+			 POSTHEAD #posthead,
+			 NONSUBJ #nonsubj ],
+	     NON-LOCAL [ SLASH #slash,
+			 REL #rel ] ],
+    HEAD-DTR word-or-lexrule &
+	     [ SYNSEM lex-synsem & #host &
+		[ LIGHT +,
+		  BOUND na-or--,
+		  COMP-MARKED na-or--,
+		  LOCAL [ CAT [ HEAD #head & +vj & [ CHAR.LENGTH one-or-two ],
+				MC na-or--,
+				MKG #mkg,
+				HC-LIGHT #hclight,
+				POSTHEAD #posthead,
+				NONSUBJ #nonsubj ],
+			  CONT.HOOK #hook ],
+		  NON-LOCAL [ SLASH #slash,
+			      REL #rel ] ] ],
+    NON-HEAD-DTR reduplicant &
+	     [ SYNSEM [ INFIX-HOST #host,
+			LOCAL [ CAT.HEAD #head,
+				CONT.HOOK.INDEX #index ] ] ],
+    C-CONT [ HOOK #hook & [ INDEX #index ],
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+redup-tent-phrase := redup-phrase &
+"""
+The tentative verb: the verb and its copy, with 一, 了 or 了 一 between them. The verb keeps
+its valence.
+<ex>你 看 看
+<ex>你 考虑 考虑 吧
+<ex>你 笑 一 笑
+<ex>他 看 了 看 照片
+<ex>她 笑 了 一 笑
+<nex>他 看 了 想
+"""
+  [ SYNSEM [ ASPECTED +,
+	     LOCAL.CAT.VAL #val ],
+    HEAD-DTR.SYNSEM [ ASPECTED na-or--,
+		      LOCAL [ CAT [ HEAD verb,
+				    VAL #val ],
+			      CONT.HOOK.INDEX.E.ASPECT tentative ] ],
+    NON-HEAD-DTR.SYNSEM.NON-LOCAL.QUE 0-dlist,
+    C-CONT.RELS <! !> ].
+
+redup-anota-phrase := redup-phrase &
+"""
+The A-not-A question: the verb or adjective, 不, and the copy. The question is the
+index on QUE (from 不), as in anota-lex-rule.
+<ex>你 是 不 是 学生
+<ex>你 好 不 好
+"""
+  [ SYNSEM [ ASPECTED -,
+	     LOCAL.CAT.VAL #val ],
+    HEAD-DTR.SYNSEM [ ASPECTED na-or--,
+		      LOCAL [ CAT [ HEAD [ MOD < > ],
+				    VAL #val ],
+			      CONT.HOOK.INDEX.E.ASPECT non-aspect ] ],
+    NON-HEAD-DTR.SYNSEM.NON-LOCAL.QUE.LIST cons,
+    C-CONT.RELS <! !> ].
+
+redup-adj-phrase := redup-phrase &
+"""
+An adjective and its copy, written as two tokens: 高 高. As redup-adj-lex-rule: the relation
+redup_x_rel, and no degree adverb (SPR < >).
+<ex>她 高 高
+<nex>她 很 高 高
+"""
+  [ SYNSEM [ ASPECTED -,
+	     RSLT-COMP -,
+	     LOCAL.CAT.VAL [ SUBJ #subj,
+			     COMPS #comps,
+			     SPR < >,
+			     SPEC #spec ] ],
+    HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD adj,
+				  VAL [ SUBJ #subj,
+					COMPS #comps,
+					SPR < [ ] >,
+					SPEC #spec ] ],
+			    CONT.HOOK [ LTOP #ltop,
+					INDEX #index ] ],
+    NON-HEAD-DTR redup-copy-lex,
+    C-CONT.RELS <! arg1-relation & event-relation &
+		   [ LBL #ltop,
+		     PRED redup_x_rel,
+		     ARG1 #index ] !> ].
+
+;;; 摇 了 摇头: the copy of the verb morpheme with 了, then the separable verb.
+redup-a-le-ab-phrase := binary-headed-phrase &
+"""
+<ex>他 摇 了 摇头
+<ex>他 点 了 点头
+<nex>他 摇 了 点头
+"""
+  [ HEAD-DTR #hd,
+    NON-HEAD-DTR #nhd,
+    ARGS < #nhd, #hd >,
+    SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     ASPECTED +,
+	     COMP-MARKED na-or--,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL.CAT [ VAL #val,
+			 MC luk,
+			 LINKED nolink,
+			 MKG #mkg,
+			 HC-LIGHT #hclight,
+			 POSTHEAD #posthead,
+			 NONSUBJ #nonsubj ],
+	     NON-LOCAL [ SLASH #slash,
+			 REL #rel ] ],
+    HEAD-DTR word-or-lexrule &
+	     [ SYNSEM lex-synsem &
+		[ LIGHT +,
+		  BOUND na-or--,
+		  ASPECTED na-or--,
+		  COMP-MARKED na-or--,
+		  LOCAL [ CAT [ HEAD verb & [ CHAR [ FCHAR #fchar,
+						     LENGTH two ] ],
+				VAL #val & [ COMPS < > ],
+				MC na-or--,
+				MKG #mkg,
+				HC-LIGHT #hclight,
+				POSTHEAD #posthead,
+				NONSUBJ #nonsubj ],
+			  CONT.HOOK #hook & [ INDEX.E.ASPECT tentative ] ],
+		  NON-LOCAL [ SLASH #slash,
+			      REL #rel ] ] ],
+    NON-HEAD-DTR redup-copy-le-phrase &
+	     [ SYNSEM.LOCAL [ CAT.HEAD.CHAR.WCHAR #fchar,
+			      CONT.HOOK.INDEX #index ] ],
+    C-CONT [ HOOK #hook & [ INDEX #index ],
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
 rslt-compound-phrase := vv-compound-phrase &
 """
 Resultative V1+V2 with an adjective as V2. The adjective is the marked form a lexical rule

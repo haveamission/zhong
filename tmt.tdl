@@ -203,6 +203,17 @@ meas_noun_ne := named_entity.
 ;;; FCB for things that are reduplicated
 redup_le := token_class.
 
+;;; 2026-12-16: the copy of a reduplicated verb or adjective written as a token of its own
+;;; (看 看, 看 了 看, 笑 一 笑, 是 不 是: the second 看, 笑, 是; 摇 了 摇头: the first 摇). Token
+;;; mapping (tmr/redup.tdl) adds a token of this class beside the word, and the generic
+;;; entries generic_vv_copy and generic_va_copy (cmn/gle.tdl) are found on it; the token
+;;; keeps the form of the word, so the copy is a leaf spelled like the word. The trait is
+;;; generic, so no native entry is found on the added token, and not plain_generic_trait,
+;;; so generic_non_ne+native_lfr does not remove the copy beside the word's own entries.
+redup_copy := token_class.
+redup_copy_pre := redup_copy.
+redup_copy_trait := generic_trait.
+
 ;; SSH 2015-04-13 七月 七日
 month_ne := date_ne.
 day_ne := date_ne.

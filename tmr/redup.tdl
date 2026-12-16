@@ -10,162 +10,93 @@
 ; TOKEN-MAPPING REDUPLICATION RULES
 ;============================================================================
 
-redup_aa := token_mapping_rule  &
+;;; 2026-12-16. Verbal reduplication and A-not-A questions written as several tokens.
+;;;
+;;; Until now REPP (repp/vanilla.rpp) and the rules of this file rewrote the tokens of a
+;;; reduplicated form into one token (看 了 看 -> 看了々, 笑 一 笑 -> 笑一々, 高 高 -> 高々AA,
+;;; 是 不 是 -> 是不々), which an orthographic rule (cmn/zhs/irules.tdl) analysed as one word.
+;;; The words of the form were then not leaves of the tree: 看, 了 and the second 看 of
+;;; 看 了 看 were one leaf spelled 看了々, and 了 had no category of its own.
+;;;
+;;; Now every written word stays a token and a leaf. The reduplicated form is built in
+;;; syntax from its words (zhong.tdl, "Verbal reduplication"): the first verb is the word
+;;; itself; the second is its copy, which repeats the form and adds no meaning of its own;
+;;; 了 and 一 stand between the two (V 了 V, V 一 V, V 了 一 V), 不 in an A-not-A
+;;; question (A 不 A). Lu & Mueller (2021, "Verbal reduplication in Mandarin Chinese: an
+;;; HPSG account", HPSG 2021, read 2026-12-16): the first element is the verb, since it is
+;;; the one the perfective le follows; the second is the copy; yi is "a dangling
+;;; phonological unit". The rules below mark the copy: they add, beside the token of the
+;;; second word, a token of class redup_copy with the same form, on which the copy's
+;;; generic entry is found (generic_vv_copy, generic_va_copy in cmn/gle.tdl). A form
+;;; written as one token (看看, 想了想, 好不好) is still one word, analysed by the
+;;; orthographic rules in irules.tdl over the token as written.
+;;;
+;;; Patterns (Chinese Grammar Wiki, "Verb reduplication" and "Affirmative-negative
+;;; question", resources.allsetlearning.com, read 2026-12-16; dailyzhongwen.com "Verb
+;;; Reduplication": VV, V一V, V了V, V了一V for one-syllable verbs, ABAB, AB了AB for two,
+;;; A了AB for separable verbs):
+;;;   A A          看 看, 考虑 考虑, 高 高           redup_copy_aa_tmr
+;;;   A x A        看 了 看, 笑 一 笑, 是 不 是         redup_copy_axa_tmr
+;;;   A 了 一 A    笑 了 一 笑                        redup_copy_a_le_yi_a_tmr
+;;;   A 了 AB      摇 了 摇头, 点 了 点头             redup_copy_a_le_ab_tmr
+;;; The grammar rules check that the words are the same (HEAD.CHAR); these rules only
+;;; place the copy token.
+
+redup_copy_aa_tmr := token_mapping_rule &
 """
-AA reduplication (non-spaced). The chart is ambiguated by adding new  choices 
-(by using +CONTEXT instead of +INPUT).
-
-Single  tokens that seem to have reduplicated internally such as 高高 are 
-rewritten as 高々AA.
-
-This rule applies to any token that fits the regex. Filtering then happens 
-through both irules.tdl (matching of patterns, e.g. 々AA, 々ABAB) and later 
-by zhong-lextypes.tdl (that redefines types).
-
-This rule is mostly indented for adjective and verb types. 
-<ex>她  高高 
-<ex>她 看看
+<ex>你 考虑 考虑 。
 """
- [ +CONTEXT < [ +FORM  ^(.)\1$,
-	        +FROM #from, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}々AA",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-	        +FROM #from, +TO #to ] >,
-  +POSITION "O1@C1" ].
+ [ +CONTEXT < [ +FORM #form & ^[一-鿿]{1,2}$, +TRAIT native_trait ],
+              [ +FORM #form, +TRAIT native_trait, +PRED #pred,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +OUTPUT  < [ +FORM #form, +CARG #form, +PRED #pred,
+                +TRAIT redup_copy_trait, +CLASS redup_copy, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, O1@C2" ].
 
-
-redup_aa_sp := token_mapping_rule  &
+redup_copy_axa_tmr := token_mapping_rule &
 """
-AA reduplication separated by a space. The chart is ambiguated by adding 
-new choices (by using +CONTEXT instead of +INPUT).
-
-Adjacent reduplicated tokens such as 高 高 are rewritten as 高々AA.
-
-This rule applies to any token that fits the regex. Filtering then happens 
-through both irules.tdl (matching of patterns, e.g. 々AA, 々ABAB) and later 
-by zhong-lextypes.tdl (that redefines types).
-
-
-This rule is mostly indented for adjective and verb types. 
-<ex>她  高 高 
-<ex>她 看 看
+<ex>他 看 了 看 。
+<ex>你 笑 一 笑 。
+<ex>你 是 不 是 学生 ？
 """
-[ +CONTEXT < [ +FORM #form & ^(.)$, +FROM #from  ],
-             [ +FORM #form, +TO #to ] >,
-  +OUTPUT  < [ +FORM "${C1:+FORM:1}々AA",
-	       +TRAIT native_trait,
-	       +CLASS redup_le,
-	       +FROM #from, +TO #to ] >,
-  +POSITION "C1<C2, O1@C1, O1@C2" ].
+ [ +CONTEXT < [ +FORM #form & ^[一-鿿]{1,2}$, +TRAIT native_trait ],
+              [ +FORM ^(一|了|不)$, +TRAIT native_trait ],
+              [ +FORM #form, +TRAIT native_trait, +PRED #pred,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +OUTPUT  < [ +FORM #form, +CARG #form, +PRED #pred,
+                +TRAIT redup_copy_trait, +CLASS redup_copy, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, C2<C3, O1@C3" ].
 
-
-redup_aabb := token_mapping_rule  &
+redup_copy_a_le_yi_a_tmr := token_mapping_rule &
 """
-AABB reduplication (non-spaced). The chart is ambiguated by adding new  
-choices (by using +CONTEXT instead of +INPUT).
-
-Single tokens that seem to have reduplicated internally such as 漂漂亮亮 are 
-rewritten as 漂亮々AABB.
-
-This rule applies to any token that fits the regex. Filtering then happens 
-through both irules.tdl (matching of patterns, e.g. 々AA, 々ABAB) and later 
-by zhong-lextypes.tdl (that redefines types).
-
-This rule is mostly indented for adjective types. 
-<ex>她 漂漂亮亮
+<ex>她 笑 了 一 笑 。
 """
- [ +CONTEXT < [ +FORM  ^(.)\1(.)\2$,
-	        +FROM #from, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}${C1:+FORM:2}々AABB",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-	        +FROM #from, +TO #to ] >,
-  +POSITION "O1@C1" ].
+ [ +CONTEXT < [ +FORM #form & ^[一-鿿]{1,2}$, +TRAIT native_trait ],
+              [ +FORM ^了$, +TRAIT native_trait ],
+              [ +FORM ^一$, +TRAIT native_trait ],
+              [ +FORM #form, +TRAIT native_trait, +PRED #pred,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +OUTPUT  < [ +FORM #form, +CARG #form, +PRED #pred,
+                +TRAIT redup_copy_trait, +CLASS redup_copy, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, C2<C3, C3<C4, O1@C4" ].
 
-
-redup_abab := token_mapping_rule  &
+;;; A 了 AB: the verb morpheme of a separable verb is repeated, and the copy comes first
+;;; (摇 了 摇头: Lu & Mueller 2021, A-le-AB, chang le chang-ge). The rule cannot compare
+;;; the first token with the first character of the third, so it marks every one-character
+;;; word before 了 and a two-character word; the grammar rule (redup-a-le-ab) takes the copy
+;;; only where the two match (its FCHAR).
+redup_copy_a_le_ab_tmr := token_mapping_rule &
 """
-AABB reduplication (non-spaced). The chart is ambiguated by adding new  
-choices (by using +CONTEXT instead of +INPUT).
-
-Single tokens that seem to have reduplicated internally such as 考虑考虑 are 
-rewritten as 考虑々AABB.
-
-This rule applies to any token that fits the regex. Filtering then happens 
-through both irules.tdl (matching of patterns, e.g. 々AA, 々ABAB) and later 
-by zhong-lextypes.tdl (that redefines types).
-
-This rule is mostly indented for verbal types. 
-<ex>我们 考虑考虑 。
+<ex>他 摇 了 摇头 。
 """
- [ +CONTEXT < [ +FORM  ^(.)(.)\1\2$, +FROM #from, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}${C1:+FORM:2}々ABAB",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-	        +FROM #from, +TO #to ] >,
-  +POSITION "O1@C1" ].
-
-
-redup_abab_sp := token_mapping_rule  &
-"""
-AABB reduplication (non-spaced). The chart is ambiguated by adding new  
-choices (by using +CONTEXT instead of +INPUT).
-
-Adjacent reduplicated tokens such as 考虑 考虑 are rewritten as 考虑々AA.
-
-This rule applies to any token that fits the regex. Filtering then happens 
-through both irules.tdl (matching of patterns, e.g. 々AA, 々ABAB) and later 
-by zhong-lextypes.tdl (that redefines types).
-
-This rule is mostly indented for verbal types. 
-<ex>我们 考虑 考虑 。
-"""
- [ +CONTEXT < [ +FORM #form & ^(.)(.)$, +FROM #from],
-	      [ +FORM #form, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}${C1:+FORM:2}々ABAB",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-	        +FROM #from, +TO #to ] >,
-  +POSITION "C1<C2, O1@C1, O1@C2" ].
-
-
-;;; A A 看 (2026-12-08): 吃 吃 看, 试试 看, 想想看 `try doing'.  Until now a REPP rewrite
-;;; (repp/vanilla.rpp), which replaced the tokens, so a reduplicated name before the verb
-;;; 看 was lost (乐乐 看 了 看 他).  Here the tentative form A々看 is added beside the
-;;; tokens, as the rules above do for A々AA; tentative-x-olr (irules.tdl) takes it.
-redup_aa_kan := token_mapping_rule &
-"""
-<ex>你 试试 看 。
-"""
- [ +CONTEXT < [ +FORM ^(.+)\1$, +FROM #from ],
-              [ +FORM ^看$, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-                +FROM #from, +TO #to ] >,
-   +POSITION "C1<C2, O1@C1, O1@C2" ].
-
-redup_a_a_kan := token_mapping_rule &
-"""
-<ex>你 吃 吃 看 。
-"""
- [ +CONTEXT < [ +FORM #form & ^(.+)$, +FROM #from ],
-              [ +FORM #form ],
-              [ +FORM ^看$, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-                +FROM #from, +TO #to ] >,
-   +POSITION "C1<C2, C2<C3, O1@C1, O1@C2, O1@C3" ].
-
-redup_aakan := token_mapping_rule &
-"""
-<ex>你 想想看 。
-"""
- [ +CONTEXT < [ +FORM ^(.+)\1看$, +FROM #from, +TO #to ] >,
-   +OUTPUT  < [ +FORM "${C1:+FORM:1}々看",
-                +TRAIT native_trait,
-                +CLASS redup_le,
-                +FROM #from, +TO #to ] >,
-   +POSITION "O1@C1" ].
+ [ +CONTEXT < [ +FORM #form & ^[一-鿿]$, +TRAIT native_trait, +PRED #pred,
+                +ID #id, +FROM #from, +TO #to ],
+              [ +FORM ^了$, +TRAIT native_trait ],
+              [ +FORM ^[一-鿿]{2}$, +TRAIT native_trait ] >,
+   +OUTPUT  < [ +FORM #form, +CARG #form, +PRED #pred,
+                +TRAIT redup_copy_trait, +CLASS redup_copy_pre, +POS null_pos,
+                +ID #id, +FROM #from, +TO #to ] >,
+   +POSITION "C1<C2, C2<C3, O1@C1" ].

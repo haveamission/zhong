@@ -516,81 +516,21 @@
 
 
 
-;;need to have one space before pattern, one space after pattern
-
+;;; 2026-12-16: reduplication and A-not-A questions are no longer rewritten here. The rules
+;;; that stood here joined the words of the form into one token (看 了 看 -> 看了々, 笑 一 笑 ->
+;;; 笑一々, 是 不 是 -> 是不々, 收拾 一下 -> 收拾一下, 看 了 一下 -> 看了一下), so the words were not
+;;; leaves of the tree and 了, 一, 不 and 一下 had no category of their own. Each word now stays
+;;; a token; the forms are built in syntax (zhong.tdl, "Verbal reduplication"; the copy is
+;;; marked by tmr/redup.tdl), and 一下 is the word of its own it is (一下_n_1). A form written
+;;; as one token (看看, 想了想, 好不好) is analysed by the orthographic rules in irules.tdl.
 ;;;
-;;; A 不 A -> A不々 
-;;; 
-;;;;; FIXME: We need to filter 有不有 From this, to give it a mal-type
-
-; 她 健 不 健康 
-; 她 健不健康 
-! (.) ?不 ?\1(.) 						 \1\2不々 
-! (.) ?没 ?\1(.) 						 \1\2没々 
-
-; 她 健康 不 健康
-; 她 健康不健康
-; 她 高 不 高
-; 她 高不高
-! (\S{1,2}) ?不 ?\1 					 \1不々 
-! (\S{1,2}) ?没 ?\1 					 \1没々 
-
-;;;
-;;; A A 看-> A々看
-;;; 
-
-; 你 吃 吃 看
-;; 2026-12-08: no longer rewritten here. A rewrite replaces the tokens, and the pattern is
-;; also a reduplicated name before the verb 看 (乐乐 看 了 看 他 became 乐々看 了 看 他 and
-;; had no lexical entry). Token mapping now adds the reading beside the tokens
-;; (tmr/redup.tdl, redup_aa_kan and the two rules after it).
-;; ! ([^. …]+) ?\1 ?看 						 \1々看 
-
-
-;;;
-;;; A A -> A々
-;;; 
-
-; 她 高 高
-; 她 高高   *Not currently matched* (many existing lexicon entries -n/v/a)
-; FCB ! ([^. …]+) \1 						 \1々 
-
-;;;
-;;; A 一 A -> A一々
-;;; 
-
-; 她 笑 一 笑
-! ([^. …]) ?一 ?\1 						 \1一々 
-
-;;;
-;;; A 了 一 A -> A了一々
-;;; 
-
-; 她 笑 了 一 笑
-! ([^. …]) ?了 ?一 ?\1 						 \1了一々 
-
-
-;;;
-;;; A 一下 -> A一下
-;;; 
-
-; 我 看 一下
-! ([^. …]{1,2}) ?一下 							 \1一下 
-
-;;;
-;;; A 了 A -> A了々  and  A 了 AB -> AB了々  (2026-12-04)
-;;; 笑 了 笑, 看 了 看, 点 了 点头. The verb is repeated around 了: a brief, completed
-;;; action. Whole tokens only: the pattern starts and ends at a space.
-; 她 点 了 点头
-! ([^. … ]) 了 \1([^. … ]) 					 \1\2了々 
-; 她 笑 了 笑
-! ([^. … ]{1,2}) 了 \1 					 \1了々 
-
-;;; A 了 一下 -> A了一下
-;;; 
-
-; 我 看 了 一下
-! ([^. …]{1,2}) ?了 ?一下 							 \1了一下 
+;;; What is still done here is to divide a token that holds the 不 of an A-not-A question
+;;; together with one of the two verbs: 要不 要 -> 要 不 要, 好不 好 -> 好 不 好, 对 不对 ->
+;;; 对 不 对 (the segmenter's 要不 'otherwise', 不对 'wrong' are other words). The form is
+;;; Verb + 不 + Verb (Chinese Grammar Wiki, "Affirmative-negative question",
+;;; resources.allsetlearning.com, read 2026-12-16); its three words are written apart.
+! ([^ ]{1,2})不 \1 					 \1 不 \1 
+! ([^ ]{1,2}) 不\1 					 \1 不 \1 
 
 
 

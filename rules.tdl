@@ -416,6 +416,18 @@ rslt-123_123 := goal-123_123-phrase.
 ;; 2026-12-07: perfective 了 before a directional complement (走 了 出去), see zhong.tdl.
 pfv-dir := pfv-dir-compl-phrase.
 
+;; 2026-12-16: verbal reduplication and A-not-A questions written as several tokens, see
+;; zhong.tdl ("VERBAL REDUPLICATION AND A-NOT-A QUESTIONS"). The infix and the copy first,
+;; then the verb and the unit.
+redup-yi-infix := redup-yi-infix-phrase.
+redup-le-infix := redup-le-infix-phrase.
+redup-anota-infix := redup-anota-infix-phrase.
+redup-copy-le := redup-copy-le-phrase.
+redup-tent := redup-tent-phrase.
+redup-anota := redup-anota-phrase.
+redup-adj := redup-adj-phrase.
+redup-a-le-ab := redup-a-le-ab-phrase.
+
 ;; 2026-12-07: goal compounds, see zhong.tdl.
 goal-12_13 := goal-12_13-phrase.
 dir-12_13 := dir-12_13-phrase.

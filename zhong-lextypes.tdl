@@ -5135,6 +5135,73 @@ tent-perf-lex-rule := tentative-lex-rule &
 
 tentative-lex-dtr := word-or-lexrule. 
 
+;;; 2026-12-16: the words of a reduplicated form written as several tokens (see "VERBAL
+;;; REDUPLICATION AND A-NOT-A QUESTIONS" in zhong.tdl).
+;;;
+;;; The copy: the second 看 of 看 了 看, the second 笑 of 笑 一 笑, the second 是 of 是 不 是,
+;;; the first 摇 of 摇 了 摇头. Its entries are generic (cmn/gle.tdl), found on the token that
+;;; tmr/redup.tdl adds beside the word. Its STEM is the form of that token, and so is its
+;;; HEAD.CHAR.WCHAR (lex-item, zhong.tdl), which the rules compare with the verb's. No relation: the copy repeats the verb, it does not
+;;; name a second event.
+redup-copy-lex := lex-item & reduplicant & no-rels-hcons-icons-lex-item & basic-zero-arg &
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     COMP-MARKED +,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     PUNCTUATED -,
+	     PAREN -,
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist,
+			 QUE 0-dlist ] ],
+    STEM < #form >,
+    TOKENS.+LIST generic_token_list & < [ +FORM #form,
+					  +CLASS redup_copy ] > ].
+
+v_-_copy_le := redup-copy-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD verb ].
+
+a_-_copy_le := redup-copy-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD adj ].
+
+;;; The words between the verb and its copy that have no relation of their own: 一 in
+;;; 笑 一 笑 (Wiktionary, 一, Chinese sense 8: "with the verb modified reduplicated,
+;;; expressing the transience of the verb", 看一看, 算一算; read 2026-12-16), and 不
+;;; in an A-not-A question, which is a question, not a negation (Chinese Grammar Wiki,
+;;; "Affirmative-negative question": 是不是 "is it (or not)?"; read 2026-12-16). 不
+;;; carries the question: the index on QUE, which redup-anota-infix-phrase identifies with the
+;;; verb's. 了 between the two is the perfective 了_pfv itself.
+redup-infix-lex := lex-item & no-rels-hcons-icons-lex-item & basic-zero-arg &
+  [ SYNSEM lex-synsem &
+	   [ LIGHT +,
+	     BOUND -,
+	     COMP-MARKED +,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL.CAT [ HEAD.MOD < >,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < >,
+			       SPEC < > ] ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist ] ] ].
+
+redup-yi-lex := redup-infix-lex &
+  [ SYNSEM [ LOCAL.CAT.HEAD adj,
+	     NON-LOCAL.QUE 0-dlist ] ].
+
+redup-anota-lex := redup-infix-lex &
+  [ SYNSEM [ LOCAL [ CAT.HEAD adv,
+		     CONT.HOOK.INDEX #index ],
+	     NON-LOCAL.QUE <! #index !> ] ].
+
+a_-_num-redup_le := redup-yi-lex.
+
+adv_-_anota_le := redup-anota-lex.
+
 
 ;;ZZF 2016-11-30 for A-not-A patterns captured in vanilla.rpp
 

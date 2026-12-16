@@ -458,3 +458,11 @@ generic_proper_ne := proper-name-lex & nonque-item &
 ;  [ ORTH < "_gen_generic_verb_" >,
 ;    TOKENS.+LIST < [ +CLASS no_class ] > ].
 
+
+;;; 2026-12-16: the copy in a reduplicated verb or adjective written as tokens of its own
+;;; (看 了 看, 笑 一 笑, 是 不 是, 高 高, 摇 了 摇头), found on the token of class redup_copy that
+;;; tmr/redup.tdl adds beside the repeated word. See redup-copy-lex (zhong-lextypes.tdl) and
+;;; "VERBAL REDUPLICATION AND A-NOT-A QUESTIONS" (zhong.tdl).
+generic_vv_copy := v_-_copy_le.
+
+generic_va_copy := a_-_copy_le.

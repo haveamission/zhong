@@ -77,6 +77,16 @@ sign :+ [ VNOUN bool ].
 sign :+ [ ATTR-DERIVED bool ].
 lex-item :+ [ ATTR-DERIVED - ].
 phrase :+ [ ATTR-DERIVED - ].
+;;; REDUPLICATED (2026-12-16): + on the one-token reduplicated form that an orthographic rule
+;;; makes (看看, 乐乐 as an adjective, 好不好: redup-lex-rule, tentative-lex-rule,
+;;; anota-lex-rule in cmn/zhs/irules.tdl), - on every lexical entry and phrase; the rules that
+;;; make an adjective attributive or a noun of an adjective or verb pass it on. The filtering
+;;; rule that removes a reduplicated name where the lexicon lists the word (redup_name+native_lfr,
+;;; lfr.tdl) asks for [REDUPLICATED -]: the adjective 乐乐 built by rule does not remove the
+;;; name 乐乐, as the token 乐々AA it was built on until now did not.
+sign :+ [ REDUPLICATED bool ].
+lex-item :+ [ REDUPLICATED - ].
+phrase :+ [ REDUPLICATED - ].
 noun :+ [ NOM-CMPD-HD bool ].
 ;;; origially created by Sanghoun Song (2014-08-28)
 ;;;
@@ -621,7 +631,8 @@ a-nominalization-lex-rule := const-lex-rule &
   same-ctxt-lex-rule & same-agr-lex-rule &
   same-non-local-lex-rule & same-modified-lex-rule & same-light-lex-rule &
   [ NOMINALIZED +,
-    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
+    DTR lex-item & [ SYNSEM.COMP-MARKED na-or--,
+                     SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
                                                       CHAR #char ],
                                           VAL [ COMPS < >,
                                                 SUBJ < synsem > ] ],
@@ -666,7 +677,8 @@ a-attributive-lex-rule := const-lex-rule & same-cont-lex-rule &
   same-modified-lex-rule & same-light-lex-rule &
   [ ATTR-DERIVED +,
     NOMINALIZED -,
-    DTR lex-item & [ SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
+    DTR lex-item & [ SYNSEM.COMP-MARKED na-or--,
+                     SYNSEM.LOCAL [ CAT [ HEAD adj & [ MOD < >,
                                                       CHAR #char & [ LENGTH two ] ],
                                           VAL [ COMPS < >,
                                                 SUBJ < [ LOCAL.CONT.HOOK.INDEX #ind ] > ] ] ] ],
@@ -707,3 +719,11 @@ no-spr-classifier-lex-rule :+ [ ATTR-DERIVED - ].
 v-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
 v-nominalization-tr-lex-rule :+ [ ATTR-DERIVED - ].
 a-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
+;;; REDUPLICATED: see its declaration above.
+redup-lex-rule :+ [ REDUPLICATED + ].
+tentative-lex-rule :+ [ REDUPLICATED + ].
+anota-lex-rule :+ [ REDUPLICATED + ].
+a-attributive-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
+a-nominalization-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
+v-nominalization-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
+v-nominalization-tr-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
