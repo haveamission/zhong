@@ -1991,6 +1991,92 @@ basic-int-adv-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
 ;;; verb would. The verb's event is durative and is the ARG2 of 着's relation, whose ARG1
 ;;; is the event of the verb phrase modified; the verb's subject is the subject of that
 ;;; verb phrase. [笑 着] [说], [[喘 着] 气] [说], [[拿 着] 钱] [挑选 …].
+;;; 了 between an adjective and an amount (2026-12-16): 早 了 五 天, 晚 了 十 分钟, 胖 了 三 公斤.
+;;; "Adjective (+ 了) + Amount ... With 了, it often tells of being off from what was
+;;; expected": 我晚了十分钟, 火车晚了一个小时, 你的手表快了五分钟, 这件衣服大了一点儿 (Mandarin
+;;; Temple, HSK 2 "Quantity complement after adjectives", read 2026-12-16); Chinese Grammar
+;;; Wiki "Expressing 'a bit too'" (Adj. + 了 + (一)点儿, read 2026-12-16). Without 了 the
+;;; amount after the adjective is ap-extent (他 比 我 高 三 厘米). The aspect marker 了_pfv
+;;; takes only a verb, and an adjective with 了 at the end of a clause is 了_crs (他 高 了); a
+;;; 了 that takes an adjective and then the amount is a word of its own: the adjective is its
+;;; first complement, to its left, and the amount its second ([[早 了] [五 天]], as [[喘 着]
+;;; 气] for zhe-acc-lex), so it never stands without the amount. The phrase is the
+;;; adjective's predicate (SUBJ and hook are the adjective's; the HEAD is 了's own, see
+;;; le-adj-cmp-lex), with extent_p_rel as in
+;;; ap-extent: ARG1 the adjective's state, ARG2 the amount. The amount is a noun phrase of
+;;; [SORT amount-s]: a duration (五 天, 十 分钟, 一 个 小时) or a measure (三 公斤).
+;;; The common part of le-amount-lex and le-degree-lex: [Adj 了 amount] is the adjective's
+;;; predicate, [HEAD adj] (comp-head-final, the rule for the first complement on the left,
+;;; builds no verb). The lexical filtering rule nominalized_a+verb_then_adv_lfr, which reads
+;;; a word of [HEAD +jrp] after an adjective made a noun as an adverb or adjective continuing
+;;; a phrase, does not count these 了 (see there).
+le-adj-cmp-lex := lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     POSTCOMP +,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < > ],
+			   VAL [ SUBJ #subj,
+				 SPR < >,
+				 SPEC < >,
+				 COMPS < #adj, #amt > ] ],
+		     CONT.HOOK #hook ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist,
+			 QUE 0-dlist ] ],
+    ARG-ST < #adj & [ LIGHT +,
+		      BOUND na-or--,
+		      PUNCTUATED na-or--,
+		      LOCAL [ CAT [ HEAD adj & [ MOD < > ],
+				    VAL [ SUBJ #subj & < [ ] >,
+					  COMPS < > ] ],
+			      CONT.HOOK #hook ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist,
+				  QUE 0-dlist ] ],
+	     #amt & [ OPT -,
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist ] ] > ].
+
+le-amount-lex := le-adj-cmp-lex & single-rel-lex-item & basic-icons-lex-item &
+"""
+<ex>这 比 去年 早 了 五 天
+<ex>火车 晚 了 一 个 小时
+<nex>他 高 了   (了_crs)
+<nex>他 红 了 张三
+"""
+  [ SYNSEM [ LOCAL [ CONT [ HOOK [ LTOP #ltop,
+				   INDEX #e ],
+			    RELS <! #rel !>,
+			    HCONS <! !> ] ],
+	     LKEYS.KEYREL #rel & arg12-ev-relation & [ LBL #ltop,
+						       ARG1 #e,
+						       ARG2 #x ] ],
+    ARG-ST < [ ],
+	     [ LOCAL [ CAT [ HEAD noun,
+			     VAL [ SPR < >,
+				   COMPS < > ] ],
+		       CONT.HOOK.INDEX #x & [ SORT amount-s ] ] ] > ].
+
+;;; The same 了 before a degree word that says how much (2026-12-16): 轻松 了 许多, 瘦 了
+;;; 许多. "许多" as complement after a predicate, "有时表示程度或数量变化大": 大了许多, 瘦了许多,
+;;; 心里觉得踏实了许多 (山东大学 paper on 许+形, read 2026-12-16 through the web search). The
+;;; degree word is a post-adjective degree adverb (adv_-_deg-post_le, as 一些 in 冷 一些): here
+;;; it is the second complement, and modifies the adjective's state (its MOD hook is the
+;;; adjective's). 了 adds no relation of its own.
+le-degree-lex := le-adj-cmp-lex & no-rels-hcons-lex-item & no-icons-lex-item &
+"""
+<ex>她 感觉 轻松 了 许多
+"""
+  [ ARG-ST < [ ],
+	     [ LIGHT +,
+	       LOCAL.CAT [ HEAD adv & [ MOD < [ LOCAL [ CAT.HEAD adj,
+							CONT.HOOK #hook ] ] > ],
+			   POSTHEAD +,
+			   VAL [ SUBJ < >,
+				 COMPS < > ] ] ] >,
+    SYNSEM.LOCAL.CONT.HOOK #hook ].
+
 zhe-acc-lex := basic-adv-lex & intersective-mod-lex & norm-hook-lex-item &
 """
 <ex>他 笑 着 说
@@ -3505,6 +3591,11 @@ classifier :+ [ DEATTR - ].
 ;;; 2026-12-16: GENERAL-CL, + on the general classifier 个, which takes no size adjective between
 ;;; numeral and classifier (*一 大 个 苹果; see classifier-adj-lex). Open on every other classifier.
 classifier :+ [ GENERAL-CL bool ].
+;;; 2026-12-16: PRENUM, + on a unit written before its numeral: the currency signs $ and €
+;;; ($ 500, € 600,000; read as 500 美元, 600,000 欧元). The numeral is the unit's specifier
+;;; either way; spr-head-cl takes it before the unit ([PRENUM na-or--]) and cl-pre-num after
+;;; it ([PRENUM +]).
+classifier :+ [ PRENUM bool ].
 
 ;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
 ;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
@@ -4350,6 +4441,37 @@ It has no complement of its own and modifies nothing: the verb selects it by PFO
 ;;; (see prep-n-topic-lex for the other).
 ordinary-prep-mod-lex := lex-item &
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod ] > ].
+
+;;; The slash between two units of measure (2026-12-16): 公里 / 小时, 单位 / 毫升. A compound
+;;; unit made by division, named with 每 'per' between the two units (GB 3102.4 unit tables,
+;;; read 2026-12-16: m²/s 平方米每秒, J/(kg·K) 焦耳每千克开尔文). The slash and the unit after
+;;; it modify the unit before it, a unit of measure (a classifier: 30 [公里 / 小时], 3,836
+;;; [单位 / 毫升]); the numeral then takes the compound unit, so the unit is modified before
+;;; it has its numeral ([SPR < [ OPT - ] >]), not the amount or a nominal built on it
+;;; (0-nom-cls). The unit after the slash is a word too ([LIGHT +]: 小时, not 小时 的 限速).
+;;; per_p_rel: ARG1 the unit divided, ARG2 the unit it is divided by. The head is its own
+;;; kind of adposition (unit-per), not a preposition: its phrase modifies only a unit, and is
+;;; no attributive with 的 (de-pp-lex takes [HEAD prep]).
+unit-per-lex := adposition-lex & ordinary-prep-mod-lex &
+  [ SYNSEM [ POSTCOMP -,
+	     LOCAL [ CAT [ HEAD unit-per &
+			        [ MOD < lex-synsem &
+				        [ LOCAL [ CAT [ HEAD classifier,
+							VAL.SPR < [ OPT - ] > ],
+						  CONT.HOOK [ LTOP #ltop,
+							      INDEX #ind ] ] ] > ],
+			   POSTHEAD +,
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < #comps > ] ],
+		     CONT.HOOK [ LTOP #ltop,
+				 XARG #ind ] ],
+	     LKEYS.KEYREL.ARG1 #ind ],
+    ARG-ST < #comps & [ LIGHT +,
+			OPT -,
+			LOCAL.CAT [ HEAD noun,
+				    VAL [ SPR < >,
+					  COMPS < > ] ] ] > ].
 
 prep-n-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """

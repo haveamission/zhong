@@ -927,6 +927,19 @@ adjective (三 米 高, 高 三 厘米).
 """
   [ SYNSEM.LOCAL.CAT.HEAD.BARE-SORT nonlength-s ].
 
+c_-_measure-pre_le := nontime-classifier-lex & nonque-item &
+"""
+2026-12-16. A currency sign written before its numeral: $ 500, € 600,000, as in the
+English and international writing of amounts that Chinese text takes over ($100 is one
+hundred dollars). The sign is the unit of the amount, as 美元 and 欧元 are in 500 美元
+(c_-_measure_le); only the order differs, and the rule cl-pre-num builds it.
+<ex>出资 € 600,000
+<ex>天线 （ $ 500 ）
+<nex>500 $
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD [ BARE-SORT nonlength-s,
+			    PRENUM + ] ].
+
 c_-_length_le := nontime-classifier-lex & nonque-item &
 """
 2026-12-09. Units of length (米, 公里, 英里, 厘米 …); as c_-_measure_le, and [BARE-SORT
@@ -2093,6 +2106,12 @@ A preposition whose phrase stands after the subject only ([FRONT -], 2026-12-09)
 <nex>比 我 他 高
 """
   [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+p_-_unit-per_le := unit-per-lex & nonque-item
+"""
+2026-12-16. The slash between two units: 公里 / 小时, 单位 / 毫升 (see unit-per-lex).
+<ex>30 公里 / 小时 的 限速
+<ex>3,836 单位 / 毫升
+""".
 p_-_n-frame_le := prep-n-frame-lex & nonque-item
 """
 A preposition whose phrase may also stand before the subject (time, place, scope, basis,
@@ -2367,6 +2386,16 @@ x_-_pp-de_le := de-pp-lex
 
 x_suo_le := v_suo_lex & nonque-item.
 
+x_-_le-amt_le := le-amount-lex & nonque-item
+"""
+2026-12-16. 了 between an adjective and an amount (see le-amount-lex).
+<ex>这 比 去年 早 了 五 天
+""".
+x_-_le-deg_le := le-degree-lex & nonque-item
+"""
+2026-12-16. 了 between an adjective and a degree word (see le-degree-lex).
+<ex>她 感觉 轻松 了 许多
+""".
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
 x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
 x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.

@@ -49,8 +49,13 @@ Added [NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [CARDINAL +]] to require that the nume
 """
   [ STYLE robust,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [CARDINAL +],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT.HEAD classifier,
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT.HEAD classifier & [ PRENUM na-or-- ],
 			      CONT.HOOK.INDEX.COG-ST cog-st ] ] ].
+
+;;; 2026-12-16: a currency sign before its numeral ($ 500), see head-spr-cl-pre-phrase.
+cl-pre-num := head-spr-cl-pre-phrase &
+  [ STYLE robust,
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX.COG-ST cog-st ].
 
 
 
@@ -564,6 +569,10 @@ subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
 ;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
 subconj-alone-frag := subconj-alone-fragment-phrase.
+;;; 2026-12-16: subject and adverbials before a comma, the predicate in the next chunk.
+subj-mod-frag := subj-mod-fragment-phrase.
+mod-frag-int := mod-fragment-adv-int-phrase.
+mod-frag-scop := mod-fragment-adv-scop-phrase.
 
 
 

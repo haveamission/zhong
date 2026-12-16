@@ -59,6 +59,20 @@ num_more_join_tmr := two_one_tmt &
               +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
 
 
+;; 2026-12-16: digits and an English magnitude word, in amounts quoted from English:
+;; |$ 59 billion|, |3 million|.  as |59 亿|, one numeral: the word multiplies the digits.
+num_en_magnitude_join_tmr := two_one_tmt &
+[ +INPUT < [ +FORM ^([0-9]+(,[0-9]{3})*(\.[0-9]+)?)$, +CLASS #class & non_ne,
+             +TRAIT #trait, +PRED #pred, +POS #pos & null_pos ],
+           [ +FORM ^([Tt]housand|[Mm]illion|[Bb]illion|[Tt]rillion)$, +CLASS non_ne, +POS null_pos ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+              +CARG "${I1:+FORM:1}${I2:+FORM:1}",
+              +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] > ].
+
+card_ne_en_magnitude_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^[0-9]+(,[0-9]{3})*(\.[0-9]+)?([Tt]housand|[Mm]illion|[Bb]illion|[Tt]rillion)$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
 ;; the joined forms are cardinals; they are classified here, before the identifier
 ;; patterns further down (which would take |250亿| for an identifier like |22a|).
 ;; digits (with thousands separators once REPP has joined them), an optional Chinese
@@ -414,6 +428,15 @@ section_number_ne_tmr := ne_tmt &
   +OUTPUT < [ +CLASS proper_ne ] > ].
 
 ;;
+;; 2026-12-16: a lowercase x, y or n standing for an unknown number, as in arithmetic word
+;; problems: |设 鸡 有 x 只|, |我 可以 假设 有 x 只 鸭|, |y 只 水獭|.  a cardinal token is added
+;; beside the letter (which stays, and becomes a Latin-script word below), so the grammar
+;; can take it as the numeral of a classifier.
+var_card_ne_tmr := add_ne_tmt &
+[ +CONTEXT < [ +FORM ^[xyn]$ ] >,
+  +OUTPUT < [ +CLASS card_ne ] > ].
+
+;;
 ;; a word written in Latin script inside Chinese text (Musk, iPhone, wedgefish): a name,
 ;; or a foreign common noun.  form-driven, like the identifiers above, so it needs no PoS
 ;; tag.  it activates generic_latin_name_ne and generic_latin_noun_ne.  (2026-12-04)
@@ -468,6 +491,19 @@ latin_word_pred_tmr := token_mapping_rule &
 ;;     |Nord Stream 1|, |S & P 500|) or the start of something else (|Ed Sheeran 2014 年|,
 ;;     |Musk 5 月|): a copy of the number (latin_num_ne, which activates
 ;;     generic_latin_name_num_ne) is added beside it and the grammar decides.
+;; 2026-12-16: a plus sign right after a Latin-script word is the last word of the name:
+;; streaming services and products named with it, |Paramount +|, |Disney +|, |Apple TV +|
+;; (the segmenter writes the sign apart).  It becomes the final name word (latin_ne, +CARG
+;; "+"), so the word before it is marked as a non-final part by latin_word_nonfinal_tmr.
+latin_word_plus_tmr := token_mapping_rule &
+[ +CONTEXT < [ +CLASS latin_word_ne ] >,
+  +INPUT < [ +FORM #form & ^[+＋]$,
+             +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT generic_trait, +CLASS latin_ne,
+              +PRED "_+_n_unknown_rel", +CARG "+",
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "C1<I1, O1@I1" ].
+
 latin_word_amp_part_tmr := token_mapping_rule &
 [ +CONTEXT < [ +CLASS latin_word_ne ], [ +CLASS latin_word_ne ] >,
   +INPUT < [ +FORM #form & ^[&]$,

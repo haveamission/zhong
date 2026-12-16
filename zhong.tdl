@@ -852,6 +852,16 @@ labelled_fragment_head := fragment_head.
 ;;; a noun phrase standing alone (frg-np) and an adverbial standing alone (frag-vmod-*)
 np_fragment_head := simple_fragment_head.
 mod_fragment_head := simple_fragment_head.
+;;; 2026-12-16: an adverbial fragment without a subject (frag-vmod-*, and adverbials
+;;; stacked on one), and one with the subject of the missing predicate before it
+;;; (subj-mod-frag). See subj-mod-fragment-phrase.
+;;; FSUBJ is the SUBJ value of the predicate that the next adverbial to the left modifies:
+;;; open without a subject (an adverbial of a verb phrase or of a clause whose subject is
+;;; not there), empty once the subject is there (only a clause adverbial comes before the
+;;; subject: 其实 他 ……, *也 他 ……).
+mod_fragment_head :+ [ FSUBJ list ].
+bare_mod_fragment_head := mod_fragment_head.
+subj_mod_fragment_head := mod_fragment_head & [ FSUBJ < > ].
 ;;; a chunk that opens with a connective and is not a clause (以及 他 的 朋友, 但 第 二 天 ，).
 ;;; It takes a speaker label like any other fragment.
 connective_fragment_head := unlabelled_fragment_head.
@@ -1241,6 +1251,8 @@ num :+
 ;; SSH 2015-04-16: The following are revised. 
 prep := adp.
 postp := adp.
+;;; 2026-12-16: the slash between two units (公里 / 小时), see unit-per-lex.
+unit-per := adp.
 postp-assoc := postp-nominalizable-or-assoc.
 postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.
@@ -3270,6 +3282,20 @@ but it's not really linked here -- same output )
                   CONT.HOOK #hook ] ],
     C-CONT.HOOK #hook ].
 
+
+;;; 2026-12-16: the numeral after a unit written before it (c_-_measure-pre_le: $ 500,
+;;; € 600,000). The same as spr-head-h-sem-phrase with spr-head-cl's conditions, the head
+;;; first.
+head-spr-cl-pre-phrase := basic-head-spr-phrase & head-initial &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MEASURE -,
+		       VAL.COMPS #spcomps ],
+    HEAD-DTR.SYNSEM [ BOUND na-or--,
+		      LOCAL [ CAT.HEAD classifier & [ PRENUM + ],
+			      CONT.HOOK #hook ] ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL + ],
+					VAL.COMPS #spcomps ] ],
+			  PUNCTUATED na-or-- ],
+    C-CONT.HOOK #hook ].
 
 spr-head-h-sem-phrase := basic-head-spr-phrase & head-final &
 """
@@ -6850,14 +6876,17 @@ timepoint-s := time-s.
 ;;; a common noun (房间 里) or an amount of time (一 个 星期 里, 三 年 中), not a pronoun, a
 ;;; name or a time point.
 thing-or-extent-s := semsort.
-extent-s := time-s & thing-or-extent-s.
+;;; amount-s (2026-12-16): an amount, of time (extent-s) or of a unit of measure (measure-s):
+;;; what 了 takes after an adjective (早 了 五 天, 胖 了 三 公斤; see le-amount-lex).
+amount-s := semsort.
+extent-s := time-s & thing-or-extent-s & amount-s.
 
 ;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
 ;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
 ;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
 ;;; plain-s: the other classifiers (三 本, 两 个): a thing.
 ;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
-measure-s := nontime-s.
+measure-s := nontime-s & amount-s.
 ;;; length-s (2026-12-09): a unit of length (c_-_length_le: 米, 公里, 英里 …). With a numeral
 ;;; and no noun it is a distance, which follows a verb of motion (vp-distance: 他 走 了 15
 ;;; 英里). nonlength-s: every other unit of measure (c_-_measure_le).
@@ -7402,8 +7431,12 @@ Fragment stand alone intersective adverb or pp
 comma standing alone (妈妈 ，) is a noun phrase fragment (frg-np). As an adverbial fragment
 it was a second reading of every such chunk, and after 但 or 而 any noun phrase with a
 comma passed for the adverbial that opens the clause (subconj-mod-frag).
+2026-12-16: the mother is bare_mod_fragment_head, and its XARG is the ARG of the
+unknown predicate: the subject that subj-mod-frag gives it (工人 为了 开辟 捷径 ，).
 """
- [  SYNSEM.LOCAL.CAT.HEAD mod_fragment_head,
+ [  SYNSEM.LOCAL.CAT.HEAD bare_mod_fragment_head,
+    C-CONT [ HOOK.XARG #xarg,
+	     RELS.LIST.FIRST.ARG #xarg ],
     ARGS < [ SYNSEM.R-PERIPH na-or-+,
 	     SYNSEM.LOCAL.CAT [ HEAD +rp &
 				     [ MOD < [ ] > ],
@@ -7469,8 +7502,11 @@ force; the label adds who says it, as np-voc-adp adds who is addressed.
 <ex>小迪 ： 我 喜欢 恐龙 。
 <ex>娜娜 ： 哇 ！
 <nex>小迪 ， 我 喜欢 恐龙 。   (a vocative, not a speaker)
+2026-12-16: the speaker is not a verb phrase made a noun phrase (vp-np): 定 会 心生 感慨 ：
+…… is a clause and its explanation, not a line spoken by [定 会 心生 感慨].
 """
-  [ ARGS < [ SYNSEM.LOCAL.CONT.HOOK.INDEX #speaker & [ PNG.ANIMACY human ] ],
+  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.VPNOM na-or--,
+			    CONT.HOOK.INDEX #speaker & [ PNG.ANIMACY human ] ] ],
 	   [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #ltop,
 				      INDEX #index ] ] >,
     C-CONT [ HOOK [ LTOP #ltop,
@@ -7686,6 +7722,115 @@ complement, see the entries); here the complement must allow a subjectless claus
     C-CONT [ HOOK [ LTOP #ltop,
 		    INDEX #index ],
 	     RELS <! !> ] ].
+
+;;;
+;;; Subject and adverbials before a comma, the predicate in the next chunk (2026-12-16)
+;;;
+;;; The sentence splitter cuts at the comma, and Mandarin writes a comma after the
+;;; subject and the adverbials of a clause when they are long, before the predicate:
+;;;   中国 山西 的 两 名 建筑 工人 为了 开辟 捷径 ， [挖 开 了 长城]
+;;;   兄妹 俩 于是 毫不犹豫 地 根据 地图 的 指示 ， [……]
+;;;   其实 除了 玫瑰 ， [……]
+;;; GB/T 15834-2011 (标点符号用法) 4.4.3.2 lists the comma "a) 较长的主语之后" and "b) 句首的
+;;; 状语之后" (在苍茫的大海上，狂风卷集着乌云。) and "e) 较长的主语中间、谓语中间" (read
+;;; 2026-12-16 in the standard's text). The adverbial standing alone was already a fragment
+;;; (frag-vmod-*: an adverbial with an unknown predicate it modifies). Two rules extend it
+;;; to the left, as the clause itself is built: an adverbial before it modifies the same
+;;; unknown predicate (mod-frag-int, mod-frag-scop: intersective and scopal adverbials, as
+;;; adj-head-int and adj-head-scop), and a noun phrase before that is the predicate's
+;;; subject (subj-mod-frag): it is the ARG of the unknown predicate (the fragment's XARG,
+;;; as a verb phrase's XARG is its subject). The subject comes only once, before all the
+;;; adverbials that follow it; an adverbial may also come before the subject (其实 他 为了
+;;; ……). The subject rule takes only a fragment closed by a comma: that is what says the
+;;; predicate follows in the next chunk. As in the connective fragments, the mark that
+;;; ends the fragment is inside it (binary-edges-phrase).
+
+mod-fragment-ext-phrase := binary-phrase & binary-edges-phrase &
+  [ SYNSEM [ PAREN #paren,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD [ MOD < > ],
+			   VAL super-saturated,
+			   LINKED nolink ] ],
+	     NON-LOCAL [ REL <! !>,
+			 QUE <! !>,
+			 SLASH <! !> ] ],
+    ARGS < [ SYNSEM [ PUNCTUATED unmarked-or-paren,
+		      NON-LOCAL [ REL <! !>,
+				  QUE <! !>,
+				  SLASH <! !> ] ] ],
+	   [ SYNSEM [ PAREN #paren,
+		      LOCAL.CAT [ HEAD mod_fragment_head,
+				  VAL super-saturated ] ] ] >,
+    C-CONT [ RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+subj-mod-fragment-phrase := mod-fragment-ext-phrase &
+"""
+The subject of the missing predicate and the adverbial fragment after it.
+<ex>工人 为了 开辟 捷径 ，
+<ex>兄妹 俩 于是 毫不犹豫 地 根据 地图 的 指示 ，
+<nex>工人 为了 开辟 捷径 。   (no comma: the predicate is not in the next chunk)
+The subject is not a verb phrase made a noun phrase (vp-np; as for frg-np).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD subj_mod_fragment_head,
+    ARGS < [ SYNSEM [ BOUND -,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD noun & [ GENERIC -,
+						  VPNOM na-or-- ],
+				    VAL [ SPR < >,
+					  COMPS < > ] ],
+			      CONT.HOOK.INDEX #subj & ref-ind ] ] ],
+	   [ SYNSEM [ PUNCTUATED comma+,
+		      LOCAL [ CAT.HEAD bare_mod_fragment_head,
+			      CONT.HOOK #hook & [ XARG #subj ] ] ] ] >,
+    C-CONT.HOOK #hook ].
+
+mod-fragment-adv-phrase := mod-fragment-ext-phrase &
+"""
+An adverbial before an adverbial fragment: it modifies the same missing predicate. It
+keeps the kind of fragment (with or without a subject). The adverbial is what mod-head
+takes as a modifier (adj-head-int-mc): not bound, no complement still to find, and not a
+degree word ([SPEC < >]: 很 is a specifier, not a modifier). Only before a comma, as
+the subject: an adverbial standing alone before a full stop (an answer: 在 家 。) is
+frag-vmod by itself.
+<ex>于是 毫不犹豫 地 根据 地图 的 指示 ，
+<ex>其实 除了 玫瑰 ，
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD #head,
+    ARGS < [ SYNSEM [ BOUND na-or--,
+		      LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
+							   VAL.SUBJ #fsubj ] ] >,
+				  POSTHEAD -,
+				  VAL [ COMPS < >,
+					SPR olist,
+					SPEC < > ] ] ] ],
+	   [ SYNSEM [ PUNCTUATED comma+,
+		      LOCAL.CAT.HEAD #head & [ FSUBJ #fsubj ] ] ] > ].
+
+mod-fragment-adv-int-phrase := mod-fragment-adv-phrase &
+  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min &
+						  [ CONT.HOOK [ LTOP #ltop,
+								INDEX #index,
+								XARG #xarg ] ] ] >,
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM.LOCAL.CONT.HOOK #hook & [ LTOP #ltop,
+					      INDEX #index,
+					      XARG #xarg ] ] >,
+    C-CONT.HOOK #hook ].
+
+mod-fragment-adv-scop-phrase := mod-fragment-adv-phrase &
+  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod-min &
+						  [ CONT.HOOK [ LTOP #fltop,
+								INDEX #index,
+								XARG #xarg ] ] ] >,
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM.LOCAL.CONT.HOOK [ LTOP #fltop,
+				      INDEX #index,
+				      XARG #xarg ] ] >,
+    C-CONT.HOOK [ LTOP #ltop,
+		  INDEX #index,
+		  XARG #xarg ] ].
 
 field-label-phrase := labelled-line-phrase &
 """
