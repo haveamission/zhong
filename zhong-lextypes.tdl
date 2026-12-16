@@ -1951,8 +1951,18 @@ v_weather_type_lex := verb-lex &
 ;;; by adv-cl-final; every other adverb and subordinate clause by adv-other. The framing
 ;;; prepositions (在 … 后, 当 … 时) select adv-cl-final, so 在 虽然 他 来 and 在 因此 are out.
 ;;; Rules that say [HEAD adv] accept both.
-adv-cl-final := adv.
-adv-other := adv.
+;;; adv-conn (2026-12-16): a connective that opens a main clause (conn-main-pre-lex). It is
+;;; a sister of the other adverb heads, not a subtype, so that a rule asking for it
+;;; (subconj-np-mod-frag) does not take an ordinary adverb, and the adverbial fragment
+;;; (frag-vmod, which asks for frag-mod-head: every other adverb and every adposition) does
+;;; not take it: each of these connectives has an adverb entry of its own that stands alone
+;;; (可是 ，, 然而 ，, 不过 ， through 可是_r_1, 然而_r_1, 不过_r_1), as in subconj-alone-fragment.
+frag-mod-head := +rp.
+adv-nonconn := adv & frag-mod-head.
+adp :+ frag-mod-head.
+adv-cl-final := adv-nonconn.
+adv-other := adv-nonconn.
+adv-conn := adv.
 
 basic-adv-lex :=  single-rel-lex-item & basic-icons-lex-item &
   [ SYNSEM [ PUNCTUATED -,
@@ -2724,6 +2734,62 @@ subord-conj-pre-lex := subord-conj-lex &
 
 subord-conj-pre-preh-lex := subord-conj-pre-lex &
    [ SYNSEM.LOCAL.CAT.POSTHEAD - ].
+
+;;; Adversative connectives before a main clause (2026-12-16): 可是, 可, 不过, 然而.
+;;; These connectives open the second clause of an adversative complex sentence (转折复句),
+;;; and in running text the sentence that turns against what came before. The clause they
+;;; open is the main clause (正句), not a subordinate one: it carries the mood of the
+;;; sentence and can be a question or end in a mood particle (可 你 弟弟 更 小 啊 ？, 可是 你
+;;; 去 吗 ？), and a quoted sentence can open with one (父亲 问 ： “ 可 你 弟弟 更 小 啊 ？ ”).
+;;; Sources (read 2026-12-16): laoshi.io grammar 170 "The alternative conjunctions 'but'":
+;;; 但是 (short form 但) and 可是 (short form 可) link two clauses and introduce the second
+;;; (我喜欢他，可是他不喜欢我), 不过 a milder contrast (这件衣服我很喜欢，不过有点贵); Wiktionary
+;;; 可, sense "but; however", synonym 可是; a study quoting 现代汉语八百词 (dewey.petra.ac.id,
+;;; from the web search, not the book itself): 可是 "表示转折，相当于'但是'", at the head of a
+;;; sentence or of the second clause. The sentence-final particles belong to the CP layer
+;;; above the clause (Cambridge Handbook of Chinese Linguistics, "Syntax of sentence-final
+;;; particles in Chinese", abstract, read 2026-12-16); the connective here modifies the
+;;; clause before any sentence-final particle attaches ([SPART not-crs-not-ma], the value the
+;;; inner particles 了 and 的 ask for), as the sentence adverb 其实 does (其实 他 很 累 啊 has
+;;; only [[其实 [他 很 累]] 啊]): the particle closes [可 [你 弟弟 更 小]], and 可是 他 不 来
+;;; 了 is [[可是 [他 不 来]] 了] only.
+;;; The earlier entries (conj_-_sub-pre_le) took the clause as a complement in the way a
+;;; subordinating conjunction (虽然, 因为) takes its subordinate clause: the result was an
+;;; adverbial, a whole chunk 可是 S was a fragment modifying an unknown predicate, a quotation
+;;; opening with the connective could not be what is said (说 ： “ 可是 他 不 来 。 ” had the
+;;; quotation as a modifier of 说), and a clause with a mood particle was no complement
+;;; ([R-PERIPH +]).
+;;; Here the connective is a modifier of the whole main clause, as an interjection is
+;;; (utt-scopal-mod: it attaches to a clause whose subject is dropped as well, 不过 有点 贵),
+;;; only before it ([POSTHEAD -]) and only to a clause with its subject position done
+;;; ([SUBJ < >]): *他 可是 很 累 as this word (可是_r_1, the adverb after the subject, is a
+;;; different entry). Standing alone, before an adverbial or before a noun phrase with a
+;;; comma it is a fragment (mod-frag-scop, subconj-np-mod-frag); alone it is its adverb
+;;; entry (frag-vmod over 可是_r_1 …, see adv-conn). The clause is a predicate, not an
+;;; attributive adjective ([HEAD.MOD < >], as crs-part-lex-item).
+;;; 但 and 但是 have the same analysis by the sources above but are not moved to this type
+;;; yet: with 但_sc as a complement-taking connective, [但 S1] modifies a following clause or
+;;; predicate S2, and several chunks (但 吃 多 了 伤脾胃 。, " 但 没有 你 我 该 怎么办 ？) have their
+;;; only analysis that way, where S1 is a condition with no conjunction (意合). Moving 但 here
+;;; needs that unmarked subordinate clause built first.
+conn-main-pre-lex := single-rel-lex-item & basic-icons-lex-item & utt-scopal-mod-lex &
+		     raise-index-mod-lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     LKEYS.KEYREL event-relation,
+	     LOCAL.CAT [ HEAD adv-conn &
+			      [ MOD < [ SPART not-crs-not-ma,
+					LOCAL.CAT [ HEAD +vj & [ MOD < > ],
+						    MC +,
+						    VAL [ SUBJ < >,
+							  COMPS < > ] ],
+					NON-LOCAL [ SLASH 0-dlist & [ LIST < > ],
+						    REL 0-dlist ] ] > ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       COMPS < >,
+			       SPR < >,
+			       SPEC < > ] ] ] ].
 
 ;;for comp_v+conj, e.g. "... 以后"
 subord-conj-post-lex := subord-conj-lex &

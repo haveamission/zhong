@@ -59470,3 +59470,15 @@ endash-dash-marker := appositive-dash &
              LKEYS.KEYREL.PRED "_比_n_1_rel" ],
     TRAITS native_token_list ].
 
+
+;; 2026-12-16 (noparse4). 可 "but", the short form of 可是 (Wiktionary 可, sense "but; however",
+;; synonym 可是; laoshi.io grammar 170: 可是, short form 可, introduces the second clause; read
+;; 2026-12-16). Before a main clause with its subject, as 可是_sc ([SUBJLESS na-or--]: before a
+;; predicate 可 is the adverb 可_r_1). Needed by 父亲 又 问 ： “ 可 你 弟弟 更 小 啊 ？ ” (500).
+可_sc := conj_-_main-pre_le &
+  [ STEM < "可" >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_可_coord_rel",
+    TRAITS native_token_list ].
+

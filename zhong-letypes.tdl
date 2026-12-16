@@ -2021,6 +2021,15 @@ conj_-_x_le := conj-x-lex & nonque-item.
 
 conj_-_sub-pre_le := subord-conj-pre-lex & nonque-item.
 
+conj_-_main-pre_le := conn-main-pre-lex & nonque-item
+"""
+An adversative connective before the main clause it opens (see conn-main-pre-lex).
+<ex>可是 他 很 累 。
+<ex>可 你 弟弟 更 小 啊 ？
+<ex>不过 有点 贵 。
+<nex>可是 ， 他 很 累 啊 他 走 了 。   (one clause after the connective)
+""".
+
 conj_-_sub-prepreh_le := subord-conj-pre-preh-lex & nonque-item.
 
 conj_-_sub-post_le := subord-conj-post-lex & nonque-item.

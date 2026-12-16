@@ -3349,7 +3349,7 @@ Mostly used after 得!
     SYNSEM.LKEYS.KEYREL.PRED "_不过_a_1_rel",
     TRAITS native_token_list ].
 
-不过_sc := conj_-_sub-pre_le &
+不过_sc := conj_-_main-pre_le &
   [ STEM < "不过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不过_coord_rel",
@@ -63684,9 +63684,9 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
      SYNSEM.LKEYS.KEYREL.PRED "_然后_coord_rel",
     TRAITS native_token_list ].
 
-然而_sc := conj_-_sub-pre_le &
+然而_sc := conj_-_main-pre_le &
   [ STEM < "然而" >,
-    SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
+    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "然", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_然而_coord_rel",
     TRAITS native_token_list ].
