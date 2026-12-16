@@ -107,10 +107,11 @@ card_ne_11_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^0[0-9]+$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
-;; a range or a score: |30-60| |2,500-4,000| |1.5-1.75%| |228-206|.  one numeral
+;; a range or a score: |30-60| |2,500-4,000| |1.5-1.75%| |228-206|, also with the en dash
+;; (|10–50%|, 2026-12-16).  one numeral
 ;; expression, like a ratio (|1:1000| above); the grammar has no analysis of the hyphen.
 card_ne_12_tmr := ne_tmt &
-[ +INPUT < [ +FORM ^[0-9][0-9,]*(\.[0-9]+)?%?-[0-9][0-9,]*(\.[0-9]+)?%?$ ] >,
+[ +INPUT < [ +FORM ^[0-9][0-9,]*(\.[0-9]+)?%?[-–][0-9][0-9,]*(\.[0-9]+)?%?$ ] >,
   +OUTPUT < [ +CLASS card_ne ] > ].
 
 ;; percentages the lexicon does not list (it lists |0%| to |99%|): decimals, three or

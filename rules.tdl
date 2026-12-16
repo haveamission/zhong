@@ -49,8 +49,13 @@ Added [NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [CARDINAL +]] to require that the nume
 """
   [ STYLE robust,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [CARDINAL +],
-    HEAD-DTR.SYNSEM [ LOCAL [ CAT.HEAD classifier,
+    HEAD-DTR.SYNSEM [ LOCAL [ CAT.HEAD classifier & [ PRENUM na-or-- ],
 			      CONT.HOOK.INDEX.COG-ST cog-st ] ] ].
+
+;;; 2026-12-16: a currency sign before its numeral ($ 500), see head-spr-cl-pre-phrase.
+cl-pre-num := head-spr-cl-pre-phrase &
+  [ STYLE robust,
+    HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX.COG-ST cog-st ].
 
 
 

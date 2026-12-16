@@ -59355,3 +59355,33 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一边_n_rel",
     TRAITS native_token_list ].
+
+dollar_sign_cl := c_-_measure-pre_le &
+  [ STEM < "$" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "$", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_dollar_x_rel",
+    TRAITS native_token_list ].
+
+euro_sign_cl := c_-_measure-pre_le &
+  [ STEM < "€" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "€", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _欧元_x_rel,
+    TRAITS native_token_list ].
+
+slash_per_p := p_-_unit-per_le &
+  [ STEM < "/" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "/", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_per_p_rel",
+    TRAITS native_token_list ].
+
+单位_cl := c_-_measure_le &
+  [ STEM < "单位" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "单", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_单位_x_rel",
+    TRAITS native_token_list ].
+
+大单_n_1 := n_-_le &
+  [ STEM < "大单" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大单_n_1_rel",
+    TRAITS native_token_list ].

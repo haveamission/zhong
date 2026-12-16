@@ -669,9 +669,14 @@
 ; hyphen between digits or Latin letters: ranges, scores, identifiers
 ! ([0-9A-Za-z][0-9A-Za-z,.%]*) - ([0-9A-Za-z][0-9A-Za-z,.%]*) 		 \1-\2 
 ! ([0-9A-Za-z][0-9A-Za-z,.%-]*) - ([0-9A-Za-z][0-9A-Za-z,.%]*) 		 \1-\2 
+; en dash between numbers (2026-12-16): a range written with the dash of English
+; typography, |10 – 50%|. Digits on both sides only: between words the dash is a dash
+; (|LoveLink – "爱 的 链接 "|).
+! ([0-9][0-9,.%]*) – ([0-9][0-9,.%]*) 				 \1–\2 
 ; slash between digits or Latin letters (2026-12-08): dates, fractions, paired names
 ; (|9 / 11|, |20 / 2|, |4G / LTE|, |CDU / CSU|, |F / A - 18| after the hyphen rule). A slash
-; between Chinese words (公里 / 小时, 国家 / 地区) is left alone: it has no entry yet.
+; between Chinese words (公里 / 小时, 国家 / 地区) is left alone: between two units it is the
+; word slash_per_p (2026-12-16, unit-per-lex).
 ! ([0-9A-Za-z][0-9A-Za-z,.%-]*) / ([0-9A-Za-z][0-9A-Za-z,.%-]*) 		 \1/\2 
 ; colon between digits: ratios, scores, clock times
 ! ([0-9]+) : ([0-9]+) 						 \1:\2 

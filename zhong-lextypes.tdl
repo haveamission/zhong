@@ -3491,6 +3491,11 @@ classifier :+ [ DEATTR - ].
 ;;; 2026-12-16: GENERAL-CL, + on the general classifier 个, which takes no size adjective between
 ;;; numeral and classifier (*一 大 个 苹果; see classifier-adj-lex). Open on every other classifier.
 classifier :+ [ GENERAL-CL bool ].
+;;; 2026-12-16: PRENUM, + on a unit written before its numeral: the currency signs $ and €
+;;; ($ 500, € 600,000; read as 500 美元, 600,000 欧元). The numeral is the unit's specifier
+;;; either way; spr-head-cl takes it before the unit ([PRENUM na-or--]) and cl-pre-num after
+;;; it ([PRENUM +]).
+classifier :+ [ PRENUM bool ].
 
 ;;; BARE-SORT: the sort a classifier gives a nominal when no noun follows it (三 年, 这 些).
 ;;; It is separate from the sort of the nouns the classifier can classify (MOD..INDEX.SORT):
@@ -4336,6 +4341,37 @@ It has no complement of its own and modifies nothing: the verb selects it by PFO
 ;;; (see prep-n-topic-lex for the other).
 ordinary-prep-mod-lex := lex-item &
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL intersective-mod ] > ].
+
+;;; The slash between two units of measure (2026-12-16): 公里 / 小时, 单位 / 毫升. A compound
+;;; unit made by division, named with 每 'per' between the two units (GB 3102.4 unit tables,
+;;; read 2026-12-16: m²/s 平方米每秒, J/(kg·K) 焦耳每千克开尔文). The slash and the unit after
+;;; it modify the unit before it, a unit of measure (a classifier: 30 [公里 / 小时], 3,836
+;;; [单位 / 毫升]); the numeral then takes the compound unit, so the unit is modified before
+;;; it has its numeral ([SPR < [ OPT - ] >]), not the amount or a nominal built on it
+;;; (0-nom-cls). The unit after the slash is a word too ([LIGHT +]: 小时, not 小时 的 限速).
+;;; per_p_rel: ARG1 the unit divided, ARG2 the unit it is divided by. The head is its own
+;;; kind of adposition (unit-per), not a preposition: its phrase modifies only a unit, and is
+;;; no attributive with 的 (de-pp-lex takes [HEAD prep]).
+unit-per-lex := adposition-lex & ordinary-prep-mod-lex &
+  [ SYNSEM [ POSTCOMP -,
+	     LOCAL [ CAT [ HEAD unit-per &
+			        [ MOD < lex-synsem &
+				        [ LOCAL [ CAT [ HEAD classifier,
+							VAL.SPR < [ OPT - ] > ],
+						  CONT.HOOK [ LTOP #ltop,
+							      INDEX #ind ] ] ] > ],
+			   POSTHEAD +,
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < #comps > ] ],
+		     CONT.HOOK [ LTOP #ltop,
+				 XARG #ind ] ],
+	     LKEYS.KEYREL.ARG1 #ind ],
+    ARG-ST < #comps & [ LIGHT +,
+			OPT -,
+			LOCAL.CAT [ HEAD noun,
+				    VAL [ SPR < >,
+					  COMPS < > ] ] ] > ].
 
 prep-n-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """

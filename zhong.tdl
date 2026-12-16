@@ -1229,6 +1229,8 @@ num :+
 ;; SSH 2015-04-16: The following are revised. 
 prep := adp.
 postp := adp.
+;;; 2026-12-16: the slash between two units (公里 / 小时), see unit-per-lex.
+unit-per := adp.
 postp-assoc := postp-nominalizable-or-assoc.
 postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.
@@ -3238,6 +3240,20 @@ but it's not really linked here -- same output )
                   CONT.HOOK #hook ] ],
     C-CONT.HOOK #hook ].
 
+
+;;; 2026-12-16: the numeral after a unit written before it (c_-_measure-pre_le: $ 500,
+;;; € 600,000). The same as spr-head-h-sem-phrase with spr-head-cl's conditions, the head
+;;; first.
+head-spr-cl-pre-phrase := basic-head-spr-phrase & head-initial &
+  [ SYNSEM.LOCAL.CAT [ HEAD.MEASURE -,
+		       VAL.COMPS #spcomps ],
+    HEAD-DTR.SYNSEM [ BOUND na-or--,
+		      LOCAL [ CAT.HEAD classifier & [ PRENUM + ],
+			      CONT.HOOK #hook ] ],
+    NON-HEAD-DTR.SYNSEM [ LOCAL [ CAT [ HEAD [ CARDINAL + ],
+					VAL.COMPS #spcomps ] ],
+			  PUNCTUATED na-or-- ],
+    C-CONT.HOOK #hook ].
 
 spr-head-h-sem-phrase := basic-head-spr-phrase & head-final &
 """
