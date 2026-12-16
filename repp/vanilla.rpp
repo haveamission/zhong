@@ -678,6 +678,14 @@
 ; between Chinese words (公里 / 小时, 国家 / 地区) is left alone: between two units it is the
 ; word slash_per_p (2026-12-16, unit-per-lex).
 ! ([0-9A-Za-z][0-9A-Za-z,.%-]*) / ([0-9A-Za-z][0-9A-Za-z,.%-]*) 		 \1/\2 
+; English contractions and French elisions inside Latin-script names (2026-12-16): the
+; segmenter writes the apostrophe apart, |Let 's Get It On|, |Don 't Say Gay|, |Cortina
+; d ’ Ampezzo|. Each is one word of the name (|Let's|, |Don't|, |d’Ampezzo|), as a
+; Latin-script word may contain an apostrophe (latin_word_ne_tmr). A possessive after a
+; name ending in s (|Jones '|) is not touched: there the apostrophe is not followed by a
+; letter.
+! ([A-Za-z]+) (['’])(s|t|re|ll|ve|d|m) 				 \1\2\3 
+! ([dlDL]) (['’]) ([A-Z][A-Za-z]*) 				 \1\2\3 
 ; colon between digits: ratios, scores, clock times
 ! ([0-9]+) : ([0-9]+) 						 \1:\2 
 ;===============================================================================
