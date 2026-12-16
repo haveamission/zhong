@@ -18733,7 +18733,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.KEYREL.PRED "_单项_n_1_rel",
     TRAITS native_token_list ].
 
-卖_v_1 :=  v_np_le &
+卖_v_1 := v_np_le &
   [ STEM < "卖" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卖", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_卖_v_1_rel" ],
@@ -27993,7 +27993,7 @@ s_不是_sc := conj_-_sub-pre_le &
     SYNSEM.LKEYS.ALTKEYREL.PRED "_多_n_rel",
     TRAITS native_token_list ].
 
-多_r_1 :=  adv_-_deg-pre_le &
+多_r_1 := adv_-_deg-pre_le &
   [ STEM < "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_多_a_1_rel",
@@ -43498,7 +43498,7 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_扒_v_1_rel" ],
     TRAITS native_token_list ].
 
-打_v_1 :=  v_np_le &
+打_v_1 := v_np_le &
   [ STEM < "打" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "打", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_打_v_1_rel" ],
@@ -52960,7 +52960,7 @@ Japanese Person
     SYNSEM.LKEYS.KEYREL.PRED "_有声有色_a_1_rel",
     TRAITS native_token_list ].
 
-有多_r_1 :=  adv_-_deg-pre_le &
+有多_r_1 := adv_-_deg-pre_le &
   [ STEM < "有", "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有多_a_1_rel",
@@ -82965,7 +82965,7 @@ one of us, someone that's on one's own side
     SYNSEM.LKEYS.KEYREL.PRED "_西餐_n_1_rel",
     TRAITS native_token_list ].
 
-要_v_aux :=  v_vp_aux_le &
+要_v_aux := v_vp_aux_le &
   [ STEM < "要" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "要", LENGTH one ],
 	SYNSEM.LKEYS.KEYREL.PRED "_要_v_aux_rel",

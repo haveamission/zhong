@@ -4259,7 +4259,7 @@ Changed to sequi-spr:
     SYNSEM [ LKEYS.KEYREL.PRED "_想_v_3_rel" ],
     TRAITS native_token_list ].
 
-爱_v_1 :=  v_np-spr_le &
+爱_v_1 := v_np-spr_le &
   [ STEM < "爱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "爱", LENGTH one ],
     SYNSEM [ LKEYS.KEYREL.PRED "_爱_v_1_rel" ],

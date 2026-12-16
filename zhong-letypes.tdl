@@ -2368,6 +2368,26 @@ adv_-_ij-posthd_le := interjection-posthd-lex & nonque-item
 Sentence-final interjections/exclamatives (including some expressions).
 """.
 
+ij_-_le := interjection-lex & nonque-item
+"""
+2026-12-16. Interjections proper (叹词): 哦, 嗯, 啊, 哎, 哎呀, 噢, 喂, 唉, 嗨, 嘿, 呸, 哈.
+The word class of words "used in exclamations or various kinds of emotional response"
+(Chinese Grammar Wiki, Interjection, resources.allsetlearning.com/chinese/grammar/Interjection,
+read 2026-12-16: 喂, 嗯, 啊, 哎呀, 噢, 哦), a class of its own beside the adverbs; each word
+here has an interjection sense in en.wiktionary (read 2026-12-16). Same analysis as
+adv_-_ij_le (an utterance modifier that stands before or after the sentence, or alone);
+the name says what the word is. adv_-_ij_le keeps the formulaic expressions (谢谢, 你好,
+对不起, 没关系 ...), which are not interjections.
+""".
+
+ij_-_prehd_le := interjection-prehd-lex & nonque-item
+"""
+2026-12-16. Interjections proper that stand only before the sentence: 哇, 耶, 哼 (en.wiktionary,
+read 2026-12-16: 哇 "interjection indicating surprise or amazement", 耶 "yeah; hurray
+(interjection expressing joy)", 哼 "interjection at the start of a sentence expressing
+disapproval"). As adv_-_ij-prehd_le.
+""".
+
 
 
 
