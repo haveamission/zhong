@@ -53437,20 +53437,6 @@ s_更多_d := d_-_nocls_le &
 ;;; modify, and without it the sentence is correct as well (Chinese Grammar Wiki, "Special
 ;;; verbs with 很", resources.allsetlearning.com/chinese/grammar/Special_verbs_with_很, read
 ;;; 2026-12-16 via its search summary). Without one, the plain entry is the verb.
-难_v_spr := v_vp_sequi-spr_le &
-  [ STEM < "难" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
-    SYNSEM [ LKEYS.KEYREL.PRED "_难_v_1_rel" ],
-    SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] >,
-    TRAITS native_token_list ].
-
-容易_v_spr := v_vp_sequi-spr_le &
-  [ STEM < "容易" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
-    SYNSEM [ LKEYS.KEYREL.PRED "_容易_v_1_rel" ],
-    SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] >,
-    TRAITS native_token_list ].
-
 受_v_spr := v_np-spr_le &
   [ STEM < "受" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH one ],
@@ -59578,4 +59564,61 @@ T恤_n_1 := n_-_le &
   [ STEM < "多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "多", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_多_r_deg_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 容易_v_spr and 难_v_spr, which the merge of cats2 into correct-coverage
+;; brought back, are removed again: 容易_v_1 and 难_v_1 are adjectives (a_vp_sequi_le) and take
+;; the degree word themselves (很 容易 受到 影响), so the twins built the same string twice.
+
+;; 2026-12-16 (cats3): 二副 'second mate (of a ship)', zdic.net 二副: 名 "仅次于大副的船员职称".
+;; 值班 的 二 副 （ …… ） 在 工作 时 睡 着 了 (600e).
+二副_n_1 := n_-_le &
+  [ STEM < "二副" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "二", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_二副_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 能 'be good at, be capable of' with a degree word: 很 能 吃, 很 能 反映 ……
+;; (zdic.net 能, 基本解释 "胜任，善于"; 详细解释 动 "会;善于 [be good at]"), as 会_v_3 (很 会 说话).
+;; The degree word is obligatory, as on the other degree twins; without one 能 is 能_v_aux.
+能_v_3 := v_vp_sequi-spr_le &
+  [ STEM < "能" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_能_v_3_rel",
+    SYNSEM.LOCAL.CAT.VAL.SPR < [ OPT - ] >,
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 正如 'just as' with a clause: 正如 他 所 说, 正如 他 去世 前 所 说 (en.wiktionary
+;; 正如: Verb "to be just like; to be just as", example 正如 神 歇 了 他 的 工 一樣, a clause after
+;; 正如). As 对_p_s beside 对_p (p_-_cl-mod_le); 正如_p_1 takes a noun phrase.
+正如_p_s := p_-_cl-mod_le &
+  [ STEM < "正如" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "正", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_正如_p_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 领衔 'lead (a cast)', intransitive: 由 刘德华 、 李雪健 等 领衔 主演 (en.wiktionary
+;; 領銜: Verb "to head the list …; to lead a cast", example 領銜 主演 "to play a leading role; to
+;; star"; zdic.net 领衔: 动 "在文件等上共同署名时署在最前"). 领衔_v_1 (v_np_le) needs an object.
+;; It opens a serial verb phrase with the verb of the role (领衔 主演 'star in the lead'), so it
+;; is v_-_ser_le: the two verbs are two predicates of one subject, as in 转身 看到.
+领衔_v_2 := v_-_ser_le &
+  [ STEM < "领衔" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "领", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_领衔_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 容易 / 难 + VP with the subject as the VP's object (a_vp_tough_le; Ma Hui Yu,
+;; NTHU MA thesis on the Mandarin tough constructions, abstract): 这 本 书 很 容易 读, 这 个 问题 很
+;; 难 回答. Same predicates as 容易_v_1 and 难_v_1.
+容易_a_tough := a_vp_tough_le &
+  [ STEM < "容易" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "容", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_容易_v_1_rel",
+    TRAITS native_token_list ].
+
+难_a_tough := a_vp_tough_le &
+  [ STEM < "难" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_难_v_1_rel",
     TRAITS native_token_list ].

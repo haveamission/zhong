@@ -3531,6 +3531,57 @@ pred-adj-vp-lex := single-rel-lex-item & norm-hook-lex-item &
 					 SPR < >,
 					 COMPS < > ] ] ] > ].
 
+;;; 2026-12-16 (cats3): the same adjectives with the subject understood as the object of the
+;;; verb phrase (the tough construction): 这 本 书 很 容易 读 'this book is easy to read', 这 个
+;;; 问题 很 难 回答. Source (read 2026-12-16): Ma Hui Yu, A Structural Approach to the Mandarin
+;;; Tough Constructions, MA thesis, National Tsing Hua University (2015/2016), abstract: in the
+;;; rongyi and nan constructions an empty operator in the embedded clause is predicated of the
+;;; matrix subject, and "the matrix subject can also be the subject or an adverbial element of
+;;; the embedded clause" besides its object. pred-adj-vp-lex is the reading with the subject
+;;; as the VP's subject; this one has the subject as a gap in the VP: the VP's SLASH holds one
+;;; noun phrase whose index is the adjective's subject, and the adjective binds it (its own
+;;; SLASH is its subject's only). The VP's own subject is left unexpressed and unbound.
+;;; Before this, the verb entries reached that reading through a topic over a clause with a
+;;; dropped subject (filler-head-ns), which needs a verb at the head of the comment.
+pred-adj-vp-tough-lex := single-rel-lex-item & norm-hook-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < >,
+					PRED-KEY #key ],
+			   VAL [ SUBJ < #subj >,
+				 COMPS < #comp >,
+				 SPR < [ LOCAL.CAT [ HEAD adv,
+						     VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ],
+					 OPT bool ] > ] ],
+		     CONT [ HOOK.XARG #ind,
+			    HCONS <! qeq & [ HARG #harg,
+					     LARG #vltop ] !> ] ],
+	     NON-LOCAL [ SLASH #slash,
+			 REL #rel ],
+	     LKEYS.KEYREL event-relation & [ PRED #key,
+					     ARG1 #ind,
+					     ARG2 #harg ] ],
+    ARG-ST < #subj & [ LOCAL [ CAT [ HEAD +nv,
+				     VAL.SPR < > ],
+			       CONT.HOOK.INDEX #ind & ref-ind & [ SF prop-or-ques ] ],
+		       NON-LOCAL [ SLASH #slash,
+				   REL #rel ] ],
+	     #comp & [ OPT -,
+		       LOCAL [ CAT [ HEAD verb,
+				     MC na-or--,
+				     VAL [ SUBJ < unexpressed >,
+					   SPR < >,
+					   COMPS < > ] ],
+			       CONT.HOOK.LTOP #vltop ],
+		       NON-LOCAL [ SLASH 1-dlist & <! [ CAT [ HEAD noun,
+							    VAL.SPR < > ],
+						      CONT.HOOK.INDEX #ind ] !>,
+				   REL 0-dlist ] ] > ].
+
 pred-adj-spr-lex := pred-adj-optspr-lex &
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ OPT - ] > ] ] ] ] ].
 

@@ -1112,6 +1112,14 @@ adjective's subject: 容易 'easy to; liable to', 难 'hard to'. See pred-adj-vp
 <nex>容易 他 来
 """.
 
+a_vp_tough_le := pred-adj-vp-tough-lex & nonque-item
+"""
+2026-12-16. 容易, 难 with a verb phrase whose object is the adjective's subject (the tough
+construction). See pred-adj-vp-tough-lex.
+<ex>这 本 书 很 容易 读
+<ex>这 个 问题 很 难 回答
+""".
+
 a_-_aabb_le := adj-aabb-lex & nonque-item.
 
 a_-_abb_le := adj-abb-lex & nonque-item.
