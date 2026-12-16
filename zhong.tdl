@@ -977,7 +977,11 @@ nk-not-nomz-a := nkind.
 nk-nominal-or-empty := nk-not-nomz-a.
 nk-nominal-or-nomz := nkind.
 nk-nominal-or-nomz-v := nk-nominal-or-nomz.
-nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v.
+;;; 2026-12-16: nk-nominal-or-headless, a nominal with a noun head word or one built on a
+;;; numeral-classifier or demonstrative phrase (一 小 包, 这些): what 就 "only" stands before
+;;; (int-adv-qnp-pre).
+nk-nominal-or-headless := nk-not-nomz-a.
+nk-nominal := nk-nominal-or-empty & nk-nominal-or-nomz-v & nk-nominal-or-headless.
 nk-empty := nk-nominal-or-empty & [ SCLASS sc-plain, SETTING - ].
 ;;; 2026-12-09: nk-possessor, the nominals that can be the possessor without 的 before a
 ;;; noun with a 的 attributive (possessor-de-noun-phrase): every kind of nk-nominal except
@@ -1016,7 +1020,7 @@ nk-nomz-vt := nk-nomz-v.
 nk-nomz-a := nk-nomz & [ SETTING - ].
 nk-de := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
 nk-part := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
-nk-headless := nk-not-nomz-a & [ SCLASS sc-plain, SETTING - ].
+nk-headless := nk-not-nomz-a & nk-nominal-or-headless & [ SCLASS sc-plain, SETTING - ].
 nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 
 ;;; 2026-12-08: SUBJK, what kind of subject a clause has. A head feature of the predicate,

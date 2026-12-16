@@ -43,6 +43,7 @@
 
 个_cl := c_-_le &
   [ STEM < "个" >,
+    SYNSEM.LOCAL.CAT.HEAD.GENERAL-CL +,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "个", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED _个_x_rel,
     TRAITS native_token_list ].
