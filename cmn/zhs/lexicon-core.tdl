@@ -52,32 +52,32 @@ This should also be a pronoun.
 ;============================================================================
 
 
-百货公司_n_1 := n_-_gap-host_le &
+百货公司_n_1 := n_-_le &
   [ STEM < "百货公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_百货公司_n_1_rel",
     TRAITS native_token_list ].
 
 
-公司_n_1 := n_-_gap-host_le &
+公司_n_1 := n_-_le &
   [ STEM < "公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_公司_n_1_rel",
     TRAITS native_token_list ].
 
-分公司_n_1 := n_-_gap-host_le &
+分公司_n_1 := n_-_le &
   [ STEM < "分公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_分公司_n_1_rel",
     TRAITS native_token_list ].
 
-总公司_n_1 := n_-_gap-host_le &
+总公司_n_1 := n_-_le &
   [ STEM < "总公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总公司_n_1_rel",
     TRAITS native_token_list ].
 
-母公司_n_1 := n_-_gap-host_le &
+母公司_n_1 := n_-_le &
   [ STEM < "母公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "母", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_母公司_n_1_rel",
@@ -130,7 +130,7 @@ This should also be a pronoun.
     TRAITS native_token_list ].
 
 
-工作_n_1 := n_-_gap-host_le &
+工作_n_1 := n_-_le &
 """
 [] ;  
 """
@@ -223,7 +223,7 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_杀虫剂_n_1_rel",
     TRAITS native_token_list ].
 
-幼儿园_n_1 := n_-_gap-host_le &
+幼儿园_n_1 := n_-_le &
 """ kindergarten """
   [ STEM < "幼儿园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幼", LENGTH more-than-two ],
@@ -335,7 +335,7 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_计算机_n_1_rel",
     TRAITS native_token_list ].
 
-大使馆_n_1 := n_-_gap-host_le &
+大使馆_n_1 := n_-_le &
 """ embassy """
   [ STEM < "大使馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
@@ -356,14 +356,14 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_中文系_n_1_rel",
     TRAITS native_token_list ].
 
-教学楼_n_1 := n_-_gap-host_le &
+教学楼_n_1 := n_-_le &
 """ teaching building [FIXME] Maybe this should be split """
   [ STEM < "教学楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_教学楼_n_1_rel",
     TRAITS native_token_list ].
 
-电教楼_n_1 := n_-_gap-host_le &
+电教楼_n_1 := n_-_le &
 """ multimedia education (abbr. for 电化教育) building [FIXME] Maybe this should be split """
   [ STEM < "电教楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "电", LENGTH more-than-two ],
@@ -413,7 +413,7 @@ decision.
     SYNSEM.LKEYS.KEYREL.PRED "_箱子_n_1_rel",
     TRAITS native_token_list ].
 
-门口_n_1 := n_-_gap-host_le &
+门口_n_1 := n_-_le &
 """ doorway, entrance """
   [ STEM < "门口" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "门", LENGTH two ],
@@ -500,7 +500,7 @@ since 刊 is bound, this is taken as a single word """
     SYNSEM.LKEYS.KEYREL.PRED "_台布_n_1_rel",
     TRAITS native_token_list ].
 
-书店_n_1 := n_-_gap-host_le &
+书店_n_1 := n_-_le &
 """ book store [FIXME] maybe this should be split """
   [ STEM < "书店" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "书", LENGTH two ],
@@ -521,7 +521,7 @@ since 刊 is bound, this is taken as a single word """
     SYNSEM.LKEYS.KEYREL.PRED "_德语_n_1_rel",
     TRAITS native_token_list ].
 
-毛病_n_1 := n_-_gap-host_le &
+毛病_n_1 := n_-_le &
 """ fault, defect, shortcoming """
   [ STEM < "毛病" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "毛", LENGTH two ],
@@ -682,7 +682,7 @@ since 刊 is bound, this is taken as a single word """
     SYNSEM.LKEYS.KEYREL.PRED "_入口_n_1_rel",
     TRAITS native_token_list ].
 
-食堂_n_1 := n_-_gap-host_le &
+食堂_n_1 := n_-_le &
 """ dining hall, canteen """
   [ STEM < "食堂" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "食", LENGTH two ],
@@ -808,7 +808,7 @@ since 刊 is bound, this is taken as a single word """
     SYNSEM.LKEYS.KEYREL.PRED "_外文_n_1_rel",
     TRAITS native_token_list ].
 
-家具店_n_1 := n_-_gap-host_le &
+家具店_n_1 := n_-_le &
 """ furniture shop 
 店 is a bound morpheme, so it is treated as a word for now.
 """
@@ -817,7 +817,7 @@ since 刊 is bound, this is taken as a single word """
     SYNSEM.LKEYS.KEYREL.PRED "_家具店_n_1_rel",
     TRAITS native_token_list ].
 
-教研室_n_1 := n_-_gap-host_le &
+教研室_n_1 := n_-_le &
 """ teaching and research division/section """
   [ STEM < "教研室" >, 
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH more-than-two ],
@@ -1072,7 +1072,7 @@ It is also used to refer to type of school in ancient China.
     TRAITS native_token_list ].
 
 
-工程学_n_1 := n_-_gap-host_le &
+工程学_n_1 := n_-_le &
 """
 [] ; 
 """
@@ -1109,7 +1109,7 @@ It is also used to refer to type of school in ancient China.
     SYNSEM.LKEYS.KEYREL.PRED "_理工_n_1_rel",
     TRAITS native_token_list ].
 
-商学_n_1 := n_-_gap-host_le &
+商学_n_1 := n_-_le &
 """
 [] ; 
 """
@@ -1136,7 +1136,7 @@ _n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "__n_1_rel",
     TRAITS native_token_list ].
 
-晚会_n_1 := n_-_gap-host_le &
+晚会_n_1 := n_-_le &
 """
 [] ; 
 """
@@ -1308,7 +1308,7 @@ _n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_山顶_n_1_rel",
     TRAITS native_token_list ].
 
-百货大楼_n_1 := n_-_gap-host_le &
+百货大楼_n_1 := n_-_le &
 """
 Department Store 
 """
@@ -1317,7 +1317,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_百货大楼_n_1_rel",
     TRAITS native_token_list ].
 
-原处_n_1 := n_-_gap-host_le &
+原处_n_1 := n_-_le &
 """
 [yuán chǔ]  original place; original spot; 
 """
@@ -1326,7 +1326,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_原处_n_1_rel",
     TRAITS native_token_list ].
 
-寺庙_n_1 := n_-_gap-host_le &
+寺庙_n_1 := n_-_le &
 """
 [sì miào] monastery; temple;
 """
@@ -1376,7 +1376,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "票",
     TRAITS native_token_list ].
 
-外校_n_1 := n_-_gap-host_le &
+外校_n_1 := n_-_le &
 """
 [wài xiào] foreign school; other school; 
 """
@@ -1385,7 +1385,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "外校",
     TRAITS native_token_list ].
 
-地震_n_1 := n_-_gap-host_le &
+地震_n_1 := n_-_le &
 """
 [] earthquake; 
 """
@@ -1412,7 +1412,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_字典_n_1_rel",
     TRAITS native_token_list ].
 
-信息_n_1 := n_-_gap-host_le &
+信息_n_1 := n_-_le &
 """
 [] information; 
 """
@@ -1457,7 +1457,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_错_n_1_rel",
     TRAITS native_token_list ].
 
-噪音_n_1 := n_-_gap-host_le &
+噪音_n_1 := n_-_le &
 """
 [] noise; undesirable sound; 
 """
@@ -1475,7 +1475,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_玫瑰_n_1_rel",
     TRAITS native_token_list ].
 
-火灾_n_1 := n_-_gap-host_le &
+火灾_n_1 := n_-_le &
 """
 [] fire (as a disaster); fire accident;
 """
@@ -1502,7 +1502,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_果汁_n_1_rel",
     TRAITS native_token_list ].
 
-网络_n_1 := n_-_gap-host_le &
+网络_n_1 := n_-_le &
 """
 [] internet; 
 """
@@ -1646,7 +1646,7 @@ Department Store
     SYNSEM.LKEYS.KEYREL.PRED "_故障_n_1_rel",
     TRAITS native_token_list ].
 
-餐馆_n_1 := n_-_gap-host_le &
+餐馆_n_1 := n_-_le &
 """
 [] restaurant; 
 """

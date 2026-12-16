@@ -172,17 +172,6 @@ first member of the compound it heads (NPHOST +, see zhong.tdl); otherwise as n_
 <ex>在 中国 的 重要 高考 期间
 """.
 
-n_-_gap-host_le := nonloc-common-noun-lex & nonque-item &
-"""
-2026-12-16. A common noun that can head a relative clause without a gap (GAPHOST +, see
-zhong.tdl): content and abstract relational nouns (消息, 原因, 方法, 情况, 问题), event nouns
-(事件, 比赛, 袭击), nouns of time (日子, 时期) and of place or institution (地方, 医院, 学校,
-公司, 国家). Otherwise as n_-_le.
-<ex>他 写 书 的 地方
-<ex>张三 弹 钢琴 的 声音
-"""
-  [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST + ].
-
 n_-_le := nonloc-common-noun-lex & nonque-item
 """
 Currently, general nouns such as dongxi (东西), shi (事).
@@ -2310,14 +2299,6 @@ The head noun is neither subject nor the complement of a verb in the clause.
 <ex>我 喜欢 他 写 书 的 地方
 """.
 
-x_-_assoc-de-v-rel_le := de-assoc-v-rel-lex & nonque-item
-"""
-2026-12-16. Associative 的 after a verb clause whose subject is a relational noun (an attribute or
-part): the noun after 的 is the whole the subject belongs to, a possessor relative with no gap
-in the clause, for any noun (单赛季 奖金 过 百万 的 选手, 名 为 X 的 文章). See de-assoc-v-rel-lex.
-<ex>奖金 过 百万 的 选手
-""".
-
 x_-_assoc-de-a_le := de-assoc-a-lex & nonque-item
 """
 Associative 的 after a clause with an adjectival predicate and an overt subject (2026-12-09).
@@ -2767,12 +2748,6 @@ v_np_path_le :+ [ SYNSEM.LOCAL.CAT.HEAD.ASV na-or-- ].
 v_np-np_path_le :+ [ SYNSEM.LOCAL.CAT.HEAD.ASV na-or-- ].
 v_np_ser-path_le :+ [ SYNSEM.LOCAL.CAT.HEAD.ASV na-or-- ].
 v_-_vo-ser_le :+ [ SYNSEM.LOCAL.CAT.HEAD.ASV na-or-- ].
-
-;;; 2026-12-16: GAPHOST (zhong.tdl): ordinary common nouns, human nouns and kin terms head no
-;;; relative clause without a gap. Their kinds that do are n_-_gap-host_le.
-n_-_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
-n_-_h_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
-n_-_kin_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
 
 ;;; 2026-12-16: SCOMP (zhong.tdl, at filler-head-ns-phrase): verbs whose complement is a clause.
 v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SCOMP + ].

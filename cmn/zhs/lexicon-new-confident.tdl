@@ -44,7 +44,7 @@
     TRAITS native_token_list ].
 
 ; 提议 as noun: "一 项 提议", "反对 了 提议"
-提议_n_1 := n_-_gap-host_le &
+提议_n_1 := n_-_le &
   [ STEM < "提议" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_提议_n_1_rel",
@@ -249,7 +249,7 @@
     TRAITS native_token_list ].
 
 ; 案件 means "case (legal)", general common noun (与案件核心, 的案件)
-案件_n_1 := n_-_gap-host_le &
+案件_n_1 := n_-_le &
   [ STEM < "案件" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "案", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_案件_n_1_rel",
@@ -326,7 +326,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "nationwide/the whole country" — 全国房价指数, 全国禁令, 全国大选
-全国_n_1 := n_-_gap-host_le &
+全国_n_1 := n_-_le &
   [ STEM < "全国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_全国_n_1_rel",
@@ -340,7 +340,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "coast/seashore" — 海岸发现了, 在洲海岸
-海岸_n_1 := n_-_gap-host_le &
+海岸_n_1 := n_-_le &
   [ STEM < "海岸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_海岸_n_1_rel",
@@ -361,7 +361,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "ban/prohibition" — 联邦禁令, 堕胎禁令
-禁令_n_1 := n_-_gap-host_le &
+禁令_n_1 := n_-_le &
   [ STEM < "禁令" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "禁", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_禁令_n_1_rel",
@@ -424,7 +424,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "identity/status" — 父母身份, 英雄的身份
-身份_n_1 := n_-_gap-host_le &
+身份_n_1 := n_-_le &
   [ STEM < "身份" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "身", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_身份_n_1_rel",
@@ -459,7 +459,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "platform" — 社交媒体平台, 海洋平台
-平台_n_1 := n_-_gap-host_le &
+平台_n_1 := n_-_le &
   [ STEM < "平台" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "平", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_平台_n_1_rel",
@@ -529,7 +529,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "revenue/profit" — 调整后收益为, 大部分收益
-收益_n_1 := n_-_gap-host_le &
+收益_n_1 := n_-_le &
   [ STEM < "收益" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_收益_n_1_rel",
@@ -543,7 +543,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "contract" — 合同权利, 签署了合同
-合同_n_1 := n_-_gap-host_le &
+合同_n_1 := n_-_le &
   [ STEM < "合同" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_合同_n_1_rel",
@@ -613,7 +613,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "royal family/court" — 英国王室, 王室资助
-王室_n_1 := n_-_gap-host_le &
+王室_n_1 := n_-_le &
   [ STEM < "王室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "王", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_王室_n_1_rel",
@@ -957,14 +957,14 @@
     TRAITS native_token_list ].
 
 ; General common noun: "前景" means prospect/outlook
-前景_n_1 := n_-_gap-host_le &
+前景_n_1 := n_-_le &
   [ STEM < "前景" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_前景_n_1_rel",
     TRAITS native_token_list ].
 
 ; General common noun: "空间站" means space station
-空间站_n_1 := n_-_gap-host_le &
+空间站_n_1 := n_-_le &
   [ STEM < "空间站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "空", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_空间站_n_1_rel",
@@ -1244,7 +1244,7 @@
     TRAITS native_token_list ].
 
 ; General common noun: "战略" means strategy, used as noun and attributive (战略方向)
-战略_n_1 := n_-_gap-host_le &
+战略_n_1 := n_-_le &
   [ STEM < "战略" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "战", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_战略_n_1_rel",
@@ -1342,7 +1342,7 @@
     TRAITS native_token_list ].
 
 ; General common noun: "信号" means signal
-信号_n_1 := n_-_gap-host_le &
+信号_n_1 := n_-_le &
   [ STEM < "信号" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "信", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_信号_n_1_rel",
@@ -1377,7 +1377,7 @@
     TRAITS native_token_list ].
 
 ; General common noun: "手术" means surgery/operation
-手术_n_1 := n_-_gap-host_le &
+手术_n_1 := n_-_le &
   [ STEM < "手术" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "手", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_手术_n_1_rel",
@@ -1599,7 +1599,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "disaster/catastrophe"
-灾难_n_1 := n_-_gap-host_le &
+灾难_n_1 := n_-_le &
   [ STEM < "灾难" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灾", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_灾难_n_1_rel",
@@ -1655,7 +1655,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "residence/dwelling"
-住所_n_1 := n_-_gap-host_le &
+住所_n_1 := n_-_le &
   [ STEM < "住所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "住", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_住所_n_1_rel",
@@ -1683,7 +1683,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "secret room/chamber"
-密室_n_1 := n_-_gap-host_le &
+密室_n_1 := n_-_le &
   [ STEM < "密室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "密", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_密室_n_1_rel",
@@ -1884,7 +1884,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "temple"
-神庙_n_1 := n_-_gap-host_le &
+神庙_n_1 := n_-_le &
   [ STEM < "神庙" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "神", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_神庙_n_1_rel",
@@ -2108,7 +2108,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "exchange (stock/financial)"
-交易所_n_1 := n_-_gap-host_le &
+交易所_n_1 := n_-_le &
   [ STEM < "交易所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "交", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_交易所_n_1_rel",
@@ -2213,7 +2213,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "each country/all countries", used as subject (各国对疫情的控制)
-各国_n_1 := n_-_gap-host_le &
+各国_n_1 := n_-_le &
   [ STEM < "各国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "各", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_各国_n_1_rel",
@@ -2388,7 +2388,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "post/position/job" (空缺岗位, 约2000个岗位)
-岗位_n_1 := n_-_gap-host_le &
+岗位_n_1 := n_-_le &
   [ STEM < "岗位" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "岗", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_岗位_n_1_rel",
@@ -2584,7 +2584,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "contradiction/conflict" (关系矛盾, 是否有矛盾)
-矛盾_n_1 := n_-_gap-host_le &
+矛盾_n_1 := n_-_le &
   [ STEM < "矛盾" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "矛", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_矛盾_n_1_rel",
@@ -2724,7 +2724,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "anniversary" (周年之际, 周年庆典, 55周年)
-周年_n_1 := n_-_gap-host_le &
+周年_n_1 := n_-_le &
   [ STEM < "周年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "周", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_周年_n_1_rel",
@@ -2780,14 +2780,14 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "House of Representatives" (众议院议长, 众议院新规则)
-众议院_n_1 := n_-_gap-host_le &
+众议院_n_1 := n_-_le &
   [ STEM < "众议院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "众", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_众议院_n_1_rel",
     TRAITS native_token_list ].
 
 ; Common noun meaning "housing" (住房价格, 住房危机, 短期住房)
-住房_n_1 := n_-_gap-host_le &
+住房_n_1 := n_-_le &
   [ STEM < "住房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "住", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_住房_n_1_rel",
@@ -2948,7 +2948,7 @@
     TRAITS native_token_list ].
 
 ; 议院 "legislative chamber/house" - common noun (上议院, 议院议长)
-议院_n_1 := n_-_gap-host_le &
+议院_n_1 := n_-_le &
   [ STEM < "议院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "议", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_议院_n_1_rel",
@@ -3291,7 +3291,7 @@
     TRAITS native_token_list ].
 
 ; 庄园 "estate/manor" - common noun (的庄园, 庄园外)
-庄园_n_1 := n_-_gap-host_le &
+庄园_n_1 := n_-_le &
   [ STEM < "庄园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "庄", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_庄园_n_1_rel",
@@ -3383,7 +3383,7 @@
     TRAITS native_token_list ].
 
 ; 短信 "text message/SMS" - common noun (短信也是证据)
-短信_n_1 := n_-_gap-host_le &
+短信_n_1 := n_-_le &
   [ STEM < "短信" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_短信_n_1_rel",
@@ -3418,7 +3418,7 @@
     TRAITS native_token_list ].
 
 ; 腹部 "abdomen" - common noun (腹部疾病, 腹部问题)
-腹部_n_1 := n_-_gap-host_le &
+腹部_n_1 := n_-_le &
   [ STEM < "腹部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "腹", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_腹部_n_1_rel",
@@ -4048,7 +4048,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "clue/lead" (一个有用的线索, 寻找线索)
-线索_n_1 := n_-_gap-host_le &
+线索_n_1 := n_-_le &
   [ STEM < "线索" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "线", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_线索_n_1_rel",
@@ -4069,7 +4069,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "airline company" (竞争航空公司, 由航空公司运营)
-航空公司_n_1 := n_-_gap-host_le &
+航空公司_n_1 := n_-_le &
   [ STEM < "航空公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "航", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_航空公司_n_1_rel",
@@ -4241,7 +4241,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "profit" (追求利润, 非法的利润)
-利润_n_1 := n_-_gap-host_le &
+利润_n_1 := n_-_le &
   [ STEM < "利润" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "利", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_利润_n_1_rel",
@@ -4486,7 +4486,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "Senate" (参议院财政委员会, 参议院少数党领袖)
-参议院_n_1 := n_-_gap-host_le &
+参议院_n_1 := n_-_le &
   [ STEM < "参议院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "参", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_参议院_n_1_rel",
@@ -4766,7 +4766,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "cinema/theater"
-影院_n_1 := n_-_gap-host_le &
+影院_n_1 := n_-_le &
   [ STEM < "影院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "影", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_影院_n_1_rel",
@@ -4780,7 +4780,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "necessity" (abstract noun)
-必要性_n_1 := n_-_gap-host_le &
+必要性_n_1 := n_-_le &
   [ STEM < "必要性" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "必", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_必要性_n_1_rel",
@@ -4857,7 +4857,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "mosque"
-清真寺_n_1 := n_-_gap-host_le &
+清真寺_n_1 := n_-_le &
   [ STEM < "清真寺" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_清真寺_n_1_rel",
@@ -4927,7 +4927,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "permission/license"
-许可_n_1 := n_-_gap-host_le &
+许可_n_1 := n_-_le &
   [ STEM < "许可" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "许", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_许可_n_1_rel",
@@ -4948,7 +4948,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "scandal"
-丑闻_n_1 := n_-_gap-host_le &
+丑闻_n_1 := n_-_le &
   [ STEM < "丑闻" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "丑", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_丑闻_n_1_rel",
@@ -5193,7 +5193,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "nightclub"
-夜店_n_1 := n_-_gap-host_le &
+夜店_n_1 := n_-_le &
   [ STEM < "夜店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "夜", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_夜店_n_1_rel",
@@ -5277,7 +5277,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "guide/guidelines" (指南针, 奥运会指南)
-指南_n_1 := n_-_gap-host_le &
+指南_n_1 := n_-_le &
   [ STEM < "指南" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_指南_n_1_rel",
@@ -5361,7 +5361,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "water surface" (水面上)
-水面_n_1 := n_-_gap-host_le &
+水面_n_1 := n_-_le &
   [ STEM < "水面" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "水", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_水面_n_1_rel",
@@ -5684,7 +5684,7 @@
     TRAITS native_token_list ].
 
 ; 集市 - market/bazaar, general common noun (返回集市, 集市已经散了, 去集市)
-集市_n_1 := n_-_gap-host_le &
+集市_n_1 := n_-_le &
   [ STEM < "集市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "集", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_集市_n_1_rel",
@@ -6040,7 +6040,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: cabin/compartment (太空舱, 加压舱)
-舱_n_1 := n_-_gap-host_le &
+舱_n_1 := n_-_le &
   [ STEM < "舱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "舱", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_舱_n_1_rel",
@@ -6117,7 +6117,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: opening (of a game/season); "票房开局", "强劲开局"
-开局_n_1 := n_-_gap-host_le &
+开局_n_1 := n_-_le &
   [ STEM < "开局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_开局_n_1_rel",
@@ -6131,7 +6131,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: member state
-成员国_n_1 := n_-_gap-host_le &
+成员国_n_1 := n_-_le &
   [ STEM < "成员国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_成员国_n_1_rel",
@@ -6180,14 +6180,14 @@
     TRAITS native_token_list ].
 
 ; Common noun: sports season; "本赛季"
-赛季_n_1 := n_-_gap-host_le &
+赛季_n_1 := n_-_le &
   [ STEM < "赛季" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赛", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_赛季_n_1_rel",
     TRAITS native_token_list ].
 
 ; Common noun: debate; "竞选辩论"
-辩论_n_1 := n_-_gap-host_le &
+辩论_n_1 := n_-_le &
   [ STEM < "辩论" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "辩", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_辩论_n_1_rel",
@@ -6292,14 +6292,14 @@
     TRAITS native_token_list ].
 
 ; Common noun: ancient city
-古城_n_1 := n_-_gap-host_le &
+古城_n_1 := n_-_le &
   [ STEM < "古城" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "古", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_古城_n_1_rel",
     TRAITS native_token_list ].
 
 ; Common noun: coffee shop
-咖啡店_n_1 := n_-_gap-host_le &
+咖啡店_n_1 := n_-_le &
   [ STEM < "咖啡店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咖", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_咖啡店_n_1_rel",
@@ -6537,7 +6537,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: archipelago/island group
-群岛_n_1 := n_-_gap-host_le &
+群岛_n_1 := n_-_le &
   [ STEM < "群岛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "群", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_群岛_n_1_rel",
@@ -6635,7 +6635,7 @@
     TRAITS native_token_list ].
 
 ; punishment - general common noun, used as object (遭到惩罚, 经济惩罚)
-惩罚_n_1 := n_-_gap-host_le &
+惩罚_n_1 := n_-_le &
   [ STEM < "惩罚" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "惩", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_惩罚_n_1_rel",
@@ -6908,14 +6908,14 @@
     TRAITS native_token_list ].
 
 ; long queue - general common noun
-长队_n_1 := n_-_gap-host_le &
+长队_n_1 := n_-_le &
   [ STEM < "长队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_长队_n_1_rel",
     TRAITS native_token_list ].
 
 ; store/shop - general common noun
-门店_n_1 := n_-_gap-host_le &
+门店_n_1 := n_-_le &
   [ STEM < "门店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "门", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_门店_n_1_rel",
@@ -7103,7 +7103,7 @@
     TRAITS native_token_list ].
 
 ; outpost/sentry post - general common noun
-哨所_n_1 := n_-_gap-host_le &
+哨所_n_1 := n_-_le &
   [ STEM < "哨所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哨", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_哨所_n_1_rel",
@@ -7601,7 +7601,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "peninsula"
-半岛_n_1 := n_-_gap-host_le &
+半岛_n_1 := n_-_le &
   [ STEM < "半岛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半岛_n_1_rel",
@@ -8330,7 +8330,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "disaster area" (地震灾区, 援助灾区)
-灾区_n_1 := n_-_gap-host_le &
+灾区_n_1 := n_-_le &
   [ STEM < "灾区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "灾", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_灾区_n_1_rel",
@@ -8428,7 +8428,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - "crime/criminal act" (可能的罪行, 罪行包括)
-罪行_n_1 := n_-_gap-host_le &
+罪行_n_1 := n_-_le &
   [ STEM < "罪行" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罪", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_罪行_n_1_rel",
@@ -8674,7 +8674,7 @@
     TRAITS native_token_list ].
 
 ; 特区 means "special administrative region"; general common noun (华盛顿特区)
-特区_n_1 := n_-_gap-host_le &
+特区_n_1 := n_-_le &
   [ STEM < "特区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特区_n_1_rel",
@@ -8905,7 +8905,7 @@
     TRAITS native_token_list ].
 
 ; 全局 means "overall situation/big picture"; general common noun (全局观念)
-全局_n_1 := n_-_gap-host_le &
+全局_n_1 := n_-_le &
   [ STEM < "全局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_全局_n_1_rel",
@@ -9172,7 +9172,7 @@
     TRAITS native_token_list ].
 
 ; 岛国 "island nation" - general common noun
-岛国_n_1 := n_-_gap-host_le &
+岛国_n_1 := n_-_le &
   [ STEM < "岛国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "岛", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_岛国_n_1_rel",
@@ -9235,7 +9235,7 @@
     TRAITS native_token_list ].
 
 ; 形势 "situation/circumstances" - general common noun
-形势_n_1 := n_-_gap-host_le &
+形势_n_1 := n_-_le &
   [ STEM < "形势" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "形", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_形势_n_1_rel",
@@ -9501,7 +9501,7 @@
     TRAITS native_token_list ].
 
 ; 海面 "sea surface" - general common noun (开阔海面上)
-海面_n_1 := n_-_gap-host_le &
+海面_n_1 := n_-_le &
   [ STEM < "海面" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_海面_n_1_rel",
@@ -9828,7 +9828,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "both countries/two countries" — used as subject
-两国_n_1 := n_-_gap-host_le &
+两国_n_1 := n_-_le &
   [ STEM < "两国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "两", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_两国_n_1_rel",
@@ -9877,7 +9877,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "stadium"
-体育场_n_1 := n_-_gap-host_le &
+体育场_n_1 := n_-_le &
   [ STEM < "体育场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "体", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_体育场_n_1_rel",
@@ -9982,7 +9982,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "head (body part)" — 头部和胸部
-头部_n_1 := n_-_gap-host_le &
+头部_n_1 := n_-_le &
   [ STEM < "头部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "头", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_头部_n_1_rel",
@@ -10010,7 +10010,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "school district"
-学区_n_1 := n_-_gap-host_le &
+学区_n_1 := n_-_le &
   [ STEM < "学区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_学区_n_1_rel",
@@ -10066,7 +10066,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "rescue team"
-救援队_n_1 := n_-_gap-host_le &
+救援队_n_1 := n_-_le &
   [ STEM < "救援队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "救", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_救援队_n_1_rel",
@@ -10199,7 +10199,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "process/course" — 现代化进程
-进程_n_1 := n_-_gap-host_le &
+进程_n_1 := n_-_le &
   [ STEM < "进程" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "进", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_进程_n_1_rel",
@@ -10374,7 +10374,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "airspace" — 进入波兰领空
-领空_n_1 := n_-_gap-host_le &
+领空_n_1 := n_-_le &
   [ STEM < "领空" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "领", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_领空_n_1_rel",
@@ -10395,7 +10395,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "higher education institution/university" — 美国高校
-高校_n_1 := n_-_gap-host_le &
+高校_n_1 := n_-_le &
   [ STEM < "高校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_高校_n_1_rel",
@@ -10500,7 +10500,7 @@
     TRAITS native_token_list ].
 
 ; General common noun "monastery, abbey"
-修道院_n_1 := n_-_gap-host_le &
+修道院_n_1 := n_-_le &
   [ STEM < "修道院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "修", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_修道院_n_1_rel",
@@ -10727,7 +10727,7 @@
     TRAITS native_token_list ].
 
 ; General common noun "bottom line" — 越过了法律和道德的底线
-底线_n_1 := n_-_gap-host_le &
+底线_n_1 := n_-_le &
   [ STEM < "底线" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "底", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_底线_n_1_rel",
@@ -11203,7 +11203,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - chest/thorax (胸部中枪, 朝她的胸部开枪)
-胸部_n_1 := n_-_gap-host_le &
+胸部_n_1 := n_-_le &
   [ STEM < "胸部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胸", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_胸部_n_1_rel",
@@ -11217,7 +11217,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - buttocks/hips (弯曲的臀部)
-臀部_n_1 := n_-_gap-host_le &
+臀部_n_1 := n_-_le &
   [ STEM < "臀部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "臀", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_臀部_n_1_rel",
@@ -11385,14 +11385,14 @@
     TRAITS native_token_list ].
 
 ; General common noun - midfield/halftime (中场表演)
-中场_n_1 := n_-_gap-host_le &
+中场_n_1 := n_-_le &
   [ STEM < "中场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_中场_n_1_rel",
     TRAITS native_token_list ].
 
 ; General common noun - band/musical group (乐队在一场直播中介绍了新成员)
-乐队_n_1 := n_-_gap-host_le &
+乐队_n_1 := n_-_le &
   [ STEM < "乐队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "乐", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_乐队_n_1_rel",
@@ -11462,7 +11462,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - meaning/connotation (带有歧视含义的)
-含义_n_1 := n_-_gap-host_le &
+含义_n_1 := n_-_le &
   [ STEM < "含义" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "含", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_含义_n_1_rel",
@@ -12324,7 +12324,7 @@
     TRAITS native_token_list ].
 
 ; 宇航局 "space agency" - common noun referring to an organization like NASA
-宇航局_n_1 := n_-_gap-host_le &
+宇航局_n_1 := n_-_le &
   [ STEM < "宇航局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宇", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_宇航局_n_1_rel",
@@ -12401,7 +12401,7 @@
     TRAITS native_token_list ].
 
 ; 工作室 "studio/workshop" - common noun (制作工作室)
-工作室_n_1 := n_-_gap-host_le &
+工作室_n_1 := n_-_le &
   [ STEM < "工作室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "工", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_工作室_n_1_rel",
@@ -12884,7 +12884,7 @@
     TRAITS native_token_list ].
 
 ; 窗口 "window/counter" - common noun (看了看窗口, 在这个窗口)
-窗口_n_1 := n_-_gap-host_le &
+窗口_n_1 := n_-_le &
   [ STEM < "窗口" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "窗", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_窗口_n_1_rel",
@@ -13269,7 +13269,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "celebration/ceremony"; 庆典活动 used as object
-庆典_n_1 := n_-_gap-host_le &
+庆典_n_1 := n_-_le &
   [ STEM < "庆典" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "庆", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_庆典_n_1_rel",
@@ -13507,7 +13507,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "workplace"; 职场行为 used as attributive noun
-职场_n_1 := n_-_gap-host_le &
+职场_n_1 := n_-_le &
   [ STEM < "职场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "职", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_职场_n_1_rel",
@@ -13731,7 +13731,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - financial market, used as subject (金融市场反应剧烈) and object
-金融市场_n_1 := n_-_gap-host_le &
+金融市场_n_1 := n_-_le &
   [ STEM < "金融市场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "金", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_金融市场_n_1_rel",
@@ -13871,7 +13871,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - high court, used as location/object (向高等法院提交)
-高等法院_n_1 := n_-_gap-host_le &
+高等法院_n_1 := n_-_le &
   [ STEM < "高等法院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_高等法院_n_1_rel",
@@ -13983,7 +13983,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - both banks/both sides of strait, used as object/location (两岸青山)
-两岸_n_1 := n_-_gap-host_le &
+两岸_n_1 := n_-_le &
   [ STEM < "两岸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "两", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_两岸_n_1_rel",
@@ -14151,7 +14151,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - gym, used as object/location (去健身房)
-健身房_n_1 := n_-_gap-host_le &
+健身房_n_1 := n_-_le &
   [ STEM < "健身房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "健", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_健身房_n_1_rel",
@@ -14620,7 +14620,7 @@
     TRAITS native_token_list ].
 
 ; 宪法法院 = constitutional court, common noun
-宪法法院_n_1 := n_-_gap-host_le &
+宪法法院_n_1 := n_-_le &
   [ STEM < "宪法法院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "宪", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_宪法法院_n_1_rel",
@@ -14669,7 +14669,7 @@
     TRAITS native_token_list ].
 
 ; 山村 = mountain village, common noun (used in poem title)
-山村_n_1 := n_-_gap-host_le &
+山村_n_1 := n_-_le &
   [ STEM < "山村" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "山", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_山村_n_1_rel",
@@ -15047,7 +15047,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "duration/length of time"; 观看时长
-时长_n_1 := n_-_gap-host_le &
+时长_n_1 := n_-_le &
   [ STEM < "时长" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_时长_n_1_rel",
@@ -15376,7 +15376,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "biology"; 工程和生物学
-生物学_n_1 := n_-_gap-host_le &
+生物学_n_1 := n_-_le &
   [ STEM < "生物学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "生", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_生物学_n_1_rel",
@@ -15978,7 +15978,7 @@
     TRAITS native_token_list ].
 
 ; 卫队 = guard/guards unit, general common noun (革命卫队)
-卫队_n_1 := n_-_gap-host_le &
+卫队_n_1 := n_-_le &
   [ STEM < "卫队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_卫队_n_1_rel",
@@ -16027,7 +16027,7 @@
     TRAITS native_token_list ].
 
 ; 咖啡馆 = café, general common noun
-咖啡馆_n_1 := n_-_gap-host_le &
+咖啡馆_n_1 := n_-_le &
   [ STEM < "咖啡馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咖", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_咖啡馆_n_1_rel",
@@ -16685,7 +16685,7 @@
     TRAITS native_token_list ].
 
 ; "驾驶舱" means "cockpit", general common noun
-驾驶舱_n_1 := n_-_gap-host_le &
+驾驶舱_n_1 := n_-_le &
   [ STEM < "驾驶舱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "驾", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_驾驶舱_n_1_rel",
@@ -16937,7 +16937,7 @@
     TRAITS native_token_list ].
 
 ; "颈部" means "neck (body part)", general common noun
-颈部_n_1 := n_-_gap-host_le &
+颈部_n_1 := n_-_le &
   [ STEM < "颈部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "颈", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_颈部_n_1_rel",
@@ -17441,7 +17441,7 @@
     TRAITS native_token_list ].
 
 ; 势头 - momentum/trend, general common noun
-势头_n_1 := n_-_gap-host_le &
+势头_n_1 := n_-_le &
   [ STEM < "势头" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "势", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_势头_n_1_rel",
@@ -17742,7 +17742,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "venue/stadium" (在场馆出现健康问题)
-场馆_n_1 := n_-_gap-host_le &
+场馆_n_1 := n_-_le &
   [ STEM < "场馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "场", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_场馆_n_1_rel",
@@ -17798,7 +17798,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "big city/major city" (等大城市)
-大城市_n_1 := n_-_gap-host_le &
+大城市_n_1 := n_-_le &
   [ STEM < "大城市" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大城市_n_1_rel",
@@ -17812,7 +17812,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "overall situation/big picture" (从大局出发)
-大局_n_1 := n_-_gap-host_le &
+大局_n_1 := n_-_le &
   [ STEM < "大局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大局_n_1_rel",
@@ -18519,7 +18519,7 @@
     TRAITS native_token_list ].
 
 ; 时机 "opportunity/timing" - general common noun
-时机_n_1 := n_-_gap-host_le &
+时机_n_1 := n_-_le &
   [ STEM < "时机" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "时", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_时机_n_1_rel",
@@ -18981,7 +18981,7 @@
     TRAITS native_token_list ].
 
 ; 环节 "segment/link/part" - common noun (特别环节 "special segment")
-环节_n_1 := n_-_gap-host_le &
+环节_n_1 := n_-_le &
   [ STEM < "环节" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "环", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_环节_n_1_rel",
@@ -19555,7 +19555,7 @@
     TRAITS native_token_list ].
 
 ; 课堂 means "classroom/class", common noun (课堂课程 = classroom courses)
-课堂_n_1 := n_-_gap-host_le &
+课堂_n_1 := n_-_le &
   [ STEM < "课堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "课", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_课堂_n_1_rel",
@@ -19863,7 +19863,7 @@
     TRAITS native_token_list ].
 
 ; 受灾地区 means "disaster-affected area", common noun (受灾地区的恢复 = recovery of affected areas)
-受灾地区_n_1 := n_-_gap-host_le &
+受灾地区_n_1 := n_-_le &
   [ STEM < "受灾地区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_受灾地区_n_1_rel",
@@ -20080,7 +20080,7 @@
     TRAITS native_token_list ].
 
 ; 寝室 means "dormitory room", common noun (被分了寝室 = assigned a dorm room)
-寝室_n_1 := n_-_gap-host_le &
+寝室_n_1 := n_-_le &
   [ STEM < "寝室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "寝", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_寝室_n_1_rel",
@@ -20094,7 +20094,7 @@
     TRAITS native_token_list ].
 
 ; 州立大学 means "state university", common noun (institution type, not specific name)
-州立大学_n_1 := n_-_gap-host_le &
+州立大学_n_1 := n_-_le &
   [ STEM < "州立大学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "州", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_州立大学_n_1_rel",
@@ -20185,7 +20185,7 @@
     TRAITS native_token_list ].
 
 ; 总局 means "general administration/bureau", common noun (国家体育总局 = General Administration of Sport)
-总局_n_1 := n_-_gap-host_le &
+总局_n_1 := n_-_le &
   [ STEM < "总局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "总", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_总局_n_1_rel",
@@ -20206,7 +20206,7 @@
     TRAITS native_token_list ].
 
 ; 恐怖组织 "terrorist organization" - general common noun
-恐怖组织_n_1 := n_-_gap-host_le &
+恐怖组织_n_1 := n_-_le &
   [ STEM < "恐怖组织" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恐", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_恐怖组织_n_1_rel",
@@ -20766,7 +20766,7 @@
     TRAITS native_token_list ].
 
 ; 转折点 "turning point" - general common noun
-转折点_n_1 := n_-_gap-host_le &
+转折点_n_1 := n_-_le &
   [ STEM < "转折点" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "转", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_转折点_n_1_rel",
@@ -20836,7 +20836,7 @@
     TRAITS native_token_list ].
 
 ; 选区 "constituency/electoral district" - general common noun (选区席位, 选区会议)
-选区_n_1 := n_-_gap-host_le &
+选区_n_1 := n_-_le &
   [ STEM < "选区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "选", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_选区_n_1_rel",
@@ -20890,7 +20890,7 @@
     TRAITS native_token_list ].
 
 ; 阵营 means "camp/faction" - general common noun
-阵营_n_1 := n_-_gap-host_le &
+阵营_n_1 := n_-_le &
   [ STEM < "阵营" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "阵", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_阵营_n_1_rel",
@@ -20939,7 +20939,7 @@
     TRAITS native_token_list ].
 
 ; 骗局 means "scam/fraud" - general common noun
-骗局_n_1 := n_-_gap-host_le &
+骗局_n_1 := n_-_le &
   [ STEM < "骗局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "骗", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_骗局_n_1_rel",
@@ -21499,7 +21499,7 @@
     TRAITS native_token_list ].
 
 ; 下议院 means "House of Commons/lower house" - general common noun
-下议院_n_1 := n_-_gap-host_le &
+下议院_n_1 := n_-_le &
   [ STEM < "下议院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_下议院_n_1_rel",
@@ -21653,7 +21653,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "deeds/exploits", used as object: 勇敢的事迹
-事迹_n_1 := n_-_gap-host_le &
+事迹_n_1 := n_-_le &
   [ STEM < "事迹" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "事", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_事迹_n_1_rel",
@@ -21975,7 +21975,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "mechanics (physics)", used as modifier: 力学的奇妙世界
-力学_n_1 := n_-_gap-host_le &
+力学_n_1 := n_-_le &
   [ STEM < "力学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "力", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_力学_n_1_rel",
@@ -22326,7 +22326,7 @@
     TRAITS native_token_list ].
 
 ; 地方法院 "district court" - common noun (联邦地方法院)
-地方法院_n_1 := n_-_gap-host_le &
+地方法院_n_1 := n_-_le &
   [ STEM < "地方法院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_地方法院_n_1_rel",
@@ -22501,7 +22501,7 @@
     TRAITS native_token_list ].
 
 ; 子房 "ovary (botanical)" - common noun (花朵的子房)
-子房_n_1 := n_-_gap-host_le &
+子房_n_1 := n_-_le &
   [ STEM < "子房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "子", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_子房_n_1_rel",
@@ -22613,7 +22613,7 @@
     TRAITS native_token_list ].
 
 ; 密码学 "cryptography" - common noun
-密码学_n_1 := n_-_gap-host_le &
+密码学_n_1 := n_-_le &
   [ STEM < "密码学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "密", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_密码学_n_1_rel",
@@ -22648,7 +22648,7 @@
     TRAITS native_token_list ].
 
 ; 小区 "residential area, neighborhood" - common noun (小区里)
-小区_n_1 := n_-_gap-host_le &
+小区_n_1 := n_-_le &
   [ STEM < "小区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_小区_n_1_rel",
@@ -22781,7 +22781,7 @@
     TRAITS native_token_list ].
 
 ; 度假区 "resort area" - common noun (滑雪度假区)
-度假区_n_1 := n_-_gap-host_le &
+度假区_n_1 := n_-_le &
   [ STEM < "度假区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "度", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_度假区_n_1_rel",
@@ -23320,7 +23320,7 @@
     TRAITS native_token_list ].
 
 ; Locker room/changing room - general common noun
-更衣室_n_1 := n_-_gap-host_le &
+更衣室_n_1 := n_-_le &
   [ STEM < "更衣室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "更", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_更衣室_n_1_rel",
@@ -23810,7 +23810,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 购买渠道 (purchase channels)
-渠道_n_1 := n_-_gap-host_le &
+渠道_n_1 := n_-_le &
   [ STEM < "渠道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渠", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_渠道_n_1_rel",
@@ -23824,7 +23824,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 儿童游乐场 (children's playground)
-游乐场_n_1 := n_-_gap-host_le &
+游乐场_n_1 := n_-_le &
   [ STEM < "游乐场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_游乐场_n_1_rel",
@@ -23880,7 +23880,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 演播室 (broadcast studio)
-演播室_n_1 := n_-_gap-host_le &
+演播室_n_1 := n_-_le &
   [ STEM < "演播室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "演", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_演播室_n_1_rel",
@@ -24118,7 +24118,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 田园画卷 (pastoral scroll/painting)
-田园_n_1 := n_-_gap-host_le &
+田园_n_1 := n_-_le &
   [ STEM < "田园" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "田", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_田园_n_1_rel",
@@ -25098,7 +25098,7 @@
     TRAITS native_token_list ].
 
 ; 仪仗队 "honor guard" - general common noun
-仪仗队_n_1 := n_-_gap-host_le &
+仪仗队_n_1 := n_-_le &
   [ STEM < "仪仗队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "仪", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_仪仗队_n_1_rel",
@@ -25140,7 +25140,7 @@
     TRAITS native_token_list ].
 
 ; 使馆 "embassy" - general common noun
-使馆_n_1 := n_-_gap-host_le &
+使馆_n_1 := n_-_le &
   [ STEM < "使馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_使馆_n_1_rel",
@@ -25364,7 +25364,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "semifinal"
-半决赛_n_1 := n_-_gap-host_le &
+半决赛_n_1 := n_-_le &
   [ STEM < "半决赛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半决赛_n_1_rel",
@@ -25385,14 +25385,14 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "health bureau/department"
-卫生局_n_1 := n_-_gap-host_le &
+卫生局_n_1 := n_-_le &
   [ STEM < "卫生局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卫", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_卫生局_n_1_rel",
     TRAITS native_token_list ].
 
 ; General common noun meaning "ministry of health"
-卫生部_n_1 := n_-_gap-host_le &
+卫生部_n_1 := n_-_le &
   [ STEM < "卫生部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卫", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_卫生部_n_1_rel",
@@ -25441,7 +25441,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "treason"
-叛国_n_1 := n_-_gap-host_le &
+叛国_n_1 := n_-_le &
   [ STEM < "叛国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "叛", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_叛国_n_1_rel",
@@ -25630,7 +25630,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "base camp"
-大本营_n_1 := n_-_gap-host_le &
+大本营_n_1 := n_-_le &
   [ STEM < "大本营" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大本营_n_1_rel",
@@ -25770,7 +25770,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "patrol team"
-巡逻队_n_1 := n_-_gap-host_le &
+巡逻队_n_1 := n_-_le &
   [ STEM < "巡逻队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "巡", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_巡逻队_n_1_rel",
@@ -26162,7 +26162,7 @@
     TRAITS native_token_list ].
 
 ; 景区 means "scenic area", general common noun
-景区_n_1 := n_-_gap-host_le &
+景区_n_1 := n_-_le &
   [ STEM < "景区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "景", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_景区_n_1_rel",
@@ -26190,7 +26190,7 @@
     TRAITS native_token_list ].
 
 ; 机遇 means "opportunity", general common noun
-机遇_n_1 := n_-_gap-host_le &
+机遇_n_1 := n_-_le &
   [ STEM < "机遇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "机", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_机遇_n_1_rel",
@@ -26876,7 +26876,7 @@
     TRAITS native_token_list ].
 
 ; 考场 "exam venue" - general common noun
-考场_n_1 := n_-_gap-host_le &
+考场_n_1 := n_-_le &
   [ STEM < "考场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "考", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_考场_n_1_rel",
@@ -26932,7 +26932,7 @@
     TRAITS native_token_list ].
 
 ; 自然保护区 "nature reserve" - general common noun
-自然保护区_n_1 := n_-_gap-host_le &
+自然保护区_n_1 := n_-_le &
   [ STEM < "自然保护区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_自然保护区_n_1_rel",
@@ -27009,7 +27009,7 @@
     TRAITS native_token_list ].
 
 ; 证书 "certificate" - general common noun
-证书_n_1 := n_-_gap-host_le &
+证书_n_1 := n_-_le &
   [ STEM < "证书" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "证", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_证书_n_1_rel",
@@ -27254,7 +27254,7 @@
     TRAITS native_token_list ].
 
 ; 避难所 "shelter/refuge" - general common noun
-避难所_n_1 := n_-_gap-host_le &
+避难所_n_1 := n_-_le &
   [ STEM < "避难所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "避", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_避难所_n_1_rel",
@@ -27709,7 +27709,7 @@
     TRAITS native_token_list ].
 
 ; 量子力学 "quantum mechanics" - common noun, abstract concept
-量子力学_n_1 := n_-_gap-host_le &
+量子力学_n_1 := n_-_le &
   [ STEM < "量子力学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "量", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_量子力学_n_1_rel",
@@ -27912,7 +27912,7 @@
     TRAITS native_token_list ].
 
 ; 面部 "facial/face" - common noun, 面部和身体的皮疹
-面部_n_1 := n_-_gap-host_le &
+面部_n_1 := n_-_le &
   [ STEM < "面部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "面", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_面部_n_1_rel",
@@ -27933,7 +27933,7 @@
     TRAITS native_token_list ].
 
 ; 页边 "margin (of a page)" - common noun used in 页边空白处
-页边_n_1 := n_-_gap-host_le &
+页边_n_1 := n_-_le &
   [ STEM < "页边" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "页", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_页边_n_1_rel",
@@ -28164,7 +28164,7 @@
     TRAITS native_token_list ].
 
 ; General noun: 上市公司 means "publicly listed company"
-上市公司_n_1 := n_-_gap-host_le &
+上市公司_n_1 := n_-_le &
   [ STEM < "上市公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上市公司_n_1_rel",
@@ -28262,7 +28262,7 @@
     TRAITS native_token_list ].
 
 ; General noun: 专场 means "special session/dedicated event" (专场拍卖)
-专场_n_1 := n_-_gap-host_le &
+专场_n_1 := n_-_le &
   [ STEM < "专场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "专", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_专场_n_1_rel",
@@ -28507,7 +28507,7 @@
     TRAITS native_token_list ].
 
 ; General noun: 住处 means "residence/dwelling" (她的住处)
-住处_n_1 := n_-_gap-host_le &
+住处_n_1 := n_-_le &
   [ STEM < "住处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "住", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_住处_n_1_rel",
@@ -28675,7 +28675,7 @@
     TRAITS native_token_list ].
 
 ; 入场 means entry/admission - general common noun (入场速度 = entry speed)
-入场_n_1 := n_-_gap-host_le &
+入场_n_1 := n_-_le &
   [ STEM < "入场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "入", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_入场_n_1_rel",
@@ -28703,7 +28703,7 @@
     TRAITS native_token_list ].
 
 ; 全城 means the whole city - general common noun
-全城_n_1 := n_-_gap-host_le &
+全城_n_1 := n_-_le &
   [ STEM < "全城" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_全城_n_1_rel",
@@ -28717,7 +28717,7 @@
     TRAITS native_token_list ].
 
 ; 全港 means all of Hong Kong - general common noun
-全港_n_1 := n_-_gap-host_le &
+全港_n_1 := n_-_le &
   [ STEM < "全港" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "全", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_全港_n_1_rel",
@@ -29130,7 +29130,7 @@
     TRAITS native_token_list ].
 
 ; 半场 means halftime/half (of a game) - general common noun (半场落后)
-半场_n_1 := n_-_gap-host_le &
+半场_n_1 := n_-_le &
   [ STEM < "半场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "半", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_半场_n_1_rel",
@@ -29312,7 +29312,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 发射场 means "launch site"
-发射场_n_1 := n_-_gap-host_le &
+发射场_n_1 := n_-_le &
   [ STEM < "发射场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_发射场_n_1_rel",
@@ -29445,7 +29445,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 后院 means "backyard", a place noun
-后院_n_1 := n_-_gap-host_le &
+后院_n_1 := n_-_le &
   [ STEM < "后院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "后", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_后院_n_1_rel",
@@ -29711,7 +29711,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 地下室 means "basement"
-地下室_n_1 := n_-_gap-host_le &
+地下室_n_1 := n_-_le &
   [ STEM < "地下室" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_地下室_n_1_rel",
@@ -29886,7 +29886,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "cathedral"
-大教堂_n_1 := n_-_gap-host_le &
+大教堂_n_1 := n_-_le &
   [ STEM < "大教堂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大教堂_n_1_rel",
@@ -29900,7 +29900,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "main street/avenue": 大街上
-大街_n_1 := n_-_gap-host_le &
+大街_n_1 := n_-_le &
   [ STEM < "大街" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大街_n_1_rel",
@@ -30292,7 +30292,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "small shop"
-小店_n_1 := n_-_gap-host_le &
+小店_n_1 := n_-_le &
   [ STEM < "小店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_小店_n_1_rel",
@@ -30348,7 +30348,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "exhibition hall/pavilion"
-展馆_n_1 := n_-_gap-host_le &
+展馆_n_1 := n_-_le &
   [ STEM < "展馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "展", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_展馆_n_1_rel",
@@ -30509,7 +30509,7 @@
     TRAITS native_token_list ].
 
 ; opening (of a game/event) - common noun used as time reference (从开场就)
-开场_n_1 := n_-_gap-host_le &
+开场_n_1 := n_-_le &
   [ STEM < "开场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_开场_n_1_rel",
@@ -31189,7 +31189,7 @@
     TRAITS native_token_list ].
 
 ; 政治局 means "Politburo", general noun referring to a political body
-政治局_n_1 := n_-_gap-host_le &
+政治局_n_1 := n_-_le &
   [ STEM < "政治局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "政", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_政治局_n_1_rel",
@@ -31217,7 +31217,7 @@
     TRAITS native_token_list ].
 
 ; 教区 means "parish/diocese", general common noun
-教区_n_1 := n_-_gap-host_le &
+教区_n_1 := n_-_le &
   [ STEM < "教区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "教", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_教区_n_1_rel",
@@ -31273,7 +31273,7 @@
     TRAITS native_token_list ].
 
 ; 料理店 means "restaurant (Japanese cuisine)", general common noun
-料理店_n_1 := n_-_gap-host_le &
+料理店_n_1 := n_-_le &
   [ STEM < "料理店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "料", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_料理店_n_1_rel",
@@ -31483,7 +31483,7 @@
     TRAITS native_token_list ].
 
 ; 有限公司 means "limited company (Ltd.)", general common noun
-有限公司_n_1 := n_-_gap-host_le &
+有限公司_n_1 := n_-_le &
   [ STEM < "有限公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有限公司_n_1_rel",
@@ -31616,7 +31616,7 @@
     TRAITS native_token_list ].
 
 ; 检查站 means "checkpoint", general common noun
-检查站_n_1 := n_-_gap-host_le &
+检查站_n_1 := n_-_le &
   [ STEM < "检查站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "检", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_检查站_n_1_rel",
@@ -31672,7 +31672,7 @@
     TRAITS native_token_list ].
 
 ; 步骤 "step/procedure" - common noun referring to steps in a process
-步骤_n_1 := n_-_gap-host_le &
+步骤_n_1 := n_-_le &
   [ STEM < "步骤" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "步", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_步骤_n_1_rel",
@@ -31735,14 +31735,14 @@
     TRAITS native_token_list ].
 
 ; 气象局 "meteorological bureau" - common noun (refers to an organization type)
-气象局_n_1 := n_-_gap-host_le &
+气象局_n_1 := n_-_le &
   [ STEM < "气象局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "气", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_气象局_n_1_rel",
     TRAITS native_token_list ].
 
 ; 水族馆 "aquarium" - common noun
-水族馆_n_1 := n_-_gap-host_le &
+水族馆_n_1 := n_-_le &
   [ STEM < "水族馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "水", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_水族馆_n_1_rel",
@@ -31917,7 +31917,7 @@
     TRAITS native_token_list ].
 
 ; 海军陆战队 "marines" - common noun (military unit)
-海军陆战队_n_1 := n_-_gap-host_le &
+海军陆战队_n_1 := n_-_le &
   [ STEM < "海军陆战队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "海", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_海军陆战队_n_1_rel",
@@ -32841,7 +32841,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "air force base"
-空军基地_n_1 := n_-_gap-host_le &
+空军基地_n_1 := n_-_le &
   [ STEM < "空军基地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "空", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_空军基地_n_1_rel",
@@ -33072,7 +33072,7 @@
     TRAITS native_token_list ].
 
 ; 缔约国 (signatory state) is a common noun
-缔约国_n_1 := n_-_gap-host_le &
+缔约国_n_1 := n_-_le &
   [ STEM < "缔约国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "缔", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_缔约国_n_1_rel",
@@ -33289,7 +33289,7 @@
     TRAITS native_token_list ].
 
 ; 航天局 (space agency) is a common noun
-航天局_n_1 := n_-_gap-host_le &
+航天局_n_1 := n_-_le &
   [ STEM < "航天局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "航", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_航天局_n_1_rel",
@@ -33324,7 +33324,7 @@
     TRAITS native_token_list ].
 
 ; 花店 (flower shop) is a common noun, locative use (去花店)
-花店_n_1 := n_-_gap-host_le &
+花店_n_1 := n_-_le &
   [ STEM < "花店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "花", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_花店_n_1_rel",
@@ -33485,7 +33485,7 @@
     TRAITS native_token_list ].
 
 ; 蜂房 (honeycomb cell) is a common noun
-蜂房_n_1 := n_-_gap-host_le &
+蜂房_n_1 := n_-_le &
   [ STEM < "蜂房" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "蜂", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_蜂房_n_1_rel",
@@ -33534,7 +33534,7 @@
     TRAITS native_token_list ].
 
 ; 街区 (block/neighborhood) is a common noun
-街区_n_1 := n_-_gap-host_le &
+街区_n_1 := n_-_le &
   [ STEM < "街区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "街", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_街区_n_1_rel",
@@ -33688,7 +33688,7 @@
     TRAITS native_token_list ].
 
 ; 购物中心 means "shopping mall/center", general common noun
-购物中心_n_1 := n_-_gap-host_le &
+购物中心_n_1 := n_-_le &
   [ STEM < "购物中心" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "购", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_购物中心_n_1_rel",
@@ -34479,7 +34479,7 @@
     TRAITS native_token_list ].
 
 ; 分区 = district/zone; general common noun
-分区_n_1 := n_-_gap-host_le &
+分区_n_1 := n_-_le &
   [ STEM < "分区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_分区_n_1_rel",
@@ -34668,7 +34668,7 @@
     TRAITS native_token_list ].
 
 ; 卫城 = Acropolis; general common noun (can refer to any acropolis, not strictly proper)
-卫城_n_1 := n_-_gap-host_le &
+卫城_n_1 := n_-_le &
   [ STEM < "卫城" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "卫", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_卫城_n_1_rel",
@@ -34920,7 +34920,7 @@
     TRAITS native_token_list ].
 
 ; 四边 = four sides; general common noun (四边等宽)
-四边_n_1 := n_-_gap-host_le &
+四边_n_1 := n_-_le &
   [ STEM < "四边" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "四", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_四边_n_1_rel",
@@ -35683,7 +35683,7 @@
     TRAITS native_token_list ].
 
 ; 慈善机构 "charity/charitable organization" - general common noun
-慈善机构_n_1 := n_-_gap-host_le &
+慈善机构_n_1 := n_-_le &
   [ STEM < "慈善机构" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "慈", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_慈善机构_n_1_rel",
@@ -36061,7 +36061,7 @@
     TRAITS native_token_list ].
 
 ; 本国 "one's own country" - general common noun used attributively (本国措施)
-本国_n_1 := n_-_gap-host_le &
+本国_n_1 := n_-_le &
   [ STEM < "本国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "本", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_本国_n_1_rel",
@@ -36159,7 +36159,7 @@
     TRAITS native_token_list ].
 
 ; 植物学 "botany" - general common noun (从植物学的定义来看)
-植物学_n_1 := n_-_gap-host_le &
+植物学_n_1 := n_-_le &
   [ STEM < "植物学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "植", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_植物学_n_1_rel",
@@ -36593,7 +36593,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 理发店 (barbershop/hair salon), destination with 到了
-理发店_n_1 := n_-_gap-host_le &
+理发店_n_1 := n_-_le &
   [ STEM < "理发店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "理", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_理发店_n_1_rel",
@@ -36733,7 +36733,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 着陆场 (landing site), destination: 着陆东风着陆场
-着陆场_n_1 := n_-_gap-host_le &
+着陆场_n_1 := n_-_le &
   [ STEM < "着陆场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "着", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_着陆场_n_1_rel",
@@ -36796,7 +36796,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 神学院 (seminary/theological school)
-神学院_n_1 := n_-_gap-host_le &
+神学院_n_1 := n_-_le &
   [ STEM < "神学院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "神", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_神学院_n_1_rel",
@@ -36880,7 +36880,7 @@
     TRAITS native_token_list ].
 
 ; Common noun: 竞技场 (arena/stadium)
-竞技场_n_1 := n_-_gap-host_le &
+竞技场_n_1 := n_-_le &
   [ STEM < "竞技场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "竞", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_竞技场_n_1_rel",
@@ -36964,7 +36964,7 @@
     TRAITS native_token_list ].
 
 ; 纺织厂 = textile factory, common noun
-纺织厂_n_1 := n_-_gap-host_le &
+纺织厂_n_1 := n_-_le &
   [ STEM < "纺织厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "纺", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_纺织厂_n_1_rel",
@@ -37083,7 +37083,7 @@
     TRAITS native_token_list ].
 
 ; 考察队 = expedition/survey team, common noun
-考察队_n_1 := n_-_gap-host_le &
+考察队_n_1 := n_-_le &
   [ STEM < "考察队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "考", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_考察队_n_1_rel",
@@ -37104,7 +37104,7 @@
     TRAITS native_token_list ].
 
 ; 肿瘤学 = oncology, common noun
-肿瘤学_n_1 := n_-_gap-host_le &
+肿瘤学_n_1 := n_-_le &
   [ STEM < "肿瘤学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "肿", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_肿瘤学_n_1_rel",
@@ -37167,7 +37167,7 @@
     TRAITS native_token_list ].
 
 ; 自由贸易区 = free trade zone, common noun
-自由贸易区_n_1 := n_-_gap-host_le &
+自由贸易区_n_1 := n_-_le &
   [ STEM < "自由贸易区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_自由贸易区_n_1_rel",
@@ -37489,14 +37489,14 @@
     TRAITS native_token_list ].
 
 ; 超级大国 = superpower, common noun
-超级大国_n_1 := n_-_gap-host_le &
+超级大国_n_1 := n_-_le &
   [ STEM < "超级大国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超级大国_n_1_rel",
     TRAITS native_token_list ].
 
 ; 足球场 = football field/stadium, common noun (place)
-足球场_n_1 := n_-_gap-host_le &
+足球场_n_1 := n_-_le &
   [ STEM < "足球场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "足", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_足球场_n_1_rel",
@@ -37615,7 +37615,7 @@
     TRAITS native_token_list ].
 
 ; "progress/schedule" - general common noun (救援进度)
-进度_n_1 := n_-_gap-host_le &
+进度_n_1 := n_-_le &
   [ STEM < "进度" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "进", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_进度_n_1_rel",
@@ -37678,7 +37678,7 @@
     TRAITS native_token_list ].
 
 ; "disaster area" - general common noun (重灾区包括)
-重灾区_n_1 := n_-_gap-host_le &
+重灾区_n_1 := n_-_le &
   [ STEM < "重灾区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_重灾区_n_1_rel",
@@ -38182,7 +38182,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 道院 means "abbey/monastery"
-道院_n_1 := n_-_gap-host_le &
+道院_n_1 := n_-_le &
   [ STEM < "道院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "道", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_道院_n_1_rel",
@@ -38315,7 +38315,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 钢铁厂 means "steel mill/steelworks"
-钢铁厂_n_1 := n_-_gap-host_le &
+钢铁厂_n_1 := n_-_le &
   [ STEM < "钢铁厂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "钢", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_钢铁厂_n_1_rel",
@@ -38630,7 +38630,7 @@
     TRAITS native_token_list ].
 
 ; General common noun - 音乐厅 means "concert hall"
-音乐厅_n_1 := n_-_gap-host_le &
+音乐厅_n_1 := n_-_le &
   [ STEM < "音乐厅" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "音", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_音乐厅_n_1_rel",
@@ -39050,7 +39050,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "upper house/House of Lords"
-上议院_n_1 := n_-_gap-host_le &
+上议院_n_1 := n_-_le &
   [ STEM < "上议院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_上议院_n_1_rel",
@@ -39337,7 +39337,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "home team"
-主队_n_1 := n_-_gap-host_le &
+主队_n_1 := n_-_le &
   [ STEM < "主队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "主", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_主队_n_1_rel",
@@ -39505,7 +39505,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "venue/meeting place"
-会场_n_1 := n_-_gap-host_le &
+会场_n_1 := n_-_le &
   [ STEM < "会场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "会", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_会场_n_1_rel",
@@ -39617,7 +39617,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "creditor nation"
-债权国_n_1 := n_-_gap-host_le &
+债权国_n_1 := n_-_le &
   [ STEM < "债权国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "债", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_债权国_n_1_rel",
@@ -39722,7 +39722,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "bus stop"
-公交站_n_1 := n_-_gap-host_le &
+公交站_n_1 := n_-_le &
   [ STEM < "公交站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_公交站_n_1_rel",
@@ -40002,7 +40002,7 @@
     TRAITS native_token_list ].
 
 ; 力场 = "force field", common noun
-力场_n_1 := n_-_gap-host_le &
+力场_n_1 := n_-_le &
   [ STEM < "力场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "力", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_力场_n_1_rel",
@@ -40023,7 +40023,7 @@
     TRAITS native_token_list ].
 
 ; 办公楼 = "office building", common noun
-办公楼_n_1 := n_-_gap-host_le &
+办公楼_n_1 := n_-_le &
   [ STEM < "办公楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "办", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_办公楼_n_1_rel",
@@ -40233,7 +40233,7 @@
     TRAITS native_token_list ].
 
 ; 危楼 = "dangerous/dilapidated building", common noun
-危楼_n_1 := n_-_gap-host_le &
+危楼_n_1 := n_-_le &
   [ STEM < "危楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "危", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_危楼_n_1_rel",
@@ -40359,14 +40359,14 @@
     TRAITS native_token_list ].
 
 ; 变电站 = "electrical substation", common noun
-变电站_n_1 := n_-_gap-host_le &
+变电站_n_1 := n_-_le &
   [ STEM < "变电站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "变", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_变电站_n_1_rel",
     TRAITS native_token_list ].
 
 ; 口岸 = "port/border crossing", common noun
-口岸_n_1 := n_-_gap-host_le &
+口岸_n_1 := n_-_le &
   [ STEM < "口岸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "口", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_口岸_n_1_rel",
@@ -40786,7 +40786,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "national team" (abbreviated)
-国队_n_1 := n_-_gap-host_le &
+国队_n_1 := n_-_le &
   [ STEM < "国队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "国", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_国队_n_1_rel",
@@ -40835,7 +40835,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "seismology"
-地震学_n_1 := n_-_gap-host_le &
+地震学_n_1 := n_-_le &
   [ STEM < "地震学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_地震学_n_1_rel",
@@ -40968,7 +40968,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "acoustics"
-声学_n_1 := n_-_gap-host_le &
+声学_n_1 := n_-_le &
   [ STEM < "声学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "声", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_声学_n_1_rel",
@@ -41087,7 +41087,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "large city" (bound form, used in 第二大城市)
-大城_n_1 := n_-_gap-host_le &
+大城_n_1 := n_-_le &
   [ STEM < "大城" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大城_n_1_rel",
@@ -41269,7 +41269,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "subsidiary company"
-子公司_n_1 := n_-_gap-host_le &
+子公司_n_1 := n_-_le &
   [ STEM < "子公司" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "子", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_子公司_n_1_rel",
@@ -41381,7 +41381,7 @@
     TRAITS native_token_list ].
 
 ; Common noun "brick-and-mortar store/physical store"
-实体店_n_1 := n_-_gap-host_le &
+实体店_n_1 := n_-_le &
   [ STEM < "实体店" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "实", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_实体店_n_1_rel",
@@ -41815,14 +41815,14 @@
     TRAITS native_token_list ].
 
 ; Common noun "strong team/powerhouse"
-强队_n_1 := n_-_gap-host_le &
+强队_n_1 := n_-_le &
   [ STEM < "强队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "强", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_强队_n_1_rel",
     TRAITS native_token_list ].
 
 ; Common noun "return to one's home country", used as noun (有尊严的归国)
-归国_n_1 := n_-_gap-host_le &
+归国_n_1 := n_-_le &
   [ STEM < "归国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "归", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_归国_n_1_rel",
@@ -42074,7 +42074,7 @@
     TRAITS native_token_list ].
 
 ; 战区 - common noun meaning "war zone" (战区核设施)
-战区_n_1 := n_-_gap-host_le &
+战区_n_1 := n_-_le &
   [ STEM < "战区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "战", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_战区_n_1_rel",
@@ -42109,7 +42109,7 @@
     TRAITS native_token_list ].
 
 ; 所到之处 - noun phrase meaning "wherever one goes", used as subject/topic
-所到之处_n_1 := n_-_gap-host_le &
+所到之处_n_1 := n_-_le &
   [ STEM < "所到之处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "所", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_所到之处_n_1_rel",
@@ -42487,7 +42487,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "skyscraper"
-摩天大楼_n_1 := n_-_gap-host_le &
+摩天大楼_n_1 := n_-_le &
   [ STEM < "摩天大楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "摩", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_摩天大楼_n_1_rel",
@@ -42536,7 +42536,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "political stance/position"
-政治立场_n_1 := n_-_gap-host_le &
+政治立场_n_1 := n_-_le &
   [ STEM < "政治立场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "政", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_政治立场_n_1_rel",
@@ -42928,7 +42928,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "campus/school district"
-校区_n_1 := n_-_gap-host_le &
+校区_n_1 := n_-_le &
   [ STEM < "校区" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "校", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_校区_n_1_rel",
@@ -42949,7 +42949,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "nuclear power plant"
-核电站_n_1 := n_-_gap-host_le &
+核电站_n_1 := n_-_le &
   [ STEM < "核电站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "核", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_核电站_n_1_rel",
@@ -43166,7 +43166,7 @@
     TRAITS native_token_list ].
 
 ; Common noun - aura/presence, abstract quality
-气场_n_1 := n_-_gap-host_le &
+气场_n_1 := n_-_le &
   [ STEM < "气场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "气", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_气场_n_1_rel",
@@ -43782,14 +43782,14 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "crime scene"
-犯罪现场_n_1 := n_-_gap-host_le &
+犯罪现场_n_1 := n_-_le &
   [ STEM < "犯罪现场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "犯", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_犯罪现场_n_1_rel",
     TRAITS native_token_list ].
 
 ; General common noun meaning "crime syndicate/criminal organization"
-犯罪集团_n_1 := n_-_gap-host_le &
+犯罪集团_n_1 := n_-_le &
   [ STEM < "犯罪集团" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "犯", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_犯罪集团_n_1_rel",
@@ -43831,7 +43831,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "paparazzi"
-狗仔队_n_1 := n_-_gap-host_le &
+狗仔队_n_1 := n_-_le &
   [ STEM < "狗仔队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "狗", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_狗仔队_n_1_rel",
@@ -44097,7 +44097,7 @@
     TRAITS native_token_list ].
 
 ; General common noun meaning "real talent and learning"
-真才实学_n_1 := n_-_gap-host_le &
+真才实学_n_1 := n_-_le &
   [ STEM < "真才实学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "真", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_真才实学_n_1_rel",
@@ -44223,7 +44223,7 @@
     TRAITS native_token_list ].
 
 ; 福利院 means "welfare institute" - general common noun
-福利院_n_1 := n_-_gap-host_le &
+福利院_n_1 := n_-_le &
   [ STEM < "福利院" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "福", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_福利院_n_1_rel",
@@ -44258,7 +44258,7 @@
     TRAITS native_token_list ].
 
 ; 私立学校 means "private school" - general common noun
-私立学校_n_1 := n_-_gap-host_le &
+私立学校_n_1 := n_-_le &
   [ STEM < "私立学校" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "私", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_私立学校_n_1_rel",
@@ -44699,7 +44699,7 @@
     TRAITS native_token_list ].
 
 ; 股票市场 means "stock market" - general common noun
-股票市场_n_1 := n_-_gap-host_le &
+股票市场_n_1 := n_-_le &
   [ STEM < "股票市场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "股", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_股票市场_n_1_rel",
@@ -44853,7 +44853,7 @@
     TRAITS native_token_list ].
 
 ; Common noun meaning "free market"
-自由市场_n_1 := n_-_gap-host_le &
+自由市场_n_1 := n_-_le &
   [ STEM < "自由市场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "自", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_自由市场_n_1_rel",
@@ -45980,7 +45980,7 @@
     TRAITS native_token_list ].
 
 ; 公寓楼 - apartment building, general common noun
-公寓楼_n_1 := n_-_gap-host_le &
+公寓楼_n_1 := n_-_le &
   [ STEM < "公寓楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "公", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_公寓楼_n_1_rel",
@@ -46078,7 +46078,7 @@
     TRAITS native_token_list ].
 
 ; 办公大楼 - office building, general common noun
-办公大楼_n_1 := n_-_gap-host_le &
+办公大楼_n_1 := n_-_le &
   [ STEM < "办公大楼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "办", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_办公大楼_n_1_rel",
@@ -46092,7 +46092,7 @@
     TRAITS native_token_list ].
 
 ; 医学中心 - medical center, general common noun
-医学中心_n_1 := n_-_gap-host_le &
+医学中心_n_1 := n_-_le &
   [ STEM < "医学中心" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "医", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_医学中心_n_1_rel",
@@ -46372,14 +46372,14 @@
     TRAITS native_token_list ].
 
 ; 地铁站 - subway station; general common noun
-地铁站_n_1 := n_-_gap-host_le &
+地铁站_n_1 := n_-_le &
   [ STEM < "地铁站" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_地铁站_n_1_rel",
     TRAITS native_token_list ].
 
 ; 坏处 - disadvantage/harm; general common noun
-坏处_n_1 := n_-_gap-host_le &
+坏处_n_1 := n_-_le &
   [ STEM < "坏处" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "坏", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_坏处_n_1_rel",
@@ -46505,7 +46505,7 @@
     TRAITS native_token_list ].
 
 ; 娱乐场所 - entertainment venue; general common noun
-娱乐场所_n_1 := n_-_gap-host_le &
+娱乐场所_n_1 := n_-_le &
   [ STEM < "娱乐场所" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "娱", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_娱乐场所_n_1_rel",
@@ -46834,7 +46834,7 @@
     TRAITS native_token_list ].
 
 ; "microbiology" - general common noun
-微生物学_n_1 := n_-_gap-host_le &
+微生物学_n_1 := n_-_le &
   [ STEM < "微生物学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "微", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_微生物学_n_1_rel",
@@ -47093,7 +47093,7 @@
     TRAITS native_token_list ].
 
 ; 敌国 "enemy country" - common noun compound
-敌国_n_1 := n_-_gap-host_le &
+敌国_n_1 := n_-_le &
   [ STEM < "敌国" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敌", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_敌国_n_1_rel",
@@ -47219,7 +47219,7 @@
     TRAITS native_token_list ].
 
 ; 有机化学 "organic chemistry" - general common noun
-有机化学_n_1 := n_-_gap-host_le &
+有机化学_n_1 := n_-_le &
   [ STEM < "有机化学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有机化学_n_1_rel",
@@ -47345,7 +47345,7 @@
     TRAITS native_token_list ].
 
 ; 次数 "number of times/frequency" - general common noun
-次数_n_1 := n_-_gap-host_le &
+次数_n_1 := n_-_le &
   [ STEM < "次数" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "次", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_次数_n_1_rel",
@@ -47632,14 +47632,14 @@
     TRAITS native_token_list ].
 
 ; 物理学 "physics" - general common noun
-物理学_n_1 := n_-_gap-host_le &
+物理学_n_1 := n_-_le &
   [ STEM < "物理学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "物", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_物理学_n_1_rel",
     TRAITS native_token_list ].
 
 ; 特种部队 "special forces" - general common noun (military unit)
-特种部队_n_1 := n_-_gap-host_le &
+特种部队_n_1 := n_-_le &
   [ STEM < "特种部队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特种部队_n_1_rel",
@@ -47702,7 +47702,7 @@
     TRAITS native_token_list ].
 
 ; 球馆 "arena/ball court" - general common noun
-球馆_n_1 := n_-_gap-host_le &
+球馆_n_1 := n_-_le &
   [ STEM < "球馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "球", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_球馆_n_1_rel",
@@ -47912,7 +47912,7 @@
     TRAITS native_token_list ].
 
 ; 磁场 "magnetic field" - common noun
-磁场_n_1 := n_-_gap-host_le &
+磁场_n_1 := n_-_le &
   [ STEM < "磁场" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "磁", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_磁场_n_1_rel",
@@ -48101,7 +48101,7 @@
     TRAITS native_token_list ].
 
 ; 结论 "conclusion" - common noun
-结论_n_1 := n_-_gap-host_le &
+结论_n_1 := n_-_le &
   [ STEM < "结论" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "结", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_结论_n_1_rel",
@@ -48311,7 +48311,7 @@
     TRAITS native_token_list ].
 
 ; 英语教学 "English language teaching" - common noun
-英语教学_n_1 := n_-_gap-host_le &
+英语教学_n_1 := n_-_le &
   [ STEM < "英语教学" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "英", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_英语教学_n_1_rel",
@@ -48577,7 +48577,7 @@
     TRAITS native_token_list ].
 
 ; 贸易中心 - trade center, general common noun
-贸易中心_n_1 := n_-_gap-host_le &
+贸易中心_n_1 := n_-_le &
   [ STEM < "贸易中心" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "贸", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_贸易中心_n_1_rel",
@@ -48836,7 +48836,7 @@
     TRAITS native_token_list ].
 
 ; 酒馆 - tavern/pub, general common noun
-酒馆_n_1 := n_-_gap-host_le &
+酒馆_n_1 := n_-_le &
   [ STEM < "酒馆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "酒", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_酒馆_n_1_rel",
@@ -49457,7 +49457,7 @@
 ; These words are frequently used as nouns but only had verb entries.
 ;===============================================================================
 
-增长_n_1 := n_-_gap-host_le &
+增长_n_1 := n_-_le &
   [ STEM < "增长" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "增", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_增长_n_1_rel" ],
@@ -49469,7 +49469,7 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_就业_n_1_rel" ],
     TRAITS native_token_list ].
 
-担忧_n_1 := n_-_gap-host_le &
+担忧_n_1 := n_-_le &
   [ STEM < "担忧" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "担", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_担忧_n_1_rel" ],
@@ -49693,7 +49693,7 @@
 ;;; Native n_-_le entries work in all syntactic positions.
 ;;; ====================================================================
 
-调查_n_1 := n_-_gap-host_le &
+调查_n_1 := n_-_le &
   [ STEM < "调查" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_调查_n_1_rel",
@@ -50061,7 +50061,7 @@
 
 ; 北部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "北部 地区".
-北部_n_1 := n_-_gap-host_le &
+北部_n_1 := n_-_le &
   [ STEM < "北部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "北", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_北部_n_1_rel",
@@ -50069,7 +50069,7 @@
 
 ; 南部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "南部 地区".
-南部_n_1 := n_-_gap-host_le &
+南部_n_1 := n_-_le &
   [ STEM < "南部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "南", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_南部_n_1_rel",
@@ -50077,7 +50077,7 @@
 
 ; 东部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "东部 地区".
-东部_n_1 := n_-_gap-host_le &
+东部_n_1 := n_-_le &
   [ STEM < "东部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "东", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_东部_n_1_rel",
@@ -50085,7 +50085,7 @@
 
 ; 西部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "西部 地区".
-西部_n_1 := n_-_gap-host_le &
+西部_n_1 := n_-_le &
   [ STEM < "西部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "西", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_西部_n_1_rel",
@@ -50093,7 +50093,7 @@
 
 ; 内部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "内部 地区".
-内部_n_1 := n_-_gap-host_le &
+内部_n_1 := n_-_le &
   [ STEM < "内部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "内", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_内部_n_1_rel",
@@ -50101,7 +50101,7 @@
 
 ; 外部 — existing entry is p_loc_post_le (locative postposition).
 ; Noun: "外部 地区".
-外部_n_1 := n_-_gap-host_le &
+外部_n_1 := n_-_le &
   [ STEM < "外部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "外", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_外部_n_1_rel",
@@ -50149,7 +50149,7 @@
 
 ; 服务 — no existing entry.
 ; Noun: "服务 中断", "各类 服务".
-服务_n_1 := n_-_gap-host_le &
+服务_n_1 := n_-_le &
   [ STEM < "服务" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "服", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_服务_n_1_rel",
@@ -50250,7 +50250,7 @@
 
 ; 怀疑 — existing entry is v_s_le (sentential complement).
 ; Noun: "初步 怀疑".
-怀疑_n_1 := n_-_gap-host_le &
+怀疑_n_1 := n_-_le &
   [ STEM < "怀疑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "怀", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_怀疑_n_1_rel",
@@ -50402,7 +50402,7 @@
 
 ; 报道 — existing entry: v_s_le.
 ; Noun: "据 报道" (according to reports).
-报道_n_1 := n_-_gap-host_le &
+报道_n_1 := n_-_le &
   [ STEM < "报道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "报", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_报道_n_1_rel",
@@ -50812,21 +50812,21 @@
     TRAITS native_token_list ].
 
 ; 小队 — "squad/team" (spaCy merges 小+队)
-小队_n := n_-_gap-host_le &
+小队_n := n_-_le &
   [ STEM < "小队" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_小队_n_1_rel",
     TRAITS native_token_list ].
 
 ; 劳工部 — "Labor Department" (spaCy merges 劳工+部)
-劳工部_n := n_-_gap-host_le &
+劳工部_n := n_-_le &
   [ STEM < "劳工部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "劳", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_劳工部_n_1_rel",
     TRAITS native_token_list ].
 
 ; 调查局 — "Bureau of Investigation" (spaCy merges 调查+局)
-调查局_n := n_-_gap-host_le &
+调查局_n := n_-_le &
   [ STEM < "调查局" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "调", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_调查局_n_1_rel",
@@ -50896,7 +50896,7 @@
     TRAITS native_token_list ].
 
 ; 影城 — "cinema/movie theater" (spaCy merges 影+城)
-影城_n := n_-_gap-host_le &
+影城_n := n_-_le &
   [ STEM < "影城" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "影", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_影城_n_1_rel",
@@ -50917,7 +50917,7 @@
     TRAITS native_token_list ].
 
 ; 该岛 — "the island" (spaCy merges 该+岛): "该岛 面积 很 大"
-该岛_n := n_-_gap-host_le &
+该岛_n := n_-_le &
   [ STEM < "该岛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "该", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_该岛_n_1_rel",
@@ -51157,7 +51157,7 @@
     TRAITS native_token_list ].
 
 ; 能源部 — "Department of Energy" (spaCy merges)
-能源部_n := n_-_gap-host_le &
+能源部_n := n_-_le &
   [ STEM < "能源部" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "能", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_能源部_n_1_rel",
@@ -51331,7 +51331,7 @@
     TRAITS native_token_list ].
 
 ;; 地下 - "underground" also needs noun entry (existing only has att adj)
-地下_n := n_-_gap-host_le &
+地下_n := n_-_le &
   [ STEM < "地下" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_地下_n_1_rel",
@@ -51722,7 +51722,7 @@
     SYNSEM.LKEYS.KEYREL.PRED "_讲话_n_1_rel",
     TRAITS native_token_list ].
 
-攻击_n_1 := n_-_gap-host_le &
+攻击_n_1 := n_-_le &
   [ STEM < "攻击" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "攻", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_攻击_n_1_rel",
@@ -51824,7 +51824,7 @@
     SYNSEM.LKEYS.KEYREL.PRED "_关注_n_1_rel",
     TRAITS native_token_list ].
 
-讨论_n_1 := n_-_gap-host_le &
+讨论_n_1 := n_-_le &
   [ STEM < "讨论" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "讨", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_讨论_n_1_rel",
@@ -53956,7 +53956,7 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 ;; 危险 'danger' as a noun (身后 的 危险).
-危险_n_1 := n_-_gap-host_le &
+危险_n_1 := n_-_le &
   [ STEM < "危险" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "危", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_危险_n_1_rel",
@@ -56295,7 +56295,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 恐惧 'fear' (最 深 的 恐惧); beside 恐惧_v_1
-恐惧_n_1 := n_-_gap-host_le &
+恐惧_n_1 := n_-_le &
   [ STEM < "恐惧" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恐", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_恐惧_n_1_rel",
@@ -56316,7 +56316,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 可持续性 'sustainability'
-可持续性_n_1 := n_-_gap-host_le &
+可持续性_n_1 := n_-_le &
   [ STEM < "可持续性" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_可持续性_n_1_rel",
@@ -56929,7 +56929,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 600d L1181: 突显 了 老鼠 与 人类 搭档 之间 的 紧密 合作 。 -- noun "cooperation" beside the verb (recalled)
-合作_n_1 := n_-_gap-host_le &
+合作_n_1 := n_-_le &
   [ STEM < "合作" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "合", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_合作_n_1_rel",
@@ -56971,7 +56971,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 600d L1256: 国际 领导人 敦促 以色列 不要 对 Rafah 发动 全面 袭击 ， -- noun "attack" (发动 袭击) beside the verb (recalled)
-袭击_n_1 := n_-_gap-host_le &
+袭击_n_1 := n_-_le &
   [ STEM < "袭击" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "袭", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_袭击_n_1_rel",
@@ -57238,7 +57238,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 600d L447: 加剧 了 局势 的 不确定性. 不确定性 "uncertainty" was not in the lexicon
-不确定性_n_1 := n_-_gap-host_le &
+不确定性_n_1 := n_-_le &
   [ STEM < "不确定性" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不确定性_n_1_rel",
@@ -58893,7 +58893,7 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 努力: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "endeavor; effort"; 做出 了 巨大 的 努力; 全球 努力
-努力_n_1 := n_-_gap-host_le &
+努力_n_1 := n_-_le &
   [ STEM < "努力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "努", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_努力_n_1_rel",
@@ -58921,14 +58921,14 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 突破: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "breakthrough"; 技术 突破
-突破_n_1 := n_-_gap-host_le &
+突破_n_1 := n_-_le &
   [ STEM < "突破" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "突", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_突破_n_1_rel",
     TRAITS native_token_list ].
 
 ;; 斗争: Wiktionary Noun "struggle; fight"; 内部 斗争; 作 斗争
-斗争_n_1 := n_-_gap-host_le &
+斗争_n_1 := n_-_le &
   [ STEM < "斗争" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "斗", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_斗争_n_1_rel",
@@ -58942,7 +58942,7 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 争论: Wiktionary Noun "controversy; debate"; …… 的 争论
-争论_n_1 := n_-_gap-host_le &
+争论_n_1 := n_-_le &
   [ STEM < "争论" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "争", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_争论_n_1_rel",
@@ -58963,7 +58963,7 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 倾向: Wiktionary Noun "tendency"; 自杀 倾向
-倾向_n_1 := n_-_gap-host_le &
+倾向_n_1 := n_-_le &
   [ STEM < "倾向" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "倾", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_倾向_n_1_rel",
@@ -58977,14 +58977,14 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 处罚: Wiktionary Noun "punishment; penalty"; 禁赛 处罚
-处罚_n_1 := n_-_gap-host_le &
+处罚_n_1 := n_-_le &
   [ STEM < "处罚" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "处", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_处罚_n_1_rel",
     TRAITS native_token_list ].
 
 ;; 联系: Wiktionary Noun "connection; relationship"; 与 足球 的 联系
-联系_n_1 := n_-_gap-host_le &
+联系_n_1 := n_-_le &
   [ STEM < "联系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "联", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_联系_n_1_rel",
@@ -59005,14 +59005,14 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 经历: Wiktionary Noun "experience"; 个人 经历
-经历_n_1 := n_-_gap-host_le &
+经历_n_1 := n_-_le &
   [ STEM < "经历" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_经历_n_1_rel",
     TRAITS native_token_list ].
 
 ;; 回忆: Wiktionary Noun "memory; recollection"; 美好 回忆
-回忆_n_1 := n_-_gap-host_le &
+回忆_n_1 := n_-_le &
   [ STEM < "回忆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_回忆_n_1_rel",
@@ -59040,7 +59040,7 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 分歧: Wiktionary Noun "difference; dispute"; 存在 分歧
-分歧_n_1 := n_-_gap-host_le &
+分歧_n_1 := n_-_le &
   [ STEM < "分歧" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_分歧_n_1_rel",
@@ -59152,13 +59152,6 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_变得_v_1_rel",
     TRAITS native_token_list ].
 
-;; 2026-12-16: 的 after a verb clause whose subject is a relational noun, before a noun that
-;; heads no gapless clause otherwise: the possessor relative (单赛季 奖金 过 百万 的 选手). See
-;; x_-_assoc-de-v-rel_le. Same predicate as 的_assoc_v.
-的_assoc_v_rel := x_-_assoc-de-v-rel_le &
- [ STEM < "的" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED _de_p_assoc_rel,
 ;; 2026-12-16 (noparse2): 例如 / 比如 "for example" as a sentence connective: alone before a comma
 ;; with the example in the next chunk (例如 ， / 比如 ，), and 比如 before a whole clause (比如 吃 梨
 ;; 对 牙齿 好). Wiktionary 例如 and 比如 (verb, "for example, for instance, such as"; read
