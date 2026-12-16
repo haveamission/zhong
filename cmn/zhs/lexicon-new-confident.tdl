@@ -5781,12 +5781,11 @@
     SYNSEM.LKEYS.KEYREL.CARG "哈里",
     TRAITS native_token_list ].
 
-; 嗯 - interjection, sentence-initial (嗯，我现在...; 嗯会有点...; 嗯，可以说...)
-嗯_r_1 := ij_-_prehd_le &
-  [ STEM < "嗯" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嗯", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_嗯_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-16: 嗯_r_1 (ij_-_prehd_le, an interjection before the sentence) removed. 嗯 is one
+;; interjection (Chinese Grammar Wiki, Interjection, read 2026-12-16: 嗯 among 喂, 啊, 哎呀, 噢, 哦;
+;; en.wiktionary 嗯, interjection), and 嗯_ij (ij_-_le, lex-base.tdl) already is that word before,
+;; after or without a sentence: every use of 嗯_r_1 (嗯 ， 好) was built again by 嗯_ij with the
+;; same bracketing, one meaning in two readings.
 
 ; 土星 - Saturn, proper noun (planet name)
 土星_n_1 := n_-_pn_le &
@@ -49883,13 +49882,11 @@
     SYNSEM.LKEYS.KEYREL.PRED "_标志_v_1_rel",
     TRAITS native_token_list ].
 
-; 呀 — sentence-final particle (variant of 啊), missing entirely from lexicon.
-; Used for exclamation/emphasis: "好呀", "是呀", "哪里呀".
-呀_r_1 := adv_-_ij-posthd_le &
-  [ STEM < "呀" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呀", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_呀_a_1_rel",
-    TRAITS native_token_list ].
+;; 2026-12-16: 呀_r_1 (adv_-_ij-posthd_le, a post-head adverb) removed. Its comment said 呀 was
+;; "missing entirely from lexicon", but 呀_crs (x_-_mood_le, lex-base.tdl) is the sentence-final
+;; particle: en.wiktionary 呀 (read 2026-12-16), etymology 2, particle, "sentence-final
+;; exclamation particle", a variant of 啊 after a vowel. 好 呀 was built with both, one
+;; meaning in two readings (and 呀_r_1 alone stood as a fragment). As with 吧_r_1 below.
 
 ;; 2026-12-09: 吧_r_1 (adv_-_ij-posthd_le, a post-head adverb) removed. 吧 is "the end-of-sentence
 ;; particle" (Yip & Rimmington 2004, imperatives: 进来 吧, 你 先 走 吧, 好 吧; looked up), which
