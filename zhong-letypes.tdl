@@ -2773,3 +2773,9 @@ v_-_vo-ser_le :+ [ SYNSEM.LOCAL.CAT.HEAD.ASV na-or-- ].
 n_-_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
 n_-_h_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
 n_-_kin_le :+ [ SYNSEM.LOCAL.CAT.HEAD.GAPHOST na-or-- ].
+
+;;; 2026-12-16: SCOMP (zhong.tdl, at filler-head-ns-phrase): verbs whose complement is a clause.
+v_s_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SCOMP + ].
+v_s-spr_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SCOMP + ].
+v_s-sc_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SCOMP + ].
+v_s-pp_cop_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SCOMP + ].

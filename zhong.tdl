@@ -2650,6 +2650,18 @@ alts :+
 filler-head-phrase := basic-filler-head-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SUBJK sc-overt ].
 
+;;; 2026-12-16: SCOMP, + on verbs whose complement is a clause (v_s_le and the copula and
+;;; psych-verb types with a clause: 认为, 表示, 觉得, 说, 是_v_cop_s). filler-head-ns takes
+;;; [SCOMP na-or--]: the notional passive is "an 'object (now turned topic) || transitive
+;;; verb' construction" (Yip & Rimmington 2004, 13.2, as cited below): the topic is the object
+;;; of the comment's verb. A verb whose object is a clause has no such object, and the topic
+;;; would be a gap inside that clause with the subject of the main verb missing: [那] [(pro)
+;;; 是 [一道 微弱 的 光 _]], [他们] [(pro) 认为 [这 将 导致 …]] — readings no speaker has. With
+;;; the subject there (filler-head) a topic from inside the clause stays: 这 本 书 我 认为 他
+;;; 看 过. Over the four working gold files the comment of filler-head-ns was headed by
+;;; 是_v_cop_s in 2,254 readings, 认为 433, 表示 404, needed by none.
+head :+ [ SCOMP luk ].
+
 filler-head-ns-phrase := basic-filler-head-phrase &
 """
 <ex>鸡 吃 了
@@ -2660,7 +2672,8 @@ phrase is the preposed object after the dropped subject (obj-front-phrase), one 
 <nex>什么 都 吃   (only obj-front)
 """
   [ HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD [ SUBJK sc-none,
-					COP - ],
+					COP -,
+					SCOMP na-or-- ],
 				 LINKED nondou-link ] ].
 
 ;; SSH 2015-07-13 : [MC +]
