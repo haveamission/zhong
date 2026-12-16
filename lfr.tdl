@@ -944,3 +944,25 @@ zhi_fraction_lfr := lexical_filtering_rule &
                SYNSEM.LOCAL.CAT.HEAD postp ] >,
     +OUTPUT < >,
     +POSITION "C1<I1" ].
+
+;;; 2026-12-16: a separable verb (离合词) written as one word is one verb. REPP divides the
+;;; separable verbs of its "Splitting Verbs + Nouns" section (结婚 -> 结 婚, 聊天 -> 聊 天,
+;;; 跑步 -> 跑 步) and tmr/join.tdl joins the two tokens again, so the one-word entry (结婚_v_1)
+;;; is reached, while the divided tokens stay for the divided form (结 了 婚, 聊 聊 天). Where
+;;; the two parts stand side by side, the pair entries (结_婚_sep_v_1 + 婚_sep_n_1) built the
+;;; same verb a second time: one meaning, two readings. A separable verb works as one verb
+;;; when written together and is divided only when 了, 过, a classifier or another element
+;;; comes between its parts (Chinese Grammar Wiki, "Separable verb",
+;;; resources.allsetlearning.com/chinese/grammar/Separable_verb, read 2026-12-16).
+;;; So the object half of the pair (the noun whose relation, a selected_comp_rel, the verb
+;;; half selects through its --COMPKEY) is removed where it directly follows its verb half
+;;; and a verb covers both tokens (the one-word entry). Other words over the second token
+;;; stay (聊 + 天 the classifier, 关 + 门 'door'). Nothing is removed where the parts are divided (结 了 婚):
+;;; no verb covers both.
+sep_noun+joined_verb_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LKEYS.--COMPKEY #key ],
+               [ SYNSEM.LOCAL.CAT.HEAD verb ] >,
+    +INPUT < [ SYNSEM [ LOCAL.CAT.HEAD noun,
+                        LKEYS.KEYREL.PRED #key & selected_comp_rel ] ] >,
+    +OUTPUT < >,
+    +POSITION "C1<I1, C2@C1, C2@I1" ].
