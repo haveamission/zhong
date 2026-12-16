@@ -1134,6 +1134,27 @@ head :+ [ ASV luk ].
 ;;; second meaning.
 head :+ [ DEATTR luk ].
 xmod :+ [ DEMOD luk ].
+;;; 2026-12-16: NPMOD and NPHOST, for the first member of a noun compound.
+;;; A noun compound without 的 (粘合式偏正结构: 客运 列车, 质量 问题) is built from nouns, noun
+;;; compounds and attributive adjectives with their noun; a 的 phrase is a modifier of the
+;;; noun phrase outside it (组合式), and does not stand inside a compound: [[Odisha 的 两 列
+;;; 客运] 列车] and [[他 的 王国] 首都] are no compounds. Zhou Jieyu and Chen Li 2024,
+;;; 粘合式与组合式偏正结构的句法语义研究 (现代语文; abstract read 2026-12-16): the modifier of
+;;; the 粘合式 structure stands in the complement position of the head noun, the 组合式 one
+;;; (the 的 phrase) is an adjunct (after Zhu Dexi 1956, 1982, as cited there). A numeral and
+;;; classifier are left alone here: a measure phrase can describe a kind (两 个 字母 昵称
+;;; 'a two-letter nickname').
+;;; - NPMOD (head feature): + on the heads of 的 and 之 phrases (postp); open on every other
+;;;   head.
+;;; - NPM (on MODIFIED): the NPMOD of the outermost modifier of a noun, copied by the
+;;;   intersective modifier rules (adj-head-int-mc), as DEMOD is.
+;;; - NPHOST (head feature of nouns): whether the noun takes a whole noun phrase before it as
+;;;   the first member: + on 之一 and 期间 (n_-_np-host_le: [最 重要 的 关系] 之一, [中国 的
+;;;   重要 高考] 期间), open on place nouns ([他 的 王国] 郊外, [主流 娱乐 公司] 门外) and time
+;;;   nouns, na-or-- on the other common nouns. noun-noun-compound-phrase identifies the first
+;;;   member's MODIFIED.NPM with the head's NPHOST.
+head :+ [ NPMOD luk, NPHOST luk ].
+xmod :+ [ NPM luk ].
 lex-item :+ 
  [ STEM.FIRST #str,
    SYNSEM.LOCAL.CAT.HEAD.CHAR.WCHAR #str ].
@@ -1218,6 +1239,8 @@ postp-nominalizable := postp-nominalizable-or-assoc.
 ;;; 2026-12-09: the heads of attributive 的 phrases, the conjuncts of de1-top-coord.
 postp-nominalizable-or-assoc := postp.
 postp-comp := postp-nominalizable.
+;;; 2026-12-16: a 的 or 之 phrase modifies the whole noun phrase (NPMOD, see above).
+postp :+ [ NPMOD + ].
 ;; 2026-12-08: the head of 来说, 相比, 而言 closing a preposition phrase (pp-postp-lex). Not
 ;; nominalizable: 对 他 来说 is never a noun phrase.
 postp-circum := postp.
@@ -2513,10 +2536,12 @@ This is being split into classifiers/non-classifier below, so we can pass the fe
 				  NONCOMP #nc ],
                       BOUND na-or--,
                       BARE - ],
-    SYNSEM.MODIFIED.DEMOD #deattr,
+    SYNSEM.MODIFIED [ DEMOD #deattr,
+                      NPM #npmod ],
     NON-HEAD-DTR.SYNSEM [ BOUND na-or--,
 			  LOCAL.CAT [ HEAD [ MEASURE #meas,
-					     DEATTR #deattr ],
+					     DEATTR #deattr,
+					     NPMOD #npmod ],
                                       VAL.SPEC < >,
 				      NONSUBJ #ns,
 				      NONCOMP #nc ] ] ].
@@ -3778,8 +3803,11 @@ clause reading "September is the 28th, 3 p.m.").
 			 TLAST #tlast,
 			 TNOTBEFORE #tnb ],
 	     NON-LOCAL #nonloc,
-	     MODIFIED notmod,
+	     MODIFIED notmod & [ NPM #npm ],
 	     LIGHT -  ],
+    ;; 2026-12-16: NPM goes up from the head (see NPMOD in this file): a compound whose head
+    ;; has a 的 phrase ([事故 [涉及 X 的 客运]]) is itself no first member of a compound.
+    HEAD-DTR.SYNSEM.MODIFIED.NPM #npm,
     HEAD-DTR.SYNSEM [ INTERJECTED na-or--,
 		      PAREN nonbracket,
 		      LPAREN nonbracket,
@@ -4609,9 +4637,13 @@ relation. A time noun keeps the compound: 其 [过去 [与 Jeffrey Epstein 的 �
                                   CONT.HOOK [ LTOP #larg,
                                               INDEX #nhind ] ] ],
     HEAD-DTR.SYNSEM [ MODIFIED.DEMOD #demod,
-		      LOCAL.CAT [ HEAD.NKIND nk-not-nomz-a,
+		      LOCAL.CAT [ HEAD [ NKIND nk-not-nomz-a,
+					 NPHOST #nphost ],
 				  VAL.SPR < synsem > ] ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND.POSSDE #demod,
+    ;; 2026-12-16: the first member is no noun phrase with a 的 phrase unless the head takes
+    ;; one (NPMOD, NPM, NPHOST: see their note).
+    NON-HEAD-DTR.SYNSEM.MODIFIED.NPM #nphost,
     C-CONT [ HOOK [ LTOP #ltop,
                     INDEX #hind ],
              RELS <! quant-relation & [ PRED exist_q_rel,

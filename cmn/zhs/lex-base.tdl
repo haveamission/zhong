@@ -1264,7 +1264,7 @@ Should appear between the subject and the verb.
     TRAITS native_token_list ].
 
 
-之一_n_1 := n_-_le &
+之一_n_1 := n_-_np-host_le &
   [ STEM < "之一" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "之", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_之一_n_1_rel",

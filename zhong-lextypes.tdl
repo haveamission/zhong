@@ -289,8 +289,19 @@ common-noun-lex := noun-lex &
 nonloc-common-noun-lex := common-noun-lex &
 			  non-loc-lex-item
 """
-Inheriting from 'non-loc-lex-item' (i.e. [LOC na-or--]) ensures that a NP headed by 'common-noun-lex' can't be pumped into a locative adjunct.  
+Inheriting from 'non-loc-lex-item' (i.e. [LOC na-or--]) ensures that a NP headed by 'common-noun-lex' can't be pumped into a locative adjunct.
 """.
+
+;;; 2026-12-16: an ordinary common noun, a relational noun or a kin term heads no compound
+;;; whose first member is a noun phrase with a 的 phrase ([NPHOST na-or--]; see NPMOD and
+;;; NPHOST in zhong.tdl). Place and time nouns leave it open; 之一 and 期间 are
+;;; n_-_np-host_le.
+nonloc-common-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+
+;;; 2026-12-16: a noun that takes a whole noun phrase before it, as 之一 'one of' and 期间
+;;; 'the period of' do ([NPHOST +]); otherwise as nonloc-common-noun-lex.
+np-host-noun-lex := common-noun-lex & non-loc-lex-item &
+  [ SYNSEM.LOCAL.CAT.HEAD.NPHOST + ].
 
 inalienable-noun-lex := noun-lex & non-loc-lex-item &
 """
@@ -312,6 +323,9 @@ that were n_-_h_le say [ANIMACY human] themselves.
 """
   [ SYNSEM.LOCAL [ CAT.HEAD.NKIND nk-kin,
 		   CONT.HOOK.INDEX.SORT common-s ] ].
+
+inalienable-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
 
 count-noun-lex := nonloc-common-noun-lex &
   [ SYNSEM [ BARE -,

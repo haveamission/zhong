@@ -159,6 +159,19 @@ any position (他 妻子 笑 了). Members are the kin terms found after a prono
 <ex>妻子 笑 了
 """.
 
+n_-_np-host_le := np-host-noun-lex & nonque-item
+"""
+2026-12-16. A noun that takes a whole noun phrase before it, its 的 phrases included, as the
+first member of the compound it heads (NPHOST +, see zhong.tdl); otherwise as n_-_le.
+- 之一 'one of': 中国 文学 最 著名 的 作品 之一, 75 名 外籍 人员 之一. "……之一" corresponds to
+  English "one of" (老志钧 1998, "……之一"用法浅议, 中国语文通讯 45; read via its abstract and a
+  search summary 2026-12-16).
+- 期间 'the period of, during': 在 中国 的 重要 高考 期间, 疫情 期间 (en.wiktionary 期間, noun
+  "period, time, duration", read 2026-12-16: 在管制期间, 施工期间).
+<ex>他 是 最 好 的 学生 之一
+<ex>在 中国 的 重要 高考 期间
+""".
+
 n_-_le := nonloc-common-noun-lex & nonque-item
 """
 Currently, general nouns such as dongxi (东西), shi (事).

@@ -1426,7 +1426,7 @@
     TRAITS native_token_list ].
 
 ; General common noun: "口感" means texture/mouthfeel
-口感_n_1 := n_-_le &
+口感_n_1 := n_-_rel_le &
   [ STEM < "口感" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "口", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_口感_n_1_rel",
