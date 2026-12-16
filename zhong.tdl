@@ -7888,19 +7888,6 @@ extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.H
 ;;; which takes the verb phrase or clause itself as its subject (吃 水果 对 身体 好): the
 ;;; noun phrase would give that clause a second analysis with one meaning.
 frag-np-rule :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
-;;; 2026-12-16: COVERB, + on the verb entries of the coverbs (在, 对, 从, 跟, 往, 比, 离, 替,
-;;; 为): words that "often act as prepositions in a clause with another verb, though they can
-;;; act as verbs in their own right", and "all co-verb constructions will come before the main
-;;; verb, in the way that prepositional or adverbial phrases come before the verbs they modify"
-;;; (Oxford CTCFL grammar database, coverb handout, read 2026-12-16; its list: 在, 给, 用, 替,
-;;; 对, 跟). A coverb with its object before a verb phrase is that verb's adverbial, which
-;;; the preposition entries build ([在 家] 吃饭); the verb entry is for the coverb as the only
-;;; verb (他 在 家). So such a phrase is not made a noun phrase by vp-np: [在 X] as the subject
-;;; of the verb after it gave every 在 + place + verb a second analysis, "being at X does ...",
-;;; 3,898 readings over the four working gold files and 21,721 in the capped chunks, none of
-;;; them needed. 给 and 用 are left out: 给 他 钱 and 用 筷子 also head verb phrases that are
-;;; subjects (用 筷子 需要 练习).
-head :+ [ COVERB luk ].
 
 vp-nominal-phrase := unary-phrase & inner-unary-phrase &
   [ SYNSEM [ LIGHT -,
@@ -7943,8 +7930,6 @@ vp-nominal-phrase := unary-phrase & inner-unary-phrase &
                     INDEX #x ] ] ].
 ;; Not a time unit (TUNIT is closed on nouns since 2026-12-09; see nounit-or-free-u).
 vp-nominal-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-u ].
-;; 2026-12-16: not over a coverb phrase (COVERB, above).
-vp-nominal-phrase :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.COVERB na-or-- ] > ].
 
 ;;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun: “ 停止 石油 ” 组织
 ;;; 'the "Just Stop Oil" organisation', “ 拯救 地球 ” 运动. A quoted adjective already stands
