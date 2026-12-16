@@ -59486,3 +59486,95 @@ endash-dash-marker := appositive-dash &
   [ STEM < "不" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", WCHAR "不", LENGTH one ],
     TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 放入 "to put in, to insert"; as 放到_v_1 (read 2026-12-16).
+放入_v_1 := v_np-np_goal_le &
+  [ STEM < "放入" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "放", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_放入_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 税率 "tax rate"; as 汇率_n_1 (read 2026-12-16).
+税率_n_1 := n_-_rel_le &
+  [ STEM < "税率" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "税", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_税率_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 监制 "to supervise the manufacture of; to supervise the shooting of films" (read 2026-12-16).
+监制_v_1 := v_np_le &
+  [ STEM < "监制" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "监", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_监制_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 吃草 "to graze; to eat grass" (read 2026-12-16).
+吃草_v_1 := v_-_le &
+  [ STEM < "吃草" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吃", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_吃草_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 供电 "to supply electricity" (read 2026-12-16).
+供电_v_1 := v_-_le &
+  [ STEM < "供电" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "供", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_供电_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 获批 "to be approved" (read 2026-12-16).
+获批_v_1 := v_-_le &
+  [ STEM < "获批" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "获", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_获批_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 使劲 "to exert all one's strength" (read 2026-12-16), used before a
+;; verb phrase for how the action is done (使劲 向 水缸 砸去), as 用力_r_1.
+使劲_r_1 := adv_-_vp-pre_le &
+  [ STEM < "使劲" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_使劲_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 独具 "to have unique (talent, insight etc)" (read 2026-12-16).
+独具_v_1 := v_np_le &
+  [ STEM < "独具" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "独", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_独具_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: CC-CEDICT 清甜 "(of flavor, voice etc) clear and sweet"; as 香甜_j_1 (read 2026-12-16).
+清甜_j_1 := a_-_pred_le &
+  [ STEM < "清甜" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "清", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_清甜_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16: Wiktionary 吃飯: verb (verb-object, intransitive, separable) "to eat; to have a meal"; CC-CEDICT 吃饭 (read 2026-12-16).
+吃饭_v_1 := v_-_le &
+  [ STEM < "吃饭" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "吃", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_吃饭_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: Wiktionary 加油: verb (verb-object, intransitive, separable) "to make extra effort; to cheer someone on" (read 2026-12-16).
+加油_v_1 := v_-_le &
+  [ STEM < "加油" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "加", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_加油_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: Wiktionary 喝茶: verb (verb-object, separable) "to drink tea" (read 2026-12-16).
+喝茶_v_1 := v_-_le &
+  [ STEM < "喝茶" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喝", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_喝茶_v_1_rel" ],
+    TRAITS native_token_list ].
+
+;; 2026-12-16: Wiktionary 上課: verb (verb-object, intransitive, separable) "to attend class" (read 2026-12-16).
+上课_v_1 := v_-_le &
+  [ STEM < "上课" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "上", LENGTH two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_上课_v_1_rel" ],
+    TRAITS native_token_list ].

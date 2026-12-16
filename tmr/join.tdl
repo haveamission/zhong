@@ -1009,3 +1009,23 @@ join_新+南+威尔士州_tmr := three_one_join_tmt &
 join_麻婆+豆腐_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^麻婆$ ], [ +FORM ^豆腐$ ] >,
   +OUTPUT < [ +FORM "麻婆豆腐" ] > ].   ; 麻婆豆腐_n_1
+
+;; 2026-12-16: separable verbs that REPP divides ("Splitting Verbs + Nouns") and that are
+;; one word when written together (Wiktionary: 吃飯, 加油, 喝茶, 上課 are verbs, verb-object,
+;; separable). The one-word entries are new; sep_noun+joined_verb_lfr removes the pair's
+;; noun half where the two stand side by side.
+join_吃+饭_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^吃$ ], [ +FORM ^饭$ ] >,
+  +OUTPUT < [ +FORM "吃饭" ] > ].   ; 吃饭_v_1
+
+join_加+油_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^加$ ], [ +FORM ^油$ ] >,
+  +OUTPUT < [ +FORM "加油" ] > ].   ; 加油_v_1
+
+join_喝+茶_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^喝$ ], [ +FORM ^茶$ ] >,
+  +OUTPUT < [ +FORM "喝茶" ] > ].   ; 喝茶_v_1
+
+join_上+课_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^上$ ], [ +FORM ^课$ ] >,
+  +OUTPUT < [ +FORM "上课" ] > ].   ; 上课_v_1
