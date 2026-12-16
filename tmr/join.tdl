@@ -958,3 +958,54 @@ join_说+谎_tmr := two_one_join_tmt &
 join_跑+步_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^跑$ ], [ +FORM ^步$ ] >,
   +OUTPUT < [ +FORM "跑步" ] > ].   ; 跑步_v_1
+
+;;; 2026-12-16 (noparse2): words the segmenter (spaCy) writes as two or three tokens, each
+;;; split seen in a chunk of the working gold files that got no reading because of it. The
+;;; word has an entry of its own (named after each rule); the tokens are fragments that are
+;;; not words (氯 + 胺酮, 大陪 + 审团, 英伟 + 达) or words that do not make the
+;;; meaning here (花 + 蜜, 只 + 读). Same mechanism as the rules above: the joined token is
+;;; added beside the tokens, which stay.
+
+join_花+蜜_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^花$ ], [ +FORM ^蜜$ ] >,
+  +OUTPUT < [ +FORM "花蜜" ] > ].   ; 花蜜_n_1
+
+join_氯+胺酮_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^氯$ ], [ +FORM ^胺酮$ ] >,
+  +OUTPUT < [ +FORM "氯胺酮" ] > ].   ; 氯胺酮_n_1
+
+join_大陪+审团_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^大陪$ ], [ +FORM ^审团$ ] >,
+  +OUTPUT < [ +FORM "大陪审团" ] > ].   ; 大陪审团_n_1
+
+join_送+货员_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^送$ ], [ +FORM ^货员$ ] >,
+  +OUTPUT < [ +FORM "送货员" ] > ].   ; 送货员_n_1
+
+join_胀+大_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^胀$ ], [ +FORM ^大$ ] >,
+  +OUTPUT < [ +FORM "胀大" ] > ].   ; 胀大_v_1
+
+join_动人+心魄_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^动人$ ], [ +FORM ^心魄$ ] >,
+  +OUTPUT < [ +FORM "动人心魄" ] > ].   ; 动人心魄_j_1
+
+join_英伟+达_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^英伟$ ], [ +FORM ^达$ ] >,
+  +OUTPUT < [ +FORM "英伟达" ] > ].   ; 英伟达_n_1
+
+join_只+读_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^只$ ], [ +FORM ^读$ ] >,
+  +OUTPUT < [ +FORM "只读" ] > ].   ; 只读_j_1
+
+join_老妇+人_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^老妇$ ], [ +FORM ^人$ ] >,
+  +OUTPUT < [ +FORM "老妇人" ] > ].   ; 老妇人_n_1
+
+join_新+南+威尔士州_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^新$ ], [ +FORM ^南$ ], [ +FORM ^威尔士州$ ] >,
+  +OUTPUT < [ +FORM "新南威尔士州" ] > ].   ; 新南威尔士州_n_1
+
+join_麻婆+豆腐_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^麻婆$ ], [ +FORM ^豆腐$ ] >,
+  +OUTPUT < [ +FORM "麻婆豆腐" ] > ].   ; 麻婆豆腐_n_1
