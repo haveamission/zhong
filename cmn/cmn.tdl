@@ -703,6 +703,54 @@ a-attributive-lex-rule := const-lex-rule & same-cont-lex-rule &
              HCONS <! !>,
              ICONS <! !> ] ].
 
+;;; 2026-12-16: 多 'many' with a degree adverb before a noun, without 的: 更 多 人, 更 多 太空
+;;; 任务, 越来越 多 网友. 多 alone does not stand before a noun: "bare 多/少 fall apart: *多人 is
+;;; not 'many people.'" ... "you must license 多 with a degree word, most often 很: 很多人"
+;;; (elon.io, "多 and 少 as Special Adjectives", read 2026-12-16).
+;;; Other adjectives with a degree adverb take 的 before a noun (很 小 的 猫, *很 小 猫).
+;;; The segmenter writes 更 多 as two words (78 times in the corpus, never 更多), and the
+;;; gold gives 更 as an adverb and 多 as an adjective; the joined token 更多 (join_更+多_tmr)
+;;; is no leaf of these words. The rule makes the degree phrase of 多 (spr-head-noncl: [更
+;;; 多]) a modifier of the noun after it; the adjective's argument is the noun's variable,
+;;; as in attr-adj-lex.
+deg-qty-attr-phrase := unary-phrase &
+"""
+<ex>他 有 更 多 朋友
+<nex>他 有 多 朋友
+<nex>他 有 很 小 猫
+"""
+  [ SYNSEM [ ASPECT-MARKING -,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     MODIFIED notmod,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < [ LOCAL intersective-mod &
+					       [ CAT [ HEAD noun,
+						       VAL.SPR < [ ] > ],
+						 CONT.HOOK.INDEX #ind ] ] >,
+				CHAR #char ],
+			   VAL [ SPR < >,
+				 COMPS < >,
+				 SUBJ < >,
+				 SPEC < > ],
+			   POSTHEAD -,
+			   LINKED nolink ],
+		     CONT.HOOK #hook ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist ] ],
+    ARGS < basic-head-spr-phrase &
+	   [ SYNSEM [ LOCAL [ CAT [ HEAD adj & [ CHAR #char & [ WCHAR "多" ] ],
+				    VAL [ SPR < >,
+					  COMPS < >,
+					  SUBJ < [ LOCAL.CONT.HOOK.INDEX #ind ] > ] ],
+			      CONT.HOOK #hook ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist ] ] ] >,
+    C-CONT [ HOOK #hook,
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
 ;;; Every other lexical rule says [ATTR-DERIVED -]. A lexical rule does not copy the feature
 ;;; from its daughter, so a rule that says nothing leaves it open, and the filtering rules
 ;;; for the attributive form then also match that rule's output: the A-not-A form 好不好
@@ -719,6 +767,7 @@ no-spr-classifier-lex-rule :+ [ ATTR-DERIVED - ].
 v-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
 v-nominalization-tr-lex-rule :+ [ ATTR-DERIVED - ].
 a-nominalization-lex-rule :+ [ ATTR-DERIVED - ].
+fused-v1-lex-rule :+ [ ATTR-DERIVED -, NOMINALIZED - ].
 ;;; REDUPLICATED: see its declaration above.
 redup-lex-rule :+ [ REDUPLICATED + ].
 tentative-lex-rule :+ [ REDUPLICATED + ].

@@ -428,6 +428,9 @@ redup-anota := redup-anota-phrase.
 redup-adj := redup-adj-phrase.
 redup-a-le-ab := redup-a-le-ab-phrase.
 
+;; 2026-12-16: 更 多 + noun, see cmn/cmn.tdl.
+deg-qty-attr := deg-qty-attr-phrase.
+
 ;; 2026-12-07: goal compounds, see zhong.tdl.
 goal-12_13 := goal-12_13-binary-phrase.
 dir-12_13 := dir-12_13-binary-phrase.
