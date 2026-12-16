@@ -59421,20 +59421,6 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_运营_n_1_rel",
     TRAITS native_token_list ].
 
-;; 使用: CCL 2022 名动词表 (2022.ccl-1.11, 表1); noun modifier without 的: 社交 媒体 使用 (corpus)
-使用_n_1 := n_-_le &
-  [ STEM < "使用" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "使", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_使用_n_1_rel",
-    TRAITS native_token_list ].
-
-;; 发生: CCL 2022 名动词表 (2022.ccl-1.11, 表1)
-发生_n_1 := n_-_le &
-  [ STEM < "发生" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_发生_n_1_rel",
-    TRAITS native_token_list ].
-
 ;; 邀请: Zhu: noun modifier without 的: 发出 访问 邀请 (corpus)
 邀请_n_1 := n_-_le &
   [ STEM < "邀请" >,
@@ -59622,3 +59608,8 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_难_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (cats3): 使用_n_1 and 发生_n_1 (3125dcc) removed. Their evidence was the CCL 2022
+;; 名动词 table, whose annotation also counts the N 的 V frame that Zhu Dexi does not accept as a
+;; test (发生: nothing else; 使用: one noun-modifier frame, 社交 媒体 使用); on held-out text 使用_n_1
+;; cost two correct readings and 发生_n_1 gave a parse that is only wrong (trial.sh, counts only).
