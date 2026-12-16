@@ -345,6 +345,16 @@ This is a relational locative noun (that expects a noun complement). This includ
 """.
 
 
+n_-_cl-loc_le := clausal-loc-noun-lex & nonque-item
+"""
+2026-12-16. A temporal localizer noun with a clause (or a predicate whose subject is dropped)
+as its complement: 后, 前, 以后, 之后, 以前, 之前, 以来, 时, 时候, 期间, 之际, 途中. See
+clausal-loc-noun-lex in zhong-lextypes.tdl for the analysis and its sources.
+<ex> 在 他 死 后 ，
+<ex> 他 回 家 以后 睡觉 了 。
+<nex> 他 后 。
+""".
+
 ; n-opt-rel-loc_le := relational-opt-comp-noun-lex
 n-opt-rel-loc_le := relational-opt-comp-loc-noun-lex & nonque-item
 """
@@ -1113,6 +1123,24 @@ a_-_opt_spr
 a_-_no_spr
 """.
 
+a_vp_sequi_le := pred-adj-vp-lex & nonque-item
+"""
+2026-12-16. An adjective with a verb phrase as its complement, whose subject is the
+adjective's subject: 容易 'easy to; liable to', 难 'hard to'. See pred-adj-vp-lex.
+<ex>这 本 书 很 容易 读
+<ex>伤口 容易 感染
+<ex>更 容易 被 散射
+<nex>容易 他 来
+""".
+
+a_vp_tough_le := pred-adj-vp-tough-lex & nonque-item
+"""
+2026-12-16. 容易, 难 with a verb phrase whose object is the adjective's subject (the tough
+construction). See pred-adj-vp-tough-lex.
+<ex>这 本 书 很 容易 读
+<ex>这 个 问题 很 难 回答
+""".
+
 a_-_aabb_le := adj-aabb-lex & nonque-item.
 
 a_-_abb_le := adj-abb-lex & nonque-item.
@@ -1256,6 +1284,14 @@ predicate is marked (LINKED yue-link) for corr-yue-yue.
 <ex>雨 越 下 越 大
 """
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yue-link ] > ].
+
+adv_-_vp-yb_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-16. 一边 'while', both members of 一边 … 一边; as adv_-_vp-pre_le otherwise. Its
+predicate is marked (LINKED yb-link) for corr-yibian.
+<ex>他 一边 看 书 一边 听 音乐
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yb-link ] > ].
 
 adv_-_vp-pre-norel_le := int-adv-vp-pre-no-rel & nonque-item
 """
@@ -2030,6 +2066,23 @@ conj_-_sub-post_le := subord-conj-post-lex & nonque-item.
 ;;; before the predicate; 22.3.2: 那么 'then' opens the second clause and shortens to 那. The
 ;;; syntax is that of the scopal and sentence modifiers these types share supertypes with; the
 ;;; words are conjunctions (连词), and the type name says so.
+;;; 2026-12-16: 而 joining an adverbial of cause, purpose, basis or manner to the verb
+;;; (因 健康 问题 而 受到 …, 为 和平 而 努力). Sources (read 2026-12-16): zdic.net 而, 连词 (as
+;;; quoted in a web search result; the page itself did not load): "⑥连接状语和中心词表修饰";
+;;; the Taiwan MOE dictionary (moedict 而, as quoted in a search result): "連接狀語中心前項表示
+;;; 目的原因依據方式狀態"; en.wiktionary 而 senses 7 and 8: "used to connect an adverbial
+;;; expression of time, manner, cause, or circumstance to the action or state it modifies"
+;;; (她 含淚 而 笑), "to connect an expression of purpose … especially in 為……而……". The word is
+;;; a conjunction (连词); its syntax is that of a pre-VP modifier (int-adv-vp-pre): it stands
+;;; before the predicate and the adverbial modifies [而 VP]. Same constraints as
+;;; adv_-_vp-pre_le; the type name says what the word is.
+conj_-_vp-pre_le := int-adv-vp-pre & nonque-item
+"""
+A conjunction that links a preceding adverbial to the predicate it stands before.
+<ex>他 因 病 而 休学
+<ex>为 和平 而 努力
+""".
+
 conj_-_scop_le := scop-adv-lex & nonque-item
 """
 A clausal conjunction before the clause or before the predicate, or alone before a comma with

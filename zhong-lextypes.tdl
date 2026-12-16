@@ -275,6 +275,67 @@ However this would also block certain nonsensical senteces such as:
 		       VAL [ COMPS < [ LOCAL [ CAT.HEAD noun & [LOC -],
 					       CONT.HOOK.INDEX.SORT thing-or-extent-s ] ] > ] ] ].
 
+;;; 2026-12-16: temporal localizers with a clause as complement (后, 前, 以后, 之后, 以前,
+;;; 之前, 以来, 时, 时候, 期间, 之际, 途中 after a clause or a predicate).
+;;; Sources (read 2026-12-16): Liou, Yu-fen (2003), The syntax of yi-qian/yi-hou 'before/after'
+;;; clauses in Mandarin, PhD thesis, Michigan State University (d.lib.msu.edu/etd/32182),
+;;; abstract and 1.2.2, 1.4: "shihou and qian/hou are in fact head nouns of noun phrases",
+;;; "qian and hou are temporal localizers which take a clausal complement", yi-qian/yi-hou
+;;; clauses "behave like noun phrases" (they follow 把, McCawley) and are "noun complement
+;;; clauses"; 在 before such a clause is the preposition, optional sentence-initially and
+;;; required after the subject (我 *(在) 李四 出生 以前 …). en.wiktionary, Chinese: 以後
+;;; Noun, "afterwards", examples 他 到了 北京 以後, 到達 目的地 以後; 之後 Noun, example 你 放學
+;;; 之後 通常 有 什麼 活動.
+;;; So [他 死 后] is a time noun phrase headed by 后, as [饭 后] is one headed by the
+;;; localizer noun 后_n_loc: it is the object of 在, 当, 自, 自从 (在 [他 死 后]), a time
+;;; adverbial by np-time-adp ([他 死 后] 我 回 了 家), and it takes 的 (他 死 后 的 第二 天).
+;;; This replaces the analysis of these words as clause-final subordinating conjunctions
+;;; with a framing preposition (subord-conj-post-lex, subord-frame-lex), which gave each
+;;; string the same meaning a second time.
+;;; The complement is the clause that subord-conj-lex took (a clause with its subject, or a
+;;; predicate whose subject is dropped by opt-subj-decl). The noun has its own quantifier,
+;;; as the relational nouns do, and its relation's ARG1 is the clause (a handle).
+clausal-loc-noun-lex := norm-hook-lex-item & basic-one-arg & normal-lex &
+			basic-icons-lex-item &
+"""
+<ex>在 他 死 后 ，
+<ex>他 回 家 以后 睡觉 了
+<ex>当 他 来 时 ，
+<nex>在 虽然 他 来 ，
+"""
+  [ ARG-ST < #comp >,
+    SYNSEM [ PAREN -,
+	     POSTCOMP +,
+	     PUNCTUATED -,
+	     LOCAL [ CAT [ HEAD noun & [ NKIND nk-time,
+					 LOC na-or--,
+					 TUNIT nounit-or-free-u ],
+			   VAL [ COMPS < #comp & synsem &
+					 [ OPT -,
+					   LOCAL [ CAT [ HEAD +vj,
+							 VAL [ SUBJ < >,
+							       COMPS < > ],
+							 MC sub-mc,
+							 LINKED no-cd-link ],
+						   CONT.HOOK.LTOP #clause ],
+					   NON-LOCAL.SLASH 0-dlist ] >,
+				 SUBJ < >,
+				 SPR < > ] ],
+		     CONT [ HOOK.INDEX #index & [ SORT timepoint-s,
+						  SPECI - ],
+			    RELS <! #rel & [ LBL #larg,
+					     ARG1 #arg1 ],
+				  quant-relation &
+				  [ PRED exist_q_rel,
+				    ARG0 #index,
+				    RSTR #harg ] !>,
+			    HCONS <! qeq & [ HARG #harg,
+					     LARG #larg ],
+				     qeq & [ HARG #arg1,
+					     LARG #clause ] !> ] ],
+	     NON-LOCAL.SLASH 0-dlist,
+	     LKEYS.KEYREL #rel & arg1-relation ] ].
+
 
 
 
@@ -3531,6 +3592,94 @@ pred-adj-optspr-lex := pred-adj-lex &
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ LOCAL [ CAT [ HEAD adv,
 						       VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ] ],
 					 OPT bool ] > ] ] ] ] ].
+
+;;; 2026-12-16: adjectives with a verb phrase complement: 容易 使用 'easy to use', 容易 发生
+;;; 'likely to happen', 伤口 容易 感染 'the wound easily gets infected', 难 做 'hard to do'.
+;;; Source (read 2026-12-16): en.wiktionary 容易, Chinese: Adjective, "easy; simple", "likely;
+;;; liable; prone", with the examples 容易 使用, 容易 發生, 容易 鬧 洪水, 傷口 容易 感染. The words
+;;; were verb entries (v_vp_sequi_le, and v_vp_sequi-spr_le for a degree word); as adjectives
+;;; they take a degree word as other adjectives do (很 容易 受到 影响), so one entry does both.
+;;; The VP's subject is the adjective's subject (trans-first-arg-control-lex-item: ARG1 the
+;;; subject, ARG2 the VP's handle), as with the verbs they replace.
+;;; It is not a basic-adjective-lex, which has one argument (basic-one-arg); it states that
+;;; type's other constraints itself.
+pred-adj-vp-lex := single-rel-lex-item & norm-hook-lex-item &
+		   trans-first-arg-control-lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < >,
+				  PRED-KEY #key ],
+			   VAL [ SUBJ < #subj >,
+				 COMPS < #comp >,
+				 SPR < [ LOCAL.CAT [ HEAD adv,
+						     VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ],
+					 OPT bool ] > ] ],
+		     CONT.HOOK.XARG #xarg ],
+	     LKEYS.KEYREL event-relation & [ PRED #key ] ],
+    ARG-ST < #subj & [ LOCAL [ CAT [ HEAD +nv,
+				     VAL.SPR < > ],
+			       CONT.HOOK.INDEX #xarg & [ SF prop-or-ques ] ] ],
+	     #comp & [ OPT -,
+		       LOCAL.CAT [ HEAD verb,
+				   MC na-or--,
+				   VAL [ SUBJ < unexpressed >,
+					 SPR < >,
+					 COMPS < > ] ] ] > ].
+
+;;; 2026-12-16 (cats3): the same adjectives with the subject understood as the object of the
+;;; verb phrase (the tough construction): 这 本 书 很 容易 读 'this book is easy to read', 这 个
+;;; 问题 很 难 回答. Source (read 2026-12-16): Ma Hui Yu, A Structural Approach to the Mandarin
+;;; Tough Constructions, MA thesis, National Tsing Hua University (2015/2016), abstract: in the
+;;; rongyi and nan constructions an empty operator in the embedded clause is predicated of the
+;;; matrix subject, and "the matrix subject can also be the subject or an adverbial element of
+;;; the embedded clause" besides its object. pred-adj-vp-lex is the reading with the subject
+;;; as the VP's subject; this one has the subject as a gap in the VP: the VP's SLASH holds one
+;;; noun phrase whose index is the adjective's subject, and the adjective binds it (its own
+;;; SLASH is its subject's only). The VP's own subject is left unexpressed and unbound.
+;;; Before this, the verb entries reached that reading through a topic over a clause with a
+;;; dropped subject (filler-head-ns), which needs a verb at the head of the comment.
+pred-adj-vp-tough-lex := single-rel-lex-item & norm-hook-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     RSLT-COMP -,
+	     DIR-COMP -,
+	     GOAL-COMP -,
+	     LOCAL [ CAT [ HEAD adj & [ MOD < >,
+					PRED-KEY #key ],
+			   VAL [ SUBJ < #subj >,
+				 COMPS < #comp >,
+				 SPR < [ LOCAL.CAT [ HEAD adv,
+						     VAL.SPEC < [ LOCAL.CAT.HEAD adj ] > ],
+					 OPT bool ] > ] ],
+		     CONT [ HOOK.XARG #ind,
+			    HCONS <! qeq & [ HARG #harg,
+					     LARG #vltop ] !> ] ],
+	     NON-LOCAL [ SLASH #slash,
+			 REL #rel ],
+	     LKEYS.KEYREL event-relation & [ PRED #key,
+					     ARG1 #ind,
+					     ARG2 #harg ] ],
+    ARG-ST < #subj & [ LOCAL [ CAT [ HEAD +nv,
+				     VAL.SPR < > ],
+			       CONT.HOOK.INDEX #ind & ref-ind & [ SF prop-or-ques ] ],
+		       NON-LOCAL [ SLASH #slash,
+				   REL #rel ] ],
+	     #comp & [ OPT -,
+		       LOCAL [ CAT [ HEAD verb,
+				     MC na-or--,
+				     VAL [ SUBJ < unexpressed >,
+					   SPR < >,
+					   COMPS < > ] ],
+			       CONT.HOOK.LTOP #vltop ],
+		       NON-LOCAL [ SLASH 1-dlist & <! [ CAT [ HEAD noun,
+							    VAL.SPR < > ],
+						      CONT.HOOK.INDEX #ind ] !>,
+				   REL 0-dlist ] ] > ].
 
 pred-adj-spr-lex := pred-adj-optspr-lex &
   [ SYNSEM [ LOCAL [ CAT [ VAL [ SPR < [ OPT - ] > ] ] ] ] ].

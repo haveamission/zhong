@@ -1029,3 +1029,8 @@ join_喝+茶_tmr := two_one_join_tmt &
 join_上+课_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^上$ ], [ +FORM ^课$ ] >,
   +OUTPUT < [ +FORM "上课" ] > ].   ; 上课_v_1
+
+;; 2026-12-16 (cats3): 二副 'second mate' (zdic.net 二副: 名), written 二 副 by the segmenter.
+join_二+副_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^二$ ], [ +FORM ^副$ ] >,
+  +OUTPUT < [ +FORM "二副" ] > ].   ; 二副_n_1
