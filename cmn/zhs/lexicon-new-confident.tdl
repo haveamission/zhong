@@ -442,7 +442,7 @@
     TRAITS native_token_list ].
 
 ; Sentence-initial interjection "wow" — 哇，房间里怎么这么乱
-哇_r_1 := adv_-_ij-prehd_le &
+哇_r_1 := ij_-_prehd_le &
   [ STEM < "哇" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哇", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_哇_a_1_rel",
@@ -5786,7 +5786,7 @@
     TRAITS native_token_list ].
 
 ; 嗯 - interjection, sentence-initial (嗯，我现在...; 嗯会有点...; 嗯，可以说...)
-嗯_r_1 := adv_-_ij-prehd_le &
+嗯_r_1 := ij_-_prehd_le &
   [ STEM < "嗯" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嗯", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_嗯_a_1_rel",
@@ -6010,7 +6010,7 @@
     TRAITS native_token_list ].
 
 ; 耶 - interjection expressing excitement (耶你们要去哪里呀)
-耶_r_1 := adv_-_ij-prehd_le &
+耶_r_1 := ij_-_prehd_le &
   [ STEM < "耶" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "耶", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_耶_a_1_rel",
@@ -8074,12 +8074,6 @@
     SYNSEM [ LKEYS.KEYREL.PRED "_喝醉_v_1_rel" ],
     TRAITS native_token_list ].
 
-; Sentence-final particle - modal particle for softening tone
-嘛_r_1 := adv_-_ij-posthd_le &
-  [ STEM < "嘛" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嘛", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_嘛_a_1_rel",
-    TRAITS native_token_list ].
 
 ; General common noun / intransitive verb - "blockage/congestion", used as both noun and verb (道路堵塞)
 堵塞_v_1 := v_-_le &
@@ -29561,7 +29555,7 @@
     TRAITS native_token_list ].
 
 ; Interjection - 哼 is an exclamation expressing displeasure/hmph
-哼_r_1 := adv_-_ij-prehd_le &
+哼_r_1 := ij_-_prehd_le &
   [ STEM < "哼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哼", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_哼_a_1_rel",
@@ -59089,3 +59083,12 @@ T恤_n_1 := n_-_le &
     SYNSEM.LKEYS.KEYREL.PRED "_会晤_n_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-16 (cats1): 嘛 is a sentence-final particle (语气词), like 吧_crs: en.wiktionary, 嘛,
+;; read 2026-12-16: "suggests that the preceding is obvious ..."; "Used at the end of an
+;; imperative or request to express expectation ...". 我 饿 的 时候 判断力 不 好 嘛 ！ (500).
+;; It was 嘛_r_1, a sentence-final interjection (adv_-_ij-posthd_le), which is removed below,
+;; as 吧_r_1 was (2026-12-09): the particle closes the sentence and is not an adverb.
+嘛_crs := x_-_mood_le &
+  [ STEM < "嘛" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嘛", LENGTH one ],
+    TRAITS native_token_list ].

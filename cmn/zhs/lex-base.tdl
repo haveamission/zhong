@@ -891,37 +891,37 @@ Being a bit more strict with 在 since it competes a lot with other entries.
 
 
 
-呸_ij := adv_-_ij_le &
+呸_ij := ij_-_le &
   [ STEM < "呸" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呸", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_呸_x_rel",
     TRAITS native_token_list ].
 
-哎_ij := adv_-_ij_le & 
+哎_ij := ij_-_le & 
   [ STEM < "哎" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哎", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_哎_x_rel",
     TRAITS native_token_list ].
 
-哎呀_ij := adv_-_ij_le & 
+哎呀_ij := ij_-_le & 
   [ STEM < "哎呀" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哎呀", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_哎呀_x_rel",
     TRAITS native_token_list ].
 
-哦_ij := adv_-_ij_le & 
+哦_ij := ij_-_le & 
   [ STEM < "哦" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哦", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_哦_x_rel",
     TRAITS native_token_list ].
 
-唉_ij := adv_-_ij_le &
+唉_ij := ij_-_le &
   [ STEM < "唉" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "唉", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_唉_x_rel",
     TRAITS native_token_list ].
 
-嗨_ij := adv_-_ij_le &
+嗨_ij := ij_-_le &
   [ STEM < "嗨" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嗨", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_嗨_x_rel",
@@ -933,13 +933,13 @@ Being a bit more strict with 在 since it competes a lot with other entries.
     SYNSEM.LKEYS.KEYREL.PRED "_嗨咿_x_rel",
     TRAITS native_token_list ].
 
-嗯_ij := adv_-_ij_le & 
+嗯_ij := ij_-_le & 
   [ STEM < "嗯" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嗯", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_嗯_x_rel",
     TRAITS native_token_list ].
 
-嘿_ij := adv_-_ij_le & 
+嘿_ij := ij_-_le & 
   [ STEM < "嘿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "嘿", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_嘿_x_rel",
@@ -951,19 +951,19 @@ Being a bit more strict with 在 since it competes a lot with other entries.
     SYNSEM.LKEYS.KEYREL.PRED "_嘿唷_x_rel",
     TRAITS native_token_list ].
 
-噢_ij := adv_-_ij_le & 
+噢_ij := ij_-_le & 
   [ STEM < "噢" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "噢", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_噢_x_rel",
     TRAITS native_token_list ].
 
-哈_ij := adv_-_ij_le & 
+哈_ij := ij_-_le & 
   [ STEM < "哈" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哈", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_哈_x_rel",
     TRAITS native_token_list ].
 
-啊_ij := adv_-_ij_le & 
+啊_ij := ij_-_le & 
   [ STEM < "啊" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "啊", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_啊_x_rel",
@@ -995,7 +995,7 @@ Being a bit more strict with 在 since it competes a lot with other entries.
     SYNSEM.LKEYS.KEYREL.PRED "_好_x_rel",
     TRAITS native_token_list ].
 
-喂_ij := adv_-_ij_le & 
+喂_ij := ij_-_le & 
   [ STEM < "喂" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喂", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_喂_x_rel",
