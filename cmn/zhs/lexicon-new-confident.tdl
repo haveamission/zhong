@@ -59224,3 +59224,31 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "擅", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_擅长_v_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 前去 "to go to" with a verb phrase of purpose after it, as 去_v_3
+;; (他们 决定 前去 一探究竟). Wiktionary 前去 verb "to advance on; to move toward; to go to";
+;; Youdao (牛津词典) 我们前去救助那艘失事的船. Read 2026-12-16. 前去_v_1 (with a place) stays.
+前去_v_2 := v_vp_sequi_le &
+  [ STEM < "前去" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "前", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_前去_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 呆 "dull, wooden, blank" before a verb of posture as a manner
+;; adverbial (他们 敬畏 地 呆 站 在 原地, "stood there blankly"). Wiktionary 呆 (adjective "dull,
+;; wooden"; compounds 呆坐, 呆立 listed); read 2026-12-16. As the adjectives entered as manner
+;; adverbials (迅速_r_adj).
+呆_r_adj := adv_-_vp-pre_le &
+  [ STEM < "呆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "呆", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_呆_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (noparse2): 敬畏 verb "to revere, be in awe of" (Wiktionary 敬畏, Chinese: verb;
+;; read 2026-12-16); it had only the noun 敬畏_n_1, so 敬畏 地 (the verb before 地_r_v, as 恳求 地)
+;; had no analysis: 他们 敬畏 地 呆 站 在 原地. Degree-modifiable (很 敬畏), as 喜欢_v_1.
+敬畏_v_1 := v_np-spr_le &
+  [ STEM < "敬畏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敬", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_敬畏_v_1_rel",
+    TRAITS native_token_list ].
