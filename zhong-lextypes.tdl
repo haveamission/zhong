@@ -333,8 +333,12 @@ suffix-noun-lex := noun-lex & non-loc-lex-item &
 			      NPHOST na-or-- ],
 		   CONT.HOOK.INDEX.SORT common-s ] ].
 
-inalienable-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
-kin-noun-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+;;; 2026-12-16 (ambig2): relational nouns (attributes and parts, n_-_rel_le) and kin terms leave
+;;; NPHOST open. They are nouns of a whole or a person, and the noun phrase before them without
+;;; 的 is that whole or person, as close a relation as Yip & Rimmington 2004, 5.1.6.1 (looked
+;;; up by the 2026-12-08 change) gives for dropping 的: [中国 的 GDP] 增长率, [她 的 好友] 妈妈.
+;;; Such a first member is the possessor, not the classifying member of a 粘合式 compound, so
+;;; Zhu Dexi's restriction (see NPMOD in zhong.tdl) does not reach it.
 
 count-noun-lex := nonloc-common-noun-lex &
   [ SYNSEM [ BARE -,
