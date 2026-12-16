@@ -1243,6 +1243,14 @@ predicate is marked (LINKED yue-link) for corr-yue-yue.
 """
   [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yue-link ] > ].
 
+adv_-_vp-yb_le := link-adv-vp-pre & nonque-item &
+"""
+2026-12-16. 一边 'while', both members of 一边 … 一边; as adv_-_vp-pre_le otherwise. Its
+predicate is marked (LINKED yb-link) for corr-yibian.
+<ex>他 一边 看 书 一边 听 音乐
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.LINKOUT yb-link ] > ].
+
 adv_-_vp-pre-norel_le := int-adv-vp-pre-no-rel & nonque-item
 """
 Intersective (strictly) pre-VP adverb introducing no semantic relations. 

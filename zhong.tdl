@@ -293,6 +293,8 @@ jiu-cai-link := corr-link.
 jiu-link := jiu-cai-link.
 cai-link := jiu-cai-link.
 yue-link := corr-link.
+;;; yb-link (2026-12-16): after 一边 'while' (一边_r_1), both members of 一边 … 一边.
+yb-link := corr-link.
 cat :+ [ LINKED link, LINKOUT link ].
 word-or-lexrule :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 intersective-mod :+ [ CAT [ LINKED #l, LINKOUT #l ] ].
@@ -6511,6 +6513,20 @@ corr-yue-yue-phrase := corr-subord-phrase &
   [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yue-link,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yue-link,
     C-CONT.RELS <! [ PRED "_越_越_x_subord_rel" ] !> ].
+
+;;; 2026-12-16: 一边 … 一边 'while', two actions at the same time (Chinese Grammar Wiki,
+;;; "Simultaneous tasks with yibian", read 2026-12-16: "Subj. + 一边 + Verb (，) + 一边 + Verb",
+;;; 我 常常 一边 洗澡 ， 一边 唱歌; zdic.net 一边: 副 "一个动作与另一个动作同时进行"; Yip &
+;;; Rimmington 2004, 14.6, as cited at 一边_c: the two 一边 "are placed respectively before the
+;;; two verbs"). Both are adverbs; like 越 … 越 the two predicates are joined by this rule.
+corr-yibian-phrase := corr-subord-phrase &
+"""
+<ex>他 一边 看 书 一边 听 音乐
+<nex>他 一边 看 书 听 音乐   (by this rule)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yb-link,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED yb-link,
+    C-CONT.RELS <! [ PRED "_一边_一边_x_subord_rel" ] !> ].
 
 ;;; (LINKED: see above.)
 vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].

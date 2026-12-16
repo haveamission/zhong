@@ -56505,13 +56505,8 @@ tilde-marker := punctuation-end &
 ;; are placed respectively before the two verbs" (Yip & Rimmington 2004, 14.6, looked up:
 ;; 他 一边 看 书 一边 听 音乐). As with 又 …… 又 (又_c), the second 一边 joins the two
 ;; predicates and the first is the adverb 一边_r_1.
-一边_c := conj_-_e_le &
-  [ STEM < "一边" >,
-    SYNSEM.LOCAL.CAT.CORR +,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一边_coord_rel",
-    TRAITS native_token_list,
-    CFORM "1" ].
+;; 2026-12-16: 一边_c removed; both 一边 are the adverb 一边_r_1 (adv_-_vp-yb_le), joined
+;; by corr-yibian.
 
 
 ;; 象征 with a noun phrase object (象征 着 复兴); beside 象征_v_1
