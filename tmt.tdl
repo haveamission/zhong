@@ -337,6 +337,24 @@ two_one_final_form_tmt := two_one_tmt &
   +OUTPUT < [ +TRAIT #trait, +CLASS #class,
               +PRED #pred, +CARG #carg, +POS #pos ] > ].
 
+;;; 2026-12-16: joining rules (tmr/join.tdl). Two or three adjacent tokens that spell one word
+;;; get the word as one more token over the same span; the tokens themselves stay (CONTEXT, not
+;;; INPUT). The new token takes +TRAIT, +CLASS, +PRED and +POS of the first token; these rules
+;;; run before every other token-mapping rule, so those values are still the input's own. +FORM
+;;; is given by each rule.
+two_one_join_tmt := token_mapping_rule &
+[ +CONTEXT < [ +FROM #from, +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ],
+             [ +TO #to ] >,
+  +OUTPUT < [ +FROM #from, +TO #to, +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] >,
+  +POSITION "C1<C2, O1@C1, O1@C2" ].
+
+three_one_join_tmt := token_mapping_rule &
+[ +CONTEXT < [ +FROM #from, +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ],
+             [ ],
+             [ +TO #to ] >,
+  +OUTPUT < [ +FROM #from, +TO #to, +TRAIT #trait, +CLASS #class, +PRED #pred, +POS #pos ] >,
+  +POSITION "C1<C2, C2<C3, O1@C1, O1@C2, O1@C3" ].
+
 three_one_center_form_tmt := three_one_tmt &
 [ +INPUT < [ ],
            [ +TRAIT #trait, +CLASS #class,

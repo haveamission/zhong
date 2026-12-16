@@ -43,7 +43,7 @@
 """
   [ STEM < "两百" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "两", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.CARG "两百",
+    SYNSEM.LKEYS.KEYREL.CARG "200",
     TRAITS native_token_list ].
 
 

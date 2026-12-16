@@ -92,8 +92,11 @@
 ; token, which the pipeline's lattice therefore never divides. Both are split here; the
 ; adverb and adjective entries (一起_r_1, 一起_j_1, 一道_r_1) have two-token stems, as
 ; 通过 and 为了 do. Only the whole token: 在一起 and 一起来 are left alone.
-! ( 一)起( ) 						 \1 起\2
-! ( 一)道( ) 						 \1 道\2
+; 2026-12-16: the two rules below never applied: the pattern began and ended with a space
+; besides the one in the group, so it needed two spaces on each side of the token. Fixed. The
+; words now have one-token stems; tmr/join.tdl puts 一起 and 一道 back beside 一 + 起, 一 + 道.
+!( 一)起( )						 \1 起\2
+!( 一)道( )						 \1 道\2
 
 
 ! (一)点儿 							 \1 点儿 
@@ -219,6 +222,9 @@
 ! 一块 							 一 块 
 ! 很快 							 很 快 
 ! 的话 							 的 话 
+; 2026-12-16: 一点 is the adverb "a little" (一点_r_1) and also 一 + 点 (这 一点, 有 一 点 不同:
+; the numeral and the noun or classifier 点 "point"). Whole token only, as 一块.
+! 一点 							 一 点 
 
 ! (新)车 							 \1 车 
 

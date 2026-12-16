@@ -1,0 +1,960 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;; Joining rules (2026-12-16). A Chinese word is one token and one leaf of the tree. REPP
+;;; (repp/vanilla.rpp) divides some words into two or three tokens (他们 -> 他 们, 超过 -> 超 过,
+;;; 没有 -> 没 有), and the segmenter writes some words as several tokens (欢迎 光临, 一 百). Until now
+;;; such a word had an entry whose STEM listed the tokens (STEM < "他", "们" >), so its leaf was
+;;; spelled with a space ("他 们"). Each rule below adds the joined token (他们) beside the
+;;; tokens it joins (CONTEXT, not INPUT: the tokens stay, so a reading that uses them separately,
+;;; 跃 + experiential 过, 很 + 快, 一 + 起 as numeral and classifier, is kept), and the word's
+;;; entry has the one-token STEM (STEM < "他们" >). The joined token covers the characters of
+;;; the tokens it joins. One rule per token sequence that a lexical entry spells; generated
+;;; from the lexicon by listing the entries whose STEM had more than one element.
+;;; These rules run first, so the joined token goes through every later token-mapping rule as
+;;; an input token would.
+
+join_没+有_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^有$ ] >,
+  +OUTPUT < [ +FORM "没有" ] > ].   ; 没有_qp_1, 没有_r_q_1, 没有_r_2, s_没有_ij_1, 没有_p_cmp
+
+join_我+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^我$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "我们" ] > ].   ; 我们_n
+
+join_咱+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^咱$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "咱们" ] > ].   ; 咱们_n
+
+join_你+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^你$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "你们" ] > ].   ; 你们_n
+
+join_他+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^他$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "他们" ] > ].   ; 他们_n
+
+join_她+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^她$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "她们" ] > ].   ; 她们_n
+
+join_它+们_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^它$ ], [ +FORM ^们$ ] >,
+  +OUTPUT < [ +FORM "它们" ] > ].   ; 它们_n
+
+join_有+人_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^人$ ] >,
+  +OUTPUT < [ +FORM "有人" ] > ].   ; 有人_n
+
+join_有+没+有_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^没$ ], [ +FORM ^有$ ] >,
+  +OUTPUT < [ +FORM "有没有" ] > ].   ; 有没有_r_q
+
+join_很+多_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^很$ ], [ +FORM ^多$ ] >,
+  +OUTPUT < [ +FORM "很多" ] > ].   ; 很多_d, 很多_j_1, 很多_n_1
+
+join_你+好_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^你$ ], [ +FORM ^好$ ] >,
+  +OUTPUT < [ +FORM "你好" ] > ].   ; 你好_ij
+
+join_您+好_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^您$ ], [ +FORM ^好$ ] >,
+  +OUTPUT < [ +FORM "您好" ] > ].   ; 您好_ij
+
+join_对+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^对$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "对了" ] > ].   ; s_对了_ij
+
+join_一+次_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^次$ ] >,
+  +OUTPUT < [ +FORM "一次" ] > ].   ; 一次_r_1
+
+join_一+起_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^起$ ] >,
+  +OUTPUT < [ +FORM "一起" ] > ].   ; 一起_j_1, 一起_r_1
+
+join_一+道_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^道$ ] >,
+  +OUTPUT < [ +FORM "一道" ] > ].   ; 一道_r_1
+
+join_不得+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不得$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "不得了" ] > ].   ; 不得了_j_1
+
+join_不+得+了_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^得$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "不得了" ] > ].   ; 不得了_j_1
+
+join_不见+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不见$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "不见了" ] > ].   ; 不见了_j_1
+
+join_不+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "不过" ] > ].   ; 不过_r_1, 不过_sc
+
+join_中+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^中$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "中的" ] > ].   ; 中的_v_1
+
+join_为+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^为$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "为了" ] > ].   ; 为了_p, 为了_p_vp
+
+join_别+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^别$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "别的" ] > ].   ; 别的_n_1
+
+join_到+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^到$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "到了" ] > ].   ; 到了_p
+
+join_压+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^压$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "压过" ] > ].   ; 压过_v_1
+
+join_受不+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^受不$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "受不了" ] > ].   ; 受不了_v_1
+
+join_只不+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^只不$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "只不过" ] > ].   ; 只不过_r_1
+
+join_大不+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^大不$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "大不了" ] > ].   ; 大不了_j_1
+
+join_太+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^太$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "太过" ] > ].   ; 太过_r_1
+
+join_少不+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^少不$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "少不了" ] > ].   ; 少不了_v_1
+
+join_就+业_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^业$ ] >,
+  +OUTPUT < [ +FORM "就业" ] > ].   ; 就业_v_1, 就业_n_1
+
+join_就+任_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^任$ ] >,
+  +OUTPUT < [ +FORM "就任" ] > ].   ; 就任_v_1
+
+join_就+读_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^读$ ] >,
+  +OUTPUT < [ +FORM "就读" ] > ].   ; 就读_v_1
+
+join_帅呆+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^帅呆$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "帅呆了" ] > ].   ; 帅呆了_j_1
+
+join_度+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^度$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "度过" ] > ].   ; 度过_v_1
+
+join_开+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^开$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "开过" ] > ].   ; 开过_v_1
+
+join_很+快_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^很$ ], [ +FORM ^快$ ] >,
+  +OUTPUT < [ +FORM "很快" ] > ].   ; 很快_r_1, 很快_r_2
+
+join_担当得+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^担当得$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "担当得了" ] > ].   ; 担当得了_v_1
+
+join_接+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^接$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "接过" ] > ].   ; 接过_v_1
+
+join_有+多_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^多$ ] >,
+  +OUTPUT < [ +FORM "有多" ] > ].   ; 有多_r_1
+
+join_有+点儿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^点儿$ ] >,
+  +OUTPUT < [ +FORM "有点儿" ] > ].   ; 有点儿_r_1
+
+join_有+一点儿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^一点儿$ ] >,
+  +OUTPUT < [ +FORM "有一点儿" ] > ].   ; 有一点儿_r_1
+
+join_有+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "有的" ] > ].   ; 有的_n_1, 有_的_d
+
+join_标+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^标$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "标的" ] > ].   ; 标的_n_1
+
+join_横+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^横$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "横过" ] > ].   ; 横过_v_1
+
+join_没+什么_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^什么$ ] >,
+  +OUTPUT < [ +FORM "没什么" ] > ].   ; 没什么_v_1
+
+join_没+关係_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^关係$ ] >,
+  +OUTPUT < [ +FORM "没关係" ] > ].   ; 没关係_j_1
+
+join_没+办法_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^办法$ ] >,
+  +OUTPUT < [ +FORM "没办法" ] > ].   ; 没办法_v_1
+
+join_没+命_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^命$ ] >,
+  +OUTPUT < [ +FORM "没命" ] > ].   ; 没命_j_1
+
+join_没+想到_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^想到$ ] >,
+  +OUTPUT < [ +FORM "没想到" ] > ].   ; 没想到_r_1
+
+join_没+用_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^用$ ] >,
+  +OUTPUT < [ +FORM "没用" ] > ].   ; 没用_j_1
+
+join_没+落_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^落$ ] >,
+  +OUTPUT < [ +FORM "没落" ] > ].   ; 没落_j_1
+
+join_流+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^流$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "流过" ] > ].   ; 流过_v_1
+
+join_渡+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^渡$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "渡过" ] > ].   ; 渡过_v_1
+
+join_的+话_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^的$ ], [ +FORM ^话$ ] >,
+  +OUTPUT < [ +FORM "的话" ] > ].   ; 的话_sc
+
+join_目+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^目$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "目的" ] > ].   ; 目的_n_1
+
+join_真+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^真$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "真的" ] > ].   ; 真的_r_1
+
+join_穿+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^穿$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "穿过" ] > ].   ; 穿过_v_1
+
+join_第+一_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^第$ ], [ +FORM ^一$ ] >,
+  +OUTPUT < [ +FORM "第一" ] > ].   ; 第一_sc, 第一_j_2
+
+join_第+二_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^第$ ], [ +FORM ^二$ ] >,
+  +OUTPUT < [ +FORM "第二" ] > ].   ; 第二_sc, 第二_j_2
+
+join_经+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^经$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "经过" ] > ].   ; 经过_n_1, 经过_p, 经过_v_1
+
+join_罢+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^罢$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "罢了" ] > ].   ; 罢了_j_1
+
+join_走+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^走$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "走过" ] > ].   ; 走过_v_1
+
+join_赶+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^赶$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "赶过" ] > ].   ; 赶过_v_1
+
+join_越+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^越$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "越过" ] > ].   ; 越过_v_1
+
+join_跑得+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^跑得$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "跑得过" ] > ].   ; 跑得过_v_1
+
+join_跨+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^跨$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "跨过" ] > ].   ; 跨过_v_1
+
+join_路+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^路$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "路过" ] > ].   ; 路过_v_1
+
+join_迈+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^迈$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "迈过" ] > ].   ; 迈过_v_1
+
+join_还+有_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^还$ ], [ +FORM ^有$ ] >,
+  +OUTPUT < [ +FORM "还有" ] > ].   ; s_还有_c
+
+join_这+次_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^这$ ], [ +FORM ^次$ ] >,
+  +OUTPUT < [ +FORM "这次" ] > ].   ; 这次_r_1, 这次_d_1
+
+join_逃不+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^逃不$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "逃不过" ] > ].   ; 逃不过_v_1
+
+join_透+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^透$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "透过" ] > ].   ; 透过_p, 透过_v_1
+
+join_通+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^通$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "通过" ] > ].   ; 通过_p_1, 通过_v_1, 通过_p_vp
+
+join_错+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^错$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "错过" ] > ].   ; 错过_v_1
+
+join_闪+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^闪$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "闪过" ] > ].   ; 闪过_v_1
+
+join_除+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^除$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "除了" ] > ].   ; 除了_p
+
+join_难+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^难$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "难过" ] > ].   ; 难过_v_1
+
+join_飞+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^飞$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "飞过" ] > ].   ; 飞过_v_1
+
+join_驶+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^驶$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "驶过" ] > ].   ; 驶过_v_1
+
+join_高+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^高$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "高过" ] > ].   ; 高过_v_1
+
+join_没+收_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^收$ ] >,
+  +OUTPUT < [ +FORM "没收" ] > ].   ; 没收_v_1
+
+join_看+见_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^看$ ], [ +FORM ^见$ ] >,
+  +OUTPUT < [ +FORM "看见" ] > ].   ; 看见_v_1, 看见_v_2
+
+join_超+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^超$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "超过" ] > ].   ; 超过_v_1, 超过_r_num
+
+join_胜+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^胜$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "胜过" ] > ].   ; 胜过_v_1
+
+join_不+是_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^是$ ] >,
+  +OUTPUT < [ +FORM "不是" ] > ].   ; 不是_n_1, s_不是_n_1, 不是_sc, s_不是_sc, 不是_ij_1
+
+join_欢迎+光临_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^欢迎$ ], [ +FORM ^光临$ ] >,
+  +OUTPUT < [ +FORM "欢迎光临" ] > ].   ; 欢迎光临_ij_1
+
+join_回头+见_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^回头$ ], [ +FORM ^见$ ] >,
+  +OUTPUT < [ +FORM "回头见" ] > ].   ; 回头见_ij_1
+
+join_没+事_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^事$ ] >,
+  +OUTPUT < [ +FORM "没事" ] > ].   ; 没事_ij_1
+
+join_没+事儿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^事儿$ ] >,
+  +OUTPUT < [ +FORM "没事儿" ] > ].   ; 没事儿_ij_1
+
+join_不+是+么_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^是$ ], [ +FORM ^么$ ] >,
+  +OUTPUT < [ +FORM "不是么" ] > ].   ; 不是么_ij_1
+
+join_没+关系_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^关系$ ] >,
+  +OUTPUT < [ +FORM "没关系" ] > ].   ; 没关系_ij_1
+
+join_好+吗_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^好$ ], [ +FORM ^吗$ ] >,
+  +OUTPUT < [ +FORM "好吗" ] > ].   ; 好吗_ij_1
+
+join_一+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "一十" ] > ].   ; 一十_j
+
+join_二+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^二$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "二十" ] > ].   ; 二十_j
+
+join_两+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "两十" ] > ].   ; 两十_j
+
+join_三+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "三十" ] > ].   ; 三十_j2
+
+join_四+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^四$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "四十" ] > ].   ; 四十_j2
+
+join_五+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "五十" ] > ].   ; 五十_j2
+
+join_六+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^六$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "六十" ] > ].   ; 六十_j2
+
+join_七+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^七$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "七十" ] > ].   ; 七十_j2
+
+join_八+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^八$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "八十" ] > ].   ; 八十_j2
+
+join_九+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^九$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "九十" ] > ].   ; 九十_j2
+
+join_几+十_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^十$ ] >,
+  +OUTPUT < [ +FORM "几十" ] > ].   ; 几十_j
+
+join_一+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "一百" ] > ].   ; 一百_j
+
+join_两+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "两百" ] > ].   ; 两百_j
+
+join_三+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "三百" ] > ].   ; 三百_j
+
+join_四+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^四$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "四百" ] > ].   ; 四百_j
+
+join_五+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "五百" ] > ].   ; 五百_j
+
+join_六+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^六$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "六百" ] > ].   ; 六百_j
+
+join_七+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^七$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "七百" ] > ].   ; 七百_j
+
+join_八+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^八$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "八百" ] > ].   ; 八百_j
+
+join_九+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^九$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "九百" ] > ].   ; 九百_j
+
+join_几+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "几百" ] > ].   ; 几百_j
+
+join_一+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "一千" ] > ].   ; 一千_j
+
+join_两+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "两千" ] > ].   ; 两千_j
+
+join_三+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "三千" ] > ].   ; 三千_j
+
+join_四+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^四$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "四千" ] > ].   ; 四千_j
+
+join_五+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "五千" ] > ].   ; 五千_j
+
+join_六+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^六$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "六千" ] > ].   ; 六千_j
+
+join_七+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^七$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "七千" ] > ].   ; 七千_j
+
+join_八+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^八$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "八千" ] > ].   ; 八千_j
+
+join_九+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^九$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "九千" ] > ].   ; 九千_j
+
+join_几+千_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^千$ ] >,
+  +OUTPUT < [ +FORM "几千" ] > ].   ; 几千_j
+
+join_一+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "一万" ] > ].   ; 一万_j
+
+join_两+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "两万" ] > ].   ; 两万_j
+
+join_三+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "三万" ] > ].   ; 三万_j
+
+join_四+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^四$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "四万" ] > ].   ; 四万_j
+
+join_五+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "五万" ] > ].   ; 五万_j
+
+join_六+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^六$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "六万" ] > ].   ; 六万_j
+
+join_七+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^七$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "七万" ] > ].   ; 七万_j
+
+join_八+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^八$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "八万" ] > ].   ; 八万_j
+
+join_九+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^九$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "九万" ] > ].   ; 九万_j
+
+join_十+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "十万" ] > ].   ; 十万_j
+
+join_几+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "几万" ] > ].   ; 几万_j
+
+join_几+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "几十万" ] > ].   ; 几十万_j
+
+join_几+百+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "几百万" ] > ].   ; 几百万_j
+
+join_一+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "一亿" ] > ].   ; 一亿_j
+
+join_两+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "两亿" ] > ].   ; 两亿_j
+
+join_三+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "三亿" ] > ].   ; 三亿_j
+
+join_几+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^几$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "几亿" ] > ].   ; 几亿_j
+
+join_十+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^十$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "十亿" ] > ].   ; 十亿_j
+
+join_百+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "百万" ] > ].   ; 百万_j
+
+join_千+万_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^千$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "千万" ] > ].   ; 千万_r_1, 千万_j
+
+join_百+亿_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^百$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "百亿" ] > ].   ; 百亿_j
+
+join_一+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "一十万" ] > ].   ; 一十万_j
+
+join_两+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "两十万" ] > ].   ; 两十万_j
+
+join_三+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "三十万" ] > ].   ; 三十万_j
+
+join_四+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^四$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "四十万" ] > ].   ; 四十万_j
+
+join_五+十+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^十$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "五十万" ] > ].   ; 五十万_j
+
+join_一+百+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "一百万" ] > ].   ; 一百万_j
+
+join_两+百+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "两百万" ] > ].   ; 两百万_j
+
+join_三+百+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "三百万" ] > ].   ; 三百万_j
+
+join_五+百+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^百$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "五百万" ] > ].   ; 五百万_j
+
+join_一+千+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^千$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "一千万" ] > ].   ; 一千万_j
+
+join_两+千+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^千$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "两千万" ] > ].   ; 两千万_j
+
+join_三+千+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^三$ ], [ +FORM ^千$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "三千万" ] > ].   ; 三千万_j
+
+join_五+千+万_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^千$ ], [ +FORM ^万$ ] >,
+  +OUTPUT < [ +FORM "五千万" ] > ].   ; 五千万_j
+
+join_一+十+亿_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^十$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "一十亿" ] > ].   ; 一十亿_j
+
+join_两+十+亿_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^两$ ], [ +FORM ^十$ ], [ +FORM ^亿$ ] >,
+  +OUTPUT < [ +FORM "两十亿" ] > ].   ; 两十亿_j
+
+join_第+五_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^第$ ], [ +FORM ^五$ ] >,
+  +OUTPUT < [ +FORM "第五" ] > ].   ; 第五_n_1
+
+join_一+块_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^块$ ] >,
+  +OUTPUT < [ +FORM "一块" ] > ].   ; 一块_r_1
+
+join_没+错_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^错$ ] >,
+  +OUTPUT < [ +FORM "没错" ] > ].   ; 没错_r_1
+
+join_见+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^见$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "见过" ] > ].   ; 见过_v_1
+
+join_绕+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^绕$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "绕过" ] > ].   ; 绕过_v_1
+
+join_太好+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^太好$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "太好了" ] > ].   ; 太好了_r_1
+
+join_就+算_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^算$ ] >,
+  +OUTPUT < [ +FORM "就算" ] > ].   ; 就算_sc
+
+join_就+职_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^职$ ] >,
+  +OUTPUT < [ +FORM "就职" ] > ].   ; 就职_v_1
+
+join_远超+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^远超$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "远超过" ] > ].   ; 远超过_v_1
+
+join_就+业机会_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^业机会$ ] >,
+  +OUTPUT < [ +FORM "就业机会" ] > ].   ; 就业机会_n_1
+
+join_没+法_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^没$ ], [ +FORM ^法$ ] >,
+  +OUTPUT < [ +FORM "没法" ] > ].   ; 没法_r_1
+
+join_美+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^美$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "美的" ] > ].   ; 美的_j_1
+
+join_就+寝_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^寝$ ] >,
+  +OUTPUT < [ +FORM "就寝" ] > ].   ; 就寝_v_1
+
+join_就+职典礼_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^就$ ], [ +FORM ^职典礼$ ] >,
+  +OUTPUT < [ +FORM "就职典礼" ] > ].   ; 就职典礼_n_1
+
+join_跃+过_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^跃$ ], [ +FORM ^过$ ] >,
+  +OUTPUT < [ +FORM "跃过" ] > ].   ; 跃过_v_1
+
+join_在+内_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^在$ ], [ +FORM ^内$ ] >,
+  +OUTPUT < [ +FORM "在内" ] > ].   ; 在内_p
+
+join_更+多_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^更$ ], [ +FORM ^多$ ] >,
+  +OUTPUT < [ +FORM "更多" ] > ].   ; 更多_j_1, 更多_n_1, s_更多_d
+
+join_这+一_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^这$ ], [ +FORM ^一$ ] >,
+  +OUTPUT < [ +FORM "这一" ] > ].   ; 这一_d
+
+join_极+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^极$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "极了" ] > ].   ; 极了_r
+
+join_不+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "不了" ] > ].   ; 不了_v_pot
+
+join_得+了_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^得$ ], [ +FORM ^了$ ] >,
+  +OUTPUT < [ +FORM "得了" ] > ].   ; 得了_v_pot
+
+join_广为+人知_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^广为$ ], [ +FORM ^人知$ ] >,
+  +OUTPUT < [ +FORM "广为人知" ] > ].   ; 广为人知_j_1
+
+join_五+言_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^五$ ], [ +FORM ^言$ ] >,
+  +OUTPUT < [ +FORM "五言" ] > ].   ; 五言_n_1
+
+join_七+言_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^七$ ], [ +FORM ^言$ ] >,
+  +OUTPUT < [ +FORM "七言" ] > ].   ; 七言_n_1
+
+join_一+点_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^点$ ] >,
+  +OUTPUT < [ +FORM "一点" ] > ].   ; 一点_r_1
+
+join_零+和_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^零$ ], [ +FORM ^和$ ] >,
+  +OUTPUT < [ +FORM "零和" ] > ].   ; 零和_j_1
+
+join_科莫+多_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^科莫$ ], [ +FORM ^多$ ] >,
+  +OUTPUT < [ +FORM "科莫多" ] > ].   ; 科莫多_n_1
+
+join_出+门_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^出$ ], [ +FORM ^门$ ] >,
+  +OUTPUT < [ +FORM "出门" ] > ].   ; 出门_v_1, 出门_v_2, 出_门_v_ser
+
+join_超+大陆_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^超$ ], [ +FORM ^大陆$ ] >,
+  +OUTPUT < [ +FORM "超大陆" ] > ].   ; 超大陆_n_1
+
+join_特别+是_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^特别$ ], [ +FORM ^是$ ] >,
+  +OUTPUT < [ +FORM "特别是" ] > ].   ; 特别是_r_2, 特别是_r_1
+
+join_极+右翼_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^极$ ], [ +FORM ^右翼$ ] >,
+  +OUTPUT < [ +FORM "极右翼" ] > ].   ; 极右翼_j_1, 极右翼_n_1
+
+join_未+成年_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^未$ ], [ +FORM ^成年$ ] >,
+  +OUTPUT < [ +FORM "未成年" ] > ].   ; 未成年_j_1
+
+join_一直+以来_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一直$ ], [ +FORM ^以来$ ] >,
+  +OUTPUT < [ +FORM "一直以来" ] > ].   ; 一直以来_n_1
+
+join_互联+互通_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^互联$ ], [ +FORM ^互通$ ] >,
+  +OUTPUT < [ +FORM "互联互通" ] > ].   ; 互联互通_n_1
+
+join_方济+各_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^方济$ ], [ +FORM ^各$ ] >,
+  +OUTPUT < [ +FORM "方济各" ] > ].   ; 方济各_n_1
+
+join_数+百_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^数$ ], [ +FORM ^百$ ] >,
+  +OUTPUT < [ +FORM "数百" ] > ].   ; 数百_j2
+
+join_一带+一路_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一带$ ], [ +FORM ^一路$ ] >,
+  +OUTPUT < [ +FORM "一带一路" ] > ].   ; 一带一路_n_1
+
+join_长+达_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^长$ ], [ +FORM ^达$ ] >,
+  +OUTPUT < [ +FORM "长达" ] > ].   ; 长达_v_1
+
+join_近+距离_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^近$ ], [ +FORM ^距离$ ] >,
+  +OUTPUT < [ +FORM "近距离" ] > ].   ; 近距离_n_1, 近_距离_r_1
+
+join_开+车_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^开$ ], [ +FORM ^车$ ] >,
+  +OUTPUT < [ +FORM "开车" ] > ].   ; 开_车_v_ser
+
+join_极+大_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^极$ ], [ +FORM ^大$ ] >,
+  +OUTPUT < [ +FORM "极大" ] > ].   ; 极大_j_1, 极大_j_2
+
+join_低+头_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^低$ ], [ +FORM ^头$ ] >,
+  +OUTPUT < [ +FORM "低头" ] > ].   ; 低头_v_1
+
+join_有+组织_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^有$ ], [ +FORM ^组织$ ] >,
+  +OUTPUT < [ +FORM "有组织" ] > ].   ; 有组织_j_1
+
+join_可+再生_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^可$ ], [ +FORM ^再生$ ] >,
+  +OUTPUT < [ +FORM "可再生" ] > ].   ; 可再生_j_1
+
+join_救助+儿童+会_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^救助$ ], [ +FORM ^儿童$ ], [ +FORM ^会$ ] >,
+  +OUTPUT < [ +FORM "救助儿童会" ] > ].   ; 救助儿童会_n_1
+
+join_不+信任_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^不$ ], [ +FORM ^信任$ ] >,
+  +OUTPUT < [ +FORM "不信任" ] > ].   ; 不信任_n_1
+
+join_最+开始_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^最$ ], [ +FORM ^开始$ ] >,
+  +OUTPUT < [ +FORM "最开始" ] > ].   ; 最开始_n_1
+
+join_背+对_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^背$ ], [ +FORM ^对$ ] >,
+  +OUTPUT < [ +FORM "背对" ] > ].   ; 背对_v_1
+
+join_一+探+究竟_tmr := three_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^探$ ], [ +FORM ^究竟$ ] >,
+  +OUTPUT < [ +FORM "一探究竟" ] > ].   ; 一探究竟_v_1
+
+join_完好+无损_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^完好$ ], [ +FORM ^无损$ ] >,
+  +OUTPUT < [ +FORM "完好无损" ] > ].   ; 完好无损_j_1
+
+join_小+梅_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^小$ ], [ +FORM ^梅$ ] >,
+  +OUTPUT < [ +FORM "小梅" ] > ].   ; 小梅_n
+
+join_一+些_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^些$ ] >,
+  +OUTPUT < [ +FORM "一些" ] > ].   ; 一些_d, 一些_r_1
+
+;;; Words REPP divides that have a one-token entry and nothing that joined them, so the entry was
+;;; never reached (2026-12-16): 变得 and 送往 (REPP: (变)得, (送)往), the answers 是的 and 好的 (REPP:
+;;; X的), and the separable verbs (离合词) of the REPP section "Splitting Verbs + Nouns". A separable
+;;; verb written together is one verb (Chinese Grammar Wiki, "Separable verb"); the tokens stay for
+;;; the divided form. Divisions REPP makes on purpose and that have no other analysis as one word are
+;;; not joined here: determiner + classifier (这些, 这种, 每次), noun + localizer (家里, 街上).
+
+join_变+得_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^变$ ], [ +FORM ^得$ ] >,
+  +OUTPUT < [ +FORM "变得" ] > ].   ; 变得_v_1
+
+join_送+往_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^送$ ], [ +FORM ^往$ ] >,
+  +OUTPUT < [ +FORM "送往" ] > ].   ; 送往_v
+
+join_是+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^是$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "是的" ] > ].   ; 是的_ij
+
+join_好+的_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^好$ ], [ +FORM ^的$ ] >,
+  +OUTPUT < [ +FORM "好的" ] > ].   ; 好的_ij
+
+join_上+班_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^上$ ], [ +FORM ^班$ ] >,
+  +OUTPUT < [ +FORM "上班" ] > ].   ; 上班_v_1
+
+join_下+雪_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^下$ ], [ +FORM ^雪$ ] >,
+  +OUTPUT < [ +FORM "下雪" ] > ].   ; 下雪_v_1
+
+join_值+班_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^值$ ], [ +FORM ^班$ ] >,
+  +OUTPUT < [ +FORM "值班" ] > ].   ; 值班_v_1
+
+join_做+饭_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^做$ ], [ +FORM ^饭$ ] >,
+  +OUTPUT < [ +FORM "做饭" ] > ].   ; 做饭_v_1
+
+join_关+门_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^关$ ], [ +FORM ^门$ ] >,
+  +OUTPUT < [ +FORM "关门" ] > ].   ; 关门_v_1
+
+join_出+院_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^出$ ], [ +FORM ^院$ ] >,
+  +OUTPUT < [ +FORM "出院" ] > ].   ; 出院_v_1
+
+join_喝+酒_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^喝$ ], [ +FORM ^酒$ ] >,
+  +OUTPUT < [ +FORM "喝酒" ] > ].   ; 喝酒_v_1
+
+join_怀+孕_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^怀$ ], [ +FORM ^孕$ ] >,
+  +OUTPUT < [ +FORM "怀孕" ] > ].   ; 怀孕_v_1
+
+join_撒+谎_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^撒$ ], [ +FORM ^谎$ ] >,
+  +OUTPUT < [ +FORM "撒谎" ] > ].   ; 撒谎_v_1
+
+join_毕+业_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^毕$ ], [ +FORM ^业$ ] >,
+  +OUTPUT < [ +FORM "毕业" ] > ].   ; 毕业_v_1
+
+join_洗+澡_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^洗$ ], [ +FORM ^澡$ ] >,
+  +OUTPUT < [ +FORM "洗澡" ] > ].   ; 洗澡_v_1
+
+join_滑+冰_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^滑$ ], [ +FORM ^冰$ ] >,
+  +OUTPUT < [ +FORM "滑冰" ] > ].   ; 滑冰_v_1
+
+join_滑+雪_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^滑$ ], [ +FORM ^雪$ ] >,
+  +OUTPUT < [ +FORM "滑雪" ] > ].   ; 滑雪_v_1
+
+join_生+病_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^生$ ], [ +FORM ^病$ ] >,
+  +OUTPUT < [ +FORM "生病" ] > ].   ; 生病_v_1
+
+join_签+字_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^签$ ], [ +FORM ^字$ ] >,
+  +OUTPUT < [ +FORM "签字" ] > ].   ; 签字_v_1
+
+join_结+婚_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^结$ ], [ +FORM ^婚$ ] >,
+  +OUTPUT < [ +FORM "结婚" ] > ].   ; 结婚_v_1
+
+join_聊+天_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^聊$ ], [ +FORM ^天$ ] >,
+  +OUTPUT < [ +FORM "聊天" ] > ].   ; 聊天_v_1
+
+join_说+谎_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^说$ ], [ +FORM ^谎$ ] >,
+  +OUTPUT < [ +FORM "说谎" ] > ].   ; 说谎_v_1
+
+join_跑+步_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^跑$ ], [ +FORM ^步$ ] >,
+  +OUTPUT < [ +FORM "跑步" ] > ].   ; 跑步_v_1
