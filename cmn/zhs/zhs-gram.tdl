@@ -24,6 +24,7 @@
 :end :type.
 
 :begin :instance :status token-mapping-rule.
+:include "../../tmr/reseg".
 :include "../../tmr/join".
 :include "../../tmr/prelude".
 :include "../../tmr/pos".
