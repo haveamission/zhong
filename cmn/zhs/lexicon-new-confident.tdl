@@ -54236,7 +54236,9 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 2026-12-08: 尤其是 before a noun phrase or a preposition phrase (尤其是 在 本 周三 和 周四,
 ;; 尤其是 少女, 尤其是 对 未 成年 少女 心理 健康 的 伤害). 尤其是_r_1 is the pre-VP adverb.
-尤其是_r_2 := adv_-_np-pre_le &
+;; 2026-12-16: also before a nominal with no head noun (尤其是 圈养 的 "especially the captive
+;; ones", 尤其是 这些): adv_-_qnp-pre_le, was adv_-_np-pre_le.
+尤其是_r_2 := adv_-_qnp-pre_le &
   [ STEM < "尤其是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "尤", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_尤其是_a_1_rel",
@@ -59401,4 +59403,40 @@ slash_per_p := p_-_unit-per_le &
   [ STEM < "许多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "许", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_许多_a_deg_rel",
+    TRAITS native_token_list ].
+
+暖_j_1 := a_-_pred_le &
+  [ STEM < "暖" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "暖", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_暖_a_1_rel",
+    TRAITS native_token_list ].
+
+哈哈哈哈_ij := adv_-_ij_le &
+  [ STEM < "哈哈哈哈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "哈", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_哈哈_x_rel",
+    TRAITS native_token_list ].
+
+从此_r_2 := adv_-_s-pre-rel_le &
+  [ STEM < "从此" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "从", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_从此_a_1_rel",
+    TRAITS native_token_list ].
+
+搜题_v_1 := v_-_le &
+  [ STEM < "搜题" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "搜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_搜题_v_1_rel",
+    TRAITS native_token_list ].
+
+楚江_n_1 := n_-_l_pn_le &
+  [ STEM < "楚江" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "楚", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.CARG "楚江",
+    TRAITS native_token_list ].
+
+圈养_v_1 := v_np_le &
+  [ STEM < "圈养" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "圈", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_圈养_v_1_rel",
     TRAITS native_token_list ].
