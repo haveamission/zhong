@@ -7786,6 +7786,20 @@ frag-np-rule :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ] > ].
 ;;; them needed. 给 and 用 are left out: 给 他 钱 and 用 筷子 also head verb phrases that are
 ;;; subjects (用 筷子 需要 练习).
 head :+ [ COVERB luk ].
+;;; 2026-12-16: GAPHOST, whether a noun can head a relative clause without a gap (的_assoc_v:
+;;; 张三 弹 钢琴 的 声音, 他 写 书 的 地方). The head of such a clause is relational: "the head
+;;; nouns of gapless relative constructions are relational nouns, and the clauses are their
+;;; licensors" (Zhang 2007, after Cha 1998 and Huang et al. 2000, as reviewed in Tsai 2008, On
+;;; Gapless Relative Clauses in Chinese, Nanzan Linguistics SI 5, 109-124, read 2026-12-16):
+;;; 声音, 味道 (event correlates), and *妈妈 炒 菜 的 那 个 人 with the plain noun 人. The kinds
+;;; of noun that take one: content and abstract relational nouns (消息, 事实, 原因, 结果, 方法,
+;;; 情况, 问题, 危险 ...), event nouns (事件, 比赛, 袭击 ...), and the time and place a clause
+;;; happens at (时候, 日子; 地方, 医院, 公司 — an adjunct relative). + on those (time nouns,
+;;; place nouns and relational nouns keep it open; common nouns of those kinds are
+;;; n_-_gap-host_le), na-or-- on the other common nouns (n_-_le), on human nouns (n_-_h_le) and
+;;; on kin terms. The noun phrase and gapless clause with any other head is a reading no
+;;; speaker has: [他 解决 了 产品] 的 质量 问题, [这 是 新] 的 红 苹果.
+head :+ [ GAPHOST luk ].
 
 vp-nominal-phrase := unary-phrase & inner-unary-phrase &
   [ SYNSEM [ LIGHT -,

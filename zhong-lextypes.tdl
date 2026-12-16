@@ -3919,6 +3919,21 @@ on de-assoc-n-lex.
   [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR - ],
     ARG-ST < [ LOCAL.CAT [ HEAD verb,
 			   VAL.SPR < > ] ] > ].
+;;; 2026-12-16: the noun is one that heads a gapless clause (GAPHOST +, see zhong.tdl): 他 写
+;;; 书 的 地方, 张三 弹 钢琴 的 声音, not 妈妈 炒 菜 的 人. A clause whose subject is relational
+;;; takes de-assoc-v-rel-lex instead.
+de-assoc-v-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD.GAPHOST + ] > ].
+
+;;; 2026-12-16. 的 after a verb clause whose subject is a relational noun (SUBJK sc-rel: an
+;;; attribute or part, n_-_rel_le), before any noun that heads no gapless clause otherwise
+;;; ([GAPHOST na-or--]; with the others de-assoc-v-lex builds it). The noun is the whole the
+;;; subject is an attribute of, a possessor relative: 单赛季 奖金 过 百万 的 选手, as with an
+;;; adjective (腿 很 长 的 女孩, de-assoc-a-lex).
+de-assoc-v-rel-lex := de-assoc-lex &
+  [ SYNSEM.LOCAL.CAT.HEAD postp-assoc-v & [ DEATTR -,
+					    MOD < [ LOCAL.CAT.HEAD.GAPHOST na-or-- ] > ],
+    ARG-ST < [ LOCAL.CAT [ HEAD verb & [ SUBJK sc-rel ],
+			   VAL.SPR < > ] ] > ].
 
 de-assoc-a-lex := de-assoc-lex &
 """
