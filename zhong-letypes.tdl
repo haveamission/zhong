@@ -1118,6 +1118,12 @@ An approximator before a numeral: 至少, 大约, 约, 近, 将近, 不到.
 <ex>至少 50 人 受伤
 """.
 
+adv_-_numcl-pre_le := int-adv-numcl-pre & nonque-item
+"""
+An approximator before a quantifier phrase, numeral + classifier: 大约, 至少, 超.
+<ex>大约 180 枚 导弹
+""".
+
 adv_-_numnp-pre_le := int-adv-numnp-pre & nonque-item
 """
 An approximator before a number standing alone as a nominal: 近.
