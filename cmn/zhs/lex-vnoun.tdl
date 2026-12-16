@@ -522,7 +522,6 @@
 惊讶_v_1 :+ [ VNOUN + ].   ; 15 tok; NN 5; light 0; cls 0
 惩罚_v_1 :+ [ VNOUN + ].   ; 5 tok; NN 3; light 2; cls 0
 想法_v_1 :+ [ VNOUN + ].   ; 9 tok; NN 9; light 0; cls 0
-想象_v :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
 想象_v_1 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
 想象_v_2 :+ [ VNOUN + ].   ; 12 tok; NN 2; light 0; cls 0
 意味_v_1 :+ [ VNOUN + ].   ; 3 tok; NN 3; light 0; cls 0

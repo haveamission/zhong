@@ -338,6 +338,8 @@ bracket-appos := bracket-appos-phrase.
 bracket-appos-np := bracket-appos-np-phrase.
 dash-appos := dash-appos-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
+;;; a noun phrase and the quoted term that names it (2026-12-16)
+quote-appos := quote-appos-phrase.
 ;;; a clause and the bracketed clause that comments on it (2026-12-08)
 bracket-aside := bracket-aside-phrase.
 ;;; a noun phrase and the bracketed predicate that comments on it (2026-12-09)

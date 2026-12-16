@@ -201,6 +201,10 @@ nominalized_v+native_noun_lfr := lexical_filtering_rule &
 ;;; 交流 had no reading with 交流 as the object; it parsed only while 交流 was also listed as
 ;;; an adjective, as [她 进行 了] [交流] with 交流 the predicate. The marker is matched by its
 ;;; type, so the verbs 过 and 着 and sentence-final 了 do not license the nominal.
+;;; 2026-12-16: C7, an opening quotation or title mark precedes it (“ 《 「 …): the first word of
+;;; a quoted term or title, which as a whole is a name for something (“ 怀孕 否认症 ” 'pregnancy
+;;; denial', “ 停止 石油 ” 组织), as C5 keeps the word after the closing mark. The verb edge
+;;; stays as well, so a quoted clause keeps its verb.
 nominalized_v+unlicensed_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun ],
@@ -213,11 +217,13 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
                           LOCAL.CAT.HEAD punct ] ],
                [ SYNSEM.LOCAL.CAT [ HEAD nonpot-marker,
                                     POSTHEAD +,
-                                    VAL.COMPS < lex-synsem & [ LOCAL.CAT.HEAD +vp ] > ] ] >,
+                                    VAL.COMPS < lex-synsem & [ LOCAL.CAT.HEAD +vp ] > ] ],
+               [ SYNSEM [ PAREN lquote+,
+                          LOCAL.CAT.HEAD punct ] ] >,
     +INPUT < [ NOMINALIZED +,
                SYNSEM.LOCAL.CAT.HEAD noun ] >,
     +OUTPUT < >,
-    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1" ].
+    +POSITION "!C1>I1, !C2<I1, !C3<I1, !C4<I1, !C5<I1, !C6<I1, !C7<I1" ].
 
 ;;; 2026-12-09: a verb that is not one of the verbs used as nouns (not [VNOUN +], see VNOUN
 ;;; in cmn/cmn.tdl and the list in cmn/zhs/lex-vnoun.tdl) is a noun only where an attributive
@@ -241,6 +247,12 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 ;;; 失恋 之 痛, Sinwar 之 死, Bush 和 Gore 之 争, 版权 之 争. The word is the postposition 之
 ;;; (之_ASSOC_d, 之_comp, 之_att: HEAD postp), not the pronoun 之 'it' (与 之 相比).
 ;;; A constituent 之 + V is no noun phrase by itself: 之 takes the nominal on its left first.
+;;; 2026-12-16: C5 is now the class of bound nouns that make a noun of a verb (NKIND nk-suffix,
+;;; n_-_suffix_le: 者, 商, and 症 'disease, condition': 厌食症, 健忘症, 失忆症, 梦游症, 并发症 —
+;;; en.wiktionary 症, read 2026-12-16: "indication or sign of disease; disease; illness" and
+;;; its compounds), which took the two contexts 者 and 商 before (the parser reads one digit
+;;; per context, so a rule has at most nine). 怀孕 否认症 'pregnancy denial' (the segmenter
+;;; writes 否认症, divided as 否认 症) is [怀孕 [否认 症]].
 ;;; An intransitive verb is kept before any noun (nominalized_vi+not_vnoun_lfr, whose C4 is
 ;;; every noun entry): an intransitive verb directly before a noun cannot take it as its object, and is
 ;;; its attributive, 滞留 旅客, 取暖 季节, 就职 演讲, 退休 生活 (Y&R 5.1.2.1, looked up: "if a
@@ -253,18 +265,17 @@ nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
                [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ],
-               [ STEM < "者" > ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
                [ STEM < "等" > ],
-               [ STEM < "商" > ],
                [ STEM < "之" >,
                  SYNSEM.LOCAL.CAT.HEAD postp ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vt ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1, !C9<I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8<I1" ].
 
 nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
@@ -272,18 +283,17 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
                [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
-               [ STEM < "者" > ],
+               [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
                [ SYNSEM [ PAREN paren+,
                           LOCAL.CAT.HEAD punct ] ],
                [ STEM < "等" > ],
-               [ STEM < "商" > ],
                [ STEM < "之" >,
                  SYNSEM.LOCAL.CAT.HEAD postp ] >,
     +INPUT < [ NOMINALIZED +,
                VNOUN -,
                SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nomz-vi ] ] >,
     +OUTPUT < >,
-    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8>I1, !C9<I1" ].
+    +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8<I1" ].
 
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
