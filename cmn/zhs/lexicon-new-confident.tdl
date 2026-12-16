@@ -59253,6 +59253,8 @@ T恤_n_1 := n_-_le &
   [ STEM < "敬畏" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "敬", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_敬畏_v_1_rel",
+    TRAITS native_token_list ].
+
 
 ;; 2026-12-16: the approximators before a quantifier phrase, numeral + classifier:
 ;; [大约 [180 枚]] 导弹, 超 [425 点], 共 [128 层], 超过 [24 小时], [约 [40 万 公顷]] 土地.
