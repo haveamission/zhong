@@ -2089,6 +2089,38 @@ int-adv-num-pre := basic-int-adv-lex &
 			       SPR < > ],
 			 POSTHEAD - ] ] ].
 
+;;; Approximators before a quantifier phrase (2026-12-16): [大约 [180 枚]] 导弹, 超 [425 点],
+;;; 共 [128 层], 超过 [24 小时], [约 [40 万 公顷]] 土地, [超过 [600 万 个]] 新 的 业务 申请.
+;;; As an adverb, 大约 "modifies the clausal element or the quantifier phrase directly
+;;; following it" (Tseng 2024, "Investigating dayue: an LFG-OT approach to its subcategorization
+;;; and structure", Journal of Chinese Linguistics 52.3, abstract, looked up 2026-12-16); the
+;;; quantifier phrase is the numeral with its classifier (数量短语), which then counts the noun.
+;;; The adverb is placed before the numeral, "adverb of quantity / numeral / measure word /
+;;; (noun)" (laoshi.io grammar 55, "Expressing approximate quantity", looked up 2026-12-16).
+;;; So the approximator modifies the phrase the classifier heads once its numeral is there
+;;; (spr-head-cl, [SPR < >]); the result is still a classifier phrase and counts a noun
+;;; (mod-head-int) or stands as a noun (0-nom-cls) as before. Until now it modified the numeral
+;;; alone ([[大约 180] 枚]), which gave no constituent to the quantifier phrase 425 点, 24 小时,
+;;; 128 层 that the approximator is about.
+;;; The numeral-level approximator (int-adv-num-pre) stays for a number with no classifier: a
+;;; bare number as a noun phrase (np-num-approx: 下跌 约 3%) and a numeral directly before a
+;;; measure noun (rbst-meas-np: 至少 50 人). A classifier no longer takes a numeral that an
+;;; approximator has modified ([APPROX na-or--] on its specifier, basic-classifier-lex), so the
+;;; two never give one string two analyses.
+int-adv-numcl-pre := basic-int-adv-lex &
+"""
+<ex>大约 180 枚 导弹
+<ex>超 425 点
+<nex>大约 学生 来 了
+<nex>大约 个 人   (no numeral)
+"""
+  [ SYNSEM [ LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD classifier,
+						  VAL.SPR < > ] ] >,
+			 VAL [ COMPS < >,
+			       SPEC < >,
+			       SPR < > ],
+			 POSTHEAD - ] ] ].
+
 ;; An approximator before a number that stands alone as a nominal (2026-12-09): 暴跌 近 20%,
 ;; 上涨 约 12.5%, 占 约 一半. With a classifier or noun after the numeral the approximator
 ;; modifies the numeral (int-adv-num-pre: 近 20 人). A bare number becomes a nominal by
@@ -3605,7 +3637,8 @@ use KEYS.ALTKEY instead for classifiers.
 			   VAL [ SPR < [ LOCAL [ CAT [ VAL [ COMPS < >,
 							     SUBJ < > ],
 						       HEAD num &
-							   [ MOD < > ] ],
+							   [ MOD < >,
+							     APPROX na-or-- ] ],
 						 CONT.HOOK [ LTOP #ltop,
 							     INDEX #index ]]]>,
 				 SUBJ < >,
