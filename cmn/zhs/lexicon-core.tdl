@@ -3695,7 +3695,7 @@ This is assumed this is to be a single token because it can take 了 as an aspec
 There are many many examples, but most are semantically very:
 <ex> 你 是 空气 ， 但是 好闻 胜过 了 空气 。
 """
-  [ STEM < "胜", "过" >,
+  [ STEM < "胜过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_胜过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -3792,7 +3792,7 @@ TEST
 Check: 没有_r for documentation.
 This is an alternative tokenization, because 没有 will be split by default in preprocessing. 
 """
-  [ STEM < "没","有" >,
+  [ STEM < "没有" >,
     SYNSEM.LOCAL.CAT.POSTHEAD -,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.MOD < [ LOCAL [ CAT.HEAD [ LZG guo-zhe-mei-asp,
@@ -5237,12 +5237,6 @@ tm_次_cl := tm_cl_le &
     SYNSEM.LKEYS.KEYREL.PRED "_不是_a_1_rel",
     TRAITS native_token_list ].
 
-s_不是_ij_1 := adv_-_ij_le &
-  [ STEM < "不","是" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_不是_a_1_rel",
-    TRAITS native_token_list ].
-
 
 别客气_ij_1 := adv_-_ij_le &
 """
@@ -5260,14 +5254,6 @@ s_不是_ij_1 := adv_-_ij_le &
     SYNSEM.LKEYS.KEYREL.PRED "_欢迎光临_x_rel",
     TRAITS native_token_list ].
 
-欢迎光临_ij_2 := adv_-_ij_le & 
-"""
-"""
-  [ STEM < "欢迎", "光临" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "欢", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_欢迎光临_x_rel",
-    TRAITS native_token_list ].
-
 回头见_ij_1 := adv_-_ij_le & 
 """
 [huí tóu jiàn] see you; goodbye; 
@@ -5275,16 +5261,6 @@ s_不是_ij_1 := adv_-_ij_le &
   [ STEM < "回头见" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_回头见_x_rel",
-    TRAITS native_token_list ].
-
-回头见_ij_2 := adv_-_ij_le & 
-"""
-[huí tóu jiàn] see you; goodbye;
-This is special tokenized form.
-"""
-  [ STEM < "回头", "见" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_欢迎光临_x_rel",
     TRAITS native_token_list ].
 
 总的来说_ij_1 := adv_-_ij_le & 
@@ -5309,7 +5285,7 @@ This is special tokenized form.
 """
 [méi shì] It's nothing!; Forget it!; It's ok!; 
 """
-  [ STEM < "没", "事" >,
+  [ STEM < "没事" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没事_x_rel",
     TRAITS native_token_list ].
@@ -5318,7 +5294,7 @@ This is special tokenized form.
 """
 [méi shìr] It's nothing!; Forget it!; It's ok!; 
 """
-  [ STEM < "没", "事儿" >,
+  [ STEM < "没事儿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没事儿_x_rel",
     TRAITS native_token_list ].
@@ -5352,7 +5328,7 @@ s_没有_ij_1 := adv_-_ij-prehd_le &
 
 没有 is split in preprocessing, so the STEM must be split.
 """
-  [ STEM < "没","有" >,
+  [ STEM < "没有" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没有_x_rel",
     TRAITS native_token_list ].
@@ -5364,17 +5340,6 @@ s_没有_ij_1 := adv_-_ij-prehd_le &
 [FIXME] this should be marked as question
 """
   [ STEM < "不是么" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_不是么_x_rel",
-    TRAITS native_token_list ].
-
-s_不是么_ij_1 := adv_-_ij-prehd_le & 
-"""
-[bù shì ma] Is that so ? / right?
-[FIXME] this should be marked as question
-
-"""
-  [ STEM < "不","是","么" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不是么_x_rel",
     TRAITS native_token_list ].
@@ -5393,18 +5358,7 @@ s_不是么_ij_1 := adv_-_ij-prehd_le &
 """
 [méi guān xi] never mind; no problem; you're welcome;
 """
-  [ STEM < "没", "关系" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_没关系_x_rel",
-    TRAITS native_token_list ].
-
-s_没关系_ij_1 := adv_-_ij_le &
-"""
-[méi guān xi] never mind; no problem; you're welcome;
-
-I expect 没 to eventually be split in preprocessing.
-"""
-  [ STEM < "没","关系" >,
+  [ STEM < "没关系" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没关系_x_rel",
     TRAITS native_token_list ].
@@ -5417,18 +5371,6 @@ This effectively transforms a statement into a question, by asking if it's ok. /
 [FIXME] Technically, they ought to be two different clauses... think about it. Maybe it should be an interrogative interjection.
 """
   [ STEM < "好吗" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "好", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_好吗_x_rel",
-    TRAITS native_token_list ].
-
-s_好吗_ij_1 := adv_-_ij-posthd_le &
-"""
-This effectively transforms a statement into a question, by asking if it's ok. /please/ polite request.
-[FIXME] Technically, they ought to be two different clauses... think about it. Maybe it should be an interrogative interjection.
-
-STEM split because we hope 吗 will eventually be split by preprocessing [FIXME], needs to be done.
-"""
-  [ STEM < "好","吗" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "好", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_好吗_x_rel",
     TRAITS native_token_list ].

@@ -1466,15 +1466,6 @@ JlnＢｕｋｉｔＢｉｎｔａｎｇ_n_1 := n_-_pn_le &
     TRAITS native_token_list ].
 
 
-一次_r_2 := adv_-_s-pre-no-rel_le &
-"""
-LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment for event classifiers (which would behave as adverbs).  This will generate a little bit of ambiguity.
-"""
-  [ STEM < "一","次" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一次_a_1_rel",
-    TRAITS native_token_list ].
-
 
 一次次_n_1 := n_-_indef-pr_le &
   [ STEM < "一次次" >,
@@ -1659,13 +1650,13 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一起_j_1 := a_-_pred_le &
-  [ STEM < "一", "起" >,
+  [ STEM < "一起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_2_rel",
     TRAITS native_token_list ].
 
 一起_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一", "起" >,
+  [ STEM < "一起" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一起_a_1_rel",
     TRAITS native_token_list ].
@@ -1696,7 +1687,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
     TRAITS native_token_list ].
 
 一道_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一", "道" >,
+  [ STEM < "一道" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一道_a_1_rel",
     TRAITS native_token_list ].
@@ -3052,19 +3043,7 @@ LMC: For now, I need to this as a word with spaces, since ZHONG has no treatment
 Mostly used after 得!
 <ex> 他 忙 得 不得了 。
 """
-  [ STEM < "不得", "了" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_不得了_a_1_rel",
-    TRAITS native_token_list ].
-
-s_不得了_j_1 := a_-_pred_le &
-"""
-[bù dé liǎo] terrible, horrible, desperately serious; very, extremely 
-
-Mostly used after 得!
-<ex> 他 忙 得 不得了 。
-"""
-  [ STEM < "不","得","了" >,
+  [ STEM < "不得了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不得了_a_1_rel",
     TRAITS native_token_list ].
@@ -3175,24 +3154,8 @@ Mostly used after 得!
     SYNSEM.LKEYS.KEYREL.PRED "_不是_n_1_rel",
     TRAITS native_token_list ].
 
-s_不是_n_1 := n_-_le &
-"""
-[bú shi] fault; error;
-<ex> 这 件 事 是 我 的 不是 。
-"""
-  [ STEM < "不是" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_不是_n_1_rel",
-    TRAITS native_token_list ].
-
 
 不是_sc := conj_-_sub-pre_le &
-  [ STEM < "不是" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_不是_coord_rel",
-    TRAITS native_token_list ].
-
-s_不是_sc := conj_-_sub-pre_le &
   [ STEM < "不是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不是_coord_rel",
@@ -3327,7 +3290,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 [FIXME] Not sure if this should be a word. The ARG-ST sure seems funny. Maybe 了 can be dropped?
 """
-  [ STEM < "不见", "了" >,
+  [ STEM < "不见了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不见了_a_1_rel",
     TRAITS native_token_list ].
@@ -3381,13 +3344,13 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 不过_r_1 := adv_-_vp-pre_le &
-  [ STEM < "不", "过" >,
+  [ STEM < "不过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不过_a_1_rel",
     TRAITS native_token_list ].
 
 不过_sc := conj_-_sub-pre_le &
-  [ STEM < "不", "过" >,
+  [ STEM < "不过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不过_coord_rel",
     TRAITS native_token_list ].
@@ -4700,7 +4663,7 @@ s_不是_sc := conj_-_sub-pre_le &
 """
 [zhòng dì] to hit the target; to hit the nail on the head;
 """
-  [ STEM < "中", "的" >,
+  [ STEM < "中的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "中", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_中的_v_1_rel" ],
     TRAITS native_token_list ].
@@ -4973,7 +4936,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 为了_p := p_-_n-frame_le &
-  [ STEM < "为", "了" >,
+  [ STEM < "为了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_为了_p_rel",
     TRAITS native_token_list ].
@@ -16124,7 +16087,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 别的_n_1 := n_-_indef-pr_le &
-  [ STEM < "别", "的" >,
+  [ STEM < "别的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "别", LENGTH two ],
     SYNSEM.LKEYS.ALTKEYREL.PRED "_别的_n_rel",
     TRAITS native_token_list ].
@@ -16161,7 +16124,7 @@ s_不是_sc := conj_-_sub-pre_le &
 
 
 到了_p := p_-_n-frame_le &
-  [ STEM < "到", "了" >,
+  [ STEM < "到了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "到", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_到了_p_rel",
     TRAITS native_token_list ].
@@ -19461,7 +19424,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 压过_v_1 := v_np_le &
-  [ STEM < "压", "过" >,
+  [ STEM < "压过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "压", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_压过_v_1_rel",
     TRAITS native_token_list ].
@@ -20690,7 +20653,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 受不了_v_1 := v_np_le &
-  [ STEM < "受不", "了" >,
+  [ STEM < "受不了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "受", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_受不了_v_1_rel" ],
     TRAITS native_token_list ].
@@ -21115,7 +21078,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 只不过_r_1 := adv_-_vp-pre_le &
-  [ STEM < "只不", "过" >,
+  [ STEM < "只不过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "只", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_只不过_a_1_rel",
     TRAITS native_token_list ].
@@ -28270,7 +28233,7 @@ s_不是_sc := conj_-_sub-pre_le &
     TRAITS native_token_list ].
 
 大不了_j_1 := a_-_pred_le &
-  [ STEM < "大不", "了" >,
+  [ STEM < "大不了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_大不了_a_1_rel",
     TRAITS native_token_list ].
@@ -29420,7 +29383,7 @@ As a noun, it can't be pumped into time adjunct. So it can't be 'n_-_tm_le'
     TRAITS native_token_list ].
 
 太过_r_1 := adv_-_deg-pre_le &
-  [ STEM < "太", "过" >,
+  [ STEM < "太过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "太", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_太过_a_1_rel",
     TRAITS native_token_list ].
@@ -34359,7 +34322,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 少不了_v_1 := v_np_le &
-  [ STEM < "少不", "了" >,
+  [ STEM < "少不了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "少", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_少不了_v_1_rel",
     TRAITS native_token_list ].
@@ -34527,20 +34490,20 @@ nphr. small town
     TRAITS native_token_list ].
 
 就业_v_1 := v_-_le &
-  [ STEM < "就", "业" >,
+  [ STEM < "就业" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就业_v_1_rel" ],
     TRAITS native_token_list ].
 
 就任_v_1 := v_np_le &
-  [ STEM < "就", "任" >,
+  [ STEM < "就任" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就任_v_1_rel" ],
     TRAITS native_token_list ].
 
 
 就读_v_1 := v_np_le &
-  [ STEM < "就", "读" >,
+  [ STEM < "就读" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就读_v_1_rel" ],
     TRAITS native_token_list ].
@@ -36325,7 +36288,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 帅呆了_j_1 := a_-_pred_le &
-  [ STEM < "帅呆", "了" >,
+  [ STEM < "帅呆了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "帅", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_帅呆了_a_1_rel",
     TRAITS native_token_list ].
@@ -37814,7 +37777,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 度过_v_1 := v_np_le &
-  [ STEM < "度", "过" >,
+  [ STEM < "度过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "度", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_度过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -38370,7 +38333,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 开过_v_1 := v_np_le &
-  [ STEM < "开", "过" >,
+  [ STEM < "开过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_开过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -39591,7 +39554,7 @@ nphr. small town
 ;; 2026-12-08: two tokens. 很快 is also 很 + 快 (他 跑 得 很快), which the single token hid;
 ;; REPP now writes 很 快 (vanilla.rpp) and the adverb "soon" keeps both tokens as its stem.
 很快_r_1 := adv_-_vp-pre_le &
-  [ STEM < "很", "快" >,
+  [ STEM < "很快" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_很快_a_rel",
     TRAITS native_token_list ].
@@ -45091,7 +45054,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 担当得了_v_1 := v_np_le &
-  [ STEM < "担当得", "了" >,
+  [ STEM < "担当得了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "担", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_担当得了_v_1_rel",
     TRAITS native_token_list ].
@@ -46965,7 +46928,7 @@ nphr. small town
     TRAITS native_token_list ].
 
 接过_v_1 := v_np_le &
-  [ STEM < "接", "过" >,
+  [ STEM < "接过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "接", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_接过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -52961,7 +52924,7 @@ Japanese Person
     TRAITS native_token_list ].
 
 有多_r_1 :=  adv_-_deg-pre_le &
-  [ STEM < "有", "多" >,
+  [ STEM < "有多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有多_a_1_rel",
     TRAITS native_token_list ].
@@ -53055,29 +53018,11 @@ This entry is a source of tokenization problems. Having both 有点儿 as a sing
     SYNSEM.LKEYS.KEYREL.PRED "_有点儿_a_1_rel",
     TRAITS native_token_list ].
 
-s_有点儿_r_1 := adv_-_deg-pre_le &
-"""
-This entry is a source of tokenization problems. Having both 有点儿 as a single token and as two tokens should solve some problems with no impact in ambiguity.
-"""
-  [ STEM < "有", "点儿" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_有点儿_a_1_rel",
-    TRAITS native_token_list ].
-
 有一点儿_r_1 := adv_-_deg-pre_le &
 """
 This entry is a source of tokenization problems. Having both 有一点儿 as a single token and as two tokens should solve some problems with no impact in ambiguity.
 """
   [ STEM < "有一点儿" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_有一点儿_a_1_rel",
-    TRAITS native_token_list ].
-
-s_有一点儿_r_1 := adv_-_deg-pre_le &
-"""
-This entry is a source of tokenization problems. Having both 有一点儿 as a single token and as two tokens should solve some problems with no impact in ambiguity.
-"""
-  [ STEM < "有","一点儿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有一点儿_a_1_rel",
     TRAITS native_token_list ].
@@ -53102,7 +53047,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 有的_n_1 := n_-_indef-pr_le &
-  [ STEM < "有", "的" >,
+  [ STEM < "有的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
     SYNSEM.LKEYS.ALTKEYREL.PRED "_有的_n_rel",
     TRAITS native_token_list ].
@@ -55334,7 +55279,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 标的_n_1 := n_-_le &
-  [ STEM < "标", "的" >,
+  [ STEM < "标的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "标", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_标的_n_1_rel",
     TRAITS native_token_list ].
@@ -56437,7 +56382,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 横过_v_1 := v_np_le &
-  [ STEM < "横", "过" >,
+  [ STEM < "横过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "横", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_横过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -58981,31 +58926,31 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 没什么_v_1 := v_np_le &
-  [ STEM < "没", "什么" >,
+  [ STEM < "没什么" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_没什么_v_1_rel" ],
     TRAITS native_token_list ].
 
 没关係_j_1 := a_-_pred_le &
-  [ STEM < "没", "关係" >,
+  [ STEM < "没关係" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没关係_a_1_rel",
     TRAITS native_token_list ].
 
 没办法_v_1 := v_-_le &
-  [ STEM < "没", "办法" >,
+  [ STEM < "没办法" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没办法_v_1_rel",
     TRAITS native_token_list ].
 
 没命_j_1 := a_-_pred_le &
-  [ STEM < "没", "命" >,
+  [ STEM < "没命" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没命_a_1_rel",
     TRAITS native_token_list ].
 
 没想到_r_1 := adv_-_vp-pre_le &
-  [ STEM < "没", "想到" >,
+  [ STEM < "没想到" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没想到_a_1_rel",
     TRAITS native_token_list ].
@@ -59016,13 +58961,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 
 
 没用_j_1 := a_-_pred_le &
-  [ STEM < "没", "用" >,
+  [ STEM < "没用" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没用_a_1_rel",
     TRAITS native_token_list ].
 
 没落_j_1 := a_-_pred_le &
-  [ STEM < "没", "落" >,
+  [ STEM < "没落" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没落_a_1_rel",
     TRAITS native_token_list ].
@@ -60507,7 +60452,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 流过_v_1 := v_np_le &
-  [ STEM < "流", "过" >,
+  [ STEM < "流过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "流", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_流过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -61852,7 +61797,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 渡过_v_1 := v_np_le &
-  [ STEM < "渡", "过" >,
+  [ STEM < "渡过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "渡", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_渡过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -68348,7 +68293,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
 ;; 2026-12-08: two tokens. 的话 is also 的 + 话 (说 了 同样 的话); REPP now writes 的 话
 ;; (vanilla.rpp) and the conditional particle keeps both tokens as its stem.
 的话_sc := conj_-_sub-pre_le &
-  [ STEM < "的", "话" >,
+  [ STEM < "的话" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "的", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_的话_coord_rel",
     TRAITS native_token_list ].
@@ -68804,7 +68749,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 目的_n_1 := n_-_le &
-  [ STEM < "目", "的" >,
+  [ STEM < "目的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "目", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_目的_n_1_rel",
     TRAITS native_token_list ].
@@ -69560,7 +69505,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 真的_r_1 := adv_-_vp-pre_le &
-  [ STEM < "真", "的" >,
+  [ STEM < "真的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "真", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_真的_a_1_rel",
     TRAITS native_token_list ].
@@ -72212,7 +72157,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 穿过_v_1 := v_np_le &
-  [ STEM < "穿", "过" >,
+  [ STEM < "穿过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "穿", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_穿过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -72848,7 +72793,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 第一_sc := conj_-_sub-pre_le &
-  [ STEM < "第", "一" >,
+  [ STEM < "第一" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第一_coord_rel",
     TRAITS native_token_list ].
@@ -72872,7 +72817,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 第二_sc := conj_-_sub-pre_le &
-  [ STEM < "第", "二" >,
+  [ STEM < "第二" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第二_coord_rel",
     TRAITS native_token_list ].
@@ -75008,13 +74953,13 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 经过_n_1 := n_-_le &
-  [ STEM < "经", "过" >,
+  [ STEM < "经过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_经过_n_1_rel",
     TRAITS native_token_list ].
 
 经过_p := p_-_n-frame_le &
-  [ STEM < "经", "过" >,
+  [ STEM < "经过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_经过_p_rel",
     TRAITS native_token_list ].
@@ -76008,7 +75953,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     TRAITS native_token_list ].
 
 罢了_j_1 := a_-_pred_le &
-  [ STEM < "罢", "了" >,
+  [ STEM < "罢了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "罢", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_罢了_a_1_rel",
     TRAITS native_token_list ].
@@ -87090,7 +87035,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 走过_v_1 := v_np_le &
-  [ STEM < "走", "过" >,
+  [ STEM < "走过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "走", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_走过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -87258,7 +87203,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 赶过_v_1 := v_np_le &
-  [ STEM < "赶", "过" >,
+  [ STEM < "赶过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "赶", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_赶过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -87490,7 +87435,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 越过_v_1 := v_np_le &
-  [ STEM < "越", "过" >,
+  [ STEM < "越过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "越", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_越过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -87684,7 +87629,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 跑得过_v_1 := v_np_le &
-  [ STEM < "跑得", "过" >,
+  [ STEM < "跑得过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跑", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_跑得过_v_1_rel",
     TRAITS native_token_list ].
@@ -87841,7 +87786,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 跨过_v_1 := v_np_le &
-  [ STEM < "跨", "过" >,
+  [ STEM < "跨过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跨", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_跨过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -87925,7 +87870,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 路过_v_1 := v_np_le &
-  [ STEM < "路", "过" >,
+  [ STEM < "路过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "路", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_路过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -89282,7 +89227,7 @@ one of us, someone that's on one's own side
     TRAITS native_token_list ].
 
 迈过_v_1 := v_np_le &
-  [ STEM < "迈", "过" >,
+  [ STEM < "迈过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "迈", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_迈过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -89620,7 +89565,7 @@ s_还有_c := conj_-_le &
 
 This is a special case; We are requiring that 还有 be split, but there might be some cases where the verbal meaning is not 100% suitable (still not sure); If it's ever choosen, it can't be interpreted with it's verbal meaning 'there is stil'....
 """
-  [ STEM < "还", "有" >,
+  [ STEM < "还有" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "还", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_还有_coord_rel",
     CFORM "1",
@@ -89718,20 +89663,6 @@ We can have 这 次, 那 次, 这 一 次, 这 两 次, etc.
 Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numeral or a classifer to be ok 
 """
   [ STEM < "这次" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_这次_a_1_rel",
-    TRAITS native_token_list ].
-
-s_这次_r_2 := adv_-_vp-pre_le &
-"""
-[zhè cì] this time;
-Special split case; 
-
-[FIXME] This is a bit more compositional than I would like to accept.
-We can have 这 次, 那 次, 这 一 次, 这 两 次, etc.
-Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numeral or a classifer to be ok 
-"""
-  [ STEM < "这", "次" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_这次_a_1_rel",
     TRAITS native_token_list ].
@@ -90504,7 +90435,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 逃不过_v_1 := v_np_le &
-  [ STEM < "逃不", "过" >,
+  [ STEM < "逃不过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "逃", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_逃不过_v_1_rel",
     TRAITS native_token_list ].
@@ -90697,13 +90628,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 透过_p := p_-_n-frame_le &
-  [ STEM < "透", "过" >,
+  [ STEM < "透过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "透", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_透过_p_rel",
     TRAITS native_token_list ].
 
 透过_v_1 := v_np_le &
-  [ STEM < "透", "过" >,
+  [ STEM < "透过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "透", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_透过_v_1_rel",
     TRAITS native_token_list ].
@@ -90911,7 +90842,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 通过_p_1 := p_-_n-frame_le &
-  [ STEM < "通", "过" >,
+  [ STEM < "通过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_通过_p_rel",
     TRAITS native_token_list ].
@@ -93330,7 +93261,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 错过_v_1 := v_np_le &
-  [ STEM < "错", "过" >,
+  [ STEM < "错过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "错", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_错过_v_1_rel",
     TRAITS native_token_list ].
@@ -93828,7 +93759,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 闪过_v_1 := v_np_le &
-  [ STEM < "闪", "过" >,
+  [ STEM < "闪过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "闪", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_闪过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -94935,7 +94866,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 除了_p := p_-_n-frame_le &
-  [ STEM < "除", "了" >,
+  [ STEM < "除了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "除", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_除了_p_rel",
     TRAITS native_token_list ].
@@ -95384,7 +95315,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 难过_v_1 := v_s_le &
-  [ STEM < "难", "过" >,
+  [ STEM < "难过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "难", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_难过_v_1_rel",
     TRAITS native_token_list ].
@@ -97495,7 +97426,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 飞过_v_1 := v_np_le &
-  [ STEM < "飞", "过" >,
+  [ STEM < "飞过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "飞", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_飞过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -98296,7 +98227,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 驶过_v_1 := v_np_le &
-  [ STEM < "驶", "过" >,
+  [ STEM < "驶过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "驶", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_驶过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -98916,7 +98847,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     TRAITS native_token_list ].
 
 高过_v_1 := v_np_le &
-  [ STEM < "高", "过" >,
+  [ STEM < "高过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "高", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_高过_v_1_rel",
     TRAITS native_token_list ].
@@ -103837,7 +103768,7 @@ originally 'no lzg' but there is plenty of evidence otherwise.
 没收_v_1 := v_np_le &
 """
 """
-  [ STEM < "没", "收" >,
+  [ STEM < "没收" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
              LKEYS.KEYREL.PRED "_没收_v_1_rel" ], 
@@ -104059,15 +103990,6 @@ originally le + zhe but there is evidence for GUO
              LKEYS.KEYREL.PRED "_看见_v_1_rel" ],
     TRAITS native_token_list ].
 
-s_看见_v_2 := v_np_le &
-"""
-"""
-  [ STEM < "看", "见" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "看", LENGTH two ],
-    SYNSEM [ LOCAL.CAT.HEAD.LZG le-guo-mei-bu-asp,
-             LKEYS.KEYREL.PRED "_看见_v_1_rel" ],
-    TRAITS native_token_list ].
-
 着想_v_1 := v_-_le &
 """
 """
@@ -104218,7 +104140,7 @@ v. have one's eye on (e.g. a goal), to have something in mind
 """
 [jīng guò] to pass by; to go through; to experience; to undergo;
 """
-  [ STEM < "经", "过" >,
+  [ STEM < "经过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_经过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -104650,7 +104572,7 @@ originally le + zhe but there is evidence for GUO
 """
 [chāo guò] to surpass; to go beyond; to exceed;
 """
-  [ STEM < "超", "过" >,
+  [ STEM < "超过" >,
     SYNSEM.LOCAL.CAT.VAL.COMPS < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超过_v_1_rel",
@@ -104743,7 +104665,7 @@ originally le + zhe but there is evidence for GUO
 """
 [tōng guò] to pass; to pass through;
 """
-  [ STEM < "通", "过" >,
+  [ STEM < "通过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "通", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_通过_v_1_rel" ],
     TRAITS native_token_list ].

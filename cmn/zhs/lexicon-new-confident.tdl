@@ -54,91 +54,87 @@
 ; Tokenizers split "一百" into "一 百" — multi-word STEMs match consecutive tokens.
 
 ; digit × 十
-一十_j := a_-_num_le & [ STEM < "一", "十" >, SYNSEM.LKEYS.KEYREL.CARG "10", TRAITS native_token_list ].
-二十_j2 := a_-_num_le & [ STEM < "二", "十" >, SYNSEM.LKEYS.KEYREL.CARG "20", TRAITS native_token_list ].
-两十_j := a_-_num_le & [ STEM < "两", "十" >, SYNSEM.LKEYS.KEYREL.CARG "20", TRAITS native_token_list ].
-三十_j2 := a_-_num_le & [ STEM < "三", "十" >, SYNSEM.LKEYS.KEYREL.CARG "30", TRAITS native_token_list ].
-四十_j2 := a_-_num_le & [ STEM < "四", "十" >, SYNSEM.LKEYS.KEYREL.CARG "40", TRAITS native_token_list ].
-五十_j2 := a_-_num_le & [ STEM < "五", "十" >, SYNSEM.LKEYS.KEYREL.CARG "50", TRAITS native_token_list ].
-六十_j2 := a_-_num_le & [ STEM < "六", "十" >, SYNSEM.LKEYS.KEYREL.CARG "60", TRAITS native_token_list ].
-七十_j2 := a_-_num_le & [ STEM < "七", "十" >, SYNSEM.LKEYS.KEYREL.CARG "70", TRAITS native_token_list ].
-八十_j2 := a_-_num_le & [ STEM < "八", "十" >, SYNSEM.LKEYS.KEYREL.CARG "80", TRAITS native_token_list ].
-九十_j2 := a_-_num_le & [ STEM < "九", "十" >, SYNSEM.LKEYS.KEYREL.CARG "90", TRAITS native_token_list ].
-几十_j2 := a_-_num_le & [ STEM < "几", "十" >, SYNSEM.LKEYS.KEYREL.CARG "tens", TRAITS native_token_list ].
-
+一十_j := a_-_num_le & [ STEM < "一十" >, SYNSEM.LKEYS.KEYREL.CARG "10", TRAITS native_token_list ].
+两十_j := a_-_num_le & [ STEM < "两十" >, SYNSEM.LKEYS.KEYREL.CARG "20", TRAITS native_token_list ].
+三十_j2 := a_-_num_le & [ STEM < "三十" >, SYNSEM.LKEYS.KEYREL.CARG "30", TRAITS native_token_list ].
+四十_j2 := a_-_num_le & [ STEM < "四十" >, SYNSEM.LKEYS.KEYREL.CARG "40", TRAITS native_token_list ].
+五十_j2 := a_-_num_le & [ STEM < "五十" >, SYNSEM.LKEYS.KEYREL.CARG "50", TRAITS native_token_list ].
+六十_j2 := a_-_num_le & [ STEM < "六十" >, SYNSEM.LKEYS.KEYREL.CARG "60", TRAITS native_token_list ].
+七十_j2 := a_-_num_le & [ STEM < "七十" >, SYNSEM.LKEYS.KEYREL.CARG "70", TRAITS native_token_list ].
+八十_j2 := a_-_num_le & [ STEM < "八十" >, SYNSEM.LKEYS.KEYREL.CARG "80", TRAITS native_token_list ].
+九十_j2 := a_-_num_le & [ STEM < "九十" >, SYNSEM.LKEYS.KEYREL.CARG "90", TRAITS native_token_list ].
 ; digit × 百
-一百_j := a_-_num_le & [ STEM < "一", "百" >, SYNSEM.LKEYS.KEYREL.CARG "100", TRAITS native_token_list ].
-两百_j2 := a_-_num_le & [ STEM < "两", "百" >, SYNSEM.LKEYS.KEYREL.CARG "200", TRAITS native_token_list ].
-三百_j := a_-_num_le & [ STEM < "三", "百" >, SYNSEM.LKEYS.KEYREL.CARG "300", TRAITS native_token_list ].
-四百_j := a_-_num_le & [ STEM < "四", "百" >, SYNSEM.LKEYS.KEYREL.CARG "400", TRAITS native_token_list ].
-五百_j := a_-_num_le & [ STEM < "五", "百" >, SYNSEM.LKEYS.KEYREL.CARG "500", TRAITS native_token_list ].
-六百_j := a_-_num_le & [ STEM < "六", "百" >, SYNSEM.LKEYS.KEYREL.CARG "600", TRAITS native_token_list ].
-七百_j := a_-_num_le & [ STEM < "七", "百" >, SYNSEM.LKEYS.KEYREL.CARG "700", TRAITS native_token_list ].
-八百_j := a_-_num_le & [ STEM < "八", "百" >, SYNSEM.LKEYS.KEYREL.CARG "800", TRAITS native_token_list ].
-九百_j := a_-_num_le & [ STEM < "九", "百" >, SYNSEM.LKEYS.KEYREL.CARG "900", TRAITS native_token_list ].
-几百_j := a_-_num_le & [ STEM < "几", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+一百_j := a_-_num_le & [ STEM < "一百" >, SYNSEM.LKEYS.KEYREL.CARG "100", TRAITS native_token_list ].
+三百_j := a_-_num_le & [ STEM < "三百" >, SYNSEM.LKEYS.KEYREL.CARG "300", TRAITS native_token_list ].
+四百_j := a_-_num_le & [ STEM < "四百" >, SYNSEM.LKEYS.KEYREL.CARG "400", TRAITS native_token_list ].
+五百_j := a_-_num_le & [ STEM < "五百" >, SYNSEM.LKEYS.KEYREL.CARG "500", TRAITS native_token_list ].
+六百_j := a_-_num_le & [ STEM < "六百" >, SYNSEM.LKEYS.KEYREL.CARG "600", TRAITS native_token_list ].
+七百_j := a_-_num_le & [ STEM < "七百" >, SYNSEM.LKEYS.KEYREL.CARG "700", TRAITS native_token_list ].
+八百_j := a_-_num_le & [ STEM < "八百" >, SYNSEM.LKEYS.KEYREL.CARG "800", TRAITS native_token_list ].
+九百_j := a_-_num_le & [ STEM < "九百" >, SYNSEM.LKEYS.KEYREL.CARG "900", TRAITS native_token_list ].
+几百_j := a_-_num_le & [ STEM < "几百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
 
 ; digit × 千
-一千_j := a_-_num_le & [ STEM < "一", "千" >, SYNSEM.LKEYS.KEYREL.CARG "1000", TRAITS native_token_list ].
-两千_j := a_-_num_le & [ STEM < "两", "千" >, SYNSEM.LKEYS.KEYREL.CARG "2000", TRAITS native_token_list ].
-三千_j := a_-_num_le & [ STEM < "三", "千" >, SYNSEM.LKEYS.KEYREL.CARG "3000", TRAITS native_token_list ].
-四千_j := a_-_num_le & [ STEM < "四", "千" >, SYNSEM.LKEYS.KEYREL.CARG "4000", TRAITS native_token_list ].
-五千_j := a_-_num_le & [ STEM < "五", "千" >, SYNSEM.LKEYS.KEYREL.CARG "5000", TRAITS native_token_list ].
-六千_j := a_-_num_le & [ STEM < "六", "千" >, SYNSEM.LKEYS.KEYREL.CARG "6000", TRAITS native_token_list ].
-七千_j := a_-_num_le & [ STEM < "七", "千" >, SYNSEM.LKEYS.KEYREL.CARG "7000", TRAITS native_token_list ].
-八千_j := a_-_num_le & [ STEM < "八", "千" >, SYNSEM.LKEYS.KEYREL.CARG "8000", TRAITS native_token_list ].
-九千_j := a_-_num_le & [ STEM < "九", "千" >, SYNSEM.LKEYS.KEYREL.CARG "9000", TRAITS native_token_list ].
-几千_j := a_-_num_le & [ STEM < "几", "千" >, SYNSEM.LKEYS.KEYREL.CARG "thousands", TRAITS native_token_list ].
+一千_j := a_-_num_le & [ STEM < "一千" >, SYNSEM.LKEYS.KEYREL.CARG "1000", TRAITS native_token_list ].
+两千_j := a_-_num_le & [ STEM < "两千" >, SYNSEM.LKEYS.KEYREL.CARG "2000", TRAITS native_token_list ].
+三千_j := a_-_num_le & [ STEM < "三千" >, SYNSEM.LKEYS.KEYREL.CARG "3000", TRAITS native_token_list ].
+四千_j := a_-_num_le & [ STEM < "四千" >, SYNSEM.LKEYS.KEYREL.CARG "4000", TRAITS native_token_list ].
+五千_j := a_-_num_le & [ STEM < "五千" >, SYNSEM.LKEYS.KEYREL.CARG "5000", TRAITS native_token_list ].
+六千_j := a_-_num_le & [ STEM < "六千" >, SYNSEM.LKEYS.KEYREL.CARG "6000", TRAITS native_token_list ].
+七千_j := a_-_num_le & [ STEM < "七千" >, SYNSEM.LKEYS.KEYREL.CARG "7000", TRAITS native_token_list ].
+八千_j := a_-_num_le & [ STEM < "八千" >, SYNSEM.LKEYS.KEYREL.CARG "8000", TRAITS native_token_list ].
+九千_j := a_-_num_le & [ STEM < "九千" >, SYNSEM.LKEYS.KEYREL.CARG "9000", TRAITS native_token_list ].
+几千_j := a_-_num_le & [ STEM < "几千" >, SYNSEM.LKEYS.KEYREL.CARG "thousands", TRAITS native_token_list ].
 
 ; digit × 万
-一万_j := a_-_num_le & [ STEM < "一", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000", TRAITS native_token_list ].
-两万_j := a_-_num_le & [ STEM < "两", "万" >, SYNSEM.LKEYS.KEYREL.CARG "20000", TRAITS native_token_list ].
-三万_j := a_-_num_le & [ STEM < "三", "万" >, SYNSEM.LKEYS.KEYREL.CARG "30000", TRAITS native_token_list ].
-四万_j := a_-_num_le & [ STEM < "四", "万" >, SYNSEM.LKEYS.KEYREL.CARG "40000", TRAITS native_token_list ].
-五万_j := a_-_num_le & [ STEM < "五", "万" >, SYNSEM.LKEYS.KEYREL.CARG "50000", TRAITS native_token_list ].
-六万_j := a_-_num_le & [ STEM < "六", "万" >, SYNSEM.LKEYS.KEYREL.CARG "60000", TRAITS native_token_list ].
-七万_j := a_-_num_le & [ STEM < "七", "万" >, SYNSEM.LKEYS.KEYREL.CARG "70000", TRAITS native_token_list ].
-八万_j := a_-_num_le & [ STEM < "八", "万" >, SYNSEM.LKEYS.KEYREL.CARG "80000", TRAITS native_token_list ].
-九万_j := a_-_num_le & [ STEM < "九", "万" >, SYNSEM.LKEYS.KEYREL.CARG "90000", TRAITS native_token_list ].
-十万_j := a_-_num_le & [ STEM < "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
-几万_j := a_-_num_le & [ STEM < "几", "万" >, SYNSEM.LKEYS.KEYREL.CARG "tens_of_thousands", TRAITS native_token_list ].
-几十万_j := a_-_num_le & [ STEM < "几", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_thousands", TRAITS native_token_list ].
-几百万_j := a_-_num_le & [ STEM < "几", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
+一万_j := a_-_num_le & [ STEM < "一万" >, SYNSEM.LKEYS.KEYREL.CARG "10000", TRAITS native_token_list ].
+两万_j := a_-_num_le & [ STEM < "两万" >, SYNSEM.LKEYS.KEYREL.CARG "20000", TRAITS native_token_list ].
+三万_j := a_-_num_le & [ STEM < "三万" >, SYNSEM.LKEYS.KEYREL.CARG "30000", TRAITS native_token_list ].
+四万_j := a_-_num_le & [ STEM < "四万" >, SYNSEM.LKEYS.KEYREL.CARG "40000", TRAITS native_token_list ].
+五万_j := a_-_num_le & [ STEM < "五万" >, SYNSEM.LKEYS.KEYREL.CARG "50000", TRAITS native_token_list ].
+六万_j := a_-_num_le & [ STEM < "六万" >, SYNSEM.LKEYS.KEYREL.CARG "60000", TRAITS native_token_list ].
+七万_j := a_-_num_le & [ STEM < "七万" >, SYNSEM.LKEYS.KEYREL.CARG "70000", TRAITS native_token_list ].
+八万_j := a_-_num_le & [ STEM < "八万" >, SYNSEM.LKEYS.KEYREL.CARG "80000", TRAITS native_token_list ].
+九万_j := a_-_num_le & [ STEM < "九万" >, SYNSEM.LKEYS.KEYREL.CARG "90000", TRAITS native_token_list ].
+十万_j := a_-_num_le & [ STEM < "十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+几万_j := a_-_num_le & [ STEM < "几万" >, SYNSEM.LKEYS.KEYREL.CARG "tens_of_thousands", TRAITS native_token_list ].
+几十万_j := a_-_num_le & [ STEM < "几十万" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_thousands", TRAITS native_token_list ].
+几百万_j := a_-_num_le & [ STEM < "几百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
 
 ; digit × 亿
-一亿_j := a_-_num_le & [ STEM < "一", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "100000000", TRAITS native_token_list ].
-两亿_j := a_-_num_le & [ STEM < "两", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "200000000", TRAITS native_token_list ].
-三亿_j := a_-_num_le & [ STEM < "三", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "300000000", TRAITS native_token_list ].
-几亿_j := a_-_num_le & [ STEM < "几", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_millions", TRAITS native_token_list ].
-十亿_j := a_-_num_le & [ STEM < "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+一亿_j := a_-_num_le & [ STEM < "一亿" >, SYNSEM.LKEYS.KEYREL.CARG "100000000", TRAITS native_token_list ].
+两亿_j := a_-_num_le & [ STEM < "两亿" >, SYNSEM.LKEYS.KEYREL.CARG "200000000", TRAITS native_token_list ].
+三亿_j := a_-_num_le & [ STEM < "三亿" >, SYNSEM.LKEYS.KEYREL.CARG "300000000", TRAITS native_token_list ].
+几亿_j := a_-_num_le & [ STEM < "几亿" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_millions", TRAITS native_token_list ].
+十亿_j := a_-_num_le & [ STEM < "十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
 
 ; Higher compositions: X百万, X千万, X十万, X十亿
-百万_j := a_-_num_le & [ STEM < "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
-千万_j := a_-_num_le & [ STEM < "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
-百亿_j := a_-_num_le & [ STEM < "百", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "10000000000", TRAITS native_token_list ].
+百万_j := a_-_num_le & [ STEM < "百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+千万_j := a_-_num_le & [ STEM < "千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+百亿_j := a_-_num_le & [ STEM < "百亿" >, SYNSEM.LKEYS.KEYREL.CARG "10000000000", TRAITS native_token_list ].
 
 ; digit × 十 × 万
-一十万_j := a_-_num_le & [ STEM < "一", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
-两十万_j := a_-_num_le & [ STEM < "两", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "200000", TRAITS native_token_list ].
-三十万_j := a_-_num_le & [ STEM < "三", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "300000", TRAITS native_token_list ].
-四十万_j := a_-_num_le & [ STEM < "四", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "400000", TRAITS native_token_list ].
-五十万_j := a_-_num_le & [ STEM < "五", "十", "万" >, SYNSEM.LKEYS.KEYREL.CARG "500000", TRAITS native_token_list ].
+一十万_j := a_-_num_le & [ STEM < "一十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+两十万_j := a_-_num_le & [ STEM < "两十万" >, SYNSEM.LKEYS.KEYREL.CARG "200000", TRAITS native_token_list ].
+三十万_j := a_-_num_le & [ STEM < "三十万" >, SYNSEM.LKEYS.KEYREL.CARG "300000", TRAITS native_token_list ].
+四十万_j := a_-_num_le & [ STEM < "四十万" >, SYNSEM.LKEYS.KEYREL.CARG "400000", TRAITS native_token_list ].
+五十万_j := a_-_num_le & [ STEM < "五十万" >, SYNSEM.LKEYS.KEYREL.CARG "500000", TRAITS native_token_list ].
 
 ; digit × 百 × 万
-一百万_j := a_-_num_le & [ STEM < "一", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
-两百万_j := a_-_num_le & [ STEM < "两", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "2000000", TRAITS native_token_list ].
-三百万_j := a_-_num_le & [ STEM < "三", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "3000000", TRAITS native_token_list ].
-五百万_j := a_-_num_le & [ STEM < "五", "百", "万" >, SYNSEM.LKEYS.KEYREL.CARG "5000000", TRAITS native_token_list ].
+一百万_j := a_-_num_le & [ STEM < "一百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+两百万_j := a_-_num_le & [ STEM < "两百万" >, SYNSEM.LKEYS.KEYREL.CARG "2000000", TRAITS native_token_list ].
+三百万_j := a_-_num_le & [ STEM < "三百万" >, SYNSEM.LKEYS.KEYREL.CARG "3000000", TRAITS native_token_list ].
+五百万_j := a_-_num_le & [ STEM < "五百万" >, SYNSEM.LKEYS.KEYREL.CARG "5000000", TRAITS native_token_list ].
 
 ; digit × 千 × 万
-一千万_j := a_-_num_le & [ STEM < "一", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
-两千万_j := a_-_num_le & [ STEM < "两", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "20000000", TRAITS native_token_list ].
-三千万_j := a_-_num_le & [ STEM < "三", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "30000000", TRAITS native_token_list ].
-五千万_j := a_-_num_le & [ STEM < "五", "千", "万" >, SYNSEM.LKEYS.KEYREL.CARG "50000000", TRAITS native_token_list ].
+一千万_j := a_-_num_le & [ STEM < "一千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+两千万_j := a_-_num_le & [ STEM < "两千万" >, SYNSEM.LKEYS.KEYREL.CARG "20000000", TRAITS native_token_list ].
+三千万_j := a_-_num_le & [ STEM < "三千万" >, SYNSEM.LKEYS.KEYREL.CARG "30000000", TRAITS native_token_list ].
+五千万_j := a_-_num_le & [ STEM < "五千万" >, SYNSEM.LKEYS.KEYREL.CARG "50000000", TRAITS native_token_list ].
 
 ; digit × 十 × 亿
-一十亿_j := a_-_num_le & [ STEM < "一", "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
-两十亿_j := a_-_num_le & [ STEM < "两", "十", "亿" >, SYNSEM.LKEYS.KEYREL.CARG "2000000000", TRAITS native_token_list ].
+一十亿_j := a_-_num_le & [ STEM < "一十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+两十亿_j := a_-_num_le & [ STEM < "两十亿" >, SYNSEM.LKEYS.KEYREL.CARG "2000000000", TRAITS native_token_list ].
 
 ; 首次 means "for the first time", pre-VP adverb modifying verbs (首次夺得, 首次公开发行, 首次在医院过夜)
 首次_r_1 := adv_-_vp-pre_le &
@@ -3163,7 +3159,7 @@
 
 ; 第五 "fifth" - common noun, ordinal number used as noun (获得第五名)
 第五_n_1 := n_-_le &
-  [ STEM < "第", "五" >,
+  [ STEM < "第五" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第五_n_1_rel",
     TRAITS native_token_list ].
@@ -4113,7 +4109,7 @@
 ; as 一 块 (vanilla.rpp), which the grammar analyses as it does 两 块. The word 一块 is the
 ; adverb "together" (我们 一块 去); it has the two-token stem, like 有人_n.
 一块_r_1 := adv_-_vp-pre_le &
-  [ STEM < "一", "块" >,
+  [ STEM < "一块" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一块_a_1_rel",
     TRAITS native_token_list ].
@@ -10120,7 +10116,7 @@
 
 ; Sentence-initial interjection meaning "that's right/exactly"
 没错_r_1 := adv_-_ij-prehd_le &
-  [ STEM < "没", "错" >,
+  [ STEM < "没错" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没错_a_1_rel",
     TRAITS native_token_list ].
@@ -11299,7 +11295,7 @@
 
 ; Transitive verb with resultative aspect - 见 + 过, seen (从未见过, 以前见过)
 见过_v_1 := v_np_le &
-  [ STEM < "见", "过" >,
+  [ STEM < "见过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "见", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_见过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -13505,7 +13501,7 @@
 
 ; Transitive verb meaning "to bypass/circumvent"; 绕过加州官员, 绕过国会 takes NP object
 绕过_v_1 := v_np_le &
-  [ STEM < "绕", "过" >,
+  [ STEM < "绕过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绕", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_绕过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -17873,7 +17869,7 @@
 
 ; Interjection/exclamation meaning "great/wonderful" (那太好了, 太好了)
 太好了_r_1 := adv_-_ij_le &
-  [ STEM < "太好", "了" >,
+  [ STEM < "太好了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "太", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_太好了_a_1_rel",
     TRAITS native_token_list ].
@@ -22674,7 +22670,7 @@
 
 ; 就算 "even if" - pre-head subordinating conjunction
 就算_sc := conj_-_sub-pre_le &
-  [ STEM < "就", "算" >,
+  [ STEM < "就算" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_就算_subord_rel",
     TRAITS native_token_list ].
@@ -30332,7 +30328,7 @@
 
 ; Intransitive verb meaning "to take office/inaugurate": 就职以来, 举行就职典礼
 就职_v_1 := v_-_le &
-  [ STEM < "就", "职" >,
+  [ STEM < "就职" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就职_v_1_rel" ],
     TRAITS native_token_list ].
@@ -38040,7 +38036,7 @@
 
 ; "far exceed" - transitive verb (远超过复兴党)
 远超过_v_1 := v_np_le &
-  [ STEM < "远超", "过" >,
+  [ STEM < "远超过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "远", LENGTH more-than-two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_远超过_v_1_rel" ],
     TRAITS native_token_list ].
@@ -41526,7 +41522,7 @@
 
 ; Common noun "employment opportunities/job opportunities"
 就业机会_n_1 := n_-_le &
-  [ STEM < "就", "业机会" >,
+  [ STEM < "就业机会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_就业机会_n_1_rel",
     TRAITS native_token_list ].
@@ -43304,7 +43300,7 @@
 
 ; Adverb - "have no way to", modal adverb modifying VP
 没法_r_1 := adv_-_vp-pre_le &
-  [ STEM < "没", "法" >,
+  [ STEM < "没法" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没法_a_1_rel",
     TRAITS native_token_list ].
@@ -44641,7 +44637,7 @@
 
 ; 美的 means "beautiful" - predicative adjective
 美的_j_1 := a_-_pred_le &
-  [ STEM < "美", "的" >,
+  [ STEM < "美的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "美", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_美的_a_1_rel",
     TRAITS native_token_list ].
@@ -46650,14 +46646,14 @@
 
 ; "go to bed" - verb-object compound, intransitive (准备就寝)
 就寝_v_1 := v_-_le &
-  [ STEM < "就", "寝" >,
+  [ STEM < "就寝" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就寝_v_1_rel" ],
     TRAITS native_token_list ].
 
 ; "inauguration ceremony" - general common noun
 就职典礼_n_1 := n_-_le &
-  [ STEM < "就", "职典礼" >,
+  [ STEM < "就职典礼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_就职典礼_n_1_rel",
     TRAITS native_token_list ].
@@ -49475,7 +49471,7 @@
     TRAITS native_token_list ].
 
 就业_n_1 := n_-_le &
-  [ STEM < "就", "业" >,
+  [ STEM < "就业" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "就", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_就业_n_1_rel" ],
     TRAITS native_token_list ].
@@ -50051,7 +50047,7 @@
 ; 第一 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
 ; Ordinal number: "第一 天", "第一 个".
 第一_j_2 := a_-_att_le &
-  [ STEM < "第", "一" >,
+  [ STEM < "第一" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第一_a_1_rel",
     TRAITS native_token_list ].
@@ -50059,7 +50055,7 @@
 ; 第二 — existing entry is conj_-_sub-pre_le (subordinating conjunction, wrong type).
 ; Ordinal number: "第二 天", "第二 次".
 第二_j_2 := a_-_att_le &
-  [ STEM < "第", "二" >,
+  [ STEM < "第二" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "第", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_第二_a_1_rel",
     TRAITS native_token_list ].
@@ -50332,7 +50328,7 @@
 ; 跃过 — no existing entry. REPP splits to 跃+过.
 ; Transitive verb: "跃过 裂缝 沟壑" (leap over).
 跃过_v_1 := v_np_le &
-  [ STEM < "跃", "过" >,
+  [ STEM < "跃过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "跃", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_跃过_v_1_rel",
     TRAITS native_token_list ].
@@ -51209,7 +51205,7 @@
 ;; and its type made X 在内 a locative modifier of a verb. Now the two tokens REPP writes,
 ;; and the type the verb 包括 selects (包括_v_3 at the end of this file).
 在内_p := p_-_within_le &
-  [ STEM < "在", "内" >,
+  [ STEM < "在内" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "在", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_在内_p_rel",
     TRAITS native_token_list ].
@@ -52729,7 +52725,7 @@ rdquot-marker-ascii := rquote &
     TRAITS native_token_list ].
 
 s_更多_d := d_-_nocls_le &
-  [ STEM < "更", "多" >,
+  [ STEM < "更多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "更", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
@@ -53001,7 +52997,7 @@ s_更多_d := d_-_nocls_le &
 ;;; 这 一 directly before a noun, no classifier (2026-12-07): 这 一 提议, 这 一 问题.
 ;;; Formal written Chinese.
 这一_d := d_-_d-prox-nocls_le &
-  [ STEM < "这", "一" >,
+  [ STEM < "这一" >,
     SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED prox_dem_q_rel,
@@ -53009,7 +53005,7 @@ s_更多_d := d_-_nocls_le &
 
 ;;; More approximators before a numeral (2026-12-07): 超 过 2000 个 航班, 多达 50 万 辆.
 超过_r_num := adv_-_num-pre_le &
-  [ STEM < "超", "过" >,
+  [ STEM < "超过" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超过_a_num_rel",
     TRAITS native_token_list ].
@@ -53028,7 +53024,7 @@ s_更多_d := d_-_nocls_le &
 
 ;;; 极 了 after an adjective (2026-12-07): 高兴 极 了.
 极了_r := adv_-_deg-post_le &
-  [ STEM < "极", "了" >,
+  [ STEM < "极了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_极了_a_1_rel",
     TRAITS native_token_list ].
@@ -53038,13 +53034,13 @@ s_更多_d := d_-_nocls_le &
 ;;; rslt-comp-得了 mark as second members of a compound; a verb entry for 了 itself would
 ;;; compete with the aspect marker after every verb.
 不了_v_pot := v_-_le &
-  [ STEM < "不", "了" >,
+  [ STEM < "不了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不了_v_pot_rel",
     TRAITS native_token_list ].
 
 得了_v_pot := v_-_le &
-  [ STEM < "得", "了" >,
+  [ STEM < "得了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "得", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_得了_v_pot_rel",
     TRAITS native_token_list ].
@@ -53201,7 +53197,7 @@ s_更多_d := d_-_nocls_le &
     TRAITS native_token_list ].
 
 广为人知_j_1 := a_-_pred_le &
-  [ STEM < "广为", "人知" >,
+  [ STEM < "广为人知" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "广", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_广为人知_a_1_rel",
     TRAITS native_token_list ].
@@ -53601,13 +53597,13 @@ s_更多_d := d_-_nocls_le &
 ;; have two-token stems. 五言 "five characters to the line" is a noun that modifies the
 ;; name of the form (五言 绝句, 五言 古诗). 盛唐 and 初唐 are periods, typed like 唐代.
 五言_n_1 := n_-_le &
-  [ STEM < "五", "言" >,
+  [ STEM < "五言" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "五", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_五言_n_1_rel" ],
     TRAITS native_token_list ].
 
 七言_n_1 := n_-_le &
-  [ STEM < "七", "言" >,
+  [ STEM < "七言" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "七", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_七言_n_1_rel" ],
     TRAITS native_token_list ].
@@ -54097,7 +54093,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 一点 has no entry of its own and reaches the parser divided, so that 一 + 点 as numeral +
 ;; classifier or clock time (下午 一点) stays available.
 一点_r_1 := adv_-_deg-post_le &
-  [ STEM < "一", "点" >,
+  [ STEM < "一点" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一点_r_1_rel",
     TRAITS native_token_list ].
@@ -54148,7 +54144,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 很快 before the subject (但 很快 她 就 意识 到), as 之后_r_1.
 ;; 2026-12-08: two tokens, see 很快_r_1 in lexicon.tdl.
 很快_r_2 := adv_-_s-pre-rel_le &
-  [ STEM < "很", "快" >,
+  [ STEM < "很快" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_很快_r_2_rel",
     TRAITS native_token_list ].
@@ -54237,7 +54233,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 零和 'zero-sum', attributive only (避免 零 和 思维). Two tokens: the segmenter cuts it as 零 和.
 零和_j_1 := a_-_att_le &
-  [ STEM < "零", "和" >,
+  [ STEM < "零和" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_零和_a_1_rel",
     TRAITS native_token_list ].
@@ -54506,7 +54502,7 @@ hyphen-dash-marker := appositive-dash &
 ;; 2026-12-08: 科莫多 (Komodo), which the segmenter writes 科莫 多 (科莫 多 国家 公园). With
 ;; 科莫_n_1 (Cuomo) alone the chunk parsed with a person's name and the quantity word 多.
 科莫多_n_1 := n_-_l_pn_le &
-  [ STEM < "科莫", "多" >,
+  [ STEM < "科莫多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "科", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "科莫多",
     TRAITS native_token_list ].
@@ -54591,7 +54587,7 @@ hyphen-dash-marker := appositive-dash &
 ;; never reached; this entry has the two tokens. (出_v_1 itself is not of the serial class:
 ;; 出 is far more often the second half of 反映 出, 做 出, 提 出.)
 出_门_v_ser := v_-_ser_le &
-  [ STEM < "出", "门" >,
+  [ STEM < "出门" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "出", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_出门_v_1_rel" ],
     TRAITS native_token_list ].
@@ -54635,7 +54631,7 @@ hyphen-dash-marker := appositive-dash &
 ;;; Prepositions with a verb phrase or clause as complement (p_-_vp-mod_le, p_-_cl-mod_le):
 ;;; 为了 救 朋友, 为 确保 和平, 通过 强化 同盟; 随着 数量 逐年 增加.
 为了_p_vp := p_-_vp-mod_le &
-  [ STEM < "为", "了" >,
+  [ STEM < "为了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "为", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_为了_p_rel",
     TRAITS native_token_list ].
@@ -54650,7 +54646,7 @@ hyphen-dash-marker := appositive-dash &
 ;;; (a second definition of prep-vp-mod-lex), with the complement not the copula: *他 通过 是
 ;;; 学生 了解 中国. The two are one entry here; the copula restriction is kept on this entry.
 通过_p_vp := p_-_vp-mod_le &
-  [ STEM < "通", "过" >,
+  [ STEM < "通过" >,
     SYNSEM.LOCAL.CAT [ HEAD.CHAR [ FCHAR "通", LENGTH two ],
                        VAL.COMPS < [ LOCAL.CAT.HEAD.COP - ] > ],
     SYNSEM.LKEYS.KEYREL.PRED "_通过_p_rel",
@@ -54778,7 +54774,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 超大陆 "supercontinent"; the segmenter writes 超 大陆 (更 大 的 超 大陆).
 超大陆_n_1 := n_-_le &
-  [ STEM < "超", "大陆" >,
+  [ STEM < "超大陆" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "超", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_超大陆_n_1_rel",
     TRAITS native_token_list ].
@@ -55049,7 +55045,7 @@ hyphen-dash-marker := appositive-dash &
 ;; have two-token stems and the compositional 特别 + 是 (他 特别 是 一 个 好 人) stays possible.
 ;; Tested on: 特别是 以色列 士兵 要求 更 高 的 价格 。
 特别是_r_2 := adv_-_np-pre_le &
-  [ STEM < "特别", "是" >,
+  [ STEM < "特别是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
     TRAITS native_token_list ].
@@ -55073,7 +55069,7 @@ hyphen-dash-marker := appositive-dash &
     TRAITS native_token_list ].
 
 特别是_r_1 := adv_-_vp-pre_le &
-  [ STEM < "特别", "是" >,
+  [ STEM < "特别是" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "特", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_特别是_a_1_rel",
     TRAITS native_token_list ].
@@ -55087,14 +55083,14 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 极右翼 "the far right"; the segmenter writes 极 右翼 (极 右翼 的 德国 选择 党, 极 右翼 观点).
 极右翼_n_1 := n_-_le &
-  [ STEM < "极", "右翼" >,
+  [ STEM < "极右翼" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_极右翼_n_1_rel",
     TRAITS native_token_list ].
 
 ;; 未成年 "under age", attributive; the segmenter writes 未 成年 (未 成年 少女).
 未成年_j_1 := a_-_att_le &
-  [ STEM < "未", "成年" >,
+  [ STEM < "未成年" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "未", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_未成年_a_1_rel",
     TRAITS native_token_list ].
@@ -55202,7 +55198,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 一直以来 "all along", a time expression; the segmenter writes 一直 以来 (一直 以来 的 目标).
 一直以来_n_1 := n_-_tm_le &
-  [ STEM < "一直", "以来" >,
+  [ STEM < "一直以来" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一直以来_n_1_rel",
     TRAITS native_token_list ].
@@ -55216,7 +55212,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 互联互通 "connectivity"; the segmenter writes 互联 互通 (加强 中非 互联 互通).
 互联互通_n_1 := n_-_le &
-  [ STEM < "互联", "互通" >,
+  [ STEM < "互联互通" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "互", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_互联互通_n_1_rel",
     TRAITS native_token_list ].
@@ -55267,7 +55263,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 方济各 (Pope Francis); the segmenter writes 方济 各 (教皇 方济 各).
 方济各_n_1 := n_-_h_pn_le &
-  [ STEM < "方济", "各" >,
+  [ STEM < "方济各" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "方", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "方济各",
     TRAITS native_token_list ].
@@ -55399,7 +55395,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 数 百 "several hundred" (REPP writes 数百 as two tokens), like 几百_j.
-数百_j2 := a_-_num_le & [ STEM < "数", "百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+数百_j2 := a_-_num_le & [ STEM < "数百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
 
 ;; 2026-12-08: 首次 as a noun, "a first": 创下 了 多 个 “ 首次 ”, 实现 了 三 个 首次. 首次_r_1
 ;; is the adverb (首次 提出). Tested on: 此次 世界杯 创下 了 多 个 “ 首次 ” 。
@@ -55441,7 +55437,7 @@ tilde-marker := punctuation-end &
 ;; which had only the entries 一带 (localizer "the area of") and 一路 (adverb "all the way").
 ;; Tested on: 这 是 因为 中国 通过 “ 一带 一路 ” 倡议 多年 向 这些 国家 提供 贷款 ，
 一带一路_n_1 := n_-_pn_le &
-  [ STEM < "一带", "一路" >,
+  [ STEM < "一带一路" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "一带一路",
     TRAITS native_token_list ].
@@ -56118,12 +56114,6 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 长达 written as two tokens by the segmenter (长 达 25 小时); beside 长达_v_1
-长_达_v_1 := v_np_le &
-  [ STEM < "长", "达" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "长", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_长达_v_1_rel",
-    TRAITS native_token_list ].
-
 ;; 走 with a place phrase after it (独自 走 在 回家 路上), as 站_v_pploc
 走_v_pploc := v_pp-pre_le &
   [ STEM < "走" >,
@@ -56441,7 +56431,7 @@ tilde-marker := punctuation-end &
 
 ;; 近距离 'at close range' as adverbial, written as two tokens (近 距离 观察 它)
 近_距离_r_1 := adv_-_vp-pre_le &
-  [ STEM < "近", "距离" >,
+  [ STEM < "近距离" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "近", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_近距离_a_1_rel",
     TRAITS native_token_list ].
@@ -56534,7 +56524,7 @@ tilde-marker := punctuation-end &
 
 ;; 有的 'some' before a noun (有的 人); the preprocessor writes 有的 as 有 的, so the one-token 有的_n_1 is not reached
 有_的_d := d_-_nocls_le &
-  [ STEM < "有", "的" >,
+  [ STEM < "有的" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有的_q_rel",
     TRAITS native_token_list ].
@@ -56562,7 +56552,7 @@ tilde-marker := punctuation-end &
 
 ;; 开车 opening a serial verb phrase (开车 送 她 去 医院); the preprocessor writes 开车 as 开 车, as it does 出 门 (出_门_v_ser)
 开_车_v_ser := v_-_ser_le &
-  [ STEM < "开", "车" >,
+  [ STEM < "开车" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_开车_v_1_rel",
     TRAITS native_token_list ].
@@ -56710,7 +56700,7 @@ tilde-marker := punctuation-end &
 
 ;; 600d L379: 救援 工作 面临 极 大 困难. 极大 "enormous" written 极 大 by the segmenter; attributive (极大 困难); 极大_j_1 is the one-token predicative entry (recalled: 现代汉语词典 极大 形)
 极大_j_2 := a_-_att_le &
-  [ STEM < "极", "大" >,
+  [ STEM < "极大" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "极", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_极大_a_2_rel",
     TRAITS native_token_list ].
@@ -57214,15 +57204,9 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 600d L1166: 继续 低 头 吃草 ; 低头 written as two tokens by the segmenter; beside 低头_v_1.
-低头_v_2 := v_-_ser_le &
-  [ STEM < "低", "头" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "低", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_低头_v_1_rel",
-    TRAITS native_token_list ].
-
 ;; 600d L13, L681: 打击 有 组织 野生 动物 犯罪 / 打击 有 组织 犯罪 的 机构. 有组织 "organized", a non-predicative attributive (有组织犯罪 organized crime); the segmenter writes it 有 组织 (recalled: 现代汉语词典 有组织; no source looked up)
 有组织_j_1 := a_-_att_le &
-  [ STEM < "有", "组织" >,
+  [ STEM < "有组织" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_有组织_a_1_rel",
     TRAITS native_token_list ].
@@ -57257,7 +57241,7 @@ tilde-marker := punctuation-end &
 
 ;; 600d L493: 尽管 可 再生 能源 有所 进展. 可再生 "renewable" written 可 再生 by the segmenter; attributive (可再生 能源) (recalled: 现代汉语词典 可再生)
 可再生_j_1 := a_-_att_le &
-  [ STEM < "可", "再生" >,
+  [ STEM < "可再生" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_可再生_a_1_rel",
     TRAITS native_token_list ].
@@ -57285,7 +57269,7 @@ tilde-marker := punctuation-end &
 
 ;; 600d L303: 联合国 儿童 基金会 和 救助 儿童 会. Save the Children (救助儿童会), an organization name written as three tokens
 救助儿童会_n_1 := n_-_l_pn_le &
-  [ STEM < "救助", "儿童", "会" >,
+  [ STEM < "救助儿童会" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "救", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.CARG "救助儿童会",
     TRAITS native_token_list ].
@@ -57306,7 +57290,7 @@ tilde-marker := punctuation-end &
 
 ;; 600d L941: 并 引发 了 反对党 提出 不 信任 投票 的 威胁 。 -- 不信任 "no confidence" (不信任投票, 不信任案), lexicalised; the segmenter writes 不 信任
 不信任_n_1 := n_-_le &
-  [ STEM < "不", "信任" >,
+  [ STEM < "不信任" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_不信任_n_1_rel",
     TRAITS native_token_list ].
@@ -57418,7 +57402,7 @@ tilde-marker := punctuation-end &
 
 ;; 600d L534: 馒头 与 包子 在 最 开始 是 同 一 种 食物 ; 最开始 "the very beginning", a time word, written as two tokens by the segmenter.
 最开始_n_1 := n_-_tm_le &
-  [ STEM < "最", "开始" >,
+  [ STEM < "最开始" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "最", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_最开始_n_1_rel",
     TRAITS native_token_list ].
@@ -57790,7 +57774,7 @@ T恤_n_1 := n_-_le &
 ;; looked up). 没 does not stand before an adjective (*没 高), so the negation is not 没 over
 ;; [有 X A]: 没有 is the preposition. REPP divides 没有, so the STEM has two members.
 没有_p_cmp := p_-_n-cmp-adj_le &
-  [ STEM < "没", "有" >,
+  [ STEM < "没有" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没有_p_cmp_rel",
     TRAITS native_token_list ].
@@ -57837,7 +57821,7 @@ T恤_n_1 := n_-_le &
 ;; 2026-12-09: 背对 "have one's back to" (他 背 对 着 说, 背对 着 门), which the segmenter divides;
 ;; the object may be left out. The only readings were 背 "recite" + 对 "correct" as a result.
 背对_v_1 := v_np_le &
-  [ STEM < "背", "对" >,
+  [ STEM < "背对" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "背", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_背对_v_1_rel",
     TRAITS native_token_list ].
@@ -58275,12 +58259,6 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 600e L895: 他们 决定 前去 一 探 究竟. The idiom 一探究竟 "go and find out" written as three tokens; 一探究竟_v_1 is the one-token form
-一探究竟_v_2 := v_-_le &
-  [ STEM < "一", "探", "究竟" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一探究竟_v_2_rel",
-    TRAITS native_token_list ].
-
 ;; 600e L916: 铜价 达到 10 周 高位. 铜价 "copper price" was not in the lexicon
 铜价_n_1 := n_-_le &
   [ STEM < "铜价" >,
@@ -58443,12 +58421,6 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 600e L1371: 数百 个 完好 无损 的 陶罐. The idiom 完好无损 "intact" written as two tokens; 完好无损_j_1 is the one-token form
-完好无损_j_2 := a_-_pred_le &
-  [ STEM < "完好", "无损" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "完", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_完好无损_a_2_rel",
-    TRAITS native_token_list ].
-
 
 ;; 600e L150: 香气 扑鼻. 扑鼻 "assail the nostrils" is a verb (verb-object compound); only the adjective 扑鼻_j_1 existed, which the gold line does not accept (recalled: 现代汉语词典 扑鼻 动)
 扑鼻_v_1 := v_-_le &
@@ -58643,12 +58615,6 @@ T恤_n_1 := n_-_le &
     TRAITS native_token_list ].
 
 ;; 600e L1079: 小 梅 妈妈 回答. The personal name 小梅 written as two tokens; 小梅_n is the one-token form
-小梅_n_2 := n_-_pn_le &
-  [ STEM < "小", "梅" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.CARG "小梅",
-    TRAITS native_token_list ].
-
 ;; 600e L220: 并 继续 支持 乌克兰 抵抗 俄罗斯 的 入侵. 支持 NP + VP "support NP in doing", object control as 推动_v_pivot; 支持_v_1 takes an NP only (recalled: Lü Shuxiang 八百词 支持)
 支持_v_pivot := v_np-vp_oequi_le &
   [ STEM < "支持" >,
@@ -58665,7 +58631,7 @@ T恤_n_1 := n_-_le &
 
 ;; 600e L86: 翻转 的 速度 可能 会 慢 一些. 一些 "a little (more)" after an adjective in comparison (慢 一些, 好 一些), as 一点_r_1 (胖 一点) (recalled: Lü Shuxiang 八百词 一些; Li & Thompson 1981 on comparison)
 一些_r_1 := adv_-_deg-post_le &
-  [ STEM < "一", "些" >,
+  [ STEM < "一些" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_一些_a_1_rel",
     TRAITS native_token_list ].

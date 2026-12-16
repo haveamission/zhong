@@ -33,15 +33,6 @@ And, of course, it is also compatible with 过  (this is similar to the behavior
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     TRAITS native_token_list ].
 
-没有_qp_2 := x_-_qpart_le &
-"""
-check: 没有_qp
-没有 will be split in preprocessing, so we need this split entry.
-"""
-  [ STEM < "没","有" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
-    TRAITS native_token_list ].
-
 
 
 
@@ -192,7 +183,7 @@ This is the normal perfective marker LE.
     TRAITS native_token_list ].
 
 我们_n := n_-_pr-1pl-excl_le &
-  [ STEM < "我", "们" >,
+  [ STEM < "我们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "我", LENGTH more-than-one ],
     TRAITS native_token_list ].
 
@@ -210,7 +201,7 @@ This is the normal perfective marker LE.
 
 
 咱们_n := n_-_pr-1pl-incl_le &
-  [ STEM < "咱", "们" >,
+  [ STEM < "咱们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "咱", LENGTH more-than-one ],
     TRAITS native_token_list ].
 
@@ -226,32 +217,27 @@ This is the normal perfective marker LE.
 
 
 你们_n := n_-_pr-2pl_le &
-  [ STEM < "你", "们" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "你", LENGTH more-than-one ],
-    TRAITS native_token_list ].
-
-s_你们_n := n_-_pr-2pl_le &
-  [ STEM < "你", "们" >,
+  [ STEM < "你们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "你", LENGTH more-than-one ],
     TRAITS native_token_list ].
 
 
 他们_n := n_-_pr-3pl_le &
-  [ STEM < "他", "们" >,
+  [ STEM < "他们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "他", LENGTH more-than-one ],
     SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG [ GENDER masc,
 				       ANIMACY human ],
     TRAITS native_token_list ].
 
 她们_n := n_-_pr-3pl_le &
-  [ STEM < "她", "们" >,
+  [ STEM < "她们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "她", LENGTH more-than-one ],
     SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG [ GENDER fem,
 				       ANIMACY human ],
     TRAITS native_token_list ].
 
 它们_n := n_-_pr-3pl_le &
-  [ STEM < "它", "们" >,
+  [ STEM < "它们" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "它", LENGTH more-than-one ],
     SYNSEM.LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY non-human,
     TRAITS native_token_list ].
@@ -266,7 +252,7 @@ s_你们_n := n_-_pr-2pl_le &
 
 
 有人_n := n_-_indef-pr_le &
- [ STEM < "有", "人" >,
+ [ STEM < "有人" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-one ],
    SYNSEM [ LOCAL.CONT.HOOK.INDEX.PNG.ANIMACY human,
 	    LKEYS [ ALTKEYREL.PRED some_q_rel ] ],
@@ -429,15 +415,6 @@ s_你们_n := n_-_pr-2pl_le &
     SYNSEM.LKEYS.KEYREL.PRED "_有没有_a_1_rel",
     TRAITS native_token_list ].
 
-s_有没有_r_q := adv_-_scop_q_le &
-"""
-有没 will be split in preprocessing, so we need this split entry.
-"""
-  [ STEM < "有","没","有" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "有", LENGTH more-than-two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_有没有_a_1_rel",
-    TRAITS native_token_list ].
-
 
 为什么_r_q := adv_-_scop_q_le &
   [ STEM < "为什么" >,
@@ -467,16 +444,6 @@ s_有没有_r_q := adv_-_scop_q_le &
 
 """
   [ STEM < "没有" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_没有_a_2_rel",
-    TRAITS native_token_list ].
-
-s_没有_r_q_1 := adv_-_scop-post_q_le &
-"""
-
-没有 is being split in in GREP, so we need this split entry.
-"""
-  [ STEM < "没", "有" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_没有_a_2_rel",
     TRAITS native_token_list ].
@@ -617,12 +584,6 @@ shide_sbj := v_shide-sbj_le &
 很多_d := d_-_nocls_le &
   [ STEM < "很多" >,
     SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
-	SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
-    TRAITS native_token_list ].
-
-s_很多_d := d_-_nocls_le &
-  [ STEM < "很","多" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "很", LENGTH two ],
 	SYNSEM.LKEYS.KEYREL.PRED many_q_rel,
     TRAITS native_token_list ].
@@ -1025,12 +986,6 @@ OK_ij := adv_-_ij_le &
     SYNSEM.LKEYS.KEYREL.PRED "_你好_x_rel",
     TRAITS native_token_list ].
 
-你+好_ij := adv_-_ij_le & 
-  [ STEM < "你", "好" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "你", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_你好_x_rel",
-    TRAITS native_token_list ].
-
 你们好_ij := adv_-_ij_le & 
   [ STEM < "你们好" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "你", LENGTH more-than-two ],
@@ -1043,18 +998,12 @@ OK_ij := adv_-_ij_le &
     SYNSEM.LKEYS.KEYREL.PRED "_你好_x_rel",
     TRAITS native_token_list ].
 
-您+好_ij := adv_-_ij_le & 
-  [ STEM < "您", "好" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "您", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_你好_x_rel",
-    TRAITS native_token_list ].
-
 s_对了_ij := adv_-_ij_le &
 """
 
 了 is split by default, so this requires 2 tokens.
 """
-  [ STEM < "对","了" >,
+  [ STEM < "对了" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_对了_x_rel",
     TRAITS native_token_list ].

@@ -815,7 +815,7 @@ ij_answer_bu_lfr := lexical_filtering_rule &
 ij_answer_meiyou_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ SYNSEM [ INTERJECTED na-or--,
                           LOCAL.CAT.HEAD +nvjrpdm ] ] >,
-    +INPUT < interjection-lex & [ STEM < "没", "有" > ] >,
+    +INPUT < interjection-lex & [ STEM < "没有" > ] >,
     +OUTPUT < >,
     +POSITION "C1>I1" ].
 
