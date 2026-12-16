@@ -58823,3 +58823,269 @@ T恤_n_1 := n_-_le &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "零", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.PRED "_零_a_att_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (cats1): nouns of verbs and adjectives that are also nouns in their own right
+;; (Zhu Dexi's 名动词 and 名形词). Such a word is used as a noun with no attributive to make it
+;; one: object of 有 and of the formal verbs 进行 / 作 / 加以 / 予以 / 给予 / 给以, modified by a
+;; classifier, head of a noun phrase (社会 发展). These are Zhu Dexi's functional criteria as
+;; summarised in 杨丽姣 et al., CCL 2022 (aclanthology 2022.ccl-1.11, sec. 2 and 3.1, read
+;; 2026-12-16), whose table 1 lists 178 名动词 (verbs and verb/adjectives that 现代汉语词典 7th
+;; ed. does not mark as nouns): 发展 支持 准备 努力 成功 胜利 独立 保护 管理 突破 …
+;; A word is given a noun here only if one of these sources, read 2026-12-16, supports it:
+;;   CCL 2022 table 1; or a Noun sense in en.wiktionary's Chinese entry in the meaning used;
+;;   or corpus tokens in one of Zhu's frames (此次 / 这次 / 此 轮 + V; 进行 + V).
+;; The noun is an n_-_le entry like 调查_n_1, 研究_n_1, 变化_n_1, 影响_n_1. Where it stands, the
+;; noun that the nominalization rules make of the verb is removed (nominalized_v+native_noun_lfr):
+;; one analysis, not two. The source and an example follow each name.
+;; 发展: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 技术 发展; 星舰 的 发展
+发展_n_1 := n_-_le &
+  [ STEM < "发展" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "发", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_发展_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 控制: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 交通 控制
+控制_n_1 := n_-_le &
+  [ STEM < "控制" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "控", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_控制_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 学习: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 学生 的 学习
+学习_n_1 := n_-_le &
+  [ STEM < "学习" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "学", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_学习_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 安排: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 工作 安排
+安排_n_1 := n_-_le &
+  [ STEM < "安排" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "安", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_安排_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 损害: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 受到 了 损害
+损害_n_1 := n_-_le &
+  [ STEM < "损害" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "损", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_损害_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 破坏: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 遭到 破坏; 造成 严重 破坏
+破坏_n_1 := n_-_le &
+  [ STEM < "破坏" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "破", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_破坏_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 指导: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 以 …… 为 指导
+指导_n_1 := n_-_le &
+  [ STEM < "指导" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "指", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_指导_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 支持: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "support; backing"; 情报 支持; 资金 支持
+支持_n_1 := n_-_le &
+  [ STEM < "支持" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "支", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_支持_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 处理: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 进行 …… 的 处理
+处理_n_1 := n_-_le &
+  [ STEM < "处理" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "处", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_处理_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 成功: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "success"; 获得 了 短暂 的 成功; 一 次 …… 成功
+成功_n_1 := n_-_le &
+  [ STEM < "成功" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "成", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_成功_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 喜爱: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 对猫 的 喜爱
+喜爱_n_1 := n_-_le &
+  [ STEM < "喜爱" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "喜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_喜爱_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 努力: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "endeavor; effort"; 做出 了 巨大 的 努力; 全球 努力
+努力_n_1 := n_-_le &
+  [ STEM < "努力" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "努", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_努力_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 准备: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "preparation"; 做 准备; 毫无 准备
+准备_n_1 := n_-_le &
+  [ STEM < "准备" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "准", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_准备_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 独立: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 地区 的 独立
+独立_n_1 := n_-_le &
+  [ STEM < "独立" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "独", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_独立_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 保护: CCL 2022 名动词表 (2022.ccl-1.11, 表1); 环境 保护
+保护_n_1 := n_-_le &
+  [ STEM < "保护" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保护_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 突破: CCL 2022 名动词表 (2022.ccl-1.11, 表1); Wiktionary Noun "breakthrough"; 技术 突破
+突破_n_1 := n_-_le &
+  [ STEM < "突破" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "突", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_突破_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 斗争: Wiktionary Noun "struggle; fight"; 内部 斗争; 作 斗争
+斗争_n_1 := n_-_le &
+  [ STEM < "斗争" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "斗", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_斗争_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 判决: Wiktionary Noun "judgement; court decision"; 离婚 判决
+判决_n_1 := n_-_le &
+  [ STEM < "判决" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "判", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_判决_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 争论: Wiktionary Noun "controversy; debate"; …… 的 争论
+争论_n_1 := n_-_le &
+  [ STEM < "争论" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "争", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_争论_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 游行: Wiktionary Noun "parade; demonstration"; 马车 游行
+游行_n_1 := n_-_le &
+  [ STEM < "游行" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "游", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_游行_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 加工: Wiktionary Noun "processing"; 处理 加工
+加工_n_1 := n_-_le &
+  [ STEM < "加工" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "加", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_加工_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 倾向: Wiktionary Noun "tendency"; 自杀 倾向
+倾向_n_1 := n_-_le &
+  [ STEM < "倾向" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "倾", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_倾向_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 震动: Wiktionary Noun "vibration; quake"; 引发 震动
+震动_n_1 := n_-_le &
+  [ STEM < "震动" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "震", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_震动_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 处罚: Wiktionary Noun "punishment; penalty"; 禁赛 处罚
+处罚_n_1 := n_-_le &
+  [ STEM < "处罚" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "处", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_处罚_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 联系: Wiktionary Noun "connection; relationship"; 与 足球 的 联系
+联系_n_1 := n_-_le &
+  [ STEM < "联系" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "联", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_联系_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 垄断: Wiktionary Noun "monopoly"; 科技 公司 的 垄断
+垄断_n_1 := n_-_le &
+  [ STEM < "垄断" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "垄", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_垄断_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 比喻: Wiktionary Noun "analogy; metaphor"; 你 的 比喻
+比喻_n_1 := n_-_le &
+  [ STEM < "比喻" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比喻_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 经历: Wiktionary Noun "experience"; 个人 经历
+经历_n_1 := n_-_le &
+  [ STEM < "经历" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "经", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_经历_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 回忆: Wiktionary Noun "memory; recollection"; 美好 回忆
+回忆_n_1 := n_-_le &
+  [ STEM < "回忆" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_回忆_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 不满: Wiktionary Noun "dissatisfaction"; 公众 不满
+不满_n_1 := n_-_le &
+  [ STEM < "不满" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "不", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_不满_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 开始: Wiktionary Noun "start; beginning"; 一个 好的 开始
+开始_n_1 := n_-_le &
+  [ STEM < "开始" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "开", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_开始_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 幸福: Wiktionary Noun "contentment"; 爱 和 幸福
+幸福_n_1 := n_-_le &
+  [ STEM < "幸福" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "幸", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_幸福_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 分歧: Wiktionary Noun "difference; dispute"; 存在 分歧
+分歧_n_1 := n_-_le &
+  [ STEM < "分歧" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_分歧_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 下跌: corpus, Zhu frame: 此次/这次/此 轮 下跌; 此次 下跌
+下跌_n_1 := n_-_le &
+  [ STEM < "下跌" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下跌_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 访问: corpus, Zhu frame: 此次 访问 (3); 进行 多日 访问 (gold); 进行 多日 访问
+访问_n_1 := n_-_le &
+  [ STEM < "访问" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "访", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_访问_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 会晤: corpus, Zhu frame: 此次 会晤 (2); 直接 会晤
+会晤_n_1 := n_-_le &
+  [ STEM < "会晤" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "会", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_会晤_n_1_rel",
+    TRAITS native_token_list ].
+
