@@ -59915,3 +59915,44 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_守护者_n_1_rel",
     TRAITS native_token_list ].
 
+
+;; 2026-12-16 (struct3): 那么 'so, that (much)', the demonstrative degree word before an adjective,
+;; as 这么_r_1 (en.wiktionary 那麼, Adverb "so; that": 那麼美, 你那麼能幹, 沒有那麼快 "not that fast",
+;; read 2026-12-16). See adv_-_deg-dem_le. Chunk: 转 起来 没 那么 容易 。
+那么_r_deg := adv_-_deg-dem_le &
+  [ STEM < "那么" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_那么_a_deg_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (struct3): 没 / 没有 negating the degree that 那么 / 这么 points to, the standard of
+;; comparison left out: 这个 流程 没有 那么 复杂 (learnchinesemandarinoftaiwan.blogspot.com, "Using
+;; 沒有 for 'not as...as'", read 2026-12-16: "When the comparison target is already clear, you can
+;; use 沒有那麼 + adjective"; en.wiktionary 那麼: 沒有那麼快 "not that fast"). 没 is the short form of
+;; 没有 before a predicate (as 没_r beside 没有_r_2). See adv_-_neg-deg_le. Chunk: 转 起来 没 那么 容易 。
+没_r_deg := adv_-_neg-deg_le &
+  [ STEM < "没" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _mei_x_rel,
+    TRAITS native_token_list ].
+
+没有_r_deg := adv_-_neg-deg_le &
+  [ STEM < "没有" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "没", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED _mei_x_rel,
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (struct3): 这样 'this way, so' opening a clause that follows from what was said
+;; before (the conjunction use): "⋯⋯ ，这样 + 会 / 才 ⋯⋯": 你 要 多 鼓励 学生 ， 这样 他们 会 更 有
+;; 自信 ; 让 他 自己 来 ， 这样 他 才 能 学会 (Chinese Grammar Wiki, "Expressing 'in this way' with
+;; 'zheyang'", Used as a Conjunction, read 2026-12-16). As 那么_r_2 (conj_-_s-pre-rel_le). The
+;; clause has its subject there and it is a noun phrase or pronoun ([SUBJK sc-nominal]): before a
+;; verb phrase 这样 is the manner adverb (这样_r_2: 这样 做 不 对, not 'so, [doing] is not right'). Chunk: 这样 你 就 更 容易 记住 了 。, whose one parse had 这样_r_1 as the
+;; degree word of the whole clause (removed by the restriction of spr-head-noncl).
+这样_c := conj_-_s-pre-rel_le &
+  [ STEM < "这样" >,
+    SYNSEM.LOCAL.CAT.HEAD [ CHAR [ FCHAR "这", LENGTH two ],
+			    MOD < [ LOCAL.CAT [ HEAD.SUBJK sc-nominal,
+						VAL.SUBJ < > ] ] > ],
+    SYNSEM.LKEYS.KEYREL.PRED "_这样_c_1_rel",
+    TRAITS native_token_list ].

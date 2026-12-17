@@ -4128,7 +4128,8 @@ the numeral and 第 are both predicated of the adjective's state.
 							       INDEX #index ] ] ] >,
 				 SUBJ < >,
 				 SPR < >,
-				 SPEC < #mod & [ INTERJECTED - ] > ],
+				 SPEC < #mod & [ INTERJECTED -,
+						 LOCAL.CAT.HEAD.DEGDEM na-or-- ] > ],
 			   HEAD adv & [ MOD < #mod &
 					      [ LOCAL intersective-mod &
 						      [ CAT [ HEAD adj & [ MODIFIABLE + ],

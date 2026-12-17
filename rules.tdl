@@ -18,8 +18,32 @@ spr-head := spr-head-phrase & [ STYLE robust,
 spr-head-noncl := spr-head-h-sem-phrase &
 """
 head specifier rule used for adjectives and adverbs.
+2026-12-16 (struct3): the head is a predicate still without its subject ([HEAD +vj, VAL.SUBJ
+cons]): a degree word specifies the degree of an adjective or verb, not of a clause. The
+degree adverbs say so of what they specify (deg-int-adv-vp-pre: SPEC < [VAL.SUBJ < [] >] >),
+but the specifier rule shares only the head, the complements and the semantics with the
+specifier's SPEC, and the adjective's optional degree slot (SPR) stays open on the clause the
+subject rule builds over it: 很 [他 高] was a reading of 很 他 高, 这么 [科技 能 让 这 奇迹 成为]
+现实 one of 这么 科技 能 让 这 奇迹 成为 现实 (a clause with the adjective 现实 as predicate and
+这么 its degree word). A degree adverb that is itself specified (非常 非常 好) is the head of
+spr-head-adv.
+<ex>他 很 高
+<ex>我 很 喜欢 你
+<nex>很 他 高   (by this rule)
 """
-  [  NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD +jr ].
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD +jr,
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ HEAD +vj,
+				VAL.SUBJ cons ] ].
+
+spr-head-adv := spr-head-h-sem-phrase &
+"""
+2026-12-16 (struct3): a degree adverb specified by another (非常 非常 好, 最 最 重要: the
+specifier of deg-int-adv-vp-pre is an adverb), split off spr-head-noncl when that rule was
+restricted to predicates without their subject.
+<ex>他 非常 非常 好
+"""
+  [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD +jr,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD adv ].
 ;    HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD +jrp,
     
 

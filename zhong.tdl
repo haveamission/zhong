@@ -2719,6 +2719,11 @@ filler-head-phrase := basic-filler-head-phrase &
 ;;; 是_v_cop_s in 2,254 readings, 认为 433, 表示 404, needed by none.
 head :+ [ SCOMP luk ].
 
+;;; 2026-12-16 (struct3): DEGDEM, + on a word whose degree is specified by the demonstrative
+;;; degree words 这么 / 那么 (adv_-_deg-dem_le), na-or-- under any other degree word
+;;; (adv_-_deg-pre_le); read by the negator of such a degree (adv_-_neg-deg_le: 没有 那么 快).
+head :+ [ DEGDEM luk ].
+
 filler-head-ns-phrase := basic-filler-head-phrase &
 """
 <ex>鸡 吃 了

@@ -89598,7 +89598,9 @@ This is a special case; We are requiring that 还有 be split, but there might b
     SYNSEM.LKEYS.KEYREL.PRED "_这么_a_3_rel",
     TRAITS native_token_list ].
 
-这么_r_1 := adv_-_deg-pre_le &
+;; 2026-12-16 (struct3): adv_-_deg-pre_le -> adv_-_deg-dem_le (the demonstrative degree word; see
+;; the type: 没有 这么 稳定).
+这么_r_1 := adv_-_deg-dem_le &
   [ STEM < "这么" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "这", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_这么_a_1_rel",
@@ -91374,8 +91376,13 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_那_a_1_rel",
     TRAITS native_token_list ].
 
+;; 2026-12-16 (struct3): 那么 'in that way' before a verb (那么 做). Before an adjective 那么 is the
+;; degree word 'so, that' (那么_r_deg, adv_-_deg-dem_le; en.wiktionary 那麼, Adverb, read
+;; 2026-12-16: 那麼美, 沒有那麼快), as 这么_r_1 is beside 这么_r_2; this entry modified adjectives too,
+;; which gave [那么 A] with no degree and the negated degree (没有 那么 快) no analysis.
 那么_r_1 := adv_-_vp-pre_le &
-  [ STEM < "那么" >,
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.HEAD verb ] >,
+    STEM < "那么" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "那", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_那么_a_1_rel",
     TRAITS native_token_list ].

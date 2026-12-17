@@ -1152,12 +1152,51 @@ a_-_abb_le := adj-abb-lex & nonque-item.
 ;============================================================================
 ; ADVERBIAL TYPES
 ;============================================================================
-adv_-_deg-pre_le := deg-int-adv-vp-pre & nonque-item
+adv_-_deg-pre_le := deg-int-adv-vp-pre & nonque-item &
 """
 Basic type for degree specifiers.
 E.g. 很, 非常
 There is also a 不 that is considered a degree specifier.
-""".
+2026-12-16 (struct3): the word it specifies is [DEGDEM na-or--]; see adv_-_deg-dem_le.
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPEC < [ LOCAL.CAT.HEAD.DEGDEM na-or-- ] > ].
+
+adv_-_deg-dem_le := deg-int-adv-vp-pre & nonque-item &
+"""
+2026-12-16 (struct3). The demonstrative degree words 这么 'this (much), so' and 那么 'that
+(much), so': a degree pointed to, near the speaker or already mentioned or expected. The
+word they specify is marked [DEGDEM +] (a head feature, so the phrase [那么 A] carries it).
+It is read by the negator of such a degree (没_r_deg, 没有_r_deg): "When the comparison
+target is already clear, you can use 沒有那麼 + adjective ... 'not that'" (這個流程沒有那麼複
+雜, 這個規定沒有那麼嚴格, 價格沒有那麼高); "這麼 points to a degree close to the speaker or
+current situation, while 那麼 points to a degree already mentioned or expected" (另一個版本
+沒有這麼穩定) (learnchinesemandarinoftaiwan.blogspot.com, "Using 沒有 for 'not as...as'", read
+2026-12-16); en.wiktionary 那麼, Adverb "so; that": 那麼美, 你那麼能幹, 沒有那麼快 "not that
+fast" (read 2026-12-16).
+<ex>这 没有 那么 快
+<ex>他 那么 高
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.SPEC < [ LOCAL.CAT.HEAD.DEGDEM + ] > ].
+
+adv_-_neg-deg_le := neg-adv-lex & nonque-item &
+"""
+2026-12-16 (struct3). 没 / 没有 negating a degree pointed to by 这么 / 那么 ([DEGDEM +], see
+adv_-_deg-dem_le): 这 没有 那么 快 'this is not that fast', 转 起来 没 那么 容易. The standard of
+comparison is left out because it is clear from what was said or expected (source at
+adv_-_deg-dem_le); with the standard the preposition 有 / 没有 takes it (没有_p_cmp: 我 没有
+你 那么 高). 没_r and 没有_r_2 negate a verb, an event that did not happen; this negates the
+degree of an adjective. Only an adjective whose degree word is there: 没 + bare adjective
+(天 还 没 黑, 'has not got dark') is a change of state and not this. The adjective phrase is
+not modified ([MODIFIED notmod]): with the standard there, 没有 X 那么 A is 没有_p_cmp + X,
+and 没 over [有 X 那么 A] would be a second analysis with the same meaning.
+<ex>这 没有 那么 快
+<nex>这 没有 快   (by this type)
+<nex>这 没有 很 快   (by this type)
+"""
+  [ SYNSEM.LOCAL.CAT [ POSTHEAD -,
+		       HEAD.MOD < [ MODIFIED notmod,
+				    LOCAL.CAT [ HEAD adj & [ DEGDEM + ],
+						VAL.SPR < > ] ] > ] ].
 
 adv_-_s-pre-no-rel_le := int-adv-s-pre-no-rel & nonque-item
 """
@@ -2120,7 +2159,8 @@ conj_-_s-pre-rel_le := int-adv-s-pre-rel & nonque-item &
 """
 The conjunction that opens a consequent clause: 那么, 那.
 2026-12-09: what it modifies is a phrase, not a bare word ([LIGHT -]). Before a bare
-adjective 那么 is the degree word 'so' (那么_r_1: 那么 高, 像 你 那么 高, 不 那么 积极); the
+adjective 那么 is the degree word 'so' (那么_r_deg since 2026-12-16, 那么_r_1 before: 那么 高, 像 你
+那么 高, 不 那么 积极); the
 conjunction reading of the same string gave every such phrase a second analysis, with
 'then' inside the predicate after a preposition phrase.
 <ex>那么 我们 就 走 吧
