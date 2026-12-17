@@ -185,8 +185,19 @@ bare_cls_verb+preceding_cls_lfr := lexical_filtering_rule &
 ;;; discriminator — see cmn.tdl header for why this feature exists.
 ;;; Position operator > (lookahead) confirmed functional in ACE source.
 
+;;; 2026-12-16: the native noun removes the nominal only where it is the same analysis: a
+;;; common noun (nk-common, n_-_le, n_-_c_le, n_-_m_le), a relational noun (反应_n) or a kin
+;;; or personal-relation noun, the kinds that are both nk-noun and nk-possessor. A name of the
+;;; same spelling (统一_n_1 and 联合_n_1, n_-_pn_le: the firm Uni-President, a party), a
+;;; quantifying nominal (所有_n_1 'all'), a time noun (过去_n 'the past'), a place word or the
+;;; noun half of a separable verb (nk-empty) is another word, and the noun made from the verb
+;;; ('the unifying', 'the passing') stays beside it: 他们 的 统一 很 重要, 一些 联合, 进行 了
+;;; 统一 had no reading with the action noun. With the two leaks of the nominal closed (NON-
+;;; LOCAL and NPHOST in cmn/cmn.tdl), a common noun entry and the nominal give the same trees
+;;; (test battery of 14 frames over 336 words with both entries, 2026-12-16), so removing the
+;;; nominal where the common noun stands loses nothing.
 nominalized_v+native_noun_lfr := lexical_filtering_rule &
-  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal-or-empty ],
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-noun & nk-possessor ],
                 TRAITS native_token_list ] >,
     +INPUT < [ NOMINALIZED +,
               SYNSEM.LOCAL.CAT.HEAD noun ] >,
