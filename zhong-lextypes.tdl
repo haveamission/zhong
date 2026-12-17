@@ -146,11 +146,13 @@ concerning any specifier requirements.
     SYNSEM [ PAREN -,
              PUNCTUATED -,
              CLASSIF -,
-	     LOCAL.CAT [ HEAD.DEMSPR #dem,
+	     LOCAL.CAT [ HEAD [ DEMSPR #dem,
+				SPRQ #q ],
 			 VAL [ COMPS < >,
                                SUBJ < >,
                                SPR < #spr & synsem &
-                                     [ LOCAL.CAT [ HEAD det & [ DEM #dem ],
+                                     [ LOCAL.CAT [ HEAD det & [ DEM #dem,
+								SPRQ #q ],
                                                    VAL.SPR < > ] ] > ] ],
              NON-LOCAL.SLASH 0-dlist ] ].
 
@@ -3182,6 +3184,12 @@ no-obj-drop-verb-lex := lex-item.
 
 ;; SSH 2015-04-21: Now [每 [[一 只] 猫]] is the correct form, and the relation 
 ;; between [[一 只] 猫] is meas-np-phrase
+;;; 2026-12-17: a determiner's SPRQ is its own quantifier relation (the noun it specifies takes
+;;; it over, noun-lex; see SPRQ in zhong.tdl). On the head, so that a determiner + classifier
+;;; phrase (每 个, 这 个) carries it too.
+basic-determiner-lex :+ [ SYNSEM [ LOCAL.CAT.HEAD.SPRQ #q,
+				   LKEYS.KEYREL.PRED #q ] ].
+
 determiner-lex := basic-determiner-lex & basic-zero-arg &
   [ SYNSEM [ PAREN -,
              PUNCTUATED -,

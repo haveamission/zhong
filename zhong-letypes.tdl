@@ -1301,6 +1301,20 @@ A focus adverb before a noun phrase: 尤其是.
 <ex>尤其是 苹果
 """.
 
+adv_-_univnp-pre_le := int-adv-np-pre & nonque-item &
+"""
+2026-12-17. 几乎 'almost', 差不多 'nearly' before a universally quantified noun phrase: one whose
+determiner is 所有, 每, 一切 or 整个 ([SPRQ every_q_rel], see SPRQ in zhong.tdl). "When modifying a
+noun group, 几乎 needs a quantifier like 所有 (all) or 每个 (every)" (hsklord.com grammar "Almost
+(几乎)", read 2026-12-17: 几乎所有人都来了; *几乎人都来了). As adv_-_np-pre_le otherwise; 几乎 and
+差不多 before a verb phrase are their other entries.
+<ex>几乎 所有 人 都 来 了
+<ex>几乎 整个 村子 被 掩埋
+<nex>几乎 人 都 来 了
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ HEAD.SPRQ every_q_rel,
+					      VAL.SPR < > ] ] > ].
+
 adv_-_qnp-pre_le := int-adv-qnp-pre & nonque-item
 """
 2026-12-16. 就 "only" before a noun phrase, also one with no noun after its numeral and

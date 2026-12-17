@@ -60109,3 +60109,19 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恋", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_恋爱_n_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-17: 几乎 'almost' and 差不多 'nearly' before a universally quantified noun phrase:
+;; 几乎 所有 人, 几乎 整个 Blatten 村 (hsklord.com grammar "Almost (几乎)", read 2026-12-17: "When
+;; modifying a noun group, 几乎 needs a quantifier like 所有 (all) or 每个 (every)"). See
+;; adv_-_univnp-pre_le; 几乎_r_1 and 差不多_r_1 are the adverbs before a predicate.
+几乎_r_np := adv_-_univnp-pre_le &
+  [ STEM < "几乎" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "几", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_几乎_a_np_rel",
+    TRAITS native_token_list ].
+
+差不多_r_np := adv_-_univnp-pre_le &
+  [ STEM < "差不多" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "差", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_差不多_a_np_rel",
+    TRAITS native_token_list ].

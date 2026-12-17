@@ -9014,6 +9014,13 @@ head :+ [ VPNOM luk ].
 ;;; specifier rule with 这/那 is [DEMSPR +], with any other determiner [DEMSPR -]; one built
 ;;; without a determiner (bare-np) leaves it open and is [BARE +]. Read by dem-appos-phrase.
 head :+ [ DEM luk, DEMSPR luk ].
+;;; SPRQ (2026-12-17): on a determiner, its quantifier relation (basic-determiner-lex: the PRED of
+;;; its key relation); on a noun, the SPRQ of the determiner that specifies it (noun-lex), and
+;;; exist_q_rel when no determiner does (bare-np). A noun phrase with 所有, 每, 一切, 整个 is [SPRQ every_q_rel]. Read by 几乎 and
+;;; 差不多 before a noun phrase (adv_-_univnp-pre_le): "When modifying a noun group, 几乎 needs a
+;;; quantifier like 所有 (all) or 每个 (every)", 几乎所有人都来了, *几乎人都来了 (hsklord.com grammar
+;;; "Almost (几乎)", read 2026-12-17).
+head :+ [ SPRQ predsort ].
 basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 ;;; Not a fragment by itself (frg-np), and not the subject of a predicative adjective,
@@ -9393,3 +9400,6 @@ basic-head-mod-phrase-simple :+
     HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #negin,
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ NEGD #negin,
 							   NEGOUT #negout ] ] > ].
+;;; 2026-12-17: a noun phrase without a determiner is no universally quantified one (SPRQ, see
+;;; above): its quantifier is the exist_q_rel bare-np adds.
+basic-bare-np-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SPRQ exist_q_rel ].
