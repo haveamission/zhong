@@ -1110,11 +1110,14 @@ The ordinal prefix 第 with a numeral before an attributive superlative.
 <ex>第 12 最佳 电影
 """.
 
-a_noncard-num_le := noncard-num-adj-lex & nonque-item
+a_noncard-num_le := noncard-num-adj-lex & nonque-item &
 """
 This type is strictly for non-cardinal numerals. Currently only 二 is considered non-cardinal.
 Non-cardinal numbers are block from participating in specifier-head constructions between numerals and classifiers.
-""".
+2026-12-17: [NEEDCL +] (see NEEDCL in zhong.tdl): 二 counts no noun directly either; left open,
+it took a compound as 'two [人 故事]' (东京 二 人 故事) through meas-np-cpd.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL + ].
 
 
 a_-_cl-pre_le := cl-phrase-adj-lex & nonque-item

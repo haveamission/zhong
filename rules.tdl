@@ -349,6 +349,8 @@ n-prp-compound := noun-proper-compound-phrase.
 latin-name-cpd := latin-name-compound-phrase.
 latin-name-num-cpd := latin-name-num-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
+;; 2026-12-17: a place name before an indefinite noun phrase (莫斯科 一 音乐厅), see zhong.tdl.
+placename-np := placename-np-phrase.
 ;; 2026-12-17: numeral and classifier before a name (一 家 麦当劳), see zhong.tdl.
 numcl-name := numcl-name-phrase.
 

@@ -5024,6 +5024,43 @@ loc-noun-compound-phrase := basic-n-n-compound-phrase & c-cont-1 &
              HCONS <! !> ] ].
 
 
+;;; 2026-12-17: a place name before an indefinite noun phrase, in the style of news reports:
+;;;   莫斯科 一 音乐厅 'a concert hall in Moscow'   纽约 一 法院 'a court in New York'
+;;; "“一+名”这个结构通常在新闻报道、文言文的读物中看到，一般用作主语、宾语" (张文禄, 现代汉语中的
+;;; "一+名"结构, 文教资料, abstract read 2026-12-17; its example 在西安市解放路某名牌珠宝店 … 在一项链
+;;; 专柜前); the place name narrows down where the thing is ("北京一男子", the police-report
+;;; formula, chinadigitaltimes.net CDT 百科 "北京一男子", read through a search summary
+;;; 2026-12-17). The first member is a place name ([NKIND nk-name, LOC +]); the head is a
+;;; complete noun phrase with a determiner that is not a demonstrative ([BARE -, SPR < >,
+;;; DEMSPR -]: 一 音乐厅; not 这 座 城市, which is the apposition dem-appos) headed by a common
+;;; noun, not a numeral + noun phrase without a classifier ([MEASURE na-or--]: 叙利亚 [13 [年
+;;; 内战]] was a first version's reading). The relation is the compound relation of
+;;; loc-n-compound.
+placename-np-phrase := basic-n-n-compound-phrase & c-cont-1 &
+"""
+<ex>莫斯科 一 音乐厅 遭遇 袭击
+<ex>纽约 一 法院 裁定
+<nex>北京 这 座 城市   (dem-appos)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LIGHT +,
+			  LOCAL [ CAT [ HEAD [ NKIND nk-name,
+					       LOC + ],
+					VAL.SPR < > ],
+				  CONT.HOOK.INDEX #nhind ] ],
+    HEAD-DTR.SYNSEM [ BARE -,
+		      LOCAL [ CAT [ HEAD [ NKIND nk-common,
+					   DEMSPR -,
+					   MEASURE na-or-- ],
+				    VAL.SPR < > ],
+			      CONT.HOOK.INDEX #hind ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+					   PRED compound_p_rel,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !> ] ].
+
 ;; DPF 27-jul-11 - Removed HEAD-DTR..MODIFIED notmod to allow "old dog who 
 ;; can bark" |一 只 会 叫 的 老 狗|
 ;;
@@ -9406,3 +9443,5 @@ basic-head-mod-phrase-simple :+
 ;;; 2026-12-17: a noun phrase without a determiner is no universally quantified one (SPRQ, see
 ;;; above): its quantifier is the exist_q_rel bare-np adds.
 basic-bare-np-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SPRQ exist_q_rel ].
+placename-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+placename-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].

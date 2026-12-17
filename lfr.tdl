@@ -1019,6 +1019,16 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
     +POSITION "C1<I1, C2@C1, C2@I1" ].
 
 
+;;; 2026-12-17: the determiner 一 'a (certain)' of news style (一_d: 莫斯科 一 音乐厅) is not taken
+;;; before a word that is a classifier: there 一 is the numeral (一 家 公司, 一 次), and the
+;;; determiner over the noun homograph (家 'home', 次 'order') would be a second analysis.
+yi_det+classifier_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+    +INPUT < [ STEM < "一" >,
+	       SYNSEM.LOCAL.CAT.HEAD det ] >,
+    +OUTPUT < >,
+    +POSITION "I1<C1" ].
+
 ;;; 2026-12-17: the second character of a listed token offered as two characters (tmr/split.tdl,
 ;;; +CLASS split_second) is no adverb. The pieces are there for what the whole word cannot do
 ;;; ([[四 年] 内], [离 家] 745 英里); an adverb as the second piece modifies what follows as the

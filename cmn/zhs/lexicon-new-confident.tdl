@@ -60140,3 +60140,17 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_比如_p_post_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-17: 一 'a (certain)' directly before a noun, no classifier, in the written style of
+;; news: 莫斯科 一 音乐厅, 纽约 一 法院, 一 研究 团队. "现代汉语中存在不少'一+名'这样的格式 …
+;; '一+名'这个结构通常在新闻报道、文言文的读物中看到，一般用作主语、宾语" (张文禄, 现代汉语中的"一+名"
+;; 结构, 文教资料, abstract read 2026-12-17); there 一 can be replaced by 某 (the article as quoted in
+;; a search summary, 2026-12-17), so its relation is that of 某_d. A determiner without a
+;; classifier (d_-_nocls_le); not before a word that is also a classifier, where 一 is the
+;; numeral (yi_det+classifier_lfr, lfr.tdl).
+一_d := d_-_nocls_le &
+  [ STEM < "一" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED some_q_rel,
+    TRAITS native_token_list ].
