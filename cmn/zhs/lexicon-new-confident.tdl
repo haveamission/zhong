@@ -60068,3 +60068,12 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_引起_v_1_rel",
     TRAITS native_token_list ].
+
+;; 短短 'a mere, only (so short)' before a numeral and classifier of time or extent, as
+;; 整整_r_numcl: 在 短短 45 分钟 内, 短短 一个 月 (en.wiktionary 短短, adjective "brief; short",
+;; usage example 没想到短短一个月，他的厨艺竟然已进步到这个境界！, read 2026-12-17).
+短短_r_numcl := adv_-_numcl-pre_le &
+  [ STEM < "短短" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_短短_a_num_rel",
+    TRAITS native_token_list ].
