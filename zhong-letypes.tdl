@@ -2299,6 +2299,12 @@ A preposition whose phrase stands after the subject only ([FRONT -], 2026-12-09)
 <nex>比 我 他 高
 """
   [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+p_-_np-post_le := prep-np-post-lex & nonque-item
+"""
+2026-12-17. 例如, 比如 'such as' after the noun phrase whose examples they give (see
+prep-np-post-lex).
+<ex>一些 公司 例如 苹果 和 谷歌
+""".
 p_-_unit-per_le := unit-per-lex & nonque-item
 """
 2026-12-16. The slash between two units: 公里 / 小时, 单位 / 毫升 (see unit-per-lex).

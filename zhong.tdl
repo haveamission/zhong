@@ -1351,6 +1351,9 @@ prep := adp.
 postp := adp.
 ;;; 2026-12-16: the slash between two units (公里 / 小时), see unit-per-lex.
 unit-per := adp.
+;;; 2026-12-17: 例如, 比如 'such as' after a noun phrase (prep-np-post-lex). Not an adposition:
+;;; its phrase is no fragment by itself (frag-vmod takes adpositions), no attributive with 的.
+np-post := +nvjrpdmo.
 postp-assoc := postp-nominalizable-or-assoc.
 postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.

@@ -4755,6 +4755,45 @@ unit-per-lex := adposition-lex & ordinary-prep-mod-lex &
 				    VAL [ SPR < >,
 					  COMPS < > ] ] ] > ].
 
+;;; 2026-12-17: 例如, 比如 'such as' after a noun phrase, with the examples as their complement:
+;;; 一些 初创 公司 例如 A 、 B 和 C. en.wiktionary 例如 (read 2026-12-17): "such as; for instance",
+;;; verb "to take for example". The phrase follows the noun phrase whose members it names
+;;; ([POSTHEAD +]: head-mod-int) and is predicated of it, as unit-per-lex is of its unit: the
+;;; relation's ARG1 is the noun phrase, ARG2 the examples. Its head is np-post, not an
+;;; adposition: alone the same words are the prepositions 例如_p, 比如_p_1 (例如 苹果 as a
+;;; fragment), and this phrase is no second fragment.
+prep-np-post-lex := single-rel-lex-item & basic-icons-lex-item & no-hcons-lex-item &
+		    ordinary-prep-mod-lex &
+  [ SYNSEM [ PAREN -,
+	     PUNCTUATED -,
+	     ASPECT-MARKING -,
+	     POSTCOMP -,
+	     LOCAL [ CAT [ HEAD np-post &
+			        [ MOD < [ LOCAL [ CAT [ HEAD noun,
+							VAL [ SPR < >,
+							      COMPS < > ] ],
+						  CONT.HOOK [ LTOP #ltop,
+							      INDEX #ind ] ] ] > ],
+			   POSTHEAD +,
+			   VAL [ SPR < >,
+				 SUBJ < >,
+				 COMPS < #comps > ] ],
+		     CONT [ HOOK [ LTOP #ltop,
+				   INDEX #index,
+				   XARG #ind,
+				   CLAUSE-KEY #clause ],
+			    RELS <! #rel !> ] ],
+	     LKEYS.KEYREL #rel & arg12-ev-relation & [ LBL #ltop,
+						       ARG0 #index,
+						       ARG1 #ind,
+						       ARG2 #cind ] ],
+    ARG-ST < #comps & [ OPT -,
+			LOCAL [ CAT [ HEAD noun,
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+				CONT.HOOK [ INDEX #cind,
+					    ICONS-KEY.IARG1 #clause ] ] ] > ].
+
 prep-n-mod-lex := prep-mod-lex & ordinary-prep-mod-lex &
 """
 A preposition with a noun phrase as its complement. Its phrase modifies a predicate that

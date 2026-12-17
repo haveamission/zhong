@@ -60125,3 +60125,18 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "差", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_差不多_a_np_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-17: 例如 and 比如 'such as' after a noun phrase: 一些 新一代 的 初创 公司 例如 Esperanto
+;; Technologies 、 … (en.wiktionary 例如, read 2026-12-17: "such as; for instance"). See
+;; prep-np-post-lex.
+例如_p_post := p_-_np-post_le &
+  [ STEM < "例如" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "例", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_例如_p_post_rel",
+    TRAITS native_token_list ].
+
+比如_p_post := p_-_np-post_le &
+  [ STEM < "比如" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "比", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_比如_p_post_rel",
+    TRAITS native_token_list ].
