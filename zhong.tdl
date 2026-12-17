@@ -4221,6 +4221,57 @@ phrase is a time expression too (a date): the phrase names one stretch of time t
 					   NKIND nk-headless ],
 				CONT.HOOK.INDEX.SORT time-s ] ].
 
+;;; 2026-12-17: a numeral and classifier before a name: 一 家 麦当劳 'a McDonald's (restaurant)',
+;;; 两 条 长江 'two Yangtze Rivers'. A name names one thing and takes no numeral as a rule, but
+;;; "有时在特殊场合下, 说话人为了强调某一点, 在这类词前面加上数量结构也是可能的。例如'中国有两条长江
+;;; 就好了'" (现代汉语量词与名词的子类划分, PKU 现代汉语语法信息词典 technical report, on 专有名词;
+;;; read 2026-12-17); with the name of a firm or brand the classifier counts its outlets or its
+;;; products (一 家 麦当劳, 家 being the classifier of shops and firms). The classifier phrase cannot
+;;; modify the name by mod-head-int: a classifier modifies a noun that still lacks its
+;;; specifier, and a name is a complete noun phrase with its own quantifier. Here the name is
+;;; the head and stays a complete noun phrase; the classifier phrase's relations (the numeral
+;;; and the classifier) are predicated of the name's variable, as they are of a noun's. The
+;;; classifier is one that counts things ([BARE-SORT plain-s]: 家, 台, 条, 个), not a unit of
+;;; measure, length or time (英里, 公斤, 年): 34 英里 处 is no count of a name.
+;;; Until now 一 家 麦当劳 was [[一 家] 麦当劳] with 家 the noun 'home' counted by 一 without a
+;;; classifier (rbst-meas-np) as the title of the name (n-prp-compound).
+numcl-name-phrase := head-final &
+"""
+<ex>在 一 家 麦当劳 被 逮捕
+<ex>中国 有 两 条 长江
+<nex>一 家 麦当劳 (with 家 'home' as a title of the name)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     LIGHT -,
+	     BARE - ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ PUNCTUATED na-or--,
+			INTERJECTED na-or--,
+			LPAREN nonbracket,
+			LOCAL [ CAT #cat & [ HEAD noun & [ NKIND nk-name ],
+					     VAL [ SPR < >,
+						   COMPS < > ] ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+			  INTERJECTED na-or--,
+			  LOCAL.CAT [ HEAD classifier &
+					   [ BARE-SORT plain-s,
+					     MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
+								       INDEX #hind ] ] > ],
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist,
+				      QUE 0-dlist ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
 ;;; 2026-12-09: a clause, a colon, and the clause that spells out what it announces.
 ;;;   他们 用 了 一个 很 有意思 的 方法 ： 把 蜂蜜 和 可可 外壳 放在 一起
 ;;;   白衣 女人 的 话 一直 在 他 的 脑海 中 回荡 ： 你 一直 都 在 梦里 见 我
@@ -7496,7 +7547,7 @@ extent-s := time-s & thing-or-extent-s & amount-s.
 ;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
 ;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
 ;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
-;;; plain-s: the other classifiers (三 本, 两 个): a thing.
+;;; plain-s: the other classifiers (三 本, 两 个): a thing (defined below common-s).
 ;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
 measure-s := nontime-s & amount-s.
 ;;; length-s (2026-12-09): a unit of length (c_-_length_le: 米, 公里, 英里 …). With a numeral
@@ -7504,13 +7555,19 @@ measure-s := nontime-s & amount-s.
 ;;; 英里). nonlength-s: every other unit of measure (c_-_measure_le).
 length-s := measure-s.
 nonlength-s := measure-s.
-plain-s := nontime-s.
 
 
 common-s := nontime-s & thing-or-extent-s
 """
 All common nouns should be nontime-s.
 """.
+
+;;; 2026-12-17: a classifier phrase that stands for its noun (0-nom-cls: 两 国, 两 人, 这 本) is a
+;;; thing as the noun is, so its sort is one of the common-noun sorts: what a place noun takes
+;;; as its complement (两 国 之间, 两 人 之间, 这 两 本 里; relational-opt-comp-noun-lex asks for
+;;; common-s, the obligatory ones for thing-or-extent-s). Until now plain-s was only nontime-s
+;;; and such a phrase was no complement of 之间, 里, 中.
+plain-s := common-s.
 
 pronproper-s := nontime-s
 """

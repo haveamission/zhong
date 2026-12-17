@@ -345,6 +345,8 @@ n-prp-compound := noun-proper-compound-phrase.
 latin-name-cpd := latin-name-compound-phrase.
 latin-name-num-cpd := latin-name-num-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
+;; 2026-12-17: numeral and classifier before a name (一 家 麦当劳), see zhong.tdl.
+numcl-name := numcl-name-phrase.
 
 ;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.
 num-unit := num-unit-phrase.
