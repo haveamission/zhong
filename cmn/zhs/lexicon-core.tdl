@@ -5212,10 +5212,16 @@ tm_次_cl := c_-_time-unit_le &
 分_cl := ntm_cl_le &
 """
 [fēn] measure of units of area, weight, interest rate, etc.
+2026-12-16 (struct2): PRED "_分_n_1_rel" (a string) -> _分_x_rel, the classifier relation
+(_分_x_rel := cl_x_rel, zhong-zhs.tdl), as every other classifier has (_元_x_rel, _角_x_rel).
+A classifier's relation must be a cl_x_rel for it to classify a noun, so with the string 分
+classified nothing: 一 分 硬币 'a one-fen coin' and 一 分 土地 had only 分 as the verb
+"divide" (一 [分 硬币]). 分 the money unit: Wiktionary 分, Chinese, sense 13 (read
+2026-12-16): "(economy, numismatics) 0.01 yuan (or dollars, etc.); fen; cent".
 """
   [ STEM < "分" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "分", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_分_n_1_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _分_x_rel,
     TRAITS native_token_list ].
 
 ;; 2026-12-16: 天_cl (ntm_cl_le) removed and tm_天_cl retyped tm_cl_le -> c_-_time-unit_le

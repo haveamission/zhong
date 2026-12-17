@@ -7450,7 +7450,7 @@
 胎_cl := c_-_le &
   [ STEM < "胎" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胎", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_胎_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _胎_x_rel,
     TRAITS native_token_list ].
 
 ; Human noun - "Hu people/barbarians", refers to ethnic group
@@ -10216,7 +10216,7 @@
 镑_cl := c_-_measure_le &
   [ STEM < "镑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "镑", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_镑_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _镑_x_rel,
     TRAITS native_token_list ].
 
 ; Intransitive verb meaning "to cool down" — also used figuratively (局势降温)
@@ -10702,7 +10702,7 @@
 小袋_cl := c_-_le &
   [ STEM < "小袋" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "小", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_小袋_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _小袋_x_rel,
     TRAITS native_token_list ].
 
 ; Pre-VP adverb "as soon as possible" — 尽快返回美国
@@ -13909,14 +13909,14 @@
 一套_cl := c_-_le &
   [ STEM < "一套" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一套_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _一套_x_rel,
     TRAITS native_token_list ].
 
 ; Classifier - layer, used with 一 (一层毯子, 一层厚厚的灰尘)
 一层_cl := c_-_le &
   [ STEM < "一层" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一层_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _一层_x_rel,
     TRAITS native_token_list ].
 
 ; Time noun - Halloween, modifies predicates and nouns directly (万圣节周末)
@@ -15813,7 +15813,7 @@
 一阵_cl := c_-_le &
   [ STEM < "一阵" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一阵_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _一阵_x_rel,
     TRAITS native_token_list ].
 
 ; 乐师 = musician, human noun referring to people by occupation
@@ -15960,7 +15960,7 @@
 匙_cl := c_-_le &
   [ STEM < "匙" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "匙", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_匙_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _匙_x_rel,
     TRAITS native_token_list ].
 
 ; 医保 = medical insurance, general common noun (失去医保)
@@ -17458,7 +17458,7 @@
 勺_cl := c_-_le &
   [ STEM < "勺" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "勺", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_勺_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _勺_x_rel,
     TRAITS native_token_list ].
 
 ; 匆忙 - hastily, predicative adjective used adverbially (匆忙解开)
@@ -18515,7 +18515,7 @@
 旬_cl := c_-_time-unit_le &
   [ STEM < "旬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "旬", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_旬_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _旬_x_rel,
     TRAITS native_token_list ].
 
 ; 时机 "opportunity/timing" - general common noun
@@ -21439,7 +21439,7 @@
 一遍_cl := c_-_le &
   [ STEM < "一遍" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一遍_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _一遍_x_rel,
     TRAITS native_token_list ].
 
 ; 上交 means "to hand over/submit" - transitive verb (将文物上交)
@@ -24261,7 +24261,7 @@
 瞬_cl := c_-_le &
   [ STEM < "瞬" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "瞬", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_瞬_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _瞬_x_rel,
     TRAITS native_token_list ].
 
 ; General common noun - "sprint/dash", used as noun in list of sports events
@@ -24947,7 +24947,7 @@
 一则_c_1 := c_-_le &
   [ STEM < "一则" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_一则_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _一则_x_rel,
     TRAITS native_token_list ].
 
 ; 七国集团 "G7/Group of Seven" - proper noun (organization)
@@ -26319,7 +26319,7 @@
 汤匙_cl := c_-_le &
   [ STEM < "汤匙" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "汤", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_汤匙_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _汤匙_x_rel,
     TRAITS native_token_list ].
 
 ; 沦陷 means "to fall (of a city)", intransitive verb (上个月沦陷后)
@@ -32536,7 +32536,7 @@
 百家_cl := c_-_le &
   [ STEM < "百家" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_百家_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _百家_x_rel,
     TRAITS native_token_list ].
 
 ; Common noun meaning "soap"; bound form used in 红皂白 (idiom)
@@ -32809,7 +32809,7 @@
 程_cl := c_-_le &
   [ STEM < "程" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "程", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_程_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _程_x_rel,
     TRAITS native_token_list ].
 
 ; Common noun meaning "taxation/tax affairs"; used as modifier (税务减免)
@@ -32928,7 +32928,7 @@
 筐_cl := c_-_le &
   [ STEM < "筐" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "筐", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_筐_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _筐_x_rel,
     TRAITS native_token_list ].
 
 ; Common noun meaning "rice noodles"
@@ -33376,7 +33376,7 @@
 茶匙_cl := c_-_le &
   [ STEM < "茶匙" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "茶", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_茶匙_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _茶匙_x_rel,
     TRAITS native_token_list ].
 
 ; 草坪 (lawn) is a common noun
@@ -40600,7 +40600,7 @@
 品脱_cl := c_-_measure_le &
   [ STEM < "品脱" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "品", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_品脱_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _品脱_x_rel,
     TRAITS native_token_list ].
 
 ; Proper noun, mythological figure name Nezha
@@ -58282,7 +58282,7 @@ T恤_n_1 := n_-_le &
 埃镑_cl := c_-_measure_le &
   [ STEM < "埃镑" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "埃", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_埃镑_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _埃镑_x_rel,
     TRAITS native_token_list ].
 
 ;; 600e L1096: 终身 监禁 的 判罚 条件. 判罚 "sentencing, penalty" was not in the lexicon
@@ -58410,7 +58410,7 @@ T恤_n_1 := n_-_le &
 泡_cl := c_-_le &
   [ STEM < "泡" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "泡", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_泡_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _泡_x_rel,
     TRAITS native_token_list ].
 
 ;; 600e L1013: 宜家 日本 还 专门 给 Punch 捐 了 很多 毛绒 玩具. 专门 "specially, expressly" before a verb phrase; 专门_v_1 (v_vp_sequi_le) gives a verb reading the gold line does not accept (recalled: 现代汉语词典 专门 ①副)
@@ -58510,14 +58510,14 @@ T恤_n_1 := n_-_le &
 °F_cl := c_-_measure_le &
   [ STEM < "°F" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "°", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_°F_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _°F_x_rel,
     TRAITS native_token_list ].
 
 ;; 600e L837: 地心 大约 5000 °C 的 高温. The symbol °C "degrees Celsius" as a measure word, as 摄氏度_cl
 °C_cl := c_-_measure_le &
   [ STEM < "°C" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "°", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_°C_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _°C_x_rel,
     TRAITS native_token_list ].
 
 ;; 600e L1067: 法雷尔 ，. Personal name (Farrell)
@@ -59340,7 +59340,7 @@ T恤_n_1 := n_-_le &
 dollar_sign_cl := c_-_measure-pre_le &
   [ STEM < "$" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "$", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_dollar_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _dollar_x_rel,
     TRAITS native_token_list ].
 
 euro_sign_cl := c_-_measure-pre_le &
@@ -59358,7 +59358,7 @@ slash_per_p := p_-_unit-per_le &
 单位_cl := c_-_measure_le &
   [ STEM < "单位" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "单", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_单位_x_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _单位_x_rel,
     TRAITS native_token_list ].
 
 大单_n_1 := n_-_le &

@@ -337,6 +337,9 @@ name-desig := name-desig-phrase.
 bracket-appos := bracket-appos-phrase.
 bracket-appos-np := bracket-appos-np-phrase.
 dash-appos := dash-appos-phrase.
+;; 2026-12-16 (struct2): noun phrase + demonstrative noun phrase (北京 这 座 城市), see zhong.tdl.
+dem-appos := dem-appos-phrase.
+dem-appos-tm := dem-appos-tm-phrase.
 bracket-appos-quoted := bracket-appos-quoted-phrase.
 ;;; a noun phrase and the quoted term that names it (2026-12-16)
 quote-appos := quote-appos-phrase.
@@ -648,5 +651,7 @@ mod-advl-frag := mod-opening-adverbial-fragment-phrase.
 
 ;; 2026-12-09 (nomz2): a verb phrase with its subject left out as a noun phrase (zhong.tdl).
 vp-np := vp-nominal-phrase.
+;; 2026-12-16 (struct2): a subject-predicate phrase as a member of a noun phrase coordination (zhong.tdl).
+s-conj-np := s-conj-nominal-phrase.
 ;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun (zhong.tdl).
 quote-n-compound := quote-vp-noun-compound-phrase.

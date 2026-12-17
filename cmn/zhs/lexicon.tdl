@@ -19399,7 +19399,7 @@ Mostly used after 得!
     SYNSEM [ LKEYS.KEYREL.PRED "_压制_v_1_rel" ],
     TRAITS native_token_list ].
 
-压力_n_1 := n_-_le &
+压力_n_1 := n_-_rel_le &
   [ STEM < "压力" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "压", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_压力_n_1_rel",
@@ -41618,7 +41618,7 @@ nphr. small town
     SYNSEM.LKEYS.KEYREL.PRED "_情结_n_1_rel",
     TRAITS native_token_list ].
 
-情绪_n_1 := n_-_le &
+情绪_n_1 := n_-_rel_le &
   [ STEM < "情绪" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "情", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_情绪_n_1_rel",
@@ -57932,7 +57932,7 @@ This entry is a source of tokenization problems. Having both 有一点儿 as a s
     SYNSEM.LKEYS.KEYREL.PRED "_气概_n_1_rel",
     TRAITS native_token_list ].
 
-气氛_n_1 := n_-_le &
+气氛_n_1 := n_-_rel_le &
   [ STEM < "气氛" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "气", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_气氛_n_1_rel",
