@@ -8731,6 +8731,116 @@ vp-nominal-phrase := unary-phrase & inner-unary-phrase &
                     INDEX #x ] ] ].
 ;; Not a time unit (TUNIT is closed on nouns since 2026-12-09; see nounit-or-free-u).
 vp-nominal-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.TUNIT nounit-u ].
+;;; 2026-12-16 (struct2): a subject-predicate phrase as a member of a noun phrase coordination
+;;; (s-np): 影响 [学生 的 合法 身份 及 [学校 正常 运作]], 关于 [新闻 自由 和 [政治 影响 渗入 媒体]].
+;;; A subject-predicate phrase (主谓短语) "can be the subject or object, naming a thing or an
+;;; event" (zh.wikipedia 主谓短语, 主谓短语的功能, read 2026-12-16: 你可以過來就好了 as subject,
+;;; 我記得去年的元旦是星期幾 as object). Coordinated with a noun phrase it names an event beside
+;;; the thing the other member names. vp-np does this for a predicate whose subject is left
+;;; out; this rule is its sibling for a clause whose subject is there.
+;;; - The daughter is a clause with an overt subject headed by a noun ([SUBJK sc-noun]: not a
+;;;   pronoun, a clause or a dropped or extracted subject) and a verbal predicate, with no gap,
+;;;   no complement left out ([DROPC na-or--]), no topic and no linking adverb ([LINKED
+;;;   nolink]: not 也 or 都, which relate the clause to another: 让 [女性 和 [穆斯林 也 参与 了
+;;;   仪式 中]] was taken). An adjectival predicate is not taken: [[传统 的 恋爱] 大] in
+;;;   [关系 与 [传统 的 恋爱 大]] 不 相同 was the only parse of a chunk whose 大 is the adverb
+;;;   'greatly' of 大 不 相同.
+;;; - The mother is a complete, headless noun phrase as vp-np's ([VPNOM +], so no verb or
+;;;   preposition takes it as its complement and it is no fragment by itself) and is [SNOM +]:
+;;;   the subject rules do not take it ([SNOM na-or--] on the subject of basic-head-subj-phrase),
+;;;   so it is no subject of a verb either; a clause before a verb is already the topic or
+;;;   the clausal subject the grammar has, and a second analysis of every N V … V string
+;;;   as [[N V] V …] would follow. What remains is the coordination: a coordinated noun
+;;;   phrase is a new phrase, not [VPNOM +] or [SNOM +], and stands where a noun phrase does.
+;;; - Semantics as vp-np: nominalize_rel over the clause's event, with its own quantifier.
+head :+ [ SNOM luk ].
+basic-head-subj-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ].
+;;; A noun phrase coordination whose last member is such a clause carries SNOM + up (through
+;;; the conjunction phrase and the coordination), so that it is no subject and no fragment
+;;; by itself either (frag-np-rule): 学生 和 [老师 来 了] is not a noun phrase of its own.
+;;; As object or prepositional object it stands (影响 [… 及 [学校 正常 运作]]).
+bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SNOM #snom,
+			 CONJ-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM #snom,
+			 NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM #snom ].
+;;; The conjunctions of conj_-_le (或, 或者, 还是, 及其, 加上 …) do not take it: they are
+;;; [SNOM na-or--] (zhong-letypes.tdl). The attested cases have 和, 及, 与, 以及 and 、 (the
+;;; conjunctions of entities, conj_-_x_le); after 还是 a clause was taken as a member of 'X or
+;;; Y' in Patrick Mahomes 还是 [27 投 21] 中 ….
+
+np-coord-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.SNOM #snom,
+		     LCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM na-or--,
+		     RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM #snom ].
+;;; Only as the last member: as the first, the coordination did not carry the mark and was
+;;; built as a subject ([[手机 震动 了 一下] , [是 …]] in a comma list).
+frag-np-rule :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ] > ].
+;;; Nor is it the first member of a noun compound (basic-n-n-compound-phrase): [木星 和 [土星 …
+;;; 排成 一]] 列 was built as a name compound.
+basic-n-n-compound-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ].
+;;; Nor a fronted object or topic (basic-filler-head-phrase), a field label or its value
+;;; (field-label-phrase), or a member of a comma coordination (n1c-top-coord-rule: 现在 ,
+;;; [披萨 已经 成为 人们] was one).
+basic-filler-head-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ].
+field-label-phrase :+ [ ARGS < [ SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ],
+			       [ SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ] > ].
+n1c-top-coord-rule :+ [ RCOORD-DTR.SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ].
+s-conj-nominal-phrase := bottom-coord-phrase & binary-phrase &
+  [ SYNSEM [ LIGHT -,
+             BOUND -,
+             LOCAL [ COORD +,
+                     COORD-REL #crel,
+                     COORD-STRAT #cform,
+                     CAT [ HEAD noun & [ EMPTY +,
+                                         NKIND nk-vpnom,
+                                         TUNIT nounit-u,
+                                         VPNOM +,
+                                         SNOM +,
+                                         MOD < > ],
+                           CORR #corr,
+                           MC -,
+                           VAL [ SUBJ < >,
+                                 COMPS < >,
+                                 SPR < >,
+                                 SPEC < > ] ],
+                     CONT.HOOK [ LTOP #ltop,
+                                 INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+             NON-LOCAL #nonlocal ],
+    CONJ-DTR #cdtr & conj-lex & [ CFORM #cform,
+                                   SYNSEM [ LOCAL.CAT [ HEAD conj,
+                                                        CORR #corr ],
+                                            LKEYS.KEYREL #crel ] ],
+    NONCONJ-DTR #ncdtr &
+                [ SYNSEM [ L-PERIPH na-or--,
+                           R-PERIPH na-or--,
+                           PUNCTUATED na-or--,
+                           COMP-MARKED na-or--,
+                           INTERJECTED na-or--,
+                           LOCAL [ COORD -,
+                                   CAT [ LINKED nolink,
+                                         HEAD verb & [ AUX -,
+                                                       DROPC na-or--,
+                                                       SUBJK sc-noun,
+                                                       MOD < > ],
+                                         VAL [ SUBJ < >,
+                                               COMPS < > ] ],
+                                   CONT.HOOK [ LTOP #larg,
+                                               INDEX #e ] ],
+                           NON-LOCAL #nonlocal & [ SLASH 0-dlist,
+                                                   REL 0-dlist,
+                                                   QUE 0-dlist ] ] ],
+    ARGS < #cdtr, #ncdtr >,
+    C-CONT [ RELS <! quant-relation & [ PRED exist_q_rel,
+                                        LBL #ltop,
+                                        ARG0 #x,
+                                        RSTR #harg ],
+                     arg1-relation & [ PRED "nominalize_rel",
+                                       LBL #larg,
+                                       ARG0 #x,
+                                       ARG1 #e ] !>,
+             HCONS <! qeq & [ HARG #harg,
+                              LARG #larg ] !>,
+             ICONS <! !>,
+             HOOK [ LTOP #ltop,
+                    INDEX #x ] ] ].
 
 ;;; 2026-12-09 (nomz2): a quoted verb phrase as the name before a noun: “ 停止 石油 ” 组织
 ;;; 'the "Just Stop Oil" organisation', “ 拯救 地球 ” 运动. A quoted adjective already stands

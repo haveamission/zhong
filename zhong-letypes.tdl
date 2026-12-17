@@ -2050,6 +2050,8 @@ Not sure what is special with it.
 ; CONJUCTION TYPES
 ;============================================================================
 conj_-_le := conj-lex & nonque-item & [ CFORM "1" ].
+;; 2026-12-16 (struct2): no subject-predicate member after these (s-nominal-phrase, zhong.tdl).
+conj_-_le :+ [ SYNSEM.LOCAL.CAT.HEAD.SNOM na-or-- ].
 
 conj_-_e_le := conj-e-lex & nonque-item.
 
