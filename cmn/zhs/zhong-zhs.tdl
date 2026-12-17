@@ -1084,3 +1084,30 @@ _国_x_rel := cl_x_rel.
 ; _肤_x_rel := cl_x_rel.
 ; _乡_x_rel := cl_x_rel.
 学_n_selected_rel := selected_comp_rel.
+
+;; 2026-12-16 (struct2): the relations of classifier entries that had their PRED as a string
+;; (lexicon-new-confident.tdl); a classifier classifies a noun only with a cl_x_rel relation.
+_胎_x_rel := cl_x_rel.
+_镑_x_rel := cl_x_rel.
+_小袋_x_rel := cl_x_rel.
+_一套_x_rel := cl_x_rel.
+_一层_x_rel := cl_x_rel.
+_一阵_x_rel := cl_x_rel.
+_匙_x_rel := cl_x_rel.
+_勺_x_rel := cl_x_rel.
+_旬_x_rel := cl_x_rel.
+_一遍_x_rel := cl_x_rel.
+_瞬_x_rel := cl_x_rel.
+_一则_x_rel := cl_x_rel.
+_汤匙_x_rel := cl_x_rel.
+_百家_x_rel := cl_x_rel.
+_程_x_rel := cl_x_rel.
+_筐_x_rel := cl_x_rel.
+_茶匙_x_rel := cl_x_rel.
+_品脱_x_rel := cl_x_rel.
+_埃镑_x_rel := cl_x_rel.
+_泡_x_rel := cl_x_rel.
+_°F_x_rel := cl_x_rel.
+_°C_x_rel := cl_x_rel.
+_dollar_x_rel := cl_x_rel.
+_单位_x_rel := cl_x_rel.
