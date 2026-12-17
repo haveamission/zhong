@@ -4071,6 +4071,99 @@ dash-appos-phrase := head-initial & c-cont-1 &
 	     HCONS <! !>,
 	     ICONS <! !> ] ].
 
+;;; 2026-12-16 (struct2): a noun phrase and a demonstrative noun phrase that names the same
+;;; thing again, with nothing between them (同位短语, the appositive phrase).
+;;;   北京 这 座 城市      10 月 15 日 那 一 周      水星 、 金星 和 土星 这 三 颗 行星
+;;; hanyuguide.com, "Appositive phrases" (同位短语, read 2026-12-16): "An appositive phrase puts
+;;; two words for the same person or thing side by side", with no 的 between them; examples
+;;; 上海这个城市越来越漂亮了, 北京这座城市很大, 他这个人很热情, 我朋友小王. A juejin.cn note on the
+;;; same construction (search summary, 2026-12-16) adds that pronoun + demonstrative +
+;;; numeral-classifier is ambiguous with the possessive ("他这三个孩子 只能理解为领属").
+;;; Analysis as for the other appositions here (dash-appos, bracket-appos: the ERG's
+;;; hdn-np_app rules): head-initial, the first noun phrase is the head, appos_rel(head,
+;;; apposition). So the phrase has the first noun phrase's index and kind: a date stays a
+;;; time expression (在 10 月 15 日 那 一 周).
+;;; - The second noun phrase is a demonstrative noun phrase: its determiner is 这 or 那
+;;;   ([DEMSPR +], with a noun; dem-appos-phrase) or it is 这/那 and a unit of time standing
+;;;   alone (dem-appos-tm-phrase); definite ([COG-ST uniq+fam+act]), a phrase (LIGHT -), not
+;;;   bare (BARE -).
+;;; - The first is a complete noun phrase that is not a personal pronoun ([SCLASS
+;;;   sc-nonppron]): after a pronoun the string is the possessive or two objects (给 他 这 本
+;;;   书), and a pronoun before 这 个 人 and its predicate already has the topic analysis
+;;;   (topic-prn-clause), which says the same. A coordination may be the first member (the
+;;;   list that the demonstrative phrase then counts: 水星 、 … 和 土星 这 五 颗 行星).
+;;; - Neither member has a punctuation mark of its own at the join.
+basic-dem-appos-phrase := head-initial & c-cont-1 &
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ PUNCTUATED na-or--,
+			INTERJECTED na-or--,
+			LOCAL [ CAT #cat & [ HEAD noun & [ EMPTY -,
+							   NKIND.SCLASS sc-nonppron ],
+					     VAL [ SPR < >,
+						   COMPS < > ] ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR [ NOMINALIZED -,
+		   SYNSEM [ LIGHT -,
+			    BARE -,
+			    INTERJECTED na-or--,
+			    L-PERIPH na-or--,
+			    LOCAL [ COORD -,
+				    CAT [ HEAD noun & [ GENERIC -,
+							MEASURE na-or-- ],
+					  VAL [ SPR < >,
+						COMPS < > ] ],
+				    CONT.HOOK.INDEX #nhind & [ COG-ST uniq+fam+act ] ],
+			    NON-LOCAL [ REL <! !>,
+					QUE <! !>,
+					SLASH <! !> ] ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ PRED appos_rel,
+					   LBL #ltop,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
+
+dem-appos-phrase := basic-dem-appos-phrase &
+"""
+The demonstrative phrase has a head noun.
+<ex>北京 这 座 城市 很 大
+<ex>水星 、 金星 和 土星 这 三 颗 行星 很 亮
+<nex>给 他 这 本 书   (by this rule: two objects)
+<nex>北京 一 座 城市   (not definite)
+<nex>北京 这   (no noun, no classifier)
+<nex>给 学生 这 本 书   (by this rule: two objects)
+The first noun phrase is a name, or a coordination whose first member is a name ([NKIND
+nk-name]): the examples of the source are names (北京, 上海). After a common noun the string
+is most often two objects (给 学生 这 本 书, 告诉 老师 这 件 事, 送 朋友 那 束 花), and the
+apposition there was a reading for each such object pair. The second is headed by a noun in
+the plain sense ([NKIND nk-noun]: common, relational, kin, time), not a place phrase (华盛顿
+[大使馆 外] was taken as one in a first version).
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-name,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD [ EMPTY -,
+					 NKIND nk-noun,
+					 DEMSPR + ] ].
+
+dem-appos-tm-phrase := basic-dem-appos-phrase &
+"""
+The demonstrative phrase is a demonstrative and a unit of time with no noun (那 一 周, 这
+两 天: bare-nominal-det-cl-phrase, which takes the time sort from the classifier); a
+demonstrative alone (0-nom-d-nocl) is [SORT nontime-s] and is not taken. The first noun
+phrase is a time expression too (a date): the phrase names one stretch of time twice.
+<ex>在 10 月 15 日 那 一 周
+<nex>北京 这 座   (not a unit of time)
+"""
+  [ HEAD-DTR.SYNSEM.LOCAL.CONT.HOOK.INDEX.SORT time-s,
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD [ EMPTY +,
+					   NKIND nk-headless ],
+				CONT.HOOK.INDEX.SORT time-s ] ].
+
 ;;; 2026-12-09: a clause, a colon, and the clause that spells out what it announces.
 ;;;   他们 用 了 一个 很 有意思 的 方法 ： 把 蜂蜜 和 可可 外壳 放在 一起
 ;;;   白衣 女人 的 话 一直 在 他 的 脑海 中 回荡 ： 你 一直 都 在 梦里 见 我
@@ -8376,6 +8469,7 @@ name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LIN
 bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
@@ -8516,6 +8610,11 @@ subconj-alone-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 sc-vpnom := sc-notextr.
 nk-vpnom := nk-not-nomz-a & [ SCLASS sc-vpnom, SETTING -, POSSDE na-or-- ].
 head :+ [ VPNOM luk ].
+;;; 2026-12-16 (struct2): DEM on a determiner (+ demonstrative, - any other), DEMSPR on a
+;;; noun: the DEM of the determiner that specifies it (noun-lex). A noun phrase built by the
+;;; specifier rule with 这/那 is [DEMSPR +], with any other determiner [DEMSPR -]; one built
+;;; without a determiner (bare-np) leaves it open and is [BARE +]. Read by dem-appos-phrase.
+head :+ [ DEM luk, DEMSPR luk ].
 basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 ;;; Not a fragment by itself (frg-np), and not the subject of a predicative adjective,

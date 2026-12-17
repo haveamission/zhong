@@ -146,11 +146,12 @@ concerning any specifier requirements.
     SYNSEM [ PAREN -,
              PUNCTUATED -,
              CLASSIF -,
-	     LOCAL.CAT.VAL [ COMPS < >,
-                             SUBJ < >,
-                             SPR < #spr & synsem &
-                                   [ LOCAL.CAT [ HEAD det,
-                                                 VAL.SPR < > ] ] > ],
+	     LOCAL.CAT [ HEAD.DEMSPR #dem,
+			 VAL [ COMPS < >,
+                               SUBJ < >,
+                               SPR < #spr & synsem &
+                                     [ LOCAL.CAT [ HEAD det & [ DEM #dem ],
+                                                   VAL.SPR < > ] ] > ] ],
              NON-LOCAL.SLASH 0-dlist ] ].
 
 ; relational-noun-lex := arg1-noun-lex &
@@ -3143,12 +3144,21 @@ time noun: 本 周三, 很多 时候, 其他 时间.
 ; N         | active-or-less  | type-id 
 ; ---------------------------------------
 demons-determiner-lex := determiner-cls-lex & 
- [ SYNSEM.LOCAL.CONT.HOOK.INDEX.COG-ST uniq+fam+act ].
+ [ SYNSEM.LOCAL [ CAT.HEAD.DEM +,
+		  CONT.HOOK.INDEX.COG-ST uniq+fam+act ] ].
 prox_demons-determiner-lex := demons-determiner-lex.
 dist_demons-determiner-lex := demons-determiner-lex.
 
 demons-det-nocls-lex := super-determiner-nocls-lex & 
- [ SYNSEM.LOCAL.CONT.HOOK.INDEX.COG-ST uniq+fam+act ].
+ [ SYNSEM.LOCAL [ CAT.HEAD.DEM +,
+		  CONT.HOOK.INDEX.COG-ST uniq+fam+act ] ].
+
+;;; 2026-12-16 (struct2): DEM, + on the demonstratives (这, 那 with or without a classifier) and
+;;; - on every other determiner, so that a noun phrase can say whether its determiner is a
+;;; demonstrative (DEMSPR on the noun, see noun-lex and dem-appos-phrase in zhong.tdl).
+;;; COG-ST could not say it: 所有, 很多 and the other determiners without a classifier leave it
+;;; open, and an open value passes a test for uniq+fam+act.
+non-dem-det-lex := lex-item & [ SYNSEM.LOCAL.CAT.HEAD.DEM - ].
 prox_demons-det-nocls-lex := demons-det-nocls-lex.
 dist_demons-det-nocls-lex := demons-det-nocls-lex.
 

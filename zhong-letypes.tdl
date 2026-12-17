@@ -2127,22 +2127,22 @@ The preposition that opens a temporal clause closed by 时, 后, 前, 以后 and
 ;============================================================================
 ; DETERMINER TYPES
 ;============================================================================
-d_-_wh_le := wh-determiner-lex
+d_-_wh_le := wh-determiner-lex & non-dem-det-lex
 """
 Interrogative determiner (requesting the use of classifiers).
 <ex> 她 要 哪 本 书 ？
 """.
 
-d_-_wh-nocls_le := wh-determiner-nocls-lex
+d_-_wh-nocls_le := wh-determiner-nocls-lex & non-dem-det-lex
 """
 Interrogative determiner (disallowing the use of classifiers).
 <ex> 她 要 什么 东西 ？
 <nex> 她 要 什么 个 东西 ？
 """.
 
-d_-_le := determiner-cls-lex & nonque-item.
+d_-_le := determiner-cls-lex & non-dem-det-lex & nonque-item.
 
-d_-_nocls_le := determiner-nocls-lex & nonque-item
+d_-_nocls_le := determiner-nocls-lex & non-dem-det-lex & nonque-item
 """
 Determiners that don't allow the user of classifiers.
 """.
@@ -2152,7 +2152,7 @@ d_-_d-prox_le := prox_demons-determiner-lex & nonque-item.
 d_-_d-dist_le := dist_demons-determiner-lex & nonque-item.
 d_-_d-prox-nocls_le := prox_demons-det-nocls-lex & nonque-item.
 d_-_d-dist-nocls_le := dist_demons-det-nocls-lex & nonque-item.
-d_-_prt_le := partitive-lex & nonque-item.
+d_-_prt_le := partitive-lex & non-dem-det-lex & nonque-item.
 
 
 ;============================================================================
