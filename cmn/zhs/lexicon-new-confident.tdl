@@ -59818,3 +59818,13 @@ endash-dash-marker := appositive-dash &
 ;; 名动词 table, whose annotation also counts the N 的 V frame that Zhu Dexi does not accept as a
 ;; test (发生: nothing else; 使用: one noun-modifier frame, 社交 媒体 使用); on held-out text 使用_n_1
 ;; cost two correct readings and 发生_n_1 gave a parse that is only wrong (trial.sh, counts only).
+
+;; 2026-12-16 (vnoun2): 热烈 as a manner adverbial before a verb, as 迅速_r_adj (see the note
+;; there): en.wiktionary 熱烈 (read 2026-12-16), Adjective "enthusiastic; warm; ardent", derived
+;; term 熱烈歡迎 (热烈 欢迎); corpus: 球迷们 热烈 庆祝 这 场 胜利 ， whose only parse read 热烈 as a
+;; noun subject and 球迷们 as the filler of a gap inside the nominalized 胜利 (closed in 1ab8184).
+热烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "热烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "热", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_热烈_a_1_rel",
+    TRAITS native_token_list ].
