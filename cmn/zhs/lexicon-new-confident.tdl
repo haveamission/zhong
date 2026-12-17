@@ -59956,3 +59956,21 @@ endash-dash-marker := appositive-dash &
 						VAL.SUBJ < > ] ] > ],
     SYNSEM.LKEYS.KEYREL.PRED "_这样_c_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (struct3): 策划 'to plan, to plot, to engineer' with a noun phrase object (策划 了 对
+;; 以色列 的 重大 袭击); 策划_v_1 takes only a verb phrase (策划 + VP 'plan to'). en.wiktionary
+;; 策劃, Verb: "to plot; to plan; to scheme; to conspire", "to produce (a film)" (read 2026-12-16).
+策划_v_np := v_np_le &
+  [ STEM < "策划" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "策", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_策划_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (struct3): 伤病 'injury and illness', a noun (en.wiktionary 傷病, Noun: "injury and
+;; disease", read 2026-12-16). Without it the token divided into 伤 + 病 (与 [伤_v 病] …): 他 一直
+;; 在 与 伤病 作 斗争.
+伤病_n_1 := n_-_le &
+  [ STEM < "伤病" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伤", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_伤病_n_1_rel",
+    TRAITS native_token_list ].
