@@ -68,5 +68,7 @@ lattice-mapping-context-path := +CONTEXT.
 lattice-mapping-position-path := +POSITION.
 
 ;; model
-maxent-model := ../zhong.mem.s
-
+;; 2026-12-17: this statement had no closing period, so it was never read and no ranking model
+;; was compiled in. The model is trained from the gold sets on the grammar at 195bea7
+;; (zhong_cov/rank/rebuild_all.sh); it must be retrained when the grammar changes.
+maxent-model := "../zhong.gold.mem".
