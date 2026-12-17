@@ -1053,3 +1053,17 @@ join_标准+普尔_tmr := two_one_join_tmt &
 join_回+答道_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^回$ ], [ +FORM ^答道$ ] >,
   +OUTPUT < [ +FORM "回答道" ] > ].   ; 回答道_v_1
+
+;;; 2026-12-16 (noparse6): words with an entry that the segmenter writes as two tokens, or
+;;; whose first part it joins to the token before (蜗 + 牛壳: 牛壳 is divided 牛 + 壳).
+join_着+陆器_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^着$ ], [ +FORM ^陆器$ ] >,
+  +OUTPUT < [ +FORM "着陆器" ] > ].   ; 着陆器_n_1
+
+join_蜗+牛_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^蜗$ ], [ +FORM ^牛$ ] >,
+  +OUTPUT < [ +FORM "蜗牛" ] > ].   ; 蜗牛_n_1
+
+join_连+衣裤_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^连$ ], [ +FORM ^衣裤$ ] >,
+  +OUTPUT < [ +FORM "连衣裤" ] > ].   ; 连衣裤_n_1

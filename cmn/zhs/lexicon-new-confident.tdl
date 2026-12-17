@@ -59974,3 +59974,76 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "伤", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_伤病_n_1_rel",
     TRAITS native_token_list ].
+
+;;; 2026-12-16 (noparse6): words with an entry but not the class or valence a chunk needs, or
+;;; with no entry. Sources read 2026-12-16 unless said.
+
+;; 用 "to need", chiefly in the negative or in a rhetorical question, before a verb phrase:
+;; 不 用 去, 还 用 说 (en.wiktionary 用, verb sense "(chiefly used in the negative or
+;; interrogative) to need": 不用急，慢慢來). Typed as the modal 要_v_aux. The negation is
+;; on 用 (不 用 去), not inside its verb phrase: the verb phrase has no modifier on its left
+;; ([MODIFIED notmod-or-rmod]); without this, V 不 C (用 不 上 'cannot be used', a potential
+;; form) had a second analysis as 用 'need' + 不 上 'not go up'.
+用_v_need := v_vp_aux_le &
+  [ STEM < "用" >,
+    SYNSEM.LOCAL.CAT.VAL.COMPS < [ MODIFIED notmod-or-rmod ] >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "用", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_用_v_need_rel",
+    TRAITS native_token_list ].
+
+;; 收盘 "closing quotation" (en.wiktionary 收盤, noun; the jieba dictionary tags it n):
+;; 收盘 下跌 2.3% "the close fell 2.3%". 收盘_j_1 (an adjective) was its only entry.
+收盘_n_1 := n_-_le &
+  [ STEM < "收盘" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "收", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_收盘_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 上万 "over ten thousand" (zh.wiktionary 上萬: "over ten thousand; fig. untold numbers"),
+;; 上千 "over a thousand": numerals before a classifier (上千 次 航班, 上万 次 航班); the jieba
+;; dictionary tags both m (numeral). As 数百_j2. 上万_n_1 (a noun) could take no classifier.
+上万_j := a_-_num_le & [ STEM < "上万" >, SYNSEM.LKEYS.KEYREL.CARG "over-10000", TRAITS native_token_list ].
+
+上千_j := a_-_num_le & [ STEM < "上千" >, SYNSEM.LKEYS.KEYREL.CARG "over-1000", TRAITS native_token_list ].
+
+;; 绳 "string; rope" (en.wiktionary 繩, sense 1, counted with 条). The segmenter writes 小绳
+;; as one token, which the lattice now divides 小 + 绳 (小_j_1 attributive + noun).
+绳_n_1 := n_-_le &
+  [ STEM < "绳" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "绳", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_绳_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 需 "to need; to require" with a noun object (en.wiktionary 需: "需 is usually followed by
+;; a noun while 須 is usually followed by a verb"). 需_v_1 takes a clause, so 所 需 (所 + a verb
+;; whose object is the head noun: 所需 的 216 票) had no analysis.
+需_v_2 := v_np_le &
+  [ STEM < "需" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "需", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_需_v_2_rel",
+    TRAITS native_token_list ].
+
+;; 对比 "to compare; to contrast" (en.wiktionary 對比, verb); it had only the noun entry:
+;; 拿出 小绳 对比 尺码 (serial verb phrase).
+对比_v_1 := v_np_le &
+  [ STEM < "对比" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "对", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_对比_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 连衣裤 "jumpsuit", a one-piece garment (dict.youdao.com 连衣裤, read 2026-12-16), written
+;; 连 衣裤 by the segmenter (join_连+衣裤_tmr).
+连衣裤_n_1 := n_-_le &
+  [ STEM < "连衣裤" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "连", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_连衣裤_n_1_rel",
+    TRAITS native_token_list ].
+
+
+;; 挑战性 "something's challenging nature" (en.wiktionary 挑戰性, noun): 正 变得 越来越 具有
+;; 挑战性; the gold asks for the leaf (the token was divided 挑战 + 性).
+挑战性_n_1 := n_-_le &
+  [ STEM < "挑战性" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挑", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_挑战性_n_1_rel",
+    TRAITS native_token_list ].

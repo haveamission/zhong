@@ -47220,7 +47220,12 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_提上_v_1_rel" ],
     TRAITS native_token_list ].
 
-提供_v_1 := v_np-np_le &
+;; 2026-12-16 (noparse6) v_np-np_le -> v_np_le: 提供 takes one object, the thing provided; the
+;; recipient is a 为 / 向 phrase or 给 after the object (提供_v_2) (en.wiktionary 提供: 为客户提供
+;; 优秀服务, 竭力提供准确而可靠的资讯, read 2026-12-16; every 提供 of the gold sets has one object).
+;; With two objects one was always left out by opt-comp, so 提供 援助 was a verb phrase with a
+;; dropped complement and no noun phrase subject (提供 人道主义 援助 正 变得 ……).
+提供_v_1 := v_np_le &
   [ STEM < "提供" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "提", LENGTH two ],
     SYNSEM [ LKEYS.KEYREL.PRED "_提供_v_1_rel" ],
@@ -105135,8 +105140,9 @@ the polite version to answer this is: 免贵姓...
     SYNSEM.LOCAL.CAT.HEAD.LZG bu-asp,
     TRAITS native_token_list ].
 
-停留_v_1 := v_-_le &
+停留_v_1 := v_-_ser_le &
 """
+2026-12-16 v_-_le -> v_-_ser_le: a stop after which something is done (短暂 停留 祈祷).
 """
   [ STEM < "停留" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "停", LENGTH two ],
