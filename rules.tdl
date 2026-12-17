@@ -317,6 +317,8 @@ topic-mod-clause := gapless-topic-mod-phrase.
 topic-prn-clause := gapless-topic-prn-phrase.
 ;; 2026-12-09: a place phrase before a clause with a noun subject (历史 上 破坏性 最 严重).
 topic-loc-clause := gapless-topic-loc-phrase.
+;; 2026-12-17: a definite noun phrase as the scope of an adjectival clause (这个 游戏 团队 合作 很 重要).
+topic-scope-clause := gapless-topic-scope-phrase.
 
 extracted-comp := extracted-comp-phrase.
 

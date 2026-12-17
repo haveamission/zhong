@@ -2943,6 +2943,49 @@ word brought the edge cost on the 50 from +2.5% to 0.0%.
 				VAL.SPR < > ],
     NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.NKIND nk-loc ].
 
+gapless-topic-scope-phrase := basic-gapless-topic-phrase &
+"""
+2026-12-17 (struct4). A noun phrase that is definite in form, before a clause whose subject
+is a plain noun and whose predicate is adjectival: the topic names the scope within which
+the clause's property holds. 这个 游戏 [团队 合作 很 重要] 'in this game, teamwork matters'.
+(夏日 的 夜空 [星光 灿烂] is not yet covered: a noun with a 的 modifier is not [BARE na-or--].)
+Sources (read 2026-12-17): zh.wikipedia 主谓谓语句, 构成: among the relations of 大主语 and 小主语
+"大主语是谓语所描述的范围或对象" with 夏日的夜空，星光灿烂; and "大主语和小主语是广义的领属关系" (他态度和蔼,
+他工作认真). Li & Thompson 1978 (in Lehmann ed., Syntactic Typology, 5.3 and 5.4.2.1, read
+2026-12-17 at lrc.la.utexas.edu): the topic has "no selectional relationship" with the
+comment, topics "are definite by definition", and (22) 'Universities (topic), this one is
+the best' has a clause with its own subject and an adjectival predicate after the topic.
+How this differs from the other analyses the grammar has:
+- the inner subject is not a relational noun (sc-rel): with 身体, 脾气, 质量 the whole and its
+  part form a subject-predicate predicate (sp-pred: 他 也 身体 很 好), which can take
+  adverbs before the inner subject and stand in a relative clause; a scope topic is outside
+  the clause (no 也 between: *这个 游戏 也 团队 合作 很 重要 is not this structure);
+- the subject is a common noun or a name ([SUBJK sc-plain]): a pronoun subject is
+  gapless-topic-phrase, a place or time subject (sc-other) is a setting, not a scope;
+  a time phrase without a time noun as head (一 年: a headless nominal, sc-plain) is no
+  subject here either ([XARG ref-ind & [SORT nontime-s]], the clause's XARG being its
+  subject): [瑞典] [一 年 一 度] was a reading of the first version. Known remaining wrong
+  reading: [该 地区] [[一个 多 世纪 以来] 最 致命] 的 灾难, with the postposition phrase made a
+  noun phrase by 0-nom-p (nontime, ref-ind) as subject; the fault is that 0-nom-p takes 以来;
+- nothing stands before the comment's subject ([MODIFIED notmod]): with an adverbial there
+  the topic is gapless-topic-mod-phrase;
+- the predicate is adjectival (a property within a scope, as for gapless-topic-loc-phrase):
+  a definite noun phrase before a noun and a verb is the fronted object or a compound
+  (那 本 书 封面 设计 了 …), which the grammar builds otherwise;
+- the topic is definite in form ([BARE na-or--]: a demonstrative or possessor phrase, a name,
+  a pronoun), as for gapless-topic-mod-phrase: a bare noun before a bare noun is the first
+  member of a compound (游戏 团队).
+<ex>这个 游戏 团队 合作 很 重要
+<ex>这 家 餐厅 服务 很 好
+<nex>游戏 团队 合作 很 重要   (by this rule: bare noun topic)
+<nex>这个 游戏 他 很 喜欢   (by this rule: pronoun subject)
+<nex>他 身体 很 好   (by this rule: relational inner subject, sp-pred)
+"""
+  [ HEAD-DTR.SYNSEM [ MODIFIED notmod,
+		      LOCAL [ CAT.HEAD adj & [ SUBJK sc-plain ],
+			      CONT.HOOK.XARG ref-ind & [ SORT nontime-s ] ] ],
+    NON-HEAD-DTR.SYNSEM.BARE na-or-- ].
+
 extracted-comp-phrase := basic-extracted-comp-phrase &
 """
 ;; SSH 2014-09-02: added [MODIFIED] for blocking overgeneration
