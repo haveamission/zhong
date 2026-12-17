@@ -627,6 +627,7 @@ If we give it a PP+ NP then we are taking the second complement first, hence the
 """.
 
 q-phrase := question-phrase.
+wh-indef-ma := wh-indef-ma-phrase.
 
 
 ;;;;discoursal structures

@@ -3335,6 +3335,10 @@ Subtype for question particles. Constrains SF to ques directly. MA.
 <ex> 你 是 学生 吗 ？
 
 Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before it attaches.
+
+2026-12-16 (noparse6): the clause's QUE is no longer required to be empty. A wh-word in it
+is an indefinite (你 有 什么 秘诀 吗), and wh-indef-ma-phrase binds it over the clause with
+吗; nothing else can (the roots want QUE empty, question-phrase a non-ma daughter).
 """
   [ STYLE robust,
     SYNSEM [ SPART ma,
@@ -3342,8 +3346,7 @@ Added [SUBJ < >] and [SLASH 0-dlist] to force it being optional or filled before
 	     LOCAL [ CAT.VAL [ COMPS < [ SPART below-mood,
 					 LOCAL.CAT.VAL [SPR olist,
 							SUBJ < >],
-					 NON-LOCAL [QUE 0-dlist,
-						    SLASH 0-dlist] ] >  ],
+					 NON-LOCAL.SLASH 0-dlist ] >  ],
 		     CONT.HOOK.INDEX.SF ques ] ] ].
 
 

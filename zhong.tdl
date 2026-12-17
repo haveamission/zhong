@@ -467,11 +467,16 @@ coord-phrase :+ [ SYNSEM [ DIR-COMP -,
 ; SENTENCE FINAL PARTICLES
 ;============================================================================
 spart := avm.
+;;; 2026-12-16 (noparse6): non-ma, every value but ma (a clause closed by 吗 or made a
+;;; question by question-phrase). question-phrase takes a non-ma daughter, so a clause
+;;; closed by 吗 whose wh-word is still unbound is no wh-question (*谁 来 了 吗 'who came?');
+;;; its wh-word is the indefinite that wh-indef-ma-phrase binds.
+non-ma := spart.
 not-crs := spart.
-not-ma := spart.
+not-ma := non-ma.
 crs := not-ma.
 ma := not-crs.
-no-spart := spart.
+no-spart := non-ma.
 ;;; Layers of sentence-final particles (2026-12-08). The particles come in a fixed order
 ;;; and stack: 了 吗, 了 吧, 了 呢, 的 呢, 的 吧, 的 啊 (Zhu Dexi 1982, 语法讲义 ch. 16: 了 and
 ;;; 的 inside, the question and mood particles 吗 吧 呢 啊 outside; Li & Thompson 1981 ch. 7
@@ -7888,12 +7893,56 @@ This currently is being used for A-NOT-A questions. A-Not-A is blocking QUE by a
     ARGS < #hdtr >,
     HEAD-DTR #hdtr &
              [ SYNSEM [ MODIFIED #modified,
+			SPART non-ma,
 			LOCAL [ CAT.VAL #val,
                                 CONT.HOOK [ LTOP #ltop,
 				            INDEX #index & [SF prop-or-ques],
 				            XARG #xarg ] ],
                         NON-LOCAL [ SLASH #slash,
                                     QUE 1-dlist,
+                                    REL #rel ] ] ] ].
+
+;;; 2026-12-16 (noparse6): a wh-word in a 吗 question is an indefinite, 'any(thing)',
+;;; 'some(one)': 你 有 什么 秘诀 吗 'do you have any secret?', 出 什么 事 了 吗 'did
+;;; something happen?' (en.wiktionary 什麼, sense 2 'something': 你想吃點什麼嗎 'would you
+;;; like something to eat?', read 2026-12-16; Li & Thompson 1981 on question words as
+;;; indefinites, recalled). 吗 now takes a clause whose QUE is not empty (qpart-lex-item), and
+;;; this rule binds the one wh-word in it, as question-phrase binds that of a wh-question;
+;;; the clause is already a question (吗: SF ques, SPART ma), so nothing else changes. The
+;;; daughter is the clause with the particle (comp-marker, whose second daughter is 吗 or
+;;; 没有: HEAD nonpot-marker, SPART ma); a clause without a particle leaves SPART open, so
+;;; the mother's SPART alone would not tell it. Only a
+;;; nominal wh-word (its index is a ref-ind: 什么, 谁, 什么 N), not 怎么 or 为什么.
+;;; The wh-word keeps its quantifier (which_q); an indefinite quantifier would need the
+;;; wh-words' semantics to be underspecified, which this change does not do.
+;;; <ex>你 有 什么 秘诀 吗 ？
+;;; <nex>谁 来 了 吗 ？ (as a wh-question)
+wh-indef-ma-phrase := unary-phrase-super & headed-phrase &
+  [ SYNSEM [ LOCAL [ CAT [ MC +,
+			   VAL #val & [ SUBJ < >,
+				        COMPS < > ] ],
+                     CONT.HOOK #hook ],
+             NON-LOCAL [ SLASH #slash,
+                         QUE 0-dlist & [ LIST < > ],
+                         REL #rel ],
+             MODIFIED #modified,
+             SPART ma ],
+    C-CONT [ HCONS <! !>,
+	     ICONS <! !>,
+             RELS <! !> ],
+    ARGS < #hdtr >,
+    HEAD-DTR #hdtr &
+             phrase &
+             [ ARGS < sign, [ SYNSEM [ SPART ma,
+				       LOCAL.CAT.HEAD nonpot-marker ] ] >,
+	       SYNSEM [ MODIFIED #modified,
+			SPART ma,
+			LOCAL [ CAT [ VAL #val,
+				      HEAD +vjc,
+				      MC + ],
+                                CONT.HOOK #hook & [ INDEX.SF ques ] ],
+                        NON-LOCAL [ SLASH #slash,
+                                    QUE 1-dlist & [ LIST < ref-ind, ... > ],
                                     REL #rel ] ] ] ].
 
 
