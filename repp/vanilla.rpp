@@ -591,9 +591,12 @@
 ! ([0-9][0-9,]*) \. ([0-9]+) 					 \1.\2 
 ; the same before a per cent sign the segmenter left on the fraction (2026-12-08): |4. 2%|
 ! ([0-9][0-9,]*)\. ([0-9]+[%％]) 					 \1.\2 
-; per cent sign; the full-width sign after ASCII digits is written as the ASCII one,
-; the form the lexicon lists (|60 ％| -> |60%|)
-! ([0-9][0-9,.]*) ?[%％] 						 \1% 
+; per cent sign joined to its number (|60 %| -> |60%|, |60 ％| -> |60％|).
+; 2026-12-17 (struct4): the full-width sign is kept, no longer written as the ASCII one: the
+; token's form is what the checker and any consumer of the derivation read as the surface
+; (上涨 5. 8 ％ had a leaf |5.8%|, no node spelled 5.8％).  the lexicon lists |0%| to |99%|
+; with the ASCII sign; a number with the full-width sign is a percent_ne (tmr/ne2.tdl).
+! ([0-9][0-9,.]*) ?([%％]) 						 \1\2 
 ; hyphen between digits or Latin letters: ranges, scores, identifiers
 ! ([0-9A-Za-z][0-9A-Za-z,.%]*) - ([0-9A-Za-z][0-9A-Za-z,.%]*) 		 \1-\2 
 ! ([0-9A-Za-z][0-9A-Za-z,.%-]*) - ([0-9A-Za-z][0-9A-Za-z,.%]*) 		 \1-\2 

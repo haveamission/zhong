@@ -120,6 +120,12 @@ percent_ne_3_tmr := ne_tmt &
 [ +INPUT < [ +FORM ^([0-9]+\.[0-9]+|[0-9]{3,}|[1-9][0-9]{0,2}(,[0-9]{3})+)%$ ] >,
   +OUTPUT < [ +CLASS percent_ne ] > ].
 
+;; 2026-12-17 (struct4): an integer with the full-width sign, which REPP now keeps (|2％|,
+;; |1,000％|); decimals with it are percent_ne_2_tmr.
+percent_ne_4_tmr := ne_tmt &
+[ +INPUT < [ +FORM ^([0-9]+|[1-9][0-9]{0,2}(,[0-9]{3})+)％$ ] >,
+  +OUTPUT < [ +CLASS percent_ne ] > ].
+
 ;; 2026-12-08: two or more names or identifiers joined by slashes (REPP joins them when
 ;; they are written apart): |CDU/CSU| |4G/LTE| |F/A-18|.  each part has a Latin letter,
 ;; so a date or fraction (|9/11|, |1/2|) is not affected.
