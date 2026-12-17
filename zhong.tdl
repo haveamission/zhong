@@ -397,6 +397,12 @@ lex-rule :+ [ RPAREN no-rparen,
 basic-unary-phrase :+ [ RPAREN #rparen,
 			ARGS < [ RPAREN #rparen ] > ].
 basic-binary-phrase :+ [ ARGS < [ RPAREN no-rparen ], sign > ].
+;;; A binary phrase passes RPAREN from its second daughter: punct-from-second-phrase says
+;;; so for every binary rule but the two that open a bracket (opener-comp-phrase,
+;;; opener-close-phrase), which say it themselves, and s-conj-nominal-phrase, which is not a
+;;; punct-from-second-phrase and says it at the end of this file. A new binary phrase type outside these must
+;;; say it too: with RPAREN open its mother would pass for a phrase that ends in a closing
+;;; bracket.
 
 ;;; ENCLOSED (2026-12-08): + on what an opening quote or bracket has taken, closed or not
 ;;; (“ 好, “ 好 ”), and on what an unmatched closing mark has closed (好 ”); - on every
@@ -9034,3 +9040,7 @@ head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 head-2nd-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 basic-head-extent-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 vp-distance-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
+
+;;; RPAREN (see its definition): s-conj-nominal-phrase is not a punct-from-second-phrase.
+s-conj-nominal-phrase :+ [ RPAREN #rparen,
+			   ARGS < sign, [ RPAREN #rparen ] > ].
