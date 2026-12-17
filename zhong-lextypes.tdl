@@ -2434,13 +2434,23 @@ deg-int-adv-vp-pre := basic-int-adv-lex &
 """
 We are adding the ability for degrees specifiers to be itself degree specified to allow sentences like  He is very very very tall.  (we follow the ERG) 
 We could say SPR < [] >  so there is only 1 thing there.... for now all SPR are degree specifiers in ZHONG.
+
+2026-12-16 (struct2): the specifier of a degree adverb is an adverb ([HEAD adv]: 非常 非常 好,
+最 最 重要). It was any synsem, and spr-head-noncl lets the specifier be an adjective too
+(+jr), so an adjective, an adjective phrase or a clause with an adjectival predicate became
+the specifier of 很 and the whole the specifier of the next adjective: 热浪 频繁 很 危险 had
+only [[[热浪 频繁] 很] 危险] and [[频繁 很] 危险], 他 很 高 很 好 had [[[很 高] 很] 好], 他 非常
+非常 好 had the adjective 非常_j_1 as specifier of 非常_r. A degree adverb modifies the degree
+of an adjective or verb (Chinese Grammar Wiki, "Degree adverb", read 2026-12-16: "Degree
+adverbs intensify or in some other way modify the degree of expression of the adjective (or
+verb)"); nothing of the kind is said of an adjective before the degree word.
 """
-  [ SYNSEM.LOCAL [ CAT [ HEAD.MOD < #mod & 
+  [ SYNSEM.LOCAL [ CAT [ HEAD.MOD < #mod &
                                     [ LOCAL.CAT [ HEAD +vjr & [ MODIFIABLE + ],
 						  VAL [ SUBJ < [] >,
 					                COMPS < > ] ] ] >,
                          VAL [ SPEC < #mod & [ INTERJECTED - ] >,
-			       SPR < [] >,
+			       SPR < [ LOCAL.CAT.HEAD adv ] >,
                                COMPS < > ],
                          POSTHEAD - ] ] ].
 
