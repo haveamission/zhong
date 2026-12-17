@@ -59819,6 +59819,28 @@ endash-dash-marker := appositive-dash &
 ;; test (发生: nothing else; 使用: one noun-modifier frame, 社交 媒体 使用); on held-out text 使用_n_1
 ;; cost two correct readings and 发生_n_1 gave a parse that is only wrong (trial.sh, counts only).
 
+;; 2026-12-16 (vnoun2): 热烈 as a manner adverbial before a verb, as 迅速_r_adj (see the note
+;; there): en.wiktionary 熱烈 (read 2026-12-16), Adjective "enthusiastic; warm; ardent", derived
+;; term 熱烈歡迎 (热烈 欢迎); corpus: 球迷们 热烈 庆祝 这 场 胜利 ， whose only parse read 热烈 as a
+;; noun subject and 球迷们 as the filler of a gap inside the nominalized 胜利 (closed in 1ab8184).
+热烈_r_adj := adv_-_vp-pre_le &
+  [ STEM < "热烈" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "热", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_热烈_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-16 (vnoun2): 胜利_n_1 restored (withdrawn in 7bcfbf7). What a noun entry cost was
+;; the nominal's open SLASH and NPHOST (closed in 1ab8184 and a1c57e7), not the entry.
+;; 胜利: en.wiktionary Noun "victory; success"; zdic 名 动; CCL 2022 名动词表; classifier: 这 场
+;; 胜利 (corpus x7). Not restored: 使用_n_1 (en.wiktionary 使用, read 2026-12-16: the noun sense
+;; is "expense; expenditure", not 'use'; the CCL 2022 table and one corpus frame, 社交 媒体 使用,
+;; are its only evidence) and 发生_n_1 (only the N 的 V frame, which Zhu Dexi does not count;
+;; en.wiktionary 發生 lists a verb only, read 2026-12-16).
+胜利_n_1 := n_-_le &
+  [ STEM < "胜利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_胜利_n_1_rel",
+    TRAITS native_token_list ].
 ;; 2026-12-16 (noparse4). 做成 "to make; to produce" with its product as the object (Wiktionary 做成,
 ;; verb: "to successfully complete; to finish; to make", "to do; to make; to produce"; read
 ;; 2026-12-16), as 做_v_1. 做成_v_1 is the two-object "make X into Y" (v_np-np_goal_le). Needed by

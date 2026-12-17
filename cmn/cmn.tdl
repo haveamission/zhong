@@ -778,3 +778,29 @@ a-attributive-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
 a-nominalization-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
 v-nominalization-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
 v-nominalization-tr-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
+
+;;; 2026-12-16: a verb or adjective used as a noun has no gap, no relative and no question
+;;; word in it (NON-LOCAL is empty). The three rules copy NON-LOCAL from the word (same-non-
+;;; local-lex-rule), and a word's NON-LOCAL is gathered from its arguments; the subject and
+;;; the complements of the nominal are never realized, so their SLASH was open and the noun
+;;; carried any gap a filler cared to fill: 球迷们 庆祝 这 场 胜利 had the reading [球迷们]
+;;; filler-head [庆祝 这 场 胜利/NP], the topic binding the unexpressed subject of 胜利 inside
+;;; the noun phrase, and a noun entry of the same word (胜利_n_1, whose SLASH is empty)
+;;; switched that reading off. The nominal use takes no object and no adverb (Zhu Dexi 1985,
+;;; 现代书面汉语里的虚化动词和名动词, 北京大学学报 1985.5, as quoted at
+;;; sohu.com/a/443506978_488532, read 2026-12-16: "名动词充任虚化动词的宾语时，只受名词或表示
+;;; 数量的词语修饰，不受副词修饰"; "及物的名动词做虚化动词的宾语时，本身不能再带宾语"); an argument
+;;; reached through a gap is an argument all the same.
+v-nominalization-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
+v-nominalization-tr-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
+a-nominalization-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
+
+;;; 2026-12-16: the noun made from a verb or an adjective does not take a whole noun phrase
+;;; (one with a 的 or 之 phrase) as the first member of a compound, as no common noun does
+;;; (NPHOST na-or--, see NPMOD and NPHOST in zhong.tdl: a 的 phrase modifies the noun phrase
+;;; outside a compound, Zhou Jieyu and Chen Li 2024, cited there). The rules build a new noun
+;;; head and left NPHOST open, so 重大 的 公关 胜利 had [[重大 的 公关] 胜利] beside [重大 的 [公关
+;;; 胜利]], and a noun entry of the verb (胜利_n_1, [NPHOST na-or--]) switched the first off.
+v-nominalization-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+v-nominalization-tr-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+a-nominalization-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
