@@ -60077,3 +60077,63 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "短", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_短短_a_num_rel",
     TRAITS native_token_list ].
+
+
+;; 2026-12-17 (struct4). Words written as one token that the lexicon lacked; each is an
+;; entry of en.wiktionary (read 2026-12-17) with the class given. Before, the lattice divided
+;; the token into words of the lexicon (供应 + 量, 下 + 船), so no leaf was the word.
+;; 保释金: noun "bail".
+保释金_n_1 := n_-_le &
+  [ STEM < "保释金" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "保", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_保释金_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 数据集: noun "dataset".
+数据集_n_1 := n_-_le &
+  [ STEM < "数据集" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "数", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_数据集_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 供应量: noun "(economics) supply".
+供应量_n_1 := n_-_le &
+  [ STEM < "供应量" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "供", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_供应量_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 贸易区: noun "trade area; trade zone".
+贸易区_n_1 := n_-_le &
+  [ STEM < "贸易区" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "贸", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_贸易区_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 火情: noun, the circumstances of a fire.
+火情_n_1 := n_-_le &
+  [ STEM < "火情" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "火", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_火情_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 下船: verb (verb-object) "to disembark".
+下船_v_1 := v_-_le &
+  [ STEM < "下船" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "下", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_下船_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 溅落: verb, of a spacecraft landing in the ocean.
+溅落_v_1 := v_-_le &
+  [ STEM < "溅落" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "溅", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_溅落_v_1_rel",
+    TRAITS native_token_list ].
+
+;; 购票: verb "to purchase a ticket".
+购票_v_1 := v_-_le &
+  [ STEM < "购票" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "购", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_购票_v_1_rel",
+    TRAITS native_token_list ].
