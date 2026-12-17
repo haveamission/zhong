@@ -541,6 +541,21 @@ latin_word_number_tmr := token_mapping_rule &
               +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
   +POSITION "C1<C2, O1@C2" ].
 
+;; 2026-12-16 (noparse4): the number that belongs to the name of a stock index written in
+;; Chinese characters, as (6) above for a Latin-script name: 标普 500 / 标准普尔 500 "S&P 500"
+;; (标准普尔500指数, 简称 S&P 500、标普500: web search 2026-12-16, mg21.com). The copy of the
+;; number (latin_num_ne, generic_latin_name_num_ne) is added beside it, and latin-name-num-cpd
+;; builds [标普 500] (its head is any name, [NKIND nk-name]). Only the index names a chunk of
+;; the working sets needs.
+index_name_number_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^(标普|标准普尔)$ ],
+             [ +FORM #form & ^([0-9]+)$, +CLASS non_ne, +POS null_pos,
+               +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM #form, +TRAIT name_num_generic_trait, +CLASS latin_num_ne,
+              +PRED "_${C2:+FORM:1}_n_unknown_rel", +CARG "${C2:+FORM:1}",
+              +ID #id, +FROM #from, +TO #to, +POS null_pos ] >,
+  +POSITION "C1<C2, O1@C2" ].
+
 ;; names written in Chinese characters that the lexicon does not list, recognised by form
 ;; (2026-12-07).  each rule adds a name token beside the original one (add_ne_tmt), so a
 ;; word of the lexicon with the same spelling keeps its entry; the lexical filtering rule

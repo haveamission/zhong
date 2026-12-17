@@ -3197,6 +3197,15 @@ mother's LINKED is the MOD value's LINKOUT (see LINKED above).
 
 
 
+;;; 2026-12-16: the head's SPART (which sentence-final particle it ends in, see the SPART
+;;; layers) is what the modifier's MOD value sees, as SUBJLESS is. No modifier said anything
+;;; about it before; the connectives before a main clause (conn-main-pre-lex) attach below
+;;; the particles ([MOD < [ SPART not-crs-not-ma ] >]): [[可 [你 弟弟 更 小]] 啊], not also
+;;; [可 [[你 弟弟 更 小] 啊]] with the same meaning.
+basic-head-mod-phrase-simple :+
+  [ HEAD-DTR.SYNSEM.SPART #spart,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ SPART #spart ] > ].
+
 basic-head-mod-phrase-simple :+
 """
 ;;2016-2-19 ZZF FB SSH copy SPEC from HEAD-DTR to mother.
@@ -7988,13 +7997,18 @@ it was a second reading of every such chunk, and after 但 or 而 any noun phras
 comma passed for the adverbial that opens the clause (subconj-mod-frag).
 2026-12-16: the mother is bare_mod_fragment_head, and its XARG is the ARG of the
 unknown predicate: the subject that subj-mod-frag gives it (工人 为了 开辟 捷径 ，).
+2026-12-16: HEAD frag-mod-head (was +rp): not a connective before a main clause (adv-conn,
+see zhong-lextypes.tdl), which stands alone through its adverb entry. TNOTBEFORE is the
+adverbial's (for mod-fragment-adv-phrase).
 """
- [  SYNSEM.LOCAL.CAT.HEAD bare_mod_fragment_head,
+ [  SYNSEM.LOCAL.CAT [ HEAD bare_mod_fragment_head,
+			TNOTBEFORE #tnb ],
     C-CONT [ HOOK.XARG #xarg,
 	     RELS.LIST.FIRST.ARG #xarg ],
     ARGS < [ SYNSEM.R-PERIPH na-or-+,
-	     SYNSEM.LOCAL.CAT [ HEAD +rp &
+	     SYNSEM.LOCAL.CAT [ HEAD frag-mod-head &
 				     [ MOD < [ ] > ],
+				TNOTBEFORE #tnb,
 				VAL saturated ] ] > ].
 
 frag-vmod-scop-rule := frag-vmod-rule &
@@ -8242,6 +8256,28 @@ phrase as set off from a clause still to come.
 		    INDEX #index ],
 	     RELS <! !> ] ].
 
+subconj-np-mod-fragment-phrase := connective-fragment-phrase &
+"""
+2026-12-16. The same for a connective that modifies the main clause it opens
+(conn-main-pre-lex: 可是, 可, 不过, 然而): the noun phrase closed by a comma is the
+topic or subject of that clause, whose rest is in the next chunk; it stands in for the
+clause the connective modifies. These connectives took their clause as a complement before
+and used subconj-np-fragment-phrase.
+<ex>不过 批评者 ，
+<nex>不过 批评者 。
+"""
+  [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD adv-conn &
+				     [ MOD < [ LOCAL.CONT.HOOK.LTOP #fltop ] > ],
+			    CONT.HOOK.LTOP #ltop ] ],
+	   [ SYNSEM [ PUNCTUATED comma+,
+		      LOCAL [ CAT [ HEAD np_fragment_head,
+				    VAL super-saturated ],
+			      CONT.HOOK [ LTOP #fltop,
+					  INDEX #index ] ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! !> ] ].
+
 subconj-alone-fragment-phrase := connective-fragment-phrase &
 """
 2026-12-09. A clause connective that takes its clause as a complement (conj_-_sub-pre_le:
@@ -8327,17 +8363,25 @@ The subject of the missing predicate and the adverbial fragment after it.
 <ex>兄妹 俩 于是 毫不犹豫 地 根据 地图 的 指示 ，
 <nex>工人 为了 开辟 捷径 。   (no comma: the predicate is not in the next chunk)
 The subject is not a verb phrase made a noun phrase (vp-np; as for frg-np).
+2026-12-16: nor the first part of a date whose next part opens the fragment (TLAST against
+the fragment's TNOTBEFORE, as for a modifier in mod-fragment-adv-phrase): 9 月 10 日 ， was
+also [9 月] subject + [10 日 ，], 昨天 下午 ， [昨天] + [下午 ，].
+<nex>9 月 10 日 ，   (by this rule)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD subj_mod_fragment_head,
+  [ SYNSEM.LOCAL.CAT [ HEAD subj_mod_fragment_head,
+		       TNOTBEFORE #tnb ],
     ARGS < [ SYNSEM [ BOUND -,
 		      LOCAL [ COORD -,
 			      CAT [ HEAD noun & [ GENERIC -,
 						  VPNOM na-or-- ],
+				    TLAST #tlast,
+				    TNOTBEFORE #tnb,
 				    VAL [ SPR < >,
 					  COMPS < > ] ],
 			      CONT.HOOK.INDEX #subj & ref-ind ] ] ],
 	   [ SYNSEM [ PUNCTUATED comma+,
-		      LOCAL [ CAT.HEAD bare_mod_fragment_head,
+		      LOCAL [ CAT [ HEAD bare_mod_fragment_head,
+				    TNOTBEFORE #tlast ],
 			      CONT.HOOK #hook & [ XARG #subj ] ] ] ] >,
     C-CONT.HOOK #hook ].
 
@@ -8351,17 +8395,25 @@ the subject: an adverbial standing alone before a full stop (an answer: 在 家 
 frag-vmod by itself.
 <ex>于是 毫不犹豫 地 根据 地图 的 指示 ，
 <ex>其实 除了 玫瑰 ，
+2026-12-16: the parts of one date are not two adverbials here either (TLAST, TNOTBEFORE,
+as adj-head-phrase; frag-vmod passes its adverbial's TNOTBEFORE): 9 月 10 日 ， was also
+[9 月] modifying the fragment [10 日 ，], and 在 9 月 10 日 ， [在 9 月] + [10 日 ，].
+<nex>9 月 10 日 ，   (by this rule)
 """
-  [ SYNSEM.LOCAL.CAT.HEAD #head,
+  [ SYNSEM.LOCAL.CAT [ HEAD #head,
+		       TNOTBEFORE #tnb ],
     ARGS < [ SYNSEM [ BOUND na-or--,
 		      LOCAL.CAT [ HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
 							   VAL.SUBJ #fsubj ] ] >,
 				  POSTHEAD -,
+				  TLAST #tlast,
+				  TNOTBEFORE #tnb,
 				  VAL [ COMPS < >,
 					SPR olist,
 					SPEC < > ] ] ] ],
 	   [ SYNSEM [ PUNCTUATED comma+,
-		      LOCAL.CAT.HEAD #head & [ FSUBJ #fsubj ] ] ] > ].
+		      LOCAL.CAT [ HEAD #head & [ FSUBJ #fsubj ],
+				  TNOTBEFORE #tlast ] ] ] > ].
 
 mod-fragment-adv-int-phrase := mod-fragment-adv-phrase &
   [ ARGS < [ SYNSEM.LOCAL [ CAT.HEAD.MOD < [ LOCAL intersective-mod-min &
@@ -8436,6 +8488,15 @@ basic-gapless-topic-phrase :+
 base-comp-marker-phrase :+
   [ SYNSEM.LOCAL.CAT.PCOORD #pc,
     HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
+;;; 2026-12-16: TLAST and TNOTBEFORE (dates, zhong-lextypes.tdl) go up from the marked phrase,
+;;; as in basic-head-comp-phrase: an adverbial fragment closed by a comma (10 日 ，) keeps the
+;;; TNOTBEFORE of its time expression, so 9 月 is not a second adverbial before it
+;;; (mod-fragment-adv-phrase).
+base-comp-marker-phrase :+
+  [ SYNSEM.LOCAL.CAT [ TLAST #tlast,
+		       TNOTBEFORE #tnb ],
+    HEAD-DTR.SYNSEM.LOCAL.CAT [ TLAST #tlast,
+				TNOTBEFORE #tnb ] ].
 question-phrase :+
   [ SYNSEM.LOCAL.CAT.PCOORD #pc,
     HEAD-DTR.SYNSEM.LOCAL.CAT.PCOORD #pc ].
