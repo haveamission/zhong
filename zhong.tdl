@@ -9062,9 +9062,12 @@ s-conj-nominal-phrase :+ [ RPAREN #rparen,
 ;;; 的 is already a noun (v-nominalization: 他 的 离职); a verb phrase with an adverbial before it
 ;;; had no nominal analysis, and 他 的 突然 离职 was only a clause with [他 的] 'his (one)' as
 ;;; subject of 突然 离职.
-;;; The rule takes the 的 phrase of a noun phrase (的_assoc_n: [他 的], [视频 中 的]) and a verb
-;;; phrase whose subject is not realized, with no gap and an adverbial at its left ([MODIFIED
-;;; lmod]: an unmodified verb is the noun of v-nominalization).
+;;; The rule takes the 的 phrase of a noun phrase (的_assoc_n: [他 的], [视频 中 的]; not the
+;;; literary 之, which takes a one-syllable head, HEAD.CHAR.FCHAR "的") and a verb
+;;; phrase whose subject is not realized, with no gap and an adverbial at its left: the verb
+;;; phrase is the mother of a left-modifier rule (adj-head-phrase; [MODIFIED lmod] alone does not
+;;; say so, since a word leaves MODIFIED open and opt-comp passes it up: [北京 之] [行] was built
+;;; with 行 'go' and its object left out). An unmodified verb is the noun of v-nominalization.
 ;;; The noun phrase before 的 is the subject or the object of the verb (这本书的出版: the book is
 ;;; what is published), so the verb's object may be left out (opt-comp). The verb phrase has no
 ;;; aspect marker ([E.ASPECT non-aspect], as 不_r asks): 他 的 已经 走 了 is no noun phrase.
@@ -9105,7 +9108,8 @@ de-vp-nominal-phrase := binary-phrase & phrasal &
     ARGS < [ SYNSEM [ PUNCTUATED na-or--,
 		      LOCAL [ COORD -,
 			      CAT [ HEAD postp-assoc-n &
-					 [ MOD < [ LOCAL [ CAT [ HEAD noun,
+					 [ CHAR.FCHAR "的",
+					   MOD < [ LOCAL [ CAT [ HEAD noun,
 								 VAL.SPR < synsem > ],
 							   CONT.HOOK [ LTOP #larg,
 								       INDEX #x ] ] ] > ],
@@ -9115,6 +9119,7 @@ de-vp-nominal-phrase := binary-phrase & phrasal &
 		      NON-LOCAL [ SLASH 0-dlist,
 				  REL 0-dlist,
 				  QUE 0-dlist ] ] ],
+	   adj-head-phrase &
 	   [ SYNSEM [ LIGHT -,
 		      MODIFIED lmod,
 		      R-PERIPH #rperiph,
