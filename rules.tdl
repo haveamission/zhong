@@ -624,6 +624,8 @@ conj-s-frag := conj-s-fragment-plain-phrase.
 conj-s-spr-frag := conj-s-fragment-spr-phrase.
 subconj-mod-frag := subconj-mod-fragment-phrase.
 subconj-np-frag := subconj-np-fragment-phrase.
+;;; 2026-12-16: the same after a connective that modifies its main clause (不过 批评者 ，).
+subconj-np-mod-frag := subconj-np-mod-fragment-phrase.
 ;;; 2026-12-09: a clause connective alone before a comma (但是 ，), see zhong.tdl.
 subconj-alone-frag := subconj-alone-fragment-phrase.
 ;;; 2026-12-16: subject and adverbials before a comma, the predicate in the next chunk.

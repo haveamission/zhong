@@ -1,0 +1,83 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;; Re-division across a token boundary (2026-12-16).
+;;; The segmenter sometimes cuts a word one character off: 超声 波来 (超声波 来), 特朗 普政府
+;;; (特朗普 政府), 冰淇 淋球 (冰淇淋 球). The pipeline already sends, for a token that is no word
+;;; of the lexicon but divides into words, the pieces of that division beside the token (波来 ->
+;;; 波 + 来). A word that crosses the token boundary is then the edge piece of the divided token
+;;; joined with its neighbour: 超声 + 波 -> 超声波 (the first piece with the token before), 淋 +
+;;; 球 ... (the last piece with the token after). These two rules add that joined token beside
+;;; what they join (CONTEXT, as the rules in join.tdl), and only next to a divided token: the
+;;; divided token (C3) covers the piece (C2) and another piece next to it (C4), which only a
+;;; token the pipeline divided has. They run before every other token-mapping rule, so no token
+;;; that a rule has joined (他们 over 他 + 们) passes for a divided one. A joined form that is no
+;;; word of the lexicon gets no lexical entry and drops out; the parse goes round it. The
+;;; joined token is +CLASS reseg_join (tmt.tdl), so that the name rules of ne1.tdl, which read
+;;; the pieces of a token, do not take it for one: with non_ne, 苏然 来 了 。 lost its name
+;;; (然 + 来 -> 然来 passed for a word after the surname, surname_name_pieces_not_1_2_tmr).
+;;; 2026-12-17: the divided token and its second piece (C3, C4) are [+CLASS non_ne], so a
+;;; token these rules have joined is never taken for a divided token. It was: 里 + 放 (放在
+;;; divided) gave 里放, which then counted as a token divided into 里 and 放, so 口袋 + 里 gave
+;;; 口袋里, a noun + place word in one token; leaf2's fused-loc analysis of that token and
+;;; fused_loc+place_piece_lfr then removed the separate 里 of 口袋 里 放在 桌上 (and 起来, 进来,
+;;; 后, 地 the same way). The joined token also gets no fused analysis (reseg_join_*_lfr in
+;;; lfr.tdl): a re-division offers a listed word, nothing built in the token.
+
+;;; 2026-12-17 (noparse5, second step): the neighbour that the piece joins is not a complete
+;;; word of the segmenter's text with an analysis of its own: it is (b) itself a token the
+;;; pipeline divided (地重 复道, 超声 波来 with 超声 no listed word: the boundary is between two
+;;; tokens that are no words), or (c) a piece of such a token. A token that is a word is left
+;;; alone, also a one-character word (扁 担长, 小 刺教 are no longer re-divided): with such
+;;; neighbours the re-division gave readings only wrong on text the rules were not written on
+;;; (one held-out chunk, by ablation of this case; 电影院 线急 for a longer word). Those cuts need
+;;; the pipeline's re-division (yy_run.py RESEG), which consults the lexicon.
+
+;;; first piece P (C2) of a divided token U (C3; C4 its next piece), joined with the token
+;;; T (C1) before it: (b) T is itself divided (C5 its last piece, C6
+;;; the piece before), (c) T is the last piece of a divided token C5 (C6 the piece before T).
+reseg_first_piece_div_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from, +TRAIT #trait, +PRED #pred, +POS #pos, +TO #tto, +CLASS non_ne ],
+             [ +FORM ^([一-鿿]+)$, +FROM #pfrom, +TO #to, +CLASS non_ne ],
+             [ +FROM #pfrom, +CLASS non_ne ],
+             [ +CLASS non_ne ],
+             [ +TO #tto, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos, +CLASS non_ne ] >,
+  +POSITION "C1<C2, C3@C2, C3@C4, C2<C4, C1@C5, C1@C6, C6<C5, O1@C1, O1@C2" ].
+
+reseg_first_piece_piece_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from, +TRAIT #trait, +PRED #pred, +POS #pos, +TO #tto, +CLASS non_ne ],
+             [ +FORM ^([一-鿿]+)$, +FROM #pfrom, +TO #to, +CLASS non_ne ],
+             [ +FROM #pfrom, +CLASS non_ne ],
+             [ +CLASS non_ne ],
+             [ +TO #tto, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos, +CLASS non_ne ] >,
+  +POSITION "C1<C2, C3@C2, C3@C4, C2<C4, C5@C1, C5@C6, C6<C1, O1@C1, O1@C2" ].
+
+;;; last piece P (C1) of a divided token U (C3; C4 its piece before), joined with the token
+;;; N (C2) after it: (b) N is itself divided (C5 its last piece, C6 the
+;;; piece before), (c) N is the first piece of a divided token C5 (C6 the piece after N).
+reseg_last_piece_div_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from, +TO #pto, +TRAIT #trait, +PRED #pred, +POS #pos, +CLASS non_ne ],
+             [ +FORM ^([一-鿿]+)$, +TO #to, +CLASS non_ne ],
+             [ +TO #pto, +CLASS non_ne ],
+             [ +CLASS non_ne ],
+             [ +TO #to, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos, +CLASS non_ne ] >,
+  +POSITION "C1<C2, C3@C1, C3@C4, C4<C1, C2@C5, C2@C6, C6<C5, O1@C1, O1@C2" ].
+
+reseg_last_piece_piece_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from, +TO #pto, +TRAIT #trait, +PRED #pred, +POS #pos, +CLASS non_ne ],
+             [ +FORM ^([一-鿿]+)$, +TO #to, +FROM #nfrom, +CLASS non_ne ],
+             [ +TO #pto, +CLASS non_ne ],
+             [ +CLASS non_ne ],
+             [ +FROM #nfrom, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos, +CLASS non_ne ] >,
+  +POSITION "C1<C2, C3@C1, C3@C4, C4<C1, C5@C2, C5@C6, C2<C6, O1@C1, O1@C2" ].
+
