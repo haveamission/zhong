@@ -59893,12 +59893,3 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LKEYS.KEYREL.PRED "_守护者_n_1_rel",
     TRAITS native_token_list ].
 
-;; 2026-12-17 (noparse5). 挺进 with what it advances into as the object (挺进 决赛 "make it into
-;; the final"): Wiktionary 挺進, "advance; enter; to come in", verb "to boldly drive on; to press
-;; onward" (read 2026-12-17). 挺进_v_1 is the intransitive "press on". With only that entry the
-;; re-division 挺 + 进 (挺 进决赛 。) made [挺进 决赛] a noun compound.
-挺进_v_2 := v_np_le &
-  [ STEM < "挺进" >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挺", LENGTH two ],
-    SYNSEM.LKEYS.KEYREL.PRED "_挺进_v_2_rel",
-    TRAITS native_token_list ].
