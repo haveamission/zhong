@@ -1288,6 +1288,26 @@ num :+
 num :+
  [ APPROX luk ].
 
+;;; NEEDCL (2026-12-17): + on a numeral that counts a noun only through a classifier, - on
+;;; one that may also stand directly before the noun; read by the numeral + noun rule
+;;; (rbst-meas-np, meas-np-phrase).
+;;; "Measure words ... must accompany any noun associated with a numeral" (Yip & Rimmington,
+;;; Chinese: A Comprehensive Grammar, 2.11 "Missing measure words", read 2026-12-17); Lü
+;;; Shuxiang: "数词必须通过量词才能修饰名词。只有在成语或熟语里才会有数词直接修饰名词的情况" (quoted
+;;; in 张文禄, 现代汉语中的"一+名"结构, 文教资料, abstract read 2026-12-17). Where a measure
+;;; seems missing, "the noun itself may be a measure" (Y&R 2.11: 一 人 船 'a one-man boat',
+;;; 人 a measure; 一 星期 假期): such a noun has a classifier entry (人_cl, 国_cl), as the
+;;; quasi-classifiers 省, 县, 站 of 五省青年, 三县人民, 一站路 (现代汉语量词与名词的子类划分, PKU
+;;; 现代汉语语法信息词典 technical report, read 2026-12-17: "准量词 ... 可以直接跟数词组合").
+;;; "In more formal styles, the measure word can be omitted with 人, e.g. 八十多人" (Y&R 2.5.1.3
+;;; "Indeterminate excess", note, read 2026-12-17); in news text a round number written with 百, 千, 万 or 亿
+;;; stands before the noun with no classifier (3600 万 美国 家庭, 数千 民众, 2800 万 参观者):
+;;; those numerals (a_-_num-large_le), numbers outside the lexicon (generic_num_ne), and
+;;; percentages (a_-_num-pct_le: 25% 关税, a rate or a share, not a count) are [NEEDCL -];
+;;; the other cardinals (a_-_num_le: 三, 两, 十二, 47) are [NEEDCL +].
+num :+
+ [ NEEDCL luk ].
+
 ;; 2026-12-07: SERIAL says whether a numeral can number a unit in a date or clock time.
 ;; Left open by numerals in general (2025 年, 九 月, 二十一 日). 两 is [SERIAL na]: it counts
 ;; (两 年 is two years, never the year 2, which is 二 年) except with the hour (两 点 is two
@@ -3763,7 +3783,7 @@ generic-np-phrase := basic-bare-np-phrase &
     C-CONT.RELS <! [ PRED generic_q_rel ] !> ].
 
 
-meas-np-phrase := head-final & head-valence-phrase & phrasal &
+basic-meas-np-phrase := head-final & head-valence-phrase & phrasal &
 """
 [FIXME]  This is being used to parse WRONG NPs like  三 猫
 This can probably be made into a mal-rule and then further atuned to allow MEASURE nouns (e.g. kilo, day, year) to link to the number directly. However, some of them （all if we want to force them) can be counting an NP.
@@ -3783,6 +3803,18 @@ So we would have to do something further because we don't want them as Noun-Noun
 
 [EMPTY -] on the HEAD-DTR to prevent empty nouns from applying (e.g., from 0-nom-cls... which are essentially classifier phrases)
 
+2026-12-17: the numeral is [NEEDCL na-or--] (see NEEDCL): a round number written with 百, 千,
+万, 亿 (数千 民众), a number outside the lexicon, a percentage or an ordinal. A cardinal such as
+三 or 47 counts a noun only through a classifier; where the noun is itself a measure it has a
+classifier entry (两 人: 人_cl). Until now any numeral took any noun: 三 猫, 两 兄弟.
+The head is a word (meas-np-phrase, rbst-meas-np) or, new, a compound of common nouns
+(meas-np-cpd-phrase, meas-np-cpd: 3600 万 [美国 家庭], 数千 [社交 媒体 用户]): a round number counts a
+noun phrase as a whole.
+<nex>三 猫
+<nex>三 美国 家庭
+<ex>数千 民众
+<ex>约 有 3600 万 美国 家庭 收看
+
 2026-12-07: [TUNIT nounit-u] on the head: not a word for a unit of time. A numeral directly
 before 年, 月, 日, 天, 号, 点 or 分 is the numeral of the classifier (两 年) or of the numbered
 unit (9 月), never of the free noun, which is counted with a classifier (三 个 月).
@@ -3792,11 +3824,11 @@ unit (9 月), never of the free noun, which is counted with a classifier (三 �
 		       VAL [ SUBJ < >,
 			     SPR < >,
 			     COMPS < > ] ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD num,
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD num & [ NEEDCL na-or-- ],
 				      VAL.SPR < > ],
 				CONT.HOOK [ LTOP #ltop,
 					    INDEX #nhind ] ],
-    HEAD-DTR.SYNSEM lex-synsem & [ BARE -,
+    HEAD-DTR.SYNSEM [ BARE -,
 				   LOCAL [ CAT [ HEAD noun & [ EMPTY -,
 							       TUNIT nounit-u,
 							       GENERIC na-or--,
@@ -3817,6 +3849,20 @@ unit (9 月), never of the free noun, which is counted with a classifier (三 �
                       [ HARG #harg,
 			LARG #ltop ] !>,
              ICONS <! !> ] ].
+
+meas-np-phrase := basic-meas-np-phrase &
+  [ HEAD-DTR.SYNSEM lex-synsem ].
+
+;;; 2026-12-17: the numeral + noun phrase over a compound: 3600 万 [美国 家庭]. The head is a
+;;; phrase headed by a common noun ([NKIND nk-common]) that takes no whole noun phrase before it
+;;; ([NPHOST na-or--]): not [十二 [地支 之一]] (之一 takes [十二 地支]) or [3 亿多 [公里 外]] (a
+;;; place phrase), which the first version of this rule built; and it is a compound, not a noun
+;;; with a modifier ([MODIFIED notmod]): not [20 [多种 氨基酸]] (20 多 种 '20-odd kinds').
+meas-np-cpd-phrase := basic-meas-np-phrase &
+  [ HEAD-DTR.SYNSEM phr-synsem &
+		    [ MODIFIED notmod,
+		      LOCAL.CAT.HEAD [ NKIND nk-common,
+				       NPHOST na-or-- ] ] ].
 
 
 ;; SSH 2014-12-19: 追赶 张三 ！

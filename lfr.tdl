@@ -293,7 +293,7 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
                [ SYNSEM.LOCAL.CAT.HEAD det ],
-               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               classifier-lex & [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ],
                [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
@@ -311,7 +311,7 @@ nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
 nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
                [ SYNSEM.LOCAL.CAT.HEAD det ],
-               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               classifier-lex & [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
                [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
@@ -326,6 +326,10 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8<I1" ].
 
+;;; 2026-12-17: the classifier licence (C3) is a classifier proper (classifier-lex), not a noun
+;;; that is its own measure (c_-_noun_le: 人_cl, 党_cl, 位数_cl): after 两 人, 没有 人 the verb is
+;;; the predicate (两 人 来到 了 …), and with 人_cl as a licence 但 没有 人 愿意 听 kept the noun
+;;; of 愿意 and went from 27 to 63 readings ([人 愿意] as a compound).
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
 ;;; - after the clock-time unit 点 (9 点 开始: the time phrase is the adverbial of the verb,

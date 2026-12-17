@@ -64,77 +64,77 @@
 八十_j2 := a_-_num_le & [ STEM < "八十" >, SYNSEM.LKEYS.KEYREL.CARG "80", TRAITS native_token_list ].
 九十_j2 := a_-_num_le & [ STEM < "九十" >, SYNSEM.LKEYS.KEYREL.CARG "90", TRAITS native_token_list ].
 ; digit × 百
-一百_j := a_-_num_le & [ STEM < "一百" >, SYNSEM.LKEYS.KEYREL.CARG "100", TRAITS native_token_list ].
-三百_j := a_-_num_le & [ STEM < "三百" >, SYNSEM.LKEYS.KEYREL.CARG "300", TRAITS native_token_list ].
-四百_j := a_-_num_le & [ STEM < "四百" >, SYNSEM.LKEYS.KEYREL.CARG "400", TRAITS native_token_list ].
-五百_j := a_-_num_le & [ STEM < "五百" >, SYNSEM.LKEYS.KEYREL.CARG "500", TRAITS native_token_list ].
-六百_j := a_-_num_le & [ STEM < "六百" >, SYNSEM.LKEYS.KEYREL.CARG "600", TRAITS native_token_list ].
-七百_j := a_-_num_le & [ STEM < "七百" >, SYNSEM.LKEYS.KEYREL.CARG "700", TRAITS native_token_list ].
-八百_j := a_-_num_le & [ STEM < "八百" >, SYNSEM.LKEYS.KEYREL.CARG "800", TRAITS native_token_list ].
-九百_j := a_-_num_le & [ STEM < "九百" >, SYNSEM.LKEYS.KEYREL.CARG "900", TRAITS native_token_list ].
-几百_j := a_-_num_le & [ STEM < "几百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+一百_j := a_-_num-large_le & [ STEM < "一百" >, SYNSEM.LKEYS.KEYREL.CARG "100", TRAITS native_token_list ].
+三百_j := a_-_num-large_le & [ STEM < "三百" >, SYNSEM.LKEYS.KEYREL.CARG "300", TRAITS native_token_list ].
+四百_j := a_-_num-large_le & [ STEM < "四百" >, SYNSEM.LKEYS.KEYREL.CARG "400", TRAITS native_token_list ].
+五百_j := a_-_num-large_le & [ STEM < "五百" >, SYNSEM.LKEYS.KEYREL.CARG "500", TRAITS native_token_list ].
+六百_j := a_-_num-large_le & [ STEM < "六百" >, SYNSEM.LKEYS.KEYREL.CARG "600", TRAITS native_token_list ].
+七百_j := a_-_num-large_le & [ STEM < "七百" >, SYNSEM.LKEYS.KEYREL.CARG "700", TRAITS native_token_list ].
+八百_j := a_-_num-large_le & [ STEM < "八百" >, SYNSEM.LKEYS.KEYREL.CARG "800", TRAITS native_token_list ].
+九百_j := a_-_num-large_le & [ STEM < "九百" >, SYNSEM.LKEYS.KEYREL.CARG "900", TRAITS native_token_list ].
+几百_j := a_-_num-large_le & [ STEM < "几百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
 
 ; digit × 千
-一千_j := a_-_num_le & [ STEM < "一千" >, SYNSEM.LKEYS.KEYREL.CARG "1000", TRAITS native_token_list ].
-两千_j := a_-_num_le & [ STEM < "两千" >, SYNSEM.LKEYS.KEYREL.CARG "2000", TRAITS native_token_list ].
-三千_j := a_-_num_le & [ STEM < "三千" >, SYNSEM.LKEYS.KEYREL.CARG "3000", TRAITS native_token_list ].
-四千_j := a_-_num_le & [ STEM < "四千" >, SYNSEM.LKEYS.KEYREL.CARG "4000", TRAITS native_token_list ].
-五千_j := a_-_num_le & [ STEM < "五千" >, SYNSEM.LKEYS.KEYREL.CARG "5000", TRAITS native_token_list ].
-六千_j := a_-_num_le & [ STEM < "六千" >, SYNSEM.LKEYS.KEYREL.CARG "6000", TRAITS native_token_list ].
-七千_j := a_-_num_le & [ STEM < "七千" >, SYNSEM.LKEYS.KEYREL.CARG "7000", TRAITS native_token_list ].
-八千_j := a_-_num_le & [ STEM < "八千" >, SYNSEM.LKEYS.KEYREL.CARG "8000", TRAITS native_token_list ].
-九千_j := a_-_num_le & [ STEM < "九千" >, SYNSEM.LKEYS.KEYREL.CARG "9000", TRAITS native_token_list ].
-几千_j := a_-_num_le & [ STEM < "几千" >, SYNSEM.LKEYS.KEYREL.CARG "thousands", TRAITS native_token_list ].
+一千_j := a_-_num-large_le & [ STEM < "一千" >, SYNSEM.LKEYS.KEYREL.CARG "1000", TRAITS native_token_list ].
+两千_j := a_-_num-large_le & [ STEM < "两千" >, SYNSEM.LKEYS.KEYREL.CARG "2000", TRAITS native_token_list ].
+三千_j := a_-_num-large_le & [ STEM < "三千" >, SYNSEM.LKEYS.KEYREL.CARG "3000", TRAITS native_token_list ].
+四千_j := a_-_num-large_le & [ STEM < "四千" >, SYNSEM.LKEYS.KEYREL.CARG "4000", TRAITS native_token_list ].
+五千_j := a_-_num-large_le & [ STEM < "五千" >, SYNSEM.LKEYS.KEYREL.CARG "5000", TRAITS native_token_list ].
+六千_j := a_-_num-large_le & [ STEM < "六千" >, SYNSEM.LKEYS.KEYREL.CARG "6000", TRAITS native_token_list ].
+七千_j := a_-_num-large_le & [ STEM < "七千" >, SYNSEM.LKEYS.KEYREL.CARG "7000", TRAITS native_token_list ].
+八千_j := a_-_num-large_le & [ STEM < "八千" >, SYNSEM.LKEYS.KEYREL.CARG "8000", TRAITS native_token_list ].
+九千_j := a_-_num-large_le & [ STEM < "九千" >, SYNSEM.LKEYS.KEYREL.CARG "9000", TRAITS native_token_list ].
+几千_j := a_-_num-large_le & [ STEM < "几千" >, SYNSEM.LKEYS.KEYREL.CARG "thousands", TRAITS native_token_list ].
 
 ; digit × 万
-一万_j := a_-_num_le & [ STEM < "一万" >, SYNSEM.LKEYS.KEYREL.CARG "10000", TRAITS native_token_list ].
-两万_j := a_-_num_le & [ STEM < "两万" >, SYNSEM.LKEYS.KEYREL.CARG "20000", TRAITS native_token_list ].
-三万_j := a_-_num_le & [ STEM < "三万" >, SYNSEM.LKEYS.KEYREL.CARG "30000", TRAITS native_token_list ].
-四万_j := a_-_num_le & [ STEM < "四万" >, SYNSEM.LKEYS.KEYREL.CARG "40000", TRAITS native_token_list ].
-五万_j := a_-_num_le & [ STEM < "五万" >, SYNSEM.LKEYS.KEYREL.CARG "50000", TRAITS native_token_list ].
-六万_j := a_-_num_le & [ STEM < "六万" >, SYNSEM.LKEYS.KEYREL.CARG "60000", TRAITS native_token_list ].
-七万_j := a_-_num_le & [ STEM < "七万" >, SYNSEM.LKEYS.KEYREL.CARG "70000", TRAITS native_token_list ].
-八万_j := a_-_num_le & [ STEM < "八万" >, SYNSEM.LKEYS.KEYREL.CARG "80000", TRAITS native_token_list ].
-九万_j := a_-_num_le & [ STEM < "九万" >, SYNSEM.LKEYS.KEYREL.CARG "90000", TRAITS native_token_list ].
-十万_j := a_-_num_le & [ STEM < "十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
-几万_j := a_-_num_le & [ STEM < "几万" >, SYNSEM.LKEYS.KEYREL.CARG "tens_of_thousands", TRAITS native_token_list ].
-几十万_j := a_-_num_le & [ STEM < "几十万" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_thousands", TRAITS native_token_list ].
-几百万_j := a_-_num_le & [ STEM < "几百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
+一万_j := a_-_num-large_le & [ STEM < "一万" >, SYNSEM.LKEYS.KEYREL.CARG "10000", TRAITS native_token_list ].
+两万_j := a_-_num-large_le & [ STEM < "两万" >, SYNSEM.LKEYS.KEYREL.CARG "20000", TRAITS native_token_list ].
+三万_j := a_-_num-large_le & [ STEM < "三万" >, SYNSEM.LKEYS.KEYREL.CARG "30000", TRAITS native_token_list ].
+四万_j := a_-_num-large_le & [ STEM < "四万" >, SYNSEM.LKEYS.KEYREL.CARG "40000", TRAITS native_token_list ].
+五万_j := a_-_num-large_le & [ STEM < "五万" >, SYNSEM.LKEYS.KEYREL.CARG "50000", TRAITS native_token_list ].
+六万_j := a_-_num-large_le & [ STEM < "六万" >, SYNSEM.LKEYS.KEYREL.CARG "60000", TRAITS native_token_list ].
+七万_j := a_-_num-large_le & [ STEM < "七万" >, SYNSEM.LKEYS.KEYREL.CARG "70000", TRAITS native_token_list ].
+八万_j := a_-_num-large_le & [ STEM < "八万" >, SYNSEM.LKEYS.KEYREL.CARG "80000", TRAITS native_token_list ].
+九万_j := a_-_num-large_le & [ STEM < "九万" >, SYNSEM.LKEYS.KEYREL.CARG "90000", TRAITS native_token_list ].
+十万_j := a_-_num-large_le & [ STEM < "十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+几万_j := a_-_num-large_le & [ STEM < "几万" >, SYNSEM.LKEYS.KEYREL.CARG "tens_of_thousands", TRAITS native_token_list ].
+几十万_j := a_-_num-large_le & [ STEM < "几十万" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_thousands", TRAITS native_token_list ].
+几百万_j := a_-_num-large_le & [ STEM < "几百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
 
 ; digit × 亿
-一亿_j := a_-_num_le & [ STEM < "一亿" >, SYNSEM.LKEYS.KEYREL.CARG "100000000", TRAITS native_token_list ].
-两亿_j := a_-_num_le & [ STEM < "两亿" >, SYNSEM.LKEYS.KEYREL.CARG "200000000", TRAITS native_token_list ].
-三亿_j := a_-_num_le & [ STEM < "三亿" >, SYNSEM.LKEYS.KEYREL.CARG "300000000", TRAITS native_token_list ].
-几亿_j := a_-_num_le & [ STEM < "几亿" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_millions", TRAITS native_token_list ].
-十亿_j := a_-_num_le & [ STEM < "十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+一亿_j := a_-_num-large_le & [ STEM < "一亿" >, SYNSEM.LKEYS.KEYREL.CARG "100000000", TRAITS native_token_list ].
+两亿_j := a_-_num-large_le & [ STEM < "两亿" >, SYNSEM.LKEYS.KEYREL.CARG "200000000", TRAITS native_token_list ].
+三亿_j := a_-_num-large_le & [ STEM < "三亿" >, SYNSEM.LKEYS.KEYREL.CARG "300000000", TRAITS native_token_list ].
+几亿_j := a_-_num-large_le & [ STEM < "几亿" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds_of_millions", TRAITS native_token_list ].
+十亿_j := a_-_num-large_le & [ STEM < "十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
 
 ; Higher compositions: X百万, X千万, X十万, X十亿
-百万_j := a_-_num_le & [ STEM < "百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
-千万_j := a_-_num_le & [ STEM < "千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
-百亿_j := a_-_num_le & [ STEM < "百亿" >, SYNSEM.LKEYS.KEYREL.CARG "10000000000", TRAITS native_token_list ].
+百万_j := a_-_num-large_le & [ STEM < "百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+千万_j := a_-_num-large_le & [ STEM < "千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+百亿_j := a_-_num-large_le & [ STEM < "百亿" >, SYNSEM.LKEYS.KEYREL.CARG "10000000000", TRAITS native_token_list ].
 
 ; digit × 十 × 万
-一十万_j := a_-_num_le & [ STEM < "一十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
-两十万_j := a_-_num_le & [ STEM < "两十万" >, SYNSEM.LKEYS.KEYREL.CARG "200000", TRAITS native_token_list ].
-三十万_j := a_-_num_le & [ STEM < "三十万" >, SYNSEM.LKEYS.KEYREL.CARG "300000", TRAITS native_token_list ].
-四十万_j := a_-_num_le & [ STEM < "四十万" >, SYNSEM.LKEYS.KEYREL.CARG "400000", TRAITS native_token_list ].
-五十万_j := a_-_num_le & [ STEM < "五十万" >, SYNSEM.LKEYS.KEYREL.CARG "500000", TRAITS native_token_list ].
+一十万_j := a_-_num-large_le & [ STEM < "一十万" >, SYNSEM.LKEYS.KEYREL.CARG "100000", TRAITS native_token_list ].
+两十万_j := a_-_num-large_le & [ STEM < "两十万" >, SYNSEM.LKEYS.KEYREL.CARG "200000", TRAITS native_token_list ].
+三十万_j := a_-_num-large_le & [ STEM < "三十万" >, SYNSEM.LKEYS.KEYREL.CARG "300000", TRAITS native_token_list ].
+四十万_j := a_-_num-large_le & [ STEM < "四十万" >, SYNSEM.LKEYS.KEYREL.CARG "400000", TRAITS native_token_list ].
+五十万_j := a_-_num-large_le & [ STEM < "五十万" >, SYNSEM.LKEYS.KEYREL.CARG "500000", TRAITS native_token_list ].
 
 ; digit × 百 × 万
-一百万_j := a_-_num_le & [ STEM < "一百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
-两百万_j := a_-_num_le & [ STEM < "两百万" >, SYNSEM.LKEYS.KEYREL.CARG "2000000", TRAITS native_token_list ].
-三百万_j := a_-_num_le & [ STEM < "三百万" >, SYNSEM.LKEYS.KEYREL.CARG "3000000", TRAITS native_token_list ].
-五百万_j := a_-_num_le & [ STEM < "五百万" >, SYNSEM.LKEYS.KEYREL.CARG "5000000", TRAITS native_token_list ].
+一百万_j := a_-_num-large_le & [ STEM < "一百万" >, SYNSEM.LKEYS.KEYREL.CARG "1000000", TRAITS native_token_list ].
+两百万_j := a_-_num-large_le & [ STEM < "两百万" >, SYNSEM.LKEYS.KEYREL.CARG "2000000", TRAITS native_token_list ].
+三百万_j := a_-_num-large_le & [ STEM < "三百万" >, SYNSEM.LKEYS.KEYREL.CARG "3000000", TRAITS native_token_list ].
+五百万_j := a_-_num-large_le & [ STEM < "五百万" >, SYNSEM.LKEYS.KEYREL.CARG "5000000", TRAITS native_token_list ].
 
 ; digit × 千 × 万
-一千万_j := a_-_num_le & [ STEM < "一千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
-两千万_j := a_-_num_le & [ STEM < "两千万" >, SYNSEM.LKEYS.KEYREL.CARG "20000000", TRAITS native_token_list ].
-三千万_j := a_-_num_le & [ STEM < "三千万" >, SYNSEM.LKEYS.KEYREL.CARG "30000000", TRAITS native_token_list ].
-五千万_j := a_-_num_le & [ STEM < "五千万" >, SYNSEM.LKEYS.KEYREL.CARG "50000000", TRAITS native_token_list ].
+一千万_j := a_-_num-large_le & [ STEM < "一千万" >, SYNSEM.LKEYS.KEYREL.CARG "10000000", TRAITS native_token_list ].
+两千万_j := a_-_num-large_le & [ STEM < "两千万" >, SYNSEM.LKEYS.KEYREL.CARG "20000000", TRAITS native_token_list ].
+三千万_j := a_-_num-large_le & [ STEM < "三千万" >, SYNSEM.LKEYS.KEYREL.CARG "30000000", TRAITS native_token_list ].
+五千万_j := a_-_num-large_le & [ STEM < "五千万" >, SYNSEM.LKEYS.KEYREL.CARG "50000000", TRAITS native_token_list ].
 
 ; digit × 十 × 亿
-一十亿_j := a_-_num_le & [ STEM < "一十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
-两十亿_j := a_-_num_le & [ STEM < "两十亿" >, SYNSEM.LKEYS.KEYREL.CARG "2000000000", TRAITS native_token_list ].
+一十亿_j := a_-_num-large_le & [ STEM < "一十亿" >, SYNSEM.LKEYS.KEYREL.CARG "1000000000", TRAITS native_token_list ].
+两十亿_j := a_-_num-large_le & [ STEM < "两十亿" >, SYNSEM.LKEYS.KEYREL.CARG "2000000000", TRAITS native_token_list ].
 
 ; 首次 means "for the first time", pre-VP adverb modifying verbs (首次夺得, 首次公开发行, 首次在医院过夜)
 首次_r_1 := adv_-_vp-pre_le &
@@ -50740,7 +50740,7 @@
     TRAITS native_token_list ].
 
 ; 数千 — "several thousand" numeral (spaCy merges 数+千): "数千 人"
-数千_j := a_-_num_le &
+数千_j := a_-_num-large_le &
   [ STEM < "数千" >,
     SYNSEM.LKEYS.KEYREL.CARG "several_thousand",
     TRAITS native_token_list ].
@@ -52969,7 +52969,9 @@ s_更多_d := d_-_nocls_le &
     TRAITS native_token_list ].
 
 ;;; 首 "first" in the numeral slot before a classifier (2026-12-07): 首 位 女性, 首 次 访问.
-首_num := a_-_num_le &
+;;; 2026-12-17: an ordinal ("first; best; highest", en.wiktionary 首 sense 4, read 2026-12-17),
+;;; so it also stands directly before a noun as 第 + numeral does (首 周末 票房): a_-_num-ord_le.
+首_num := a_-_num-ord_le &
   [ STEM < "首" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "首", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "首",
@@ -54404,7 +54406,7 @@ hyphen-dash-marker := appositive-dash &
 
 ;; 千百万 "millions (and millions)" as one numeral, like 几百万_j. Without it the token
 ;; divides into 千 + 百万, two numerals with no relation to each other.
-千百万_j := a_-_num_le & [ STEM < "千百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
+千百万_j := a_-_num-large_le & [ STEM < "千百万" >, SYNSEM.LKEYS.KEYREL.CARG "millions", TRAITS native_token_list ].
 
 ;; 另 / 另外 "another, other" before numeral + classifier: 另 一 章, 另 一 个 人, 另外 两 本 书
 ;; (Lü Shuxiang, 八百词, 另: 指示词, 另 + 数量; recalled). The entries were a pre-verbal adverb
@@ -55377,7 +55379,7 @@ tilde-marker := punctuation-end &
     TRAITS native_token_list ].
 
 ;; 数 百 "several hundred" (REPP writes 数百 as two tokens), like 几百_j.
-数百_j2 := a_-_num_le & [ STEM < "数百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
+数百_j2 := a_-_num-large_le & [ STEM < "数百" >, SYNSEM.LKEYS.KEYREL.CARG "hundreds", TRAITS native_token_list ].
 
 ;; 2026-12-08: 首次 as a noun, "a first": 创下 了 多 个 “ 首次 ”, 实现 了 三 个 首次. 首次_r_1
 ;; is the adverb (首次 提出). Tested on: 此次 世界杯 创下 了 多 个 “ 首次 ” 。
@@ -60002,9 +60004,9 @@ endash-dash-marker := appositive-dash &
 ;; 上万 "over ten thousand" (zh.wiktionary 上萬: "over ten thousand; fig. untold numbers"),
 ;; 上千 "over a thousand": numerals before a classifier (上千 次 航班, 上万 次 航班); the jieba
 ;; dictionary tags both m (numeral). As 数百_j2. 上万_n_1 (a noun) could take no classifier.
-上万_j := a_-_num_le & [ STEM < "上万" >, SYNSEM.LKEYS.KEYREL.CARG "over-10000", TRAITS native_token_list ].
+上万_j := a_-_num-large_le & [ STEM < "上万" >, SYNSEM.LKEYS.KEYREL.CARG "over-10000", TRAITS native_token_list ].
 
-上千_j := a_-_num_le & [ STEM < "上千" >, SYNSEM.LKEYS.KEYREL.CARG "over-1000", TRAITS native_token_list ].
+上千_j := a_-_num-large_le & [ STEM < "上千" >, SYNSEM.LKEYS.KEYREL.CARG "over-1000", TRAITS native_token_list ].
 
 ;; 绳 "string; rope" (en.wiktionary 繩, sense 1, counted with 条). The segmenter writes 小绳
 ;; as one token, which the lattice now divides 小 + 绳 (小_j_1 attributive + noun).
@@ -60046,4 +60048,45 @@ endash-dash-marker := appositive-dash &
   [ STEM < "挑战性" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挑", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_挑战性_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-17: 人 'person' as its own measure word after a numeral: 两 人, 至少 50 人, 每 人.
+;; "One possibility is that the noun itself may be a measure ... 一个人 yi ge rén one person
+;; (where 人 rén is a noun), 一人 yi rén one person (where 人 rén is a measure)", 一 人 船 'a
+;; one-man boat' (Yip & Rimmington, Chinese: A Comprehensive Grammar, 2.11, read 2026-12-17).
+;; The numeral + noun rule no longer takes 三 or 47 before a noun (NEEDCL, zhong.tdl).
+人_cl := c_-_noun_le &
+  [ STEM < "人" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "人", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _人_x_rel,
+    TRAITS native_token_list ].
+
+;; 2026-12-17: 党 'party' as a quasi-classifier (准量词) after a numeral: 两 党 关注, 两党制,
+;; 多党制. "准量词既有名词的特点，又有量词的特点，它可以直接跟数词组合" (五省青年, 三县人民; 现代汉语量词
+;; 与名词的子类划分, PKU 现代汉语语法信息词典 technical report, read 2026-12-17); 两党制 and 多党制
+;; are listed compounds of 黨 (en.wiktionary 黨, read 2026-12-17).
+党_cl := c_-_noun_le &
+  [ STEM < "党" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "党", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED _党_x_rel,
+    TRAITS native_token_list ].
+
+;; 2026-12-17: 一 跳 'a start, a jump (of fright)', the object of 吓 in 吓 了 一 跳: 嚇一跳 "(verb-
+;; object) to be startled; to be taken aback" (en.wiktionary 嚇一跳, read 2026-12-17). A
+;; numeral counts no noun directly (NEEDCL, zhong.tdl); this one is fixed in the idiom. The
+;; segmenter writes it 一 跳 (join_一+跳_tmr).
+一跳_n_1 := n_-_le &
+  [ STEM < "一跳" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "一", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_一跳_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-17: 位数 'number of digits' counted by a numeral directly, as its own measure: 两 位数
+;; 'double digits', 落后 两 位数 'trail by double digits'. en.wiktionary 位數 (read 2026-12-17):
+;; noun, "(mathematics) number of digits", example 兩位數增長 "double-digit growth". See
+;; c_-_noun_le and NEEDCL (zhong.tdl).
+位数_cl := c_-_noun_le &
+  [ STEM < "位数" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "位", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED _位数_x_rel,
     TRAITS native_token_list ].

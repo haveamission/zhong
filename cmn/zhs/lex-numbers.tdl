@@ -38,7 +38,7 @@
 
 
 
-两百_j := a_-_num_le &
+两百_j := a_-_num-large_le &
 """
 """
   [ STEM < "两百" >,
@@ -184,25 +184,25 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "10",
     TRAITS native_token_list ].
 
-百_j := a_-_num_le &
+百_j := a_-_num-large_le &
   [ STEM < "百" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "百", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "100",
     TRAITS native_token_list ].
 
-千_j := a_-_num_le &
+千_j := a_-_num-large_le &
   [ STEM < "千" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "千", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "1000",
     TRAITS native_token_list ].
 
-万_j := a_-_num_le &
+万_j := a_-_num-large_le &
   [ STEM < "万" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "万", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "10000",
     TRAITS native_token_list ].
 
-亿_j := a_-_num_le &
+亿_j := a_-_num-large_le &
   [ STEM < "亿" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "亿", LENGTH one ],
     SYNSEM.LKEYS.KEYREL.CARG "100000000",
@@ -394,7 +394,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "癸",
     TRAITS native_token_list ].
 
-七百多万_j := a_-_num_le &
+七百多万_j := a_-_num-large_le &
   [ STEM < "七百多万" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "七", LENGTH more-than-one ],
     SYNSEM.LKEYS.KEYREL.CARG "七百多万",
@@ -130304,7 +130304,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "0%",
     TRAITS native_token_list ].
 
-0percent_j := a_-_num_le &
+0percent_j := a_-_num-pct_le &
   [ STEM < "0%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "0%", LENGTH more-than-one ],
@@ -130317,7 +130317,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "1%",
     TRAITS native_token_list ].
 
-1percent_j := a_-_num_le &
+1percent_j := a_-_num-pct_le &
   [ STEM < "1%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "1%", LENGTH more-than-one ],
@@ -130330,7 +130330,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "2%",
     TRAITS native_token_list ].
 
-2percent_j := a_-_num_le &
+2percent_j := a_-_num-pct_le &
   [ STEM < "2%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "2%", LENGTH more-than-one ],
@@ -130343,7 +130343,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "3%",
     TRAITS native_token_list ].
 
-3percent_j := a_-_num_le &
+3percent_j := a_-_num-pct_le &
   [ STEM < "3%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "3%", LENGTH more-than-one ],
@@ -130356,7 +130356,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "4%",
     TRAITS native_token_list ].
 
-4percent_j := a_-_num_le &
+4percent_j := a_-_num-pct_le &
   [ STEM < "4%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "4%", LENGTH more-than-one ],
@@ -130369,7 +130369,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "5%",
     TRAITS native_token_list ].
 
-5percent_j := a_-_num_le &
+5percent_j := a_-_num-pct_le &
   [ STEM < "5%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "5%", LENGTH more-than-one ],
@@ -130382,7 +130382,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "6%",
     TRAITS native_token_list ].
 
-6percent_j := a_-_num_le &
+6percent_j := a_-_num-pct_le &
   [ STEM < "6%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "6%", LENGTH more-than-one ],
@@ -130395,7 +130395,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "7%",
     TRAITS native_token_list ].
 
-7percent_j := a_-_num_le &
+7percent_j := a_-_num-pct_le &
   [ STEM < "7%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "7%", LENGTH more-than-one ],
@@ -130408,7 +130408,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "8%",
     TRAITS native_token_list ].
 
-8percent_j := a_-_num_le &
+8percent_j := a_-_num-pct_le &
   [ STEM < "8%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "8%", LENGTH more-than-one ],
@@ -130421,7 +130421,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "9%",
     TRAITS native_token_list ].
 
-9percent_j := a_-_num_le &
+9percent_j := a_-_num-pct_le &
   [ STEM < "9%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "9%", LENGTH more-than-one ],
@@ -130434,7 +130434,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "10%",
     TRAITS native_token_list ].
 
-10percent_j := a_-_num_le &
+10percent_j := a_-_num-pct_le &
   [ STEM < "10%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "10%", LENGTH more-than-one ],
@@ -130447,7 +130447,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "11%",
     TRAITS native_token_list ].
 
-11percent_j := a_-_num_le &
+11percent_j := a_-_num-pct_le &
   [ STEM < "11%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "11%", LENGTH more-than-one ],
@@ -130460,7 +130460,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "12%",
     TRAITS native_token_list ].
 
-12percent_j := a_-_num_le &
+12percent_j := a_-_num-pct_le &
   [ STEM < "12%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "12%", LENGTH more-than-one ],
@@ -130473,7 +130473,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "13%",
     TRAITS native_token_list ].
 
-13percent_j := a_-_num_le &
+13percent_j := a_-_num-pct_le &
   [ STEM < "13%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "13%", LENGTH more-than-one ],
@@ -130486,7 +130486,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "14%",
     TRAITS native_token_list ].
 
-14percent_j := a_-_num_le &
+14percent_j := a_-_num-pct_le &
   [ STEM < "14%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "14%", LENGTH more-than-one ],
@@ -130499,7 +130499,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "15%",
     TRAITS native_token_list ].
 
-15percent_j := a_-_num_le &
+15percent_j := a_-_num-pct_le &
   [ STEM < "15%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "15%", LENGTH more-than-one ],
@@ -130512,7 +130512,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "16%",
     TRAITS native_token_list ].
 
-16percent_j := a_-_num_le &
+16percent_j := a_-_num-pct_le &
   [ STEM < "16%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "16%", LENGTH more-than-one ],
@@ -130525,7 +130525,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "17%",
     TRAITS native_token_list ].
 
-17percent_j := a_-_num_le &
+17percent_j := a_-_num-pct_le &
   [ STEM < "17%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "17%", LENGTH more-than-one ],
@@ -130538,7 +130538,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "18%",
     TRAITS native_token_list ].
 
-18percent_j := a_-_num_le &
+18percent_j := a_-_num-pct_le &
   [ STEM < "18%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "18%", LENGTH more-than-one ],
@@ -130551,7 +130551,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "19%",
     TRAITS native_token_list ].
 
-19percent_j := a_-_num_le &
+19percent_j := a_-_num-pct_le &
   [ STEM < "19%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "19%", LENGTH more-than-one ],
@@ -130564,7 +130564,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "20%",
     TRAITS native_token_list ].
 
-20percent_j := a_-_num_le &
+20percent_j := a_-_num-pct_le &
   [ STEM < "20%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "20%", LENGTH more-than-one ],
@@ -130577,7 +130577,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "21%",
     TRAITS native_token_list ].
 
-21percent_j := a_-_num_le &
+21percent_j := a_-_num-pct_le &
   [ STEM < "21%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "21%", LENGTH more-than-one ],
@@ -130590,7 +130590,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "22%",
     TRAITS native_token_list ].
 
-22percent_j := a_-_num_le &
+22percent_j := a_-_num-pct_le &
   [ STEM < "22%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "22%", LENGTH more-than-one ],
@@ -130603,7 +130603,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "23%",
     TRAITS native_token_list ].
 
-23percent_j := a_-_num_le &
+23percent_j := a_-_num-pct_le &
   [ STEM < "23%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "23%", LENGTH more-than-one ],
@@ -130616,7 +130616,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "24%",
     TRAITS native_token_list ].
 
-24percent_j := a_-_num_le &
+24percent_j := a_-_num-pct_le &
   [ STEM < "24%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "24%", LENGTH more-than-one ],
@@ -130629,7 +130629,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "25%",
     TRAITS native_token_list ].
 
-25percent_j := a_-_num_le &
+25percent_j := a_-_num-pct_le &
   [ STEM < "25%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "25%", LENGTH more-than-one ],
@@ -130642,7 +130642,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "26%",
     TRAITS native_token_list ].
 
-26percent_j := a_-_num_le &
+26percent_j := a_-_num-pct_le &
   [ STEM < "26%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "26%", LENGTH more-than-one ],
@@ -130655,7 +130655,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "27%",
     TRAITS native_token_list ].
 
-27percent_j := a_-_num_le &
+27percent_j := a_-_num-pct_le &
   [ STEM < "27%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "27%", LENGTH more-than-one ],
@@ -130668,7 +130668,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "28%",
     TRAITS native_token_list ].
 
-28percent_j := a_-_num_le &
+28percent_j := a_-_num-pct_le &
   [ STEM < "28%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "28%", LENGTH more-than-one ],
@@ -130681,7 +130681,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "29%",
     TRAITS native_token_list ].
 
-29percent_j := a_-_num_le &
+29percent_j := a_-_num-pct_le &
   [ STEM < "29%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "29%", LENGTH more-than-one ],
@@ -130694,7 +130694,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "30%",
     TRAITS native_token_list ].
 
-30percent_j := a_-_num_le &
+30percent_j := a_-_num-pct_le &
   [ STEM < "30%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "30%", LENGTH more-than-one ],
@@ -130707,7 +130707,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "31%",
     TRAITS native_token_list ].
 
-31percent_j := a_-_num_le &
+31percent_j := a_-_num-pct_le &
   [ STEM < "31%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "31%", LENGTH more-than-one ],
@@ -130720,7 +130720,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "32%",
     TRAITS native_token_list ].
 
-32percent_j := a_-_num_le &
+32percent_j := a_-_num-pct_le &
   [ STEM < "32%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "32%", LENGTH more-than-one ],
@@ -130733,7 +130733,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "33%",
     TRAITS native_token_list ].
 
-33percent_j := a_-_num_le &
+33percent_j := a_-_num-pct_le &
   [ STEM < "33%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "33%", LENGTH more-than-one ],
@@ -130746,7 +130746,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "34%",
     TRAITS native_token_list ].
 
-34percent_j := a_-_num_le &
+34percent_j := a_-_num-pct_le &
   [ STEM < "34%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "34%", LENGTH more-than-one ],
@@ -130759,7 +130759,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "35%",
     TRAITS native_token_list ].
 
-35percent_j := a_-_num_le &
+35percent_j := a_-_num-pct_le &
   [ STEM < "35%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "35%", LENGTH more-than-one ],
@@ -130772,7 +130772,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "36%",
     TRAITS native_token_list ].
 
-36percent_j := a_-_num_le &
+36percent_j := a_-_num-pct_le &
   [ STEM < "36%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "36%", LENGTH more-than-one ],
@@ -130785,7 +130785,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "37%",
     TRAITS native_token_list ].
 
-37percent_j := a_-_num_le &
+37percent_j := a_-_num-pct_le &
   [ STEM < "37%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "37%", LENGTH more-than-one ],
@@ -130798,7 +130798,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "38%",
     TRAITS native_token_list ].
 
-38percent_j := a_-_num_le &
+38percent_j := a_-_num-pct_le &
   [ STEM < "38%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "38%", LENGTH more-than-one ],
@@ -130811,7 +130811,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "39%",
     TRAITS native_token_list ].
 
-39percent_j := a_-_num_le &
+39percent_j := a_-_num-pct_le &
   [ STEM < "39%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "39%", LENGTH more-than-one ],
@@ -130824,7 +130824,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "40%",
     TRAITS native_token_list ].
 
-40percent_j := a_-_num_le &
+40percent_j := a_-_num-pct_le &
   [ STEM < "40%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "40%", LENGTH more-than-one ],
@@ -130837,7 +130837,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "41%",
     TRAITS native_token_list ].
 
-41percent_j := a_-_num_le &
+41percent_j := a_-_num-pct_le &
   [ STEM < "41%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "41%", LENGTH more-than-one ],
@@ -130850,7 +130850,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "42%",
     TRAITS native_token_list ].
 
-42percent_j := a_-_num_le &
+42percent_j := a_-_num-pct_le &
   [ STEM < "42%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "42%", LENGTH more-than-one ],
@@ -130863,7 +130863,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "43%",
     TRAITS native_token_list ].
 
-43percent_j := a_-_num_le &
+43percent_j := a_-_num-pct_le &
   [ STEM < "43%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "43%", LENGTH more-than-one ],
@@ -130876,7 +130876,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "44%",
     TRAITS native_token_list ].
 
-44percent_j := a_-_num_le &
+44percent_j := a_-_num-pct_le &
   [ STEM < "44%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "44%", LENGTH more-than-one ],
@@ -130889,7 +130889,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "45%",
     TRAITS native_token_list ].
 
-45percent_j := a_-_num_le &
+45percent_j := a_-_num-pct_le &
   [ STEM < "45%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "45%", LENGTH more-than-one ],
@@ -130902,7 +130902,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "46%",
     TRAITS native_token_list ].
 
-46percent_j := a_-_num_le &
+46percent_j := a_-_num-pct_le &
   [ STEM < "46%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "46%", LENGTH more-than-one ],
@@ -130915,7 +130915,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "47%",
     TRAITS native_token_list ].
 
-47percent_j := a_-_num_le &
+47percent_j := a_-_num-pct_le &
   [ STEM < "47%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "47%", LENGTH more-than-one ],
@@ -130928,7 +130928,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "48%",
     TRAITS native_token_list ].
 
-48percent_j := a_-_num_le &
+48percent_j := a_-_num-pct_le &
   [ STEM < "48%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "48%", LENGTH more-than-one ],
@@ -130941,7 +130941,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "49%",
     TRAITS native_token_list ].
 
-49percent_j := a_-_num_le &
+49percent_j := a_-_num-pct_le &
   [ STEM < "49%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "49%", LENGTH more-than-one ],
@@ -130954,7 +130954,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "50%",
     TRAITS native_token_list ].
 
-50percent_j := a_-_num_le &
+50percent_j := a_-_num-pct_le &
   [ STEM < "50%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "50%", LENGTH more-than-one ],
@@ -130967,7 +130967,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "51%",
     TRAITS native_token_list ].
 
-51percent_j := a_-_num_le &
+51percent_j := a_-_num-pct_le &
   [ STEM < "51%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "51%", LENGTH more-than-one ],
@@ -130980,7 +130980,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "52%",
     TRAITS native_token_list ].
 
-52percent_j := a_-_num_le &
+52percent_j := a_-_num-pct_le &
   [ STEM < "52%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "52%", LENGTH more-than-one ],
@@ -130993,7 +130993,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "53%",
     TRAITS native_token_list ].
 
-53percent_j := a_-_num_le &
+53percent_j := a_-_num-pct_le &
   [ STEM < "53%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "53%", LENGTH more-than-one ],
@@ -131006,7 +131006,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "54%",
     TRAITS native_token_list ].
 
-54percent_j := a_-_num_le &
+54percent_j := a_-_num-pct_le &
   [ STEM < "54%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "54%", LENGTH more-than-one ],
@@ -131019,7 +131019,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "55%",
     TRAITS native_token_list ].
 
-55percent_j := a_-_num_le &
+55percent_j := a_-_num-pct_le &
   [ STEM < "55%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "55%", LENGTH more-than-one ],
@@ -131032,7 +131032,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "56%",
     TRAITS native_token_list ].
 
-56percent_j := a_-_num_le &
+56percent_j := a_-_num-pct_le &
   [ STEM < "56%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "56%", LENGTH more-than-one ],
@@ -131045,7 +131045,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "57%",
     TRAITS native_token_list ].
 
-57percent_j := a_-_num_le &
+57percent_j := a_-_num-pct_le &
   [ STEM < "57%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "57%", LENGTH more-than-one ],
@@ -131058,7 +131058,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "58%",
     TRAITS native_token_list ].
 
-58percent_j := a_-_num_le &
+58percent_j := a_-_num-pct_le &
   [ STEM < "58%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "58%", LENGTH more-than-one ],
@@ -131071,7 +131071,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "59%",
     TRAITS native_token_list ].
 
-59percent_j := a_-_num_le &
+59percent_j := a_-_num-pct_le &
   [ STEM < "59%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "59%", LENGTH more-than-one ],
@@ -131084,7 +131084,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "60%",
     TRAITS native_token_list ].
 
-60percent_j := a_-_num_le &
+60percent_j := a_-_num-pct_le &
   [ STEM < "60%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "60%", LENGTH more-than-one ],
@@ -131097,7 +131097,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "61%",
     TRAITS native_token_list ].
 
-61percent_j := a_-_num_le &
+61percent_j := a_-_num-pct_le &
   [ STEM < "61%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "61%", LENGTH more-than-one ],
@@ -131110,7 +131110,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "62%",
     TRAITS native_token_list ].
 
-62percent_j := a_-_num_le &
+62percent_j := a_-_num-pct_le &
   [ STEM < "62%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "62%", LENGTH more-than-one ],
@@ -131123,7 +131123,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "63%",
     TRAITS native_token_list ].
 
-63percent_j := a_-_num_le &
+63percent_j := a_-_num-pct_le &
   [ STEM < "63%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "63%", LENGTH more-than-one ],
@@ -131136,7 +131136,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "64%",
     TRAITS native_token_list ].
 
-64percent_j := a_-_num_le &
+64percent_j := a_-_num-pct_le &
   [ STEM < "64%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "64%", LENGTH more-than-one ],
@@ -131149,7 +131149,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "65%",
     TRAITS native_token_list ].
 
-65percent_j := a_-_num_le &
+65percent_j := a_-_num-pct_le &
   [ STEM < "65%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "65%", LENGTH more-than-one ],
@@ -131162,7 +131162,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "66%",
     TRAITS native_token_list ].
 
-66percent_j := a_-_num_le &
+66percent_j := a_-_num-pct_le &
   [ STEM < "66%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "66%", LENGTH more-than-one ],
@@ -131175,7 +131175,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "67%",
     TRAITS native_token_list ].
 
-67percent_j := a_-_num_le &
+67percent_j := a_-_num-pct_le &
   [ STEM < "67%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "67%", LENGTH more-than-one ],
@@ -131188,7 +131188,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "68%",
     TRAITS native_token_list ].
 
-68percent_j := a_-_num_le &
+68percent_j := a_-_num-pct_le &
   [ STEM < "68%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "68%", LENGTH more-than-one ],
@@ -131201,7 +131201,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "69%",
     TRAITS native_token_list ].
 
-69percent_j := a_-_num_le &
+69percent_j := a_-_num-pct_le &
   [ STEM < "69%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "69%", LENGTH more-than-one ],
@@ -131214,7 +131214,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "70%",
     TRAITS native_token_list ].
 
-70percent_j := a_-_num_le &
+70percent_j := a_-_num-pct_le &
   [ STEM < "70%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "70%", LENGTH more-than-one ],
@@ -131227,7 +131227,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "71%",
     TRAITS native_token_list ].
 
-71percent_j := a_-_num_le &
+71percent_j := a_-_num-pct_le &
   [ STEM < "71%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "71%", LENGTH more-than-one ],
@@ -131240,7 +131240,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "72%",
     TRAITS native_token_list ].
 
-72percent_j := a_-_num_le &
+72percent_j := a_-_num-pct_le &
   [ STEM < "72%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "72%", LENGTH more-than-one ],
@@ -131253,7 +131253,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "73%",
     TRAITS native_token_list ].
 
-73percent_j := a_-_num_le &
+73percent_j := a_-_num-pct_le &
   [ STEM < "73%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "73%", LENGTH more-than-one ],
@@ -131266,7 +131266,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "74%",
     TRAITS native_token_list ].
 
-74percent_j := a_-_num_le &
+74percent_j := a_-_num-pct_le &
   [ STEM < "74%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "74%", LENGTH more-than-one ],
@@ -131279,7 +131279,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "75%",
     TRAITS native_token_list ].
 
-75percent_j := a_-_num_le &
+75percent_j := a_-_num-pct_le &
   [ STEM < "75%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "75%", LENGTH more-than-one ],
@@ -131292,7 +131292,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "76%",
     TRAITS native_token_list ].
 
-76percent_j := a_-_num_le &
+76percent_j := a_-_num-pct_le &
   [ STEM < "76%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "76%", LENGTH more-than-one ],
@@ -131305,7 +131305,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "77%",
     TRAITS native_token_list ].
 
-77percent_j := a_-_num_le &
+77percent_j := a_-_num-pct_le &
   [ STEM < "77%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "77%", LENGTH more-than-one ],
@@ -131318,7 +131318,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "78%",
     TRAITS native_token_list ].
 
-78percent_j := a_-_num_le &
+78percent_j := a_-_num-pct_le &
   [ STEM < "78%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "78%", LENGTH more-than-one ],
@@ -131331,7 +131331,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "79%",
     TRAITS native_token_list ].
 
-79percent_j := a_-_num_le &
+79percent_j := a_-_num-pct_le &
   [ STEM < "79%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "79%", LENGTH more-than-one ],
@@ -131344,7 +131344,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "80%",
     TRAITS native_token_list ].
 
-80percent_j := a_-_num_le &
+80percent_j := a_-_num-pct_le &
   [ STEM < "80%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "80%", LENGTH more-than-one ],
@@ -131357,7 +131357,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "81%",
     TRAITS native_token_list ].
 
-81percent_j := a_-_num_le &
+81percent_j := a_-_num-pct_le &
   [ STEM < "81%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "81%", LENGTH more-than-one ],
@@ -131370,7 +131370,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "82%",
     TRAITS native_token_list ].
 
-82percent_j := a_-_num_le &
+82percent_j := a_-_num-pct_le &
   [ STEM < "82%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "82%", LENGTH more-than-one ],
@@ -131383,7 +131383,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "83%",
     TRAITS native_token_list ].
 
-83percent_j := a_-_num_le &
+83percent_j := a_-_num-pct_le &
   [ STEM < "83%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "83%", LENGTH more-than-one ],
@@ -131396,7 +131396,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "84%",
     TRAITS native_token_list ].
 
-84percent_j := a_-_num_le &
+84percent_j := a_-_num-pct_le &
   [ STEM < "84%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "84%", LENGTH more-than-one ],
@@ -131409,7 +131409,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "85%",
     TRAITS native_token_list ].
 
-85percent_j := a_-_num_le &
+85percent_j := a_-_num-pct_le &
   [ STEM < "85%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "85%", LENGTH more-than-one ],
@@ -131422,7 +131422,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "86%",
     TRAITS native_token_list ].
 
-86percent_j := a_-_num_le &
+86percent_j := a_-_num-pct_le &
   [ STEM < "86%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "86%", LENGTH more-than-one ],
@@ -131435,7 +131435,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "87%",
     TRAITS native_token_list ].
 
-87percent_j := a_-_num_le &
+87percent_j := a_-_num-pct_le &
   [ STEM < "87%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "87%", LENGTH more-than-one ],
@@ -131448,7 +131448,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "88%",
     TRAITS native_token_list ].
 
-88percent_j := a_-_num_le &
+88percent_j := a_-_num-pct_le &
   [ STEM < "88%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "88%", LENGTH more-than-one ],
@@ -131461,7 +131461,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "89%",
     TRAITS native_token_list ].
 
-89percent_j := a_-_num_le &
+89percent_j := a_-_num-pct_le &
   [ STEM < "89%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "89%", LENGTH more-than-one ],
@@ -131474,7 +131474,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "90%",
     TRAITS native_token_list ].
 
-90percent_j := a_-_num_le &
+90percent_j := a_-_num-pct_le &
   [ STEM < "90%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "90%", LENGTH more-than-one ],
@@ -131487,7 +131487,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "91%",
     TRAITS native_token_list ].
 
-91percent_j := a_-_num_le &
+91percent_j := a_-_num-pct_le &
   [ STEM < "91%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "91%", LENGTH more-than-one ],
@@ -131500,7 +131500,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "92%",
     TRAITS native_token_list ].
 
-92percent_j := a_-_num_le &
+92percent_j := a_-_num-pct_le &
   [ STEM < "92%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "92%", LENGTH more-than-one ],
@@ -131513,7 +131513,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "93%",
     TRAITS native_token_list ].
 
-93percent_j := a_-_num_le &
+93percent_j := a_-_num-pct_le &
   [ STEM < "93%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "93%", LENGTH more-than-one ],
@@ -131526,7 +131526,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "94%",
     TRAITS native_token_list ].
 
-94percent_j := a_-_num_le &
+94percent_j := a_-_num-pct_le &
   [ STEM < "94%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "94%", LENGTH more-than-one ],
@@ -131539,7 +131539,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "95%",
     TRAITS native_token_list ].
 
-95percent_j := a_-_num_le &
+95percent_j := a_-_num-pct_le &
   [ STEM < "95%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "95%", LENGTH more-than-one ],
@@ -131552,7 +131552,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "96%",
     TRAITS native_token_list ].
 
-96percent_j := a_-_num_le &
+96percent_j := a_-_num-pct_le &
   [ STEM < "96%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "96%", LENGTH more-than-one ],
@@ -131565,7 +131565,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "97%",
     TRAITS native_token_list ].
 
-97percent_j := a_-_num_le &
+97percent_j := a_-_num-pct_le &
   [ STEM < "97%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "97%", LENGTH more-than-one ],
@@ -131578,7 +131578,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "98%",
     TRAITS native_token_list ].
 
-98percent_j := a_-_num_le &
+98percent_j := a_-_num-pct_le &
   [ STEM < "98%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "98%", LENGTH more-than-one ],
@@ -131591,7 +131591,7 @@ This is marked as a NON-CARDINAL number (i.e. can't be used to count sets).
     SYNSEM.LKEYS.KEYREL.CARG "99%",
     TRAITS native_token_list ].
 
-99percent_j := a_-_num_le &
+99percent_j := a_-_num-pct_le &
   [ STEM < "99%" >,
     STYLE robust,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "99%", LENGTH more-than-one ],

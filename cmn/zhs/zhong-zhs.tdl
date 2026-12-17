@@ -533,6 +533,8 @@ _秒立方米_x_rel := cl_x_rel.
 _英两_x_rel := cl_x_rel.
 _公寸_x_rel := cl_x_rel.
 _国_x_rel := cl_x_rel.
+_党_x_rel := cl_x_rel.
+_位数_x_rel := cl_x_rel.
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -1067,3 +1067,7 @@ join_蜗+牛_tmr := two_one_join_tmt &
 join_连+衣裤_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^连$ ], [ +FORM ^衣裤$ ] >,
   +OUTPUT < [ +FORM "连衣裤" ] > ].   ; 连衣裤_n_1
+
+join_一+跳_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^一$ ], [ +FORM ^跳$ ] >,
+  +OUTPUT < [ +FORM "一跳" ] > ].   ; 一跳_n_1
