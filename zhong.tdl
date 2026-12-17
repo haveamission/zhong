@@ -8531,6 +8531,13 @@ bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.
 bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+;;; 2026-12-16 (struct2): the apposition is [APPOSD +] and is not the second member of a
+;;; coordination (bottom-coord-phrase): in 墨西哥 和 加拿大 这 两 个 … 的 邻国 the
+;;; demonstrative phrase names what the whole coordination names, and an apposition on the
+;;; last member alone ([加拿大 这 两 个 …]) made the chunk's readings go from 309 to 997.
+head :+ [ APPOSD luk ].
+basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.APPOSD + ].
+bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD.APPOSD na-or-- ].
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
