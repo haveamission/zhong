@@ -321,6 +321,36 @@ basic-head-filler-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
 coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 
+;;; NEGD and NEGOUT (2026-12-17), features of CAT, computed as LINKED and LINKOUT are. NEGD is
+;;; + on a predicate whose outermost modifier is a negator (不, 没, 没有: neg-adv-lex), - on
+;;; every word and on every phrase whose outermost element is anything else. Words say -;
+;;; phrases with a head and its complement, subject, filler, or alone take it from the head
+;;; (head-valence-phrase, basic-unary-phrase, basic-head-filler-phrase and the phrase types
+;;; listed with LINKED below); a head-modifier phrase takes it from the modifier's MOD value,
+;;; NEGOUT: an ordinary modifier passes the head's value through (NEGOUT = NEGD), the negator
+;;; sets it (neg-scopal-mod-lex). Coordinations and serial verb phrases are -.
+;;; Read by the adverbs that stand only before a negated predicate (adv_-_neg-emph_le): 大
+;;; 'greatly' before a negator, 大不相同 (en.wiktionary 大, Chinese sense 4 "greatly; extremely",
+;;; read 2026-12-17; zh.wiktionary 大 "用于强调" with 大不相同, read 2026-12-17). 并 'actually
+;;; (not)' is of the same kind ("the rebuttal 并 only ever appears directly before 不 or 没",
+;;; elon.io grammar, 并不 / 并没, read 2026-12-17), but its entry 并_r_1 also stands for 并 'and
+;;; also' before a verb phrase and is left as it is.
+cat :+ [ NEGD bool, NEGOUT bool ].
+word-or-lexrule :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+intersective-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+clause-intersective-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+utt-scopal-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+link-int-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+link-scopal-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+head-valence-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			 HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+basic-unary-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			ARGS < [ SYNSEM.LOCAL.CAT.NEGD #n ] > ].
+basic-head-filler-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			      HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+coord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
 ;;; The directional compound rules identify it with their first verb. Open on every
@@ -7298,7 +7328,9 @@ corr-yibian-phrase := corr-subord-phrase &
 
 ;;; (LINKED: see above.)
 vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 serial-vp-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+serial-vp-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 
 ;;; Measure phrases with adjectives (2026-12-07).
 ;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
@@ -8770,30 +8802,55 @@ question-phrase :+
 ;;; the value of their head; the others (verb compounds with 得/不/了 inside, fragments and
 ;;; labels) carry no mark.
 gapless-topic-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-mod-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-prn-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-prn-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 possessor-de-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-de-noun-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 possessor-def-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-def-noun-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 propernoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+propernoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 noun-proper-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-proper-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 loc-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+loc-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 date-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 date-seq-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 clock-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+clock-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 time-frame-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+time-frame-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 dayperiod-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dayperiod-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ;;; 2026-12-16 (struct2): the apposition is [APPOSD +] and is not the second member of a
 ;;; coordination (bottom-coord-phrase): in 墨西哥 和 加拿大 这 两 个 … 的 邻国 the
 ;;; demonstrative phrase names what the whole coordination names, and an apposition on the
@@ -8802,16 +8859,27 @@ head :+ [ APPOSD luk ].
 basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.APPOSD + ].
 bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD.APPOSD na-or-- ].
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 vp-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+vp-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 v-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+v-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ap-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+ap-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 measure-ap-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+measure-ap-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 speaker-label-s-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 speaker-label-s-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 speaker-label-frag-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
@@ -9159,6 +9227,7 @@ quote-vp-noun-compound-phrase := head-final & c-cont-1 &
              ICONS <! !> ] ].
 ;; LINKED from the head, as for the other noun compound phrases (see the note at LINKED).
 quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
 ;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
 ;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of
@@ -9308,3 +9377,19 @@ basic-head-comp-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.OBJR + ].
 ;;; RPAREN (see its definition): not a punct-from-second-phrase.
 de-vp-nominal-phrase :+ [ RPAREN #rparen,
 			  ARGS < sign, [ RPAREN #rparen ] > ].
+
+;;; NEGD (2026-12-17) for the phrases that state LINKED in their own definition (see NEGD).
+redup-infix-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-copy-le-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-a-le-ab-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+vp-distance-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+verb-copy-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+obj-front-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+corr-subord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+numcl-name-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+basic-head-mod-phrase-simple :+
+  [ SYNSEM.LOCAL.CAT.NEGD #negout,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #negin,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ NEGD #negin,
+							   NEGOUT #negout ] ] > ].

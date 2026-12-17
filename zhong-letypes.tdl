@@ -1321,6 +1321,16 @@ Intersective pre-VP adverb.
 These adverbs can only occure in pre-VP position (i.e. never before the subject).
 """.
 
+adv_-_neg-emph_le := int-adv-vp-pre & nonque-item &
+"""
+2026-12-17. A pre-VP adverb that stands only before a negated predicate (NEGD +, see zhong.tdl):
+大 'greatly', 大不相同 (en.wiktionary 大, Chinese sense 4 "greatly; extremely", examples 大哭,
+大不相同, read 2026-12-17). Otherwise as adv_-_vp-pre_le.
+<ex>他们 的 看法 大 不 相同
+<nex>他们 的 看法 大 相同
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.NEGD + ] > ].
+
 adv_-_vp-yi_le := link-adv-vp-pre & nonque-item &
 """
 2026-12-09. A pre-VP adverb that is the first member of 一 … 就 'as soon as' (一, 刚, 一经);

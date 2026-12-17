@@ -60090,3 +60090,22 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "位", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED _位数_x_rel,
     TRAITS native_token_list ].
+
+;; 2026-12-17: 大 'greatly' before a negated predicate: 大 不 相同 'differ greatly' (en.wiktionary
+;; 大, Chinese sense 4 "greatly; extremely", 大不相同; zh.wiktionary 大 "用于强调" 大不相同; both read
+;; 2026-12-17). See NEGD.
+大_r_neg := adv_-_neg-emph_le &
+  [ STEM < "大" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "大", LENGTH one ],
+    SYNSEM.LKEYS.KEYREL.PRED "_大_a_neg_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-17: 恋爱 'romantic love; love affair' as a noun: 传统 的 恋爱 'traditional romance'
+;; (en.wiktionary 戀愛, read 2026-12-17: noun "romantic love; love affair", example 不以結婚為目的的
+;; 戀愛都是耍流氓; also the verb, 恋爱_v_1). The verb's nominalization gives a noun only where an
+;; attributive makes it one, and the gold asks for the noun.
+恋爱_n_1 := n_-_le &
+  [ STEM < "恋爱" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "恋", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_恋爱_n_1_rel",
+    TRAITS native_token_list ].

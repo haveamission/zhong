@@ -2543,7 +2543,26 @@ int-adv-s-post := basic-int-adv-lex &
 ;; SSH 2015-01-26: Why is [ MC + ] needed?
 ;; ZZF 2016-11-4: negation adverb also modifies adj，and it's scopal modifier, not SPR (therefore SPEC < >). Only degree adverbs are specifiers.
 ;; ZZF 2016-12-8: taking out "LIGHT +," from MOD, to allow "不 常 来", "不 太 喜欢"
-neg-adv-lex := basic-scopal-adv-lex &
+;;; 2026-12-17: the lexical scopal modifiers pass the negation mark of their head through
+;;; (NEGD, see zhong.tdl); the negators set it (neg-scopal-mod-lex below).
+scopal-mod-lex :+ [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ NEGD #n,
+							     NEGOUT #n ] ] > ].
+
+;;; 2026-12-17: scopal-mod-lex for a negator: the predicate it modifies comes out negated
+;;; ([NEGOUT +]; see NEGD in zhong.tdl).
+neg-scopal-mod-lex := lex-item &
+  [ SYNSEM [ LOCAL [ CAT.HEAD.MOD < [ LOCAL scopal-mod &
+					    [ CAT.NEGOUT +,
+					      CONT.HOOK.LTOP #larg ] ] >,
+		     CONT.HCONS <! qeq &
+				 [ HARG #harg,
+				   LARG #larg ] !> ],
+	     LKEYS.KEYREL.ARG1 #harg ] ].
+
+;;; 2026-12-17: neg-adv-lex is stated with neg-scopal-mod-lex in place of scopal-mod-lex (which
+;;; basic-scopal-adv-lex brings and which passes the head's mark through); otherwise it is
+;;; basic-scopal-adv-lex as before.
+neg-adv-lex := basic-adv-lex & neg-scopal-mod-lex & raise-index-mod-lex-item &
 """
 Tentatively we are setting the MOD's COMP value to empty (< >) to avoid ambiguity on the level of attachment. 
 
@@ -2571,11 +2590,14 @@ maybe a specl head-spr rule : the normal rule would be intersective; This would 
 the special one would be scopal and allow BU
 
 """
-  [ SYNSEM.LOCAL.CAT [ VAL [ COMPS < >,
-			     SPEC < > ],
-		       HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
-						VAL [SUBJ cons,
-						     COMPS < >] ] ] > ] ].
+  [ SYNSEM [ PAREN -,
+	     LOCAL.CAT [ VAL [ COMPS < >,
+			       SPEC < >,
+			       SUBJ < >,
+			       SPR < > ],
+			 HEAD.MOD < [ LOCAL.CAT [ HEAD +vj,
+						  VAL [SUBJ cons,
+						       COMPS < >] ] ] > ] ] ].
 
 
 
