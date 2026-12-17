@@ -59828,3 +59828,16 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "热", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_热烈_a_1_rel",
     TRAITS native_token_list ].
+
+;; 2026-12-16 (vnoun2): 胜利_n_1 restored (withdrawn in 7bcfbf7). What a noun entry cost was
+;; the nominal's open SLASH and NPHOST (closed in 1ab8184 and a1c57e7), not the entry.
+;; 胜利: en.wiktionary Noun "victory; success"; zdic 名 动; CCL 2022 名动词表; classifier: 这 场
+;; 胜利 (corpus x7). Not restored: 使用_n_1 (en.wiktionary 使用, read 2026-12-16: the noun sense
+;; is "expense; expenditure", not 'use'; the CCL 2022 table and one corpus frame, 社交 媒体 使用,
+;; are its only evidence) and 发生_n_1 (only the N 的 V frame, which Zhu Dexi does not count;
+;; en.wiktionary 發生 lists a verb only, read 2026-12-16).
+胜利_n_1 := n_-_le &
+  [ STEM < "胜利" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "胜", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_胜利_n_1_rel",
+    TRAITS native_token_list ].
