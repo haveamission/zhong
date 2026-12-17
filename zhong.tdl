@@ -4098,6 +4098,10 @@ quote-appos-phrase := head-initial & c-cont-1 &
 """
 <ex>这 是 中国 著名 的 历史 典故 “ 司马光 砸缸 ” 的 故事 。
 <nex>“ 司马光 砸缸 ” 典故   (the quotation comes second)
+2026-12-17 (struct4): the head is not a time expression ([SORT nontime-s]): with the title
+marks as tokens of their own a title is a quotation too, and 2019 年 《 流浪 地球 》 had [2019 年]
+with the title as its name. A time is the setting of a work, not a thing a title names.
+<nex>2019 年 《 流浪 地球 》   (by this rule)
 """
   [ SYNSEM [ LOCAL.CAT #cat,
 	     NON-LOCAL #nonloc,
@@ -4111,7 +4115,8 @@ quote-appos-phrase := head-initial & c-cont-1 &
 					     VAL [ SPR < >,
 						   COMPS < > ] ],
 				CONT.HOOK [ LTOP #ltop,
-					    INDEX #hind & non-coord-ref-ind ] ],
+					    INDEX #hind & non-coord-ref-ind &
+						  [ SORT nontime-s ] ] ],
 			NON-LOCAL #nonloc ] ],
     NON-HEAD-DTR.SYNSEM [ LPAREN quote+,
 			  PUNCTUATED quote+,
@@ -9087,7 +9092,7 @@ quote-vp-noun-compound-phrase := head-final & c-cont-1 &
                           OPEN -,
                           LPAREN quote+,
                           PUNCTUATED quote+,
-                          LOCAL [ CAT [ HEAD noun & [ VPNOM + ],
+                          LOCAL [ CAT [ HEAD noun & [ VPNOM +, NKIND nk-vpnom ],
                                         VAL.SPR < > ],
                                   CONT.HOOK.INDEX #nhind ],
                           NON-LOCAL [ SLASH 0-dlist,
@@ -9103,6 +9108,11 @@ quote-vp-noun-compound-phrase := head-final & c-cont-1 &
              ICONS <! !> ] ].
 ;; LINKED from the head, as for the other noun compound phrases (see the note at LINKED).
 quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+;;; 2026-12-17 (struct4): the quoted daughter is [NKIND nk-vpnom] as well as [VPNOM +]. VPNOM
+;;; is open on every noun that vp-np did not build (head :+ [VPNOM luk]), so a quoted name or
+;;; noun also unified with [VPNOM +]: “ 毒丸 ” 计划 had quote-n-compound beside n-n-compound,
+;;; and 《 静夜 思 》 作者 (with the title marks now tokens of their own) beside prp-n-compound,
+;;; one meaning twice. vp-np gives its noun phrase NKIND nk-vpnom; a name or noun has another.
 ;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
 ;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
 ;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of

@@ -134,19 +134,27 @@ proper_ne_slash_tmr := ne_tmt &
 ;; used: they are not arguments or modifiers of anything in the sentence, and many are not
 ;; words of the lexicon.  the ERG does the same for sequences of italic or quoted foreign
 ;; words (w-w_fw-seq-*_c over tokens that bypass the native lexicon).
-;; here the opening mark, the tokens after it and the closing mark are joined into one
-;; token of class title_ne (a proper_ne, so generic_proper_ne takes it).  the marks belong
-;; to the token: the title then behaves as a word (a compound member in 《 静夜 思 》 作者, a
-;; conjunct, a topic, the noun a bracketed gloss attaches to), and no mark is left to
-;; attach at different heights.  +CARG is the title without the marks.
+;; here the tokens between the opening and the closing mark are joined into one token of
+;; class title_ne (a proper_ne, so generic_proper_ne takes it).  the title then behaves as a
+;; word (a compound member in 《 静夜 思 》 作者, a conjunct, a topic, the noun a bracketed
+;; gloss attaches to).  +CARG is the title.
+;; 2026-12-17 (struct4): the marks are no longer part of the token; they stay tokens of their
+;; own (ldangle-marker, rdangle-marker: paired quotation marks, lex-symbols.tdl) and attach
+;; to the name as quotation marks do (punct-comp, paren-close).  title marks are punctuation
+;; that marks the name of a work: "用于标明语段中出现的各种书名、篇名、报刊名、文件名等作品名称的
+;; 符号" (zh.wikipedia 书名号, read 2026-12-17); the name is what stands between them, and with
+;; the marks inside the token no node had the name itself as its yield (是 2019 年 《 流浪 地球 》
+;; 的 前传: no [流浪 地球]).  the opening mark is context of the first rule and the closing mark
+;; of the last; only the words between are joined.
 ;; a title that is not closed in its chunk stays a title_part, which no entry takes.
-title_start_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^([《〈])$ ],
-           [ +FORM ^([^《》〈〉]+)$ ] >,
-  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
-              +CARG "${I2:+FORM:1}",
-              +PRED anti_string,
-              +TRAIT generic_trait, +CLASS title_part, +POS null_pos ] > ].
+title_start_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([《〈])$ ] >,
+  +INPUT < [ +FORM ^([^《》〈〉]+)$, +CLASS non_ne, +ID #id, +FROM #from, +TO #to ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}",
+              +CARG "${I1:+FORM:1}",
+              +PRED anti_string, +ID #id, +FROM #from, +TO #to,
+              +TRAIT generic_trait, +CLASS title_part, +POS null_pos ] >,
+  +POSITION "C1<I1, O1@I1" ].
 
 title_join_tmr := two_one_tmt &
 [ +INPUT < [ +FORM ^(.+)$, +CARG ^(.+)$, +CLASS title_part ],
@@ -156,13 +164,14 @@ title_join_tmr := two_one_tmt &
               +PRED anti_string,
               +TRAIT generic_trait, +CLASS title_part, +POS null_pos ] > ].
 
-title_end_tmr := two_one_tmt &
-[ +INPUT < [ +FORM ^(.+)$, +CARG #carg, +CLASS title_part ],
-           [ +FORM ^([》〉])$ ] >,
-  +OUTPUT < [ +FORM "${I1:+FORM:1}${I2:+FORM:1}",
+title_end_tmr := token_mapping_rule &
+[ +INPUT < [ +FORM ^(.+)$, +CARG #carg, +CLASS title_part, +ID #id, +FROM #from, +TO #to ] >,
+  +CONTEXT < [ +FORM ^([》〉])$ ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}",
               +CARG #carg,
-              +PRED anti_string,
-              +TRAIT generic_trait, +CLASS title_ne, +POS null_pos ] > ].
+              +PRED anti_string, +ID #id, +FROM #from, +TO #to,
+              +TRAIT generic_trait, +CLASS title_ne, +POS null_pos ] >,
+  +POSITION "I1<C1, O1@I1" ].
 
 ;;for numeral phrases (number+cls), which can be noun itself
 num_ne_8_tmr := ne_tmt &
