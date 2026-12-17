@@ -9049,3 +9049,105 @@ vp-distance-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; RPAREN (see its definition): s-conj-nominal-phrase is not a punct-from-second-phrase.
 s-conj-nominal-phrase :+ [ RPAREN #rparen,
 			   ARGS < sign, [ RPAREN #rparen ] > ].
+
+;;; 2026-12-16 (struct3): a noun phrase + 的 + a verb phrase with its own adverbial, the "NP的VP"
+;;; construction with a modified VP (de-vp-np):
+;;;   他 的 突然 离职     Deep Seek 的 迅速 崛起     [发布 的 Twitter 视频 中] 的 再次 出现
+;;; Lu Jianming (陆俭明 2003, 对"NP的VP"结构的重新认识, as summarized by 牛然明 & 高德文 2012, 汉语
+;;; "NP的VP"构式的构式语法新探, 浙江外国语学院学报 2012.5, read 2026-12-16): NP的VP is the 的
+;;; construction "将结构助词'的'插入到NP+VP这种主谓词组中间而构成的", made by putting 的 inside a
+;;; subject-predicate phrase NP + VP; the VP keeps what a predicate has, so its adverbial stays
+;;; with it (Zhu Dexi's view that the verb in 这本书的出版 has not become a noun while the whole is
+;;; nominal, as reported in the same literature; recalled, not read). The verb by itself after
+;;; 的 is already a noun (v-nominalization: 他 的 离职); a verb phrase with an adverbial before it
+;;; had no nominal analysis, and 他 的 突然 离职 was only a clause with [他 的] 'his (one)' as
+;;; subject of 突然 离职.
+;;; The rule takes the 的 phrase of a noun phrase (的_assoc_n: [他 的], [视频 中 的]) and a verb
+;;; phrase whose subject is not realized, with no gap and an adverbial at its left ([MODIFIED
+;;; lmod]: an unmodified verb is the noun of v-nominalization).
+;;; The noun phrase before 的 is the subject or the object of the verb (这本书的出版: the book is
+;;; what is published), so the verb's object may be left out (opt-comp). The verb phrase has no
+;;; aspect marker ([E.ASPECT non-aspect], as 不_r asks): 他 的 已经 走 了 is no noun phrase.
+;;; The verb's object is not in place ([OBJR na-or--]: no complement realized by the head-complement
+;;; rule; a dropped object is allowed): with an object the string NP 的 Adv V O … was taken as one
+;;; noun phrase across the whole clause after it (酋长队 的 [成功 [使 他们 跻身 …]]), where 的 + V is
+;;; the noun and the rest its predicate; NP的VP with an object is left out (not done).
+;;; The mother is a complete noun phrase with its own quantifier, as vp-np's ([EMPTY +, SPR < >]:
+;;; no determiner, modifier or compound around it: [酋长 [队 的 …]] and 这 本 [书 的 …] are not
+;;; built); its relation is nominalize_rel over the verb phrase's event, and the 的 phrase modifies
+;;; it as it modifies any noun: its MOD is the nominal, intersective (the label of nominalize_rel
+;;; and the index), so the 的 phrase's relation has the nominal as its first argument.
+;;; It is the sibling of vp-np (vp-nominal-phrase), the unmodified verb phrase as a complete noun
+;;; phrase; here the 的 phrase is required, so no verb phrase becomes a noun without it.
+de-vp-nominal-phrase := binary-phrase & phrasal &
+  [ SYNSEM [ LIGHT -,
+	     BOUND -,
+	     MODIFIED lmod,
+	     L-PERIPH na-or--,
+	     R-PERIPH #rperiph,
+	     PUNCTUATED #punct,
+	     LOCAL [ COORD -,
+		     CAT [ HEAD noun & [ EMPTY +,
+					 NKIND nk-vpnom,
+					 TUNIT nounit-u,
+					 MOD < > ],
+			   MC na-or--,
+			   POSTHEAD -,
+			   VAL [ SUBJ < >,
+				 COMPS < >,
+				 SPR < >,
+				 SPEC < > ] ],
+		     CONT.HOOK [ LTOP #ltop,
+				 INDEX #x & ref-ind & [ SORT nontime-s ] ] ],
+	     NON-LOCAL [ SLASH 0-dlist,
+			 REL 0-dlist,
+			 QUE 0-dlist ] ],
+    ARGS < [ SYNSEM [ PUNCTUATED na-or--,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD postp-assoc-n &
+					 [ MOD < [ LOCAL [ CAT [ HEAD noun,
+								 VAL.SPR < synsem > ],
+							   CONT.HOOK [ LTOP #larg,
+								       INDEX #x ] ] ] > ],
+				    VAL [ SUBJ < >,
+					  COMPS < >,
+					  SPR < > ] ] ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist,
+				  QUE 0-dlist ] ] ],
+	   [ SYNSEM [ LIGHT -,
+		      MODIFIED lmod,
+		      R-PERIPH #rperiph,
+		      PUNCTUATED #punct,
+		      LOCAL [ COORD -,
+			      CAT [ HEAD verb & [ AUX -,
+						  OBJR na-or-- ],
+				    VAL [ SUBJ < [ NON-LOCAL [ SLASH 0-dlist,
+							       REL 0-dlist,
+							       QUE 0-dlist ] ] >,
+					  COMPS < > ] ],
+			      CONT.HOOK [ LTOP #larg,
+					  INDEX #e & [ E.ASPECT non-aspect ] ] ],
+		      NON-LOCAL [ SLASH 0-dlist,
+				  REL 0-dlist,
+				  QUE 0-dlist ] ] ] >,
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #x ],
+	     RELS <! quant-relation & [ PRED exist_q_rel,
+					LBL #ltop,
+					ARG0 #x,
+					RSTR #harg ],
+		     arg1-relation & [ PRED "nominalize_rel",
+				       LBL #larg,
+				       ARG0 #x,
+				       ARG1 #e ] !>,
+	     HCONS <! qeq & [ HARG #harg,
+			      LARG #larg ] !>,
+	     ICONS <! !> ] ].
+;;; OBJR: + on a head whose complement the head-complement rule has realized (a verb with its
+;;; object in place); read by de-vp-nominal-phrase.
+head :+ [ OBJR luk ].
+basic-head-comp-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.OBJR + ].
+;;; RPAREN (see its definition): not a punct-from-second-phrase.
+de-vp-nominal-phrase :+ [ RPAREN #rparen,
+			  ARGS < sign, [ RPAREN #rparen ] > ].
