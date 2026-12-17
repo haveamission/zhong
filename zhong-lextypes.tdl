@@ -5302,6 +5302,10 @@ fused-v1-lex-rule := add-only-rule &
 ;;; entry, written out in the generated rule. The result is the place word's phrase: its head
 ;;; and valence with the complement taken, its relations (the place relation and its
 ;;; quantifier), and the noun's, quantified as bare-np quantifies it (exist_q_rel).
+;;; 2026-12-16 (noparse6): the noun is no word for a unit of time ([TUNIT nounit-u]). After a
+;;; time unit the place word is temporal and belongs with the numeral and classifier: 三 天内
+;;; is [[三 天] 内] 'within three days', 两 天后 [[两 天] 后]; the fused rule made 天 the noun
+;;; 'sky, day' with a place phrase 'inside the day' that no numeral can count.
 fused-loc-lex-rule := lex-rule &
   [ --FL2 sign &
 	  [ STEM [ FROM #from,
@@ -5350,7 +5354,7 @@ fused-loc-lex-rule := lex-rule &
     DTR word-or-lexrule &
 	[ SYNSEM lex-synsem &
 		 [ COMP-MARKED na-or--,
-		   LOCAL [ CAT [ HEAD #nhead & noun,
+		   LOCAL [ CAT [ HEAD #nhead & noun & [ TUNIT nounit-u ],
 				 VAL [ SPR < [ OPT + ] >,
 				       COMPS < > ] ],
 			   CONT.HOOK [ INDEX #nidx & [ COG-ST activ-or-less ],
