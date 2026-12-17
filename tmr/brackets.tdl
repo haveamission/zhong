@@ -1,0 +1,52 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;; ASCII closing brackets (2026-12-16).
+;;;
+;;; An ASCII ) or ] is attached to the word before it: |WHO )| becomes the one token |WHO)|,
+;;; |一 种 有害 气体 )| has the token |气体)|. The English Resource Grammar does the same for
+;;; every punctuation mark (ERG 1214, tmr/punctuation.tdl, suffix_punctuation_tmr; the copy
+;;; of that file in this directory is not loaded): in writing a closing bracket stands
+;;; against the last character of what it encloses (GB/T 15834-2011, 5.1.3: 后一半不出现在
+;;; 一行之首). An orthographic lexical rule on the word takes the bracket off and records it
+;;; (w-rparen-olr, w-rbrack-olr in cmn/zhs/irules.tdl), and opener-close-phrase (zhong.tdl)
+;;; pairs it with its opening bracket. The opening brackets, the full-width brackets and the
+;;; quotation and title marks remain tokens and words of their own.
+;;;
+;;; Only a closing bracket whose opening bracket stands earlier in the chunk is attached
+;;; (( or （ for ), [ for ]). One without (the bracket was opened in an earlier chunk:
+;;; |Anthony Fauci )|) stays a word of its own and closes everything before it
+;;; (paren-unmatched-phrase), as before. Nor is it attached to a punctuation mark (|“ 毒丸 ” )|):
+;;; it stays a word there too.
+;;;
+;;; These rules run after the named-entity rules, so the word keeps the class, +PRED and
+;;; +CARG it was given (a Latin-script name stays a name with its own spelling as CARG);
+;;; only its form has the bracket. Each word that ends where the bracket begins is joined
+;;; with it (a token that the lattice also divides gives the whole and its last piece);
+;;; the bracket token is then removed.
+
+suffix_rparen_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^[(（]$ ],
+             [ +FORM ^[)]$, +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+  +INPUT < [ +FORM ^(.*[^])}）】〕”’」』》＂"([{（【〔“‘「『《，。、；：？！,.;:?!—…·-])$,
+             +CLASS #class, +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos,
+             +ID [ LIST #front, LAST #middle ], +FROM #from ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1})",
+              +CLASS #class, +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos,
+              +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+  +POSITION "C1<<I1, I1<C2, O1@I1, O1@C2" ].
+
+suffix_rbrack_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^[[]$ ],
+             [ +FORM ^[]]$, +ID [ LIST #middle, LAST #back ], +TO #to ] >,
+  +INPUT < [ +FORM ^(.*[^])}）】〕”’」』》＂"([{（【〔“‘「『《，。、；：？！,.;:?!—…·-])$,
+             +CLASS #class, +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos,
+             +ID [ LIST #front, LAST #middle ], +FROM #from ] >,
+  +OUTPUT < [ +FORM "${I1:+FORM:1}]",
+              +CLASS #class, +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos,
+              +ID [ LIST #front, LAST #back ], +FROM #from, +TO #to ] >,
+  +POSITION "C1<<I1, I1<C2, O1@I1, O1@C2" ].
+
+;;; the bracket token, once a word ending where it ends has taken it
+ditch_attached_rparen_tmr := token_mapping_rule &
+[ +INPUT < [ +FORM ^[])]$, +TO #to ] >,
+  +CONTEXT < [ +FORM ^.+[])]$, +TO #to ] >,
+  +OUTPUT < > ].

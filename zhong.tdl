@@ -134,7 +134,7 @@ dialect := robust.
 
 
 
-lex-rule :+ 
+basic-lex-rule :+ 
  [ STYLE #style,
    DTR.STYLE #style ].
 
@@ -353,7 +353,7 @@ head-adj-phrase :+ [ NON-HEAD-DTR.SYNSEM.COMP-MARKED na-or-- ].
 ;;; 2026-12-04: the output of a lexical rule is a word, and a word carries no punctuation.
 ;;; Rules that did not copy PUNCTUATED and PAREN left them open, so a clause headed by
 ;;; such a word (笑了々, a reduplicated verb) passed for one that already ends in a quote.
-lex-rule :+ [ SYNSEM [ PUNCTUATED -,
+basic-lex-rule :+ [ SYNSEM [ PUNCTUATED -,
 		       PAREN -,
 		       LPAREN - ] ].
 
@@ -368,6 +368,36 @@ lex-rule :+ [ SYNSEM [ PUNCTUATED -,
 lex-item :+ [ SYNSEM [ PAREN #paren,
 		       LPAREN #paren ] ].
 
+;;; RPAREN (2026-12-16): an ASCII closing bracket, ) or ], written on the last word of what
+;;; it encloses and not yet paired with its opening bracket. Token mapping attaches the
+;;; ASCII closing bracket to the word before it (tmr/punctuation.tdl: |WHO )| is one token
+;;; |WHO)|, as the English Resource Grammar's token mapping does, erg/tmr/punctuation.tdl in
+;;; the 1214 release); an orthographic lexical rule takes the bracket off and records it
+;;; here (w-rparen-olr, w-rbrack-olr in cmn/zhs/irules.tdl): rparen-mark, with the opening
+;;; bracket it closes (CLOSES, a value of PAREN on the opening marks: lb-round+ for ) and
+;;; lb-square+ for ]) and the mark itself (MARK, the CARG of its relation, written as the
+;;; full-width bracket, as the entries of the separate brackets have it). Every other sign
+;;; is no-rparen. The value goes up from the last daughter of a phrase; a first daughter
+;;; never has one (a bracket is closed before anything follows it), and the rule that pairs
+;;; it with the opening bracket, opener-close-phrase, closes it. The full-width brackets
+;;; （ ） and the quotation and title marks stay words of their own: see opener-close-phrase.
+;;; A feature of the sign, not of SYNSEM, so that the lexical rule can pass the word's SYNSEM
+;;; up whole.
+rparen-min := avm.
+no-rparen := rparen-min.
+rparen-mark := rparen-min &
+  [ CLOSES luk,
+    MARK string ].
+sign :+ [ RPAREN rparen-min ].
+lex-item :+ [ RPAREN no-rparen ].
+;;; Every lexical rule but the bracket rules (basic-lex-rule, matrix.tdl) neither has nor
+;;; leaves a bracket pending, so the bracket rule is the last one applied to a word.
+lex-rule :+ [ RPAREN no-rparen,
+	      DTR.RPAREN no-rparen ].
+basic-unary-phrase :+ [ RPAREN #rparen,
+			ARGS < [ RPAREN #rparen ] > ].
+basic-binary-phrase :+ [ ARGS < [ RPAREN no-rparen ], sign > ].
+
 ;;; ENCLOSED (2026-12-08): + on what an opening quote or bracket has taken, closed or not
 ;;; (“ 好, “ 好 ”), and on what an unmatched closing mark has closed (好 ”); - on every
 ;;; other sign: words, the mothers of all other rules. A unary rule does not apply to an
@@ -381,7 +411,7 @@ lex-item :+ [ SYNSEM [ PAREN #paren,
 ;;; its marks (张三 。 is (frg-np (comp-marker 张三 。))), and so over its quotes: “ 好 。 ”.
 ;;; An opening mark does not take a fragment, so there too the order is fixed.
 lex-item :+ [ SYNSEM.ENCLOSED - ].
-lex-rule :+ [ SYNSEM.ENCLOSED - ].
+basic-lex-rule :+ [ SYNSEM.ENCLOSED - ].
 ;;; 2026-12-08: the output of a lexical rule is not a conjunction with its conjunct
 ;;; ([COORD -], as on every word). infl-lex-rule and const-lex-rule had it (nocoord); the
 ;;; rules built on other Matrix types did not (v_aux_ell-lr, tentative-x-olr), so an
@@ -1776,7 +1806,9 @@ basic-binary-phrase :+
 ;;; of their daughters.
 punct-from-second-phrase := basic-binary-phrase &
   [ SYNSEM.PUNCTUATED #punc,
-    ARGS < sign, sign & [ SYNSEM.PUNCTUATED #punc ] > ].
+    RPAREN #rparen,
+    ARGS < sign, sign & [ SYNSEM.PUNCTUATED #punc,
+			  RPAREN #rparen ] > ].
 
 ;;; binary-edges-phrase: the ordinary passing of all three edge features. LPAREN from the
 ;;; first daughter, PUNCTUATED and OPEN from the second; the first daughter is not
@@ -7442,9 +7474,7 @@ to discharge optional complements.
 ;     HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD verb ].
 
 
-base-comp-marker-phrase := head-valence-phrase &
-			    head-compositional &
-			    basic-binary-headed-phrase &
+base-comp-marker-phrase := base-comp-marker-phrase-min &
 """
 The comp-marker is technically a HEAD-marker phrase. The head is the marker's COMP.
 ;;ZZF 2016-12-06 Markers are defined to take COMPS, but the head is still the non-marker node, non-head is the marker
@@ -7477,9 +7507,22 @@ and as unmodified (我 来 了 as a clause with an adverbial in front).
   a word where a rule asks for one: the name in “ Fearless ” 专辑, “ 4A ” 标准
   (prp-n-compound takes a [LIGHT +] first member).
 """
+  [ SYNSEM.PAREN #paren,
+    NON-HEAD-DTR.SYNSEM.PAREN #paren,
+    C-CONT [ RELS <! !>,
+             HCONS <! !>,
+	     ICONS <! !> ] ].
+
+;;; 2026-12-16: base-comp-marker-phrase-min is base-comp-marker-phrase without the two things
+;;; a mark that closes a bracket written on the last word of what it encloses does
+;;; differently (opener-close-phrase): the mother's PAREN is the closing bracket's, not the
+;;; opening mark's, and the closing bracket's relation is the rule's own (C-CONT), as there
+;;; is no closing mark among the daughters to contribute it.
+base-comp-marker-phrase-min := head-valence-phrase &
+			    head-compositional &
+			    basic-binary-headed-phrase &
   [ STYLE #style,
-    SYNSEM phr-synsem-min & [ PAREN #paren,
-			  INTERJECTED #interjected,
+    SYNSEM phr-synsem-min & [ INTERJECTED #interjected,
 			  SPART #spart,
 			  MODIFIED #modified,
 			  BARE #bare,
@@ -7498,14 +7541,10 @@ and as unmodified (我 来 了 as a clause with an adverbial in front).
 						    SPEC #spec ],
 					      POSTHEAD #ph ] ] ],
     NON-HEAD-DTR [ STYLE #style,
-		   SYNSEM [ PAREN #paren,
-			    SPART #spart,
+		   SYNSEM [ SPART #spart,
 			    LOCAL.CAT [ HEAD marker-or-punct,
                                         MC #mc,
-					VAL.COMPS < #synsem > ] ] ],
-    C-CONT [ RELS <! !>,
-             HCONS <! !>,
-	     ICONS <! !> ] ].
+					VAL.COMPS < #synsem > ] ] ] ].
 
 basic-comp-marker-phrase := base-comp-marker-phrase &
   [ SYNSEM [ L-PERIPH #lperiph,
@@ -7563,11 +7602,72 @@ closing mark ends (“ 好 ” 的 ”: the first closing mark is the partner).
 	     ENCLOSED +,
 	     LIGHT #light,
 	     LPAREN #lparen ],
+    RPAREN no-rparen,
     NON-HEAD-DTR.SYNSEM [ LPAREN #lparen & lparen+,
 			  LOCAL.CAT [ HEAD punct,
 				      POSTHEAD na-or-- ] ],
-    HEAD-DTR.SYNSEM [ LIGHT #light,
-		      LPAREN nonclosed ] ].
+    HEAD-DTR [ SYNSEM [ LIGHT #light,
+			LPAREN nonclosed ],
+	       RPAREN no-rparen ] ].
+
+opener-close-phrase := base-comp-marker-phrase-min & marker-initial-phrase & basic-head-final &
+		       c-cont-1 &
+"""
+An opening bracket and what it encloses, when the closing bracket is an ASCII ) or ]
+written on the last word of what is enclosed (RPAREN, see above): |世界卫生组织 ( WHO)|,
+|乔·拜登 ( Joe Biden)|. The result is what paren-close-phrase makes of the opening mark,
+what it opens and a closing bracket that is a word of its own: the closed phrase
+([OPEN -, ENCLOSED +], a closed pair at its left edge and a closing bracket at its right,
+LPAREN, PAREN and PUNCTUATED bracket+), with the same relations: the opening mark's and
+the closing bracket's symbol_rel (CARG （ or 〔), whose ARG1 is the index of what is
+enclosed and whose label is its label; the closing bracket's relation is this rule's, as
+no daughter contributes it. The closing bracket names the opening one it closes (CLOSES): ( and （
+are closed by ), [ by ]. What is enclosed is a complete phrase (not a noun that still
+wants its determiner), as for the closing bracket that is a word (rparen).
+
+GB/T 15834-2011 (标点符号用法) 4.9.1: a bracket marks 注释内容、补充说明 in the text; A.8: a
+bracket inside a sentence (句内括号) 用于注释句子里的某些词语 … 应紧跟在被注释的词语之后,
+so what is enclosed is one constituent, and the bracketed gloss follows what it glosses
+(bracket-appos-np, bracket-appos); 5.1.3: the two halves 标在相应项目的两端 … 前一半不出现在
+一行之末，后一半不出现在一行之首: each half belongs with the enclosed text beside it.
+Only the ASCII closing brackets are written on a word: the full-width （ ）, the quotation
+marks and the title marks are words of their own as before (the tests that check this
+grammar's trees treat them so), and so is an ASCII ( or ). A ) whose opening bracket is
+not in the chunk stays a word of its own and is paren-unmatched-phrase as before.
+<ex>世界卫生组织 ( WHO)
+<ex>亚马逊 ( Amazon) 周四 告知 员工
+<ex>其中 载有 氯乙烯 ( 一 种 有害 气体) 的 五 节 车厢
+<nex>( WHO) 的   (with the bracket closing |WHO) 的|)
+"""
+  [ SYNSEM [ OPEN -,
+	     ENCLOSED +,
+	     LIGHT #light,
+	     LPAREN bracket+,
+	     PAREN bracket+,
+	     PUNCTUATED bracket+,
+	     L-PERIPH #lperiph,
+	     R-PERIPH #rperiph ],
+    RPAREN no-rparen,
+    NON-HEAD-DTR.SYNSEM [ LPAREN #partner & lbracket+,
+			  L-PERIPH #lperiph,
+			  R-PERIPH #rperiph,
+			  LOCAL.CAT [ HEAD punct,
+				      POSTHEAD na-or-- ] ],
+    HEAD-DTR [ SYNSEM [ LIGHT #light,
+			LPAREN nonclosed,
+			PUNCTUATED unmarked-or-paren,
+			L-PERIPH #lperiph,
+			R-PERIPH #rperiph,
+			LOCAL.CAT.VAL.SPR nondet-spr ],
+	       RPAREN rparen-mark & [ CLOSES #partner,
+				      MARK #mark ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #index ],
+	     RELS <! symbol-relation & [ LBL #ltop,
+					 ARG1 #index,
+					 CARG #mark ] !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
 
 paren-close-phrase := basic-comp-marker-phrase & marker-final-phrase & marker-head-initial &
 			punct-from-second-phrase &

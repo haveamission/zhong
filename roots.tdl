@@ -43,7 +43,8 @@ stayed). A preposition phrase or a time adverbial standing alone (在 周四 发
 what frag-vmod-int and frag-vmod-scop build. As a root it was a second analysis of every
 such chunk, the same tree without the fragment rule on top.
 """
-  [ SYNSEM [ R-PERIPH na-or-+,
+  [ RPAREN no-rparen,
+    SYNSEM [ R-PERIPH na-or-+,
 	     LOCAL [ COORD -,
 		     CAT [ VAL [ SUBJ < >,
 				 COMPS < > ],
@@ -62,7 +63,8 @@ Root for verbs with obligatory degree specifier (SPR-OBLIG +).
 Requires SPR < > — the degree modifier must be present.
 Used for 有 in constructions like 很有力量.
 """
-  [ SYNSEM [ R-PERIPH na-or-+,
+  [ RPAREN no-rparen,
+    SYNSEM [ R-PERIPH na-or-+,
 	     LOCAL [ COORD -,
 		     CAT [ VAL [ SUBJ < >,
 				 COMPS < >,
@@ -92,10 +94,11 @@ FIXME: This is likely for generation purposes, should make sure and be clear.
 
 frag := phrase &
 """
-This root allows fragments; these should also probably be considered 
+This root allows fragments; these should also probably be considered
 ungrammatical for educational purposes;
 """
-   [ SYNSEM [ LOCAL [ CAT [ HEAD fragment_head,
+   [ RPAREN no-rparen,
+     SYNSEM [ LOCAL [ CAT [ HEAD fragment_head,
 			    VAL [ SUBJ < >,
 				  SPR < >,
 				  COMPS < > ] ] ],

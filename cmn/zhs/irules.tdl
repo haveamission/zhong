@@ -104,3 +104,27 @@ A不A, A没A, A不AB, AB不AB as one token.
 ; %suffix (* 过)
 ; exp_aspect-lex-rule.
 
+
+;;; ASCII closing brackets written on the last word of what they enclose (2026-12-16):
+;;; |WHO)|, |Biden)|, |气体)|. Token mapping attaches the bracket to the word
+;;; (tmr/punctuation.tdl); these rules take it off and record it (rparen-affix-lex-rule,
+;;; cmn/cmn.tdl; RPAREN and opener-close-phrase, zhong.tdl). The relation's CARG is the
+;;; full-width bracket, as on the entries of the separate ASCII brackets (rparen-marker-robust,
+;;; rbracket-marker-robust, lex-symbols.tdl).
+w-rparen-olr :=
+%suffix (* \))
+rparen-affix-lex-rule &
+[ RPAREN [ CLOSES lb-round+,
+           MARK "）" ] ]
+"""
+<ex>世界卫生组织 ( WHO)
+""".
+
+w-rbrack-olr :=
+%suffix (* \])
+rparen-affix-lex-rule &
+[ RPAREN [ CLOSES lb-square+,
+           MARK "〕" ] ]
+"""
+<ex>文献 [ 1]
+""".

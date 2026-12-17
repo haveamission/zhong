@@ -88,6 +88,39 @@ sign :+ [ REDUPLICATED bool ].
 lex-item :+ [ REDUPLICATED - ].
 phrase :+ [ REDUPLICATED - ].
 noun :+ [ NOM-CMPD-HD bool ].
+
+;;; ASCII closing brackets written on a word (2026-12-16): |WHO)|, |Biden)|, |气体)|. Token
+;;; mapping attaches the bracket to the word before it (tmr/punctuation.tdl); the
+;;; orthographic rules w-rparen-olr and w-rbrack-olr (cmn/zhs/irules.tdl) take it off
+;;; again and record it in RPAREN (zhong.tdl), which opener-close-phrase reads. As the
+;;; English Resource Grammar's punctuation rules do (ERG 1214, lexrules.tdl,
+;;; punctuation_rparen_rule: the word is otherwise unchanged and the mark is recorded in
+;;; PUNCT), the rule passes everything of the word up unchanged: its SYNSEM whole (so it
+;;; adds no relation; the closing bracket's relation is opener-close-phrase's) and every
+;;; feature of the sign the filtering rules and other rules read. It is the last rule
+;;; applied to a word (every other lexical rule is [DTR.RPAREN no-rparen], zhong.tdl).
+rparen-affix-lex-rule := basic-lex-rule & nocoord &
+  [ NEEDS-AFFIX +,
+    SYNSEM #synsem,
+    INFLECTED #infl,
+    ARG-ST #argst,
+    IDIOMATIC #idiom,
+    NOMINALIZED #nomz,
+    NOMZ-COMPS #nomzc,
+    VNOUN #vnoun,
+    ATTR-DERIVED #attr,
+    REDUPLICATED #redup,
+    RPAREN rparen-mark,
+    DTR [ SYNSEM #synsem,
+	  INFLECTED #infl,
+	  ARG-ST #argst,
+	  IDIOMATIC #idiom,
+	  NOMINALIZED #nomz,
+	  NOMZ-COMPS #nomzc,
+	  VNOUN #vnoun,
+	  ATTR-DERIVED #attr,
+	  REDUPLICATED #redup,
+	  RPAREN no-rparen ] ].
 ;;; origially created by Sanghoun Song (2014-08-28)
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

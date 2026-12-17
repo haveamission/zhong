@@ -33,6 +33,7 @@
 :include "../../tmr/finis".
 :include "../../tmr/ne1".
 :include "../../tmr/ne2".
+:include "../../tmr/brackets".
 :end :instance.
 
 :begin :instance :status post-generation-mapping-rule.

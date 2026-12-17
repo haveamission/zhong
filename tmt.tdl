@@ -34,7 +34,7 @@ This links the CFROM and CTO to the position in the orthography.
 word-or-lexrule :+  
  [ TRAITS list ].
 
-lex-rule :+ 
+basic-lex-rule :+ 
  [ TRAITS #traits,
    STEM.TO #to,
    DTR [ TRAITS #traits,

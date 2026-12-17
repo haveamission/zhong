@@ -974,7 +974,12 @@ onull := olist & null.
 ; be problematic.
 
 ; SSH 2012-03-03 ICONS is newly added in lex-rule.
-lex-rule := phrase-or-lexrule & word-or-lexrule &
+; 2026-12-16 (Zhong): the body is basic-lex-rule; lex-rule, which every lexical rule of the
+; grammar but the closing-bracket rules inherits, adds nothing here. The closing-bracket
+; rules (zhong.tdl, `ASCII closing brackets') are basic-lex-rule and not lex-rule, so that
+; what zhong.tdl says of every other lexical rule (it leaves no bracket pending on the word)
+; does not hold of them.
+basic-lex-rule := phrase-or-lexrule & word-or-lexrule &
   [ NEEDS-AFFIX bool,
     SYNSEM.LOCAL.CONT [ RELS [ LIST #first,
 			       LAST #last ],
@@ -998,6 +1003,8 @@ lex-rule := phrase-or-lexrule & word-or-lexrule &
 		     LAST #ilast ] ],
     ALTS #alts,
     ARGS < #dtr > ].
+
+lex-rule := basic-lex-rule.
 
 ; To model the morphotactics, we introduce a complex type on which we
 ; set or check flags. The flags (luk features) change value based on

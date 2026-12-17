@@ -581,6 +581,10 @@ punct-comp-open := opener-comp-phrase &
     NON-HEAD-DTR.SYNSEM.PUNCTUATED #punc,
     HEAD-DTR.SYNSEM.PUNCTUATED plain+ ].
 
+;;; 2026-12-16: an opening bracket and what it encloses, closed by an ASCII ) or ] written on
+;;; the last word of it (opener-close-phrase in zhong.tdl): 世界卫生组织 ( WHO).
+punct-comp-close := opener-close-phrase.
+
 head-2nd-comp := head-2nd-comp-phrase
 """
 ;ZZF/SSH 2015-04-01 to handle variations of ditransitive verbs
