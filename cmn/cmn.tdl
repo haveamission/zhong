@@ -794,3 +794,13 @@ v-nominalization-tr-lex-rule :+ [ REDUPLICATED #r, DTR.REDUPLICATED #r ].
 v-nominalization-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
 v-nominalization-tr-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
 a-nominalization-lex-rule :+ [ SYNSEM.NON-LOCAL non-local-none ].
+
+;;; 2026-12-16: the noun made from a verb or an adjective does not take a whole noun phrase
+;;; (one with a 的 or 之 phrase) as the first member of a compound, as no common noun does
+;;; (NPHOST na-or--, see NPMOD and NPHOST in zhong.tdl: a 的 phrase modifies the noun phrase
+;;; outside a compound, Zhou Jieyu and Chen Li 2024, cited there). The rules build a new noun
+;;; head and left NPHOST open, so 重大 的 公关 胜利 had [[重大 的 公关] 胜利] beside [重大 的 [公关
+;;; 胜利]], and a noun entry of the verb (胜利_n_1, [NPHOST na-or--]) switched the first off.
+v-nominalization-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+v-nominalization-tr-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
+a-nominalization-lex-rule :+ [ SYNSEM.LOCAL.CAT.HEAD.NPHOST na-or-- ].
