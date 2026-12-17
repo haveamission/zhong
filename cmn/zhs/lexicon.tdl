@@ -49434,10 +49434,18 @@ nphr. small town
     SYNSEM [ LKEYS.KEYREL.PRED "_敲门_v_1_rel" ],
     TRAITS native_token_list ].
 
-整个_n_1 := n_-_indef-pr_le &
+;; 2026-12-17: retyped n_-_indef-pr_le -> d_-_nocls_le (the name is kept). 整个 'whole, entire'
+;; is attributive before its noun (en.wiktionary 整個, adjective, attributive "entire; whole",
+;; example 整個世界都是由物質組成的, read 2026-12-17) and quantifies it: 整个 世界, 整个 Blatten 村.
+;; As a noun it was the first member of a compound (prp-n-compound: compound_p_rel(村, 整个));
+;; "things that are quantifiers ... should not be of this type and should, instead, form a NP by
+;; a 0-nom-d phrase" (n_-_indef-pr_le). Its relation is _整个_q_rel, a universal quantifier
+;; (every_q_rel), so 几乎 can stand before the phrase (adv_-_univnp-pre_le).
+整个_n_1 := d_-_nocls_le &
   [ STEM < "整个" >,
+    SYNSEM.LOCAL.CAT.VAL.SPEC < [ OPT - ] >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "整", LENGTH two ],
-    SYNSEM.LKEYS.ALTKEYREL.PRED "_整个_n_rel",
+    SYNSEM.LKEYS.KEYREL.PRED _整个_q_rel,
     TRAITS native_token_list ].
 
 整体_n_1 := n_-_le &

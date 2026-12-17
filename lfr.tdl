@@ -293,7 +293,7 @@ nominalized_v+unlicensed_lfr := lexical_filtering_rule &
 nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
                [ SYNSEM.LOCAL.CAT.HEAD det ],
-               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               classifier-lex & [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-loc ] ],
                [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
@@ -311,7 +311,7 @@ nominalized_v+not_vnoun_lfr := lexical_filtering_rule &
 nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
   [ +CONTEXT < [ STEM < "的" > ],
                [ SYNSEM.LOCAL.CAT.HEAD det ],
-               [ SYNSEM.LOCAL.CAT.HEAD classifier ],
+               classifier-lex & [ SYNSEM.LOCAL.CAT.HEAD classifier ],
                [ NOMINALIZED -,
                  SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-nominal ] ],
                [ SYNSEM.LOCAL.CAT.HEAD noun & [ NKIND nk-suffix ] ],
@@ -326,6 +326,10 @@ nominalized_vi+not_vnoun_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "!C1<I1, !C2<I1, !C3<I1, !C4>I1, !C5>I1, !C6>I1, !C7>I1, !C8<I1" ].
 
+;;; 2026-12-17: the classifier licence (C3) is a classifier proper (classifier-lex), not a noun
+;;; that is its own measure (c_-_noun_le: 人_cl, 党_cl, 位数_cl): after 两 人, 没有 人 the verb is
+;;; the predicate (两 人 来到 了 …), and with 人_cl as a licence 但 没有 人 愿意 听 kept the noun
+;;; of 愿意 and went from 27 to 63 readings ([人 愿意] as a compound).
 ;;; The determiner and classifier licences above match any edge at the position before the
 ;;; verb, so a homograph licenses too. Two cases are removed again:
 ;;; - after the clock-time unit 点 (9 点 开始: the time phrase is the adverbial of the verb,
@@ -1014,6 +1018,39 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
     +OUTPUT < >,
     +POSITION "C1<I1, C2@C1, C2@I1" ].
 
+
+;;; 2026-12-17: the determiner 一 'a (certain)' of news style (一_d: 莫斯科 一 音乐厅) is not taken
+;;; before a word that is a classifier: there 一 is the numeral (一 家 公司, 一 次), and the
+;;; determiner over the noun homograph (家 'home', 次 'order') would be a second analysis.
+yi_det+classifier_lfr := lexical_filtering_rule &
+  [ +CONTEXT < [ SYNSEM.LOCAL.CAT.HEAD classifier ] >,
+    +INPUT < [ STEM < "一" >,
+	       SYNSEM.LOCAL.CAT.HEAD det ] >,
+    +OUTPUT < >,
+    +POSITION "I1<C1" ].
+
+;;; 2026-12-17: the second character of a listed token offered as two characters (tmr/split.tdl,
+;;; +CLASS split_second) is no adverb. The pieces are there for what the whole word cannot do
+;;; ([[四 年] 内], [离 家] 745 英里); an adverb as the second piece modifies what follows as the
+;;; word would.
+split_second_adv_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD adv, TRAITS < [ +CLASS split_second ] > ] >,
+    +OUTPUT < > ].
+;;; After the preposition 离 (split_fn_*), the division is for the preposition with its object
+;;; ([离 家] 745 英里): the first piece is no verb (离 'leave' + 家 is the word 离家 'leave home')
+;;; and the second no verb or adjective.
+;;; After a numeral (split_num_first), the first piece is the classifier the numeral takes (四
+;;; [年 内]), not a noun: the date unit 年 'year (number)' made 三 年前 'three years ago' also
+;;; 'before the year 3' (7 -> 23 readings).
+split_num_first_noun_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD noun, TRAITS < [ +CLASS split_num_first ] > ] >,
+    +OUTPUT < > ].
+split_fn_first_verb_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD verb, TRAITS < [ +CLASS split_fn_first ] > ] >,
+    +OUTPUT < > ].
+split_fn_second_vj_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD +vj, TRAITS < [ +CLASS split_fn_second ] > ] >,
+    +OUTPUT < > ].
 
 ;;; 2026-12-17: a token joined across a segmenter boundary (tmr/reseg.tdl, +CLASS reseg_join)
 ;;; stands for a listed word only: it gets none of the analyses built in a token (verb +

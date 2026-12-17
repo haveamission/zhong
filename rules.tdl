@@ -131,7 +131,11 @@ This rule is currently marked as robust because it allows both common and measur
 There is currently no implementation of measure words, and they are sprinkled both as classifiers and common nouns. For this reason, it is not true that everything this mal-rule picks up is, in fact, ungrammatical. 
 
 This needs to be solved in the near future (during Marie Curie).
+2026-12-17: see NEEDCL and meas-np-phrase in zhong.tdl: the numeral is one that may stand
+before a noun with no classifier; nouns that are their own measures are classifiers.
 """.
+;; 2026-12-17: the same over a compound of common nouns (3600 万 [美国 家庭]); zhong.tdl.
+meas-np-cpd := meas-np-cpd-phrase.
 
 ;;FB & ZZF 4/11/2015 comment out this rule as there's bare-np rule to handle this
 ;generic-np := generic-np-phrase.
@@ -347,6 +351,10 @@ n-prp-compound := noun-proper-compound-phrase.
 latin-name-cpd := latin-name-compound-phrase.
 latin-name-num-cpd := latin-name-num-compound-phrase.
 loc-n-compound := loc-noun-compound-phrase.
+;; 2026-12-17: a place name before an indefinite noun phrase (莫斯科 一 音乐厅), see zhong.tdl.
+placename-np := placename-np-phrase.
+;; 2026-12-17: numeral and classifier before a name (一 家 麦当劳), see zhong.tdl.
+numcl-name := numcl-name-phrase.
 
 ;; 2026-12-07: dates and clock times, see zhong.tdl and zhong-lextypes.tdl.
 num-unit := num-unit-phrase.

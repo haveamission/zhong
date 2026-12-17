@@ -1,0 +1,64 @@
+;;; -*- Mode: TDL; Coding: utf-8 -*-
+;;; A listed two-character token also offered as its two characters (2026-12-17).
+;;;
+;;; The segmenter writes as one token a string AB that is a word of its dictionary, also where
+;;; the text has the two words A and B: 离家 745 英里 [离 家] 745 英里 'from home 745 miles', 四
+;;; 年内 [[四 年] 内] 'within four years'. A string whose characters are words and which is also
+;;; a word as a whole is a combination ambiguity (组合型歧义字段: 将来, 才能, 学生会 are one word or two by context;
+;;; 梁南元 1987, cited in the Shandong University lecture notes on Chinese word segmentation,
+;;; ir.sdu.edu.cn/nlp2024/nlp03.pdf, read through a search summary 2026-12-17). The pipeline
+;;; divides only tokens that are no word of the lexicon (reseg.tdl); a listed token stays whole.
+;;; These rules give such a token both analyses: the token itself, and its first and its second
+;;; character as two tokens. A character that is no word of the lexicon gets no lexical entry
+;;; and its path drops out, as with the pieces of reseg.tdl.
+;;; The token is divided only where its first character is a word that combines with what
+;;; stands next to it, so that the division does not double the analyses of every
+;;; two-character word:
+;;; - after a numeral, a unit and a place word (localizer, 方位词) written as one token: the unit is
+;;;   the classifier the numeral needs and the place word follows the numeral phrase (四 年内
+;;;   [[四 年] 内], 15 年前, 2014 年间): split_after_numeral_tmr. The place words are the closed
+;;;   class 内 前 后 间 来 初 中 底 末 外 里 上 下. Any two characters after a numeral would also
+;;;   divide 小时, 分钟, 厘米, 年代 into junk (小 + 时, 分 + 钟), measured and dropped;
+;;; - the first character is the preposition 离 'from (a place), at a distance of', written
+;;;   together with its object (离家 745 英里 [[离 家] 745 英里]): split_function_initial_tmr.
+;;;   The negators 不 and 没 were tried and dropped: they divide 不同, 不用, 没有 everywhere into
+;;;   readings with the meaning of the word (不同 的 人 3 -> 6 readings, +1% edges on the 50),
+;;;   and the gold reading of 不用 签证 is the word 不用 itself. 正 'just (now)' + 在 'at' (正在
+;;;   家中 休息, 正 [在 家中]) was tried and dropped: beside 正 + the preposition 在, the pieces
+;;;   gave every 正在 + verb + 中 a second analysis (正 [在 [进行 中]], 9 -> 17 readings for 公开
+;;;   调查 正在 进行 中), moved the first reading of 36 gold chunks, and the gold takes 正在 as
+;;;   the adverb before a place (正在 全球 造成 …).
+;;; Mechanics. A rule that only reads a token (CONTEXT) and adds tokens inside its span applies
+;;; again and again: each application makes a new chart vertex between the two characters, so
+;;; the parser never sees the output as already there. So the rule takes the token (INPUT) and
+;;; gives it back unchanged except for +CLASS split_whole, beside the two pieces (+CLASS
+;;; split_num_first and split_second after a numeral, split_fn_first and split_fn_second after
+;;; 离). Neither class
+;;; is non_ne, which the rules ask for, so they do not apply again; and the name rules of
+;;; ne1.tdl, which read non_ne tokens, do not take a piece for a word of the text. The filtering rules split_*_lfr (lfr.tdl) keep of the pieces only the analyses the
+;;; division is for: the second piece is no adverb; after a numeral the first piece is a
+;;; classifier, not a noun; after 离 the first piece is no verb (离 'leave' + 家 is the word 离家
+;;; 'leave home') and the second no verb or adjective.
+
+split_after_numeral_tmr := token_mapping_rule &
+[ +CONTEXT < [ +FORM ^([0-9０-９.,]+|[零〇一二两三四五六七八九十百千万亿几数]+)$ ] >,
+  +INPUT < [ +FORM #form & ^([一-鿿])([内前后间来初中底末外里上下])$, +FROM #from, +TO #to,
+             +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos, +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM #form, +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_whole, +PRED #pred, +CARG #carg, +POS #pos ],
+            [ +FORM "${I1:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_num_first, +PRED #pred, +POS #pos ],
+            [ +FORM "${I1:+FORM:2}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_second, +PRED #pred, +POS #pos ] >,
+  +POSITION "C1<I1, O1@I1, O2<O3, I1@O2, I1@O3" ].
+
+split_function_initial_tmr := token_mapping_rule &
+[ +INPUT < [ +FORM #form & ^(离)([一-鿿])$, +FROM #from, +TO #to,
+             +TRAIT #trait, +PRED #pred, +CARG #carg, +POS #pos, +CLASS non_ne ] >,
+  +OUTPUT < [ +FORM #form, +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_whole, +PRED #pred, +CARG #carg, +POS #pos ],
+            [ +FORM "${I1:+FORM:1}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_fn_first, +PRED #pred, +POS #pos ],
+            [ +FORM "${I1:+FORM:2}", +FROM #from, +TO #to,
+              +TRAIT #trait, +CLASS split_fn_second, +PRED #pred, +POS #pos ] >,
+  +POSITION "O1@I1, O2<O3, I1@O2, I1@O3" ].

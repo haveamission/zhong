@@ -920,6 +920,23 @@ This includes a list of a few of the common surnames.
 ;============================================================================
 ; CLASSIFIER TYPES
 ;============================================================================
+c_-_noun_le := basic-classifier-lex & nonque-item &
+"""
+2026-12-17. A noun that is its own measure after a numeral or a determiner: 两 人, 至少 50 人,
+每 人, 两 党 (Yip & Rimmington, Chinese: A Comprehensive Grammar, 2.11, read 2026-12-17: "the
+noun itself may be a measure ... 一人 yi rén one person (where 人 rén is a measure)"; the
+quasi-classifiers 准量词 of 五省青年, 三县人民, PKU 现代汉语量词与名词的子类划分, read 2026-12-17).
+As c_-_le, but only with its numeral or determiner: not a bare classifier
+(no-spr-classifier, 买 本 书), which would give every 人 in the text a classifier reading
+(classifier-lex is the daughter type of that rule; this type is not a classifier-lex).
+<ex>两 人 来到 了 家
+<ex>每 人 一 个
+<nex>他 是 中国 人 (with 人 as a bare classifier)
+"""
+  [ SYNSEM.LOCAL.CAT [ HEAD [ BARE-SORT plain-s,
+			      MOD < [ LOCAL.CONT.HOOK.INDEX.COG-ST activ-or-less ] > ],
+		       VAL.SPR < [ OPT - ] > ] ].
+
 c_-_le := classifier-lex & nonque-item &
 """
 The default classifiers. They may classify any noun, time nouns included (两 个 月), but a
@@ -1011,12 +1028,46 @@ these classifiers are prevented from
 ;============================================================================
 ; ADJECTIVAL TYPES
 ;============================================================================
-a_-_num_le := card-num-adj-lex & nonque-item
+a_-_num_le := card-num-adj-lex & nonque-item &
 """
-This type refers to numbers, percentages and a couple other special numeral entries (e.g. ①).
+This type refers to numbers and a couple other special numeral entries (e.g. ①).
 
 They are marked as  [CARDINAL +].
-""".
+2026-12-17: [NEEDCL +]: before a noun they need a classifier (三 本 书, *三 书); see NEEDCL
+in zhong.tdl. Round numbers written with 百, 千, 万, 亿 are a_-_num-large_le, percentages
+a_-_num-pct_le.
+<ex>三 个 人
+<nex>三 猫
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL + ].
+
+a_-_num-large_le := card-num-adj-lex & nonque-item &
+"""
+2026-12-17. A round number written with 百, 千, 万 or 亿 (三百, 两万, 数千, 上万, 几百万, 3 亿):
+as a_-_num_le, and in the written style of news it also stands directly before a noun with no
+classifier (3600 万 美国 家庭, 数千 民众); see NEEDCL in zhong.tdl.
+<ex>数千 民众 走上 街头
+<ex>三 万 个 人
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL - ].
+
+a_-_num-ord_le := card-num-adj-lex & nonque-item &
+"""
+2026-12-17. A one-word ordinal in the numeral slot: 首 'first' (首 位 女性, 首 次). As 第 +
+numeral, it also stands directly before a noun ([NEEDCL -]: 首 周末 票房); see NEEDCL in
+zhong.tdl.
+<ex>首 周末 票房 超过 1 亿 美元
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL - ].
+
+a_-_num-pct_le := card-num-adj-lex & nonque-item &
+"""
+2026-12-17. A percentage (0% to 99%; larger and decimal ones are generic_num_ne). As
+a_-_num_le, and directly before a noun it gives a rate or a share of it, not a count (25% 关税,
+99% 财富); see NEEDCL in zhong.tdl.
+<ex>加征 25% 关税
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL - ].
 
 a_-_num-att_le := attr-adj-lex & nonque-item
 """
@@ -1029,17 +1080,23 @@ number 零 is 零_j (a_-_num_le).
 <ex>零 排放 汽车
 """.
 
-a_-_num-frac_le := frac-num-adj-lex & nonque-item
+a_-_num-frac_le := frac-num-adj-lex & nonque-item &
 """
 半 as a numeral.
 <ex>半 年
-""".
+2026-12-17: [NEEDCL +], as a_-_num_le (半 个 小时; 半价 is a word of its own).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL + ].
 
-a_-_ord-prefix_le := ord-prefix-lex & nonque-item
+a_-_ord-prefix_le := ord-prefix-lex & nonque-item &
 """
 The ordinal prefix 第.
 <ex>第 二 个
-""".
+2026-12-17: an ordinal numeral is [NEEDCL -]: it names the place in a series and stands
+directly before the noun as well as before a classifier (第三 季度, 第十四 修正案, 第一 夫人;
+recalled, the behaviour the rule had before NEEDCL).
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL - ].
 
 a_-_ord-deg-prefix_le := ord-deg-prefix-lex & nonque-item
 """
@@ -1053,11 +1110,14 @@ The ordinal prefix 第 with a numeral before an attributive superlative.
 <ex>第 12 最佳 电影
 """.
 
-a_noncard-num_le := noncard-num-adj-lex & nonque-item
+a_noncard-num_le := noncard-num-adj-lex & nonque-item &
 """
 This type is strictly for non-cardinal numerals. Currently only 二 is considered non-cardinal.
 Non-cardinal numbers are block from participating in specifier-head constructions between numerals and classifiers.
-""".
+2026-12-17: [NEEDCL +] (see NEEDCL in zhong.tdl): 二 counts no noun directly either; left open,
+it took a compound as 'two [人 故事]' (东京 二 人 故事) through meas-np-cpd.
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.NEEDCL + ].
 
 
 a_-_cl-pre_le := cl-phrase-adj-lex & nonque-item
@@ -1244,6 +1304,20 @@ A focus adverb before a noun phrase: 尤其是.
 <ex>尤其是 苹果
 """.
 
+adv_-_univnp-pre_le := int-adv-np-pre & nonque-item &
+"""
+2026-12-17. 几乎 'almost', 差不多 'nearly' before a universally quantified noun phrase: one whose
+determiner is 所有, 每, 一切 or 整个 ([SPRQ every_q_rel], see SPRQ in zhong.tdl). "When modifying a
+noun group, 几乎 needs a quantifier like 所有 (all) or 每个 (every)" (hsklord.com grammar "Almost
+(几乎)", read 2026-12-17: 几乎所有人都来了; *几乎人都来了). As adv_-_np-pre_le otherwise; 几乎 and
+差不多 before a verb phrase are their other entries.
+<ex>几乎 所有 人 都 来 了
+<ex>几乎 整个 村子 被 掩埋
+<nex>几乎 人 都 来 了
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ HEAD.SPRQ every_q_rel,
+					      VAL.SPR < > ] ] > ].
+
 adv_-_qnp-pre_le := int-adv-qnp-pre & nonque-item
 """
 2026-12-16. 就 "only" before a noun phrase, also one with no noun after its numeral and
@@ -1263,6 +1337,16 @@ Intersective pre-VP adverb.
 
 These adverbs can only occure in pre-VP position (i.e. never before the subject).
 """.
+
+adv_-_neg-emph_le := int-adv-vp-pre & nonque-item &
+"""
+2026-12-17. A pre-VP adverb that stands only before a negated predicate (NEGD +, see zhong.tdl):
+大 'greatly', 大不相同 (en.wiktionary 大, Chinese sense 4 "greatly; extremely", examples 大哭,
+大不相同, read 2026-12-17). Otherwise as adv_-_vp-pre_le.
+<ex>他们 的 看法 大 不 相同
+<nex>他们 的 看法 大 相同
+"""
+  [ SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.NEGD + ] > ].
 
 adv_-_vp-yi_le := link-adv-vp-pre & nonque-item &
 """
@@ -2249,6 +2333,12 @@ A preposition whose phrase stands after the subject only ([FRONT -], 2026-12-09)
 <nex>比 我 他 高
 """
   [ SYNSEM.LOCAL.CAT.HEAD.FRONT - ].
+p_-_np-post_le := prep-np-post-lex & nonque-item
+"""
+2026-12-17. 例如, 比如 'such as' after the noun phrase whose examples they give (see
+prep-np-post-lex).
+<ex>一些 公司 例如 苹果 和 谷歌
+""".
 p_-_unit-per_le := unit-per-lex & nonque-item
 """
 2026-12-16. The slash between two units: 公里 / 小时, 单位 / 毫升 (see unit-per-lex).

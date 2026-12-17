@@ -321,6 +321,36 @@ basic-head-filler-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l,
 coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 
+;;; NEGD and NEGOUT (2026-12-17), features of CAT, computed as LINKED and LINKOUT are. NEGD is
+;;; + on a predicate whose outermost modifier is a negator (不, 没, 没有: neg-adv-lex), - on
+;;; every word and on every phrase whose outermost element is anything else. Words say -;
+;;; phrases with a head and its complement, subject, filler, or alone take it from the head
+;;; (head-valence-phrase, basic-unary-phrase, basic-head-filler-phrase and the phrase types
+;;; listed with LINKED below); a head-modifier phrase takes it from the modifier's MOD value,
+;;; NEGOUT: an ordinary modifier passes the head's value through (NEGOUT = NEGD), the negator
+;;; sets it (neg-scopal-mod-lex). Coordinations and serial verb phrases are -.
+;;; Read by the adverbs that stand only before a negated predicate (adv_-_neg-emph_le): 大
+;;; 'greatly' before a negator, 大不相同 (en.wiktionary 大, Chinese sense 4 "greatly; extremely",
+;;; read 2026-12-17; zh.wiktionary 大 "用于强调" with 大不相同, read 2026-12-17). 并 'actually
+;;; (not)' is of the same kind ("the rebuttal 并 only ever appears directly before 不 or 没",
+;;; elon.io grammar, 并不 / 并没, read 2026-12-17), but its entry 并_r_1 also stands for 并 'and
+;;; also' before a verb phrase and is left as it is.
+cat :+ [ NEGD bool, NEGOUT bool ].
+word-or-lexrule :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+intersective-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+clause-intersective-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+utt-scopal-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+link-int-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+link-scopal-mod :+ [ CAT [ NEGD #n, NEGOUT #n ] ].
+head-valence-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			 HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+basic-unary-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			ARGS < [ SYNSEM.LOCAL.CAT.NEGD #n ] > ].
+basic-head-filler-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n,
+			      HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+coord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+bottom-coord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+
 ;;; INFIX-HOST (2026-12-07). On a directional second verb that carries the perfective 了 in
 ;;; front of it (走 [了 出去]): the verb 了 marks, i.e. the first verb of the compound.
 ;;; The directional compound rules identify it with their first verb. Open on every
@@ -1292,6 +1322,26 @@ num :+
 num :+
  [ APPROX luk ].
 
+;;; NEEDCL (2026-12-17): + on a numeral that counts a noun only through a classifier, - on
+;;; one that may also stand directly before the noun; read by the numeral + noun rule
+;;; (rbst-meas-np, meas-np-phrase).
+;;; "Measure words ... must accompany any noun associated with a numeral" (Yip & Rimmington,
+;;; Chinese: A Comprehensive Grammar, 2.11 "Missing measure words", read 2026-12-17); Lü
+;;; Shuxiang: "数词必须通过量词才能修饰名词。只有在成语或熟语里才会有数词直接修饰名词的情况" (quoted
+;;; in 张文禄, 现代汉语中的"一+名"结构, 文教资料, abstract read 2026-12-17). Where a measure
+;;; seems missing, "the noun itself may be a measure" (Y&R 2.11: 一 人 船 'a one-man boat',
+;;; 人 a measure; 一 星期 假期): such a noun has a classifier entry (人_cl, 国_cl), as the
+;;; quasi-classifiers 省, 县, 站 of 五省青年, 三县人民, 一站路 (现代汉语量词与名词的子类划分, PKU
+;;; 现代汉语语法信息词典 technical report, read 2026-12-17: "准量词 ... 可以直接跟数词组合").
+;;; "In more formal styles, the measure word can be omitted with 人, e.g. 八十多人" (Y&R 2.5.1.3
+;;; "Indeterminate excess", note, read 2026-12-17); in news text a round number written with 百, 千, 万 or 亿
+;;; stands before the noun with no classifier (3600 万 美国 家庭, 数千 民众, 2800 万 参观者):
+;;; those numerals (a_-_num-large_le), numbers outside the lexicon (generic_num_ne), and
+;;; percentages (a_-_num-pct_le: 25% 关税, a rate or a share, not a count) are [NEEDCL -];
+;;; the other cardinals (a_-_num_le: 三, 两, 十二, 47) are [NEEDCL +].
+num :+
+ [ NEEDCL luk ].
+
 ;; 2026-12-07: SERIAL says whether a numeral can number a unit in a date or clock time.
 ;; Left open by numerals in general (2025 年, 九 月, 二十一 日). 两 is [SERIAL na]: it counts
 ;; (两 年 is two years, never the year 2, which is 二 年) except with the hour (两 点 is two
@@ -1305,6 +1355,9 @@ prep := adp.
 postp := adp.
 ;;; 2026-12-16: the slash between two units (公里 / 小时), see unit-per-lex.
 unit-per := adp.
+;;; 2026-12-17: 例如, 比如 'such as' after a noun phrase (prep-np-post-lex). Not an adposition:
+;;; its phrase is no fragment by itself (frag-vmod takes adpositions), no attributive with 的.
+np-post := +nvjrpdmo.
 postp-assoc := postp-nominalizable-or-assoc.
 postp-assoc-n := postp-assoc & postp-nominalizable.
 postp-assoc-v := postp-assoc.
@@ -3810,7 +3863,7 @@ generic-np-phrase := basic-bare-np-phrase &
     C-CONT.RELS <! [ PRED generic_q_rel ] !> ].
 
 
-meas-np-phrase := head-final & head-valence-phrase & phrasal &
+basic-meas-np-phrase := head-final & head-valence-phrase & phrasal &
 """
 [FIXME]  This is being used to parse WRONG NPs like  三 猫
 This can probably be made into a mal-rule and then further atuned to allow MEASURE nouns (e.g. kilo, day, year) to link to the number directly. However, some of them （all if we want to force them) can be counting an NP.
@@ -3830,6 +3883,18 @@ So we would have to do something further because we don't want them as Noun-Noun
 
 [EMPTY -] on the HEAD-DTR to prevent empty nouns from applying (e.g., from 0-nom-cls... which are essentially classifier phrases)
 
+2026-12-17: the numeral is [NEEDCL na-or--] (see NEEDCL): a round number written with 百, 千,
+万, 亿 (数千 民众), a number outside the lexicon, a percentage or an ordinal. A cardinal such as
+三 or 47 counts a noun only through a classifier; where the noun is itself a measure it has a
+classifier entry (两 人: 人_cl). Until now any numeral took any noun: 三 猫, 两 兄弟.
+The head is a word (meas-np-phrase, rbst-meas-np) or, new, a compound of common nouns
+(meas-np-cpd-phrase, meas-np-cpd: 3600 万 [美国 家庭], 数千 [社交 媒体 用户]): a round number counts a
+noun phrase as a whole.
+<nex>三 猫
+<nex>三 美国 家庭
+<ex>数千 民众
+<ex>约 有 3600 万 美国 家庭 收看
+
 2026-12-07: [TUNIT nounit-u] on the head: not a word for a unit of time. A numeral directly
 before 年, 月, 日, 天, 号, 点 or 分 is the numeral of the classifier (两 年) or of the numbered
 unit (9 月), never of the free noun, which is counted with a classifier (三 个 月).
@@ -3839,11 +3904,11 @@ unit (9 月), never of the free noun, which is counted with a classifier (三 �
 		       VAL [ SUBJ < >,
 			     SPR < >,
 			     COMPS < > ] ],
-    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD num,
+    NON-HEAD-DTR.SYNSEM.LOCAL [ CAT [ HEAD num & [ NEEDCL na-or-- ],
 				      VAL.SPR < > ],
 				CONT.HOOK [ LTOP #ltop,
 					    INDEX #nhind ] ],
-    HEAD-DTR.SYNSEM lex-synsem & [ BARE -,
+    HEAD-DTR.SYNSEM [ BARE -,
 				   LOCAL [ CAT [ HEAD noun & [ EMPTY -,
 							       TUNIT nounit-u,
 							       GENERIC na-or--,
@@ -3864,6 +3929,20 @@ unit (9 月), never of the free noun, which is counted with a classifier (三 �
                       [ HARG #harg,
 			LARG #ltop ] !>,
              ICONS <! !> ] ].
+
+meas-np-phrase := basic-meas-np-phrase &
+  [ HEAD-DTR.SYNSEM lex-synsem ].
+
+;;; 2026-12-17: the numeral + noun phrase over a compound: 3600 万 [美国 家庭]. The head is a
+;;; phrase headed by a common noun ([NKIND nk-common]) that takes no whole noun phrase before it
+;;; ([NPHOST na-or--]): not [十二 [地支 之一]] (之一 takes [十二 地支]) or [3 亿多 [公里 外]] (a
+;;; place phrase), which the first version of this rule built; and it is a compound, not a noun
+;;; with a modifier ([MODIFIED notmod]): not [20 [多种 氨基酸]] (20 多 种 '20-odd kinds').
+meas-np-cpd-phrase := basic-meas-np-phrase &
+  [ HEAD-DTR.SYNSEM phr-synsem &
+		    [ MODIFIED notmod,
+		      LOCAL.CAT.HEAD [ NKIND nk-common,
+				       NPHOST na-or-- ] ] ].
 
 
 ;; SSH 2014-12-19: 追赶 张三 ！
@@ -4272,6 +4351,57 @@ phrase is a time expression too (a date): the phrase names one stretch of time t
     NON-HEAD-DTR.SYNSEM.LOCAL [ CAT.HEAD [ EMPTY +,
 					   NKIND nk-headless ],
 				CONT.HOOK.INDEX.SORT time-s ] ].
+
+;;; 2026-12-17: a numeral and classifier before a name: 一 家 麦当劳 'a McDonald's (restaurant)',
+;;; 两 条 长江 'two Yangtze Rivers'. A name names one thing and takes no numeral as a rule, but
+;;; "有时在特殊场合下, 说话人为了强调某一点, 在这类词前面加上数量结构也是可能的。例如'中国有两条长江
+;;; 就好了'" (现代汉语量词与名词的子类划分, PKU 现代汉语语法信息词典 technical report, on 专有名词;
+;;; read 2026-12-17); with the name of a firm or brand the classifier counts its outlets or its
+;;; products (一 家 麦当劳, 家 being the classifier of shops and firms). The classifier phrase cannot
+;;; modify the name by mod-head-int: a classifier modifies a noun that still lacks its
+;;; specifier, and a name is a complete noun phrase with its own quantifier. Here the name is
+;;; the head and stays a complete noun phrase; the classifier phrase's relations (the numeral
+;;; and the classifier) are predicated of the name's variable, as they are of a noun's. The
+;;; classifier is one that counts things ([BARE-SORT plain-s]: 家, 台, 条, 个), not a unit of
+;;; measure, length or time (英里, 公斤, 年): 34 英里 处 is no count of a name.
+;;; Until now 一 家 麦当劳 was [[一 家] 麦当劳] with 家 the noun 'home' counted by 一 without a
+;;; classifier (rbst-meas-np) as the title of the name (n-prp-compound).
+numcl-name-phrase := head-final &
+"""
+<ex>在 一 家 麦当劳 被 逮捕
+<ex>中国 有 两 条 长江
+<nex>一 家 麦当劳 (with 家 'home' as a title of the name)
+"""
+  [ SYNSEM [ LOCAL.CAT #cat,
+	     NON-LOCAL #nonloc,
+	     LIGHT -,
+	     BARE - ],
+    HEAD-DTR [ NOMINALIZED -,
+	       SYNSEM [ PUNCTUATED na-or--,
+			INTERJECTED na-or--,
+			LPAREN nonbracket,
+			LOCAL [ CAT #cat & [ HEAD noun & [ NKIND nk-name ],
+					     VAL [ SPR < >,
+						   COMPS < > ] ],
+				CONT.HOOK [ LTOP #ltop,
+					    INDEX #hind ] ],
+			NON-LOCAL #nonloc ] ],
+    NON-HEAD-DTR.SYNSEM [ PUNCTUATED na-or--,
+			  INTERJECTED na-or--,
+			  LOCAL.CAT [ HEAD classifier &
+					   [ BARE-SORT plain-s,
+					     MOD < [ LOCAL.CONT.HOOK [ LTOP #ltop,
+								       INDEX #hind ] ] > ],
+				      VAL [ SPR < >,
+					    COMPS < > ] ],
+			  NON-LOCAL [ SLASH 0-dlist,
+				      REL 0-dlist,
+				      QUE 0-dlist ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! !>,
+	     HCONS <! !>,
+	     ICONS <! !> ] ].
 
 ;;; 2026-12-09: a clause, a colon, and the clause that spells out what it announces.
 ;;;   他们 用 了 一个 很 有意思 的 方法 ： 把 蜂蜜 和 可可 外壳 放在 一起
@@ -4945,6 +5075,43 @@ loc-noun-compound-phrase := basic-n-n-compound-phrase & c-cont-1 &
 				           ARG2 #nhind ] !>,
              HCONS <! !> ] ].
 
+
+;;; 2026-12-17: a place name before an indefinite noun phrase, in the style of news reports:
+;;;   莫斯科 一 音乐厅 'a concert hall in Moscow'   纽约 一 法院 'a court in New York'
+;;; "“一+名”这个结构通常在新闻报道、文言文的读物中看到，一般用作主语、宾语" (张文禄, 现代汉语中的
+;;; "一+名"结构, 文教资料, abstract read 2026-12-17; its example 在西安市解放路某名牌珠宝店 … 在一项链
+;;; 专柜前); the place name narrows down where the thing is ("北京一男子", the police-report
+;;; formula, chinadigitaltimes.net CDT 百科 "北京一男子", read through a search summary
+;;; 2026-12-17). The first member is a place name ([NKIND nk-name, LOC +]); the head is a
+;;; complete noun phrase with a determiner that is not a demonstrative ([BARE -, SPR < >,
+;;; DEMSPR -]: 一 音乐厅; not 这 座 城市, which is the apposition dem-appos) headed by a common
+;;; noun, not a numeral + noun phrase without a classifier ([MEASURE na-or--]: 叙利亚 [13 [年
+;;; 内战]] was a first version's reading). The relation is the compound relation of
+;;; loc-n-compound.
+placename-np-phrase := basic-n-n-compound-phrase & c-cont-1 &
+"""
+<ex>莫斯科 一 音乐厅 遭遇 袭击
+<ex>纽约 一 法院 裁定
+<nex>北京 这 座 城市   (dem-appos)
+"""
+  [ NON-HEAD-DTR.SYNSEM [ LIGHT +,
+			  LOCAL [ CAT [ HEAD [ NKIND nk-name,
+					       LOC + ],
+					VAL.SPR < > ],
+				  CONT.HOOK.INDEX #nhind ] ],
+    HEAD-DTR.SYNSEM [ BARE -,
+		      LOCAL [ CAT [ HEAD [ NKIND nk-common,
+					   DEMSPR -,
+					   MEASURE na-or-- ],
+				    VAL.SPR < > ],
+			      CONT.HOOK.INDEX #hind ] ],
+    C-CONT [ HOOK [ LTOP #ltop,
+		    INDEX #hind ],
+	     RELS <! arg12-ev-relation & [ LBL #ltop,
+					   PRED compound_p_rel,
+					   ARG1 #hind,
+					   ARG2 #nhind ] !>,
+	     HCONS <! !> ] ].
 
 ;; DPF 27-jul-11 - Removed HEAD-DTR..MODIFIED notmod to allow "old dog who 
 ;; can bark" |一 只 会 叫 的 老 狗|
@@ -7253,7 +7420,9 @@ corr-yibian-phrase := corr-subord-phrase &
 
 ;;; (LINKED: see above.)
 vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+vv-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 serial-vp-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+serial-vp-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 
 ;;; Measure phrases with adjectives (2026-12-07).
 ;;; After the adjective the measure is the amount of difference (数量补语): 他 比 我 高 三
@@ -7548,7 +7717,7 @@ extent-s := time-s & thing-or-extent-s & amount-s.
 ;;; 2026-12-07: what a classifier stands for when no noun follows it (BARE-SORT).
 ;;; measure-s: a unit of measure (三 米, 五 公斤, 十 块, 两 岁): an amount. It measures an
 ;;; adjective (三 米 高, 高 三 厘米). The unit classifiers are c_-_measure_le.
-;;; plain-s: the other classifiers (三 本, 两 个): a thing.
+;;; plain-s: the other classifiers (三 本, 两 个): a thing (defined below common-s).
 ;;; Until now c_-_le said nontime-s, which a rule asking for measure-s would accept.
 measure-s := nontime-s & amount-s.
 ;;; length-s (2026-12-09): a unit of length (c_-_length_le: 米, 公里, 英里 …). With a numeral
@@ -7556,13 +7725,19 @@ measure-s := nontime-s & amount-s.
 ;;; 英里). nonlength-s: every other unit of measure (c_-_measure_le).
 length-s := measure-s.
 nonlength-s := measure-s.
-plain-s := nontime-s.
 
 
 common-s := nontime-s & thing-or-extent-s
 """
 All common nouns should be nontime-s.
 """.
+
+;;; 2026-12-17: a classifier phrase that stands for its noun (0-nom-cls: 两 国, 两 人, 这 本) is a
+;;; thing as the noun is, so its sort is one of the common-noun sorts: what a place noun takes
+;;; as its complement (两 国 之间, 两 人 之间, 这 两 本 里; relational-opt-comp-noun-lex asks for
+;;; common-s, the obligatory ones for thing-or-extent-s). Until now plain-s was only nontime-s
+;;; and such a phrase was no complement of 之间, 里, 中.
+plain-s := common-s.
 
 pronproper-s := nontime-s
 """
@@ -8719,30 +8894,55 @@ question-phrase :+
 ;;; the value of their head; the others (verb compounds with 得/不/了 inside, fragments and
 ;;; labels) carry no mark.
 gapless-topic-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-mod-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-prn-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-prn-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+gapless-topic-loc-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+sp-predicate-mod-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+nom-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+pronoun-noun-ns-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 possessor-de-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-de-noun-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 possessor-def-noun-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+possessor-def-noun-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 propernoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+propernoun-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 noun-proper-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+noun-proper-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 loc-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+loc-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 date-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 date-seq-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+date-seq-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 clock-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+clock-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 time-frame-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+time-frame-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 dayperiod-seq-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dayperiod-seq-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+name-desig-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+dash-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ;;; 2026-12-16 (struct2): the apposition is [APPOSD +] and is not the second member of a
 ;;; coordination (bottom-coord-phrase): in 墨西哥 和 加拿大 这 两 个 … 的 邻国 the
 ;;; demonstrative phrase names what the whole coordination names, and an apposition on the
@@ -8751,16 +8951,27 @@ head :+ [ APPOSD luk ].
 basic-dem-appos-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.APPOSD + ].
 bottom-coord-phrase :+ [ NONCONJ-DTR.SYNSEM.LOCAL.CAT.HEAD.APPOSD na-or-- ].
 bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-appos-quoted-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-aside-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+bracket-pred-aside-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+basic-colon-expl-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+potential-rslt-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+potential-dir-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
+pfv-dir-compl-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
 vp-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+vp-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 v-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+v-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ap-extent-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+ap-extent-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 measure-ap-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+measure-ap-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 speaker-label-s-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 speaker-label-s-spr-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 speaker-label-frag-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
@@ -8895,6 +9106,13 @@ head :+ [ VPNOM luk ].
 ;;; specifier rule with 这/那 is [DEMSPR +], with any other determiner [DEMSPR -]; one built
 ;;; without a determiner (bare-np) leaves it open and is [BARE +]. Read by dem-appos-phrase.
 head :+ [ DEM luk, DEMSPR luk ].
+;;; SPRQ (2026-12-17): on a determiner, its quantifier relation (basic-determiner-lex: the PRED of
+;;; its key relation); on a noun, the SPRQ of the determiner that specifies it (noun-lex), and
+;;; exist_q_rel when no determiner does (bare-np). A noun phrase with 所有, 每, 一切, 整个 is [SPRQ every_q_rel]. Read by 几乎 and
+;;; 差不多 before a noun phrase (adv_-_univnp-pre_le): "When modifying a noun group, 几乎 needs a
+;;; quantifier like 所有 (all) or 每个 (every)", 几乎所有人都来了, *几乎人都来了 (hsklord.com grammar
+;;; "Almost (几乎)", read 2026-12-17).
+head :+ [ SPRQ predsort ].
 basic-head-comp-phrase :+ [ NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 extracted-comp-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.VAL.COMPS.FIRST.LOCAL.CAT.HEAD.VPNOM na-or-- ].
 ;;; Not a fragment by itself (frg-np), and not the subject of a predicative adjective,
@@ -9113,6 +9331,7 @@ quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.L
 ;;; noun also unified with [VPNOM +]: “ 毒丸 ” 计划 had quote-n-compound beside n-n-compound,
 ;;; and 《 静夜 思 》 作者 (with the title marks now tokens of their own) beside prp-n-compound,
 ;;; one meaning twice. vp-np gives its noun phrase NKIND nk-vpnom; a name or noun has another.
+quote-vp-noun-compound-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
 ;;; A noun phrase made of a verb phrase is the last conjunct of a noun phrase coordination,
 ;;; not the first: 皮肤 和 [缺乏 背鳍]. As the first conjunct it took the verb with all that
 ;;; followed as a noun phrase ([包括 阿里巴巴 创始人 …] 、 小米 创始人 …). A coordination of
@@ -9262,3 +9481,24 @@ basic-head-comp-phrase :+ [ SYNSEM.LOCAL.CAT.HEAD.OBJR + ].
 ;;; RPAREN (see its definition): not a punct-from-second-phrase.
 de-vp-nominal-phrase :+ [ RPAREN #rparen,
 			  ARGS < sign, [ RPAREN #rparen ] > ].
+
+;;; NEGD (2026-12-17) for the phrases that state LINKED in their own definition (see NEGD).
+redup-infix-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-copy-le-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+redup-a-le-ab-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+vp-distance-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+verb-copy-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+obj-front-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+corr-subord-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD - ].
+numcl-name-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
+basic-head-mod-phrase-simple :+
+  [ SYNSEM.LOCAL.CAT.NEGD #negout,
+    HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #negin,
+    NON-HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT [ NEGD #negin,
+							   NEGOUT #negout ] ] > ].
+;;; 2026-12-17: a noun phrase without a determiner is no universally quantified one (SPRQ, see
+;;; above): its quantifier is the exist_q_rel bare-np adds.
+basic-bare-np-phrase :+ [ HEAD-DTR.SYNSEM.LOCAL.CAT.HEAD.SPRQ exist_q_rel ].
+placename-np-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED #l, HEAD-DTR.SYNSEM.LOCAL.CAT.LINKED #l ].
+placename-np-phrase :+ [ SYNSEM.LOCAL.CAT.NEGD #n, HEAD-DTR.SYNSEM.LOCAL.CAT.NEGD #n ].
