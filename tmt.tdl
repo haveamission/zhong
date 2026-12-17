@@ -246,6 +246,17 @@ numeric := alphanumeric.
 reseg_join := token_class.
 
 ;;
+;; 2026-12-17: one character of a listed two-character token, offered beside the token
+;; (tmr/split.tdl), its first and its second character, and the token itself once divided.
+;; Not non_ne, for the same reason as reseg_join.
+split_first := token_class.
+split_second := token_class.
+split_fn_first := split_first.
+split_num_first := split_first.
+split_fn_second := split_second.
+split_whole := token_class.
+
+;;
 ;; in parsing partially bracketed inputs, we introduce special-purpose bracket
 ;; tokens, e.g. |the ¦[0 parking lot 0]¦ attendant arrived.|  these are parsed
 ;; in token mapping, using a custom +CLASS value.

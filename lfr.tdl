@@ -1015,6 +1015,29 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
     +POSITION "C1<I1, C2@C1, C2@I1" ].
 
 
+;;; 2026-12-17: the second character of a listed token offered as two characters (tmr/split.tdl,
+;;; +CLASS split_second) is no adverb. The pieces are there for what the whole word cannot do
+;;; ([[四 年] 内], [离 家] 745 英里); an adverb as the second piece modifies what follows as the
+;;; word would.
+split_second_adv_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD adv, TRAITS < [ +CLASS split_second ] > ] >,
+    +OUTPUT < > ].
+;;; After the preposition 离 (split_fn_*), the division is for the preposition with its object
+;;; ([离 家] 745 英里): the first piece is no verb (离 'leave' + 家 is the word 离家 'leave home')
+;;; and the second no verb or adjective.
+;;; After a numeral (split_num_first), the first piece is the classifier the numeral takes (四
+;;; [年 内]), not a noun: the date unit 年 'year (number)' made 三 年前 'three years ago' also
+;;; 'before the year 3' (7 -> 23 readings).
+split_num_first_noun_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD noun, TRAITS < [ +CLASS split_num_first ] > ] >,
+    +OUTPUT < > ].
+split_fn_first_verb_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD verb, TRAITS < [ +CLASS split_fn_first ] > ] >,
+    +OUTPUT < > ].
+split_fn_second_vj_lfr := lexical_filtering_rule &
+  [ +INPUT < [ SYNSEM.LOCAL.CAT.HEAD +vj, TRAITS < [ +CLASS split_fn_second ] > ] >,
+    +OUTPUT < > ].
+
 ;;; 2026-12-17: a token joined across a segmenter boundary (tmr/reseg.tdl, +CLASS reseg_join)
 ;;; stands for a listed word only: it gets none of the analyses built in a token (verb +
 ;;; second member, noun + place word, verb + 于), which would then remove the separate pieces
