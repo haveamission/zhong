@@ -1121,7 +1121,11 @@ nk-notnoun := nk-not-nomz-a & [ SCLASS sc-clause, SETTING - ].
 ;;; coordination with the subject extracted once (聪明 、 勇敢 的 人 had both).
 sclass := sort.
 sc-notextr := sclass.
-sc-overt := sc-notextr.
+;;; 2026-12-17 (struct4): sc-expressed, a subject that is there: an overt nominal or clause
+;;; (sc-overt) or a verb phrase made a noun phrase (sc-vpnom, below). Read by the object of
+;;; the verbs of causing (v_s-res_le: 导致 [[超过 400 人] 死亡]).
+sc-expressed := sc-notextr.
+sc-overt := sc-expressed.
 sc-none := sclass.
 sc-dropped := sc-none & sc-notextr.
 sc-extracted := sc-none.
@@ -8878,7 +8882,7 @@ subconj-alone-fragment-phrase :+ [ SYNSEM.LOCAL.CAT.LINKED nolink ].
 ;;; coordinated noun phrase can be a complement (以 [皮肤 和 [缺乏 背鳍]]).
 ;;; Its subject class is sc-vpnom, outside sc-overt: a clause with such a subject takes no
 ;;; topic before it (filler-head asks for sc-overt), so [他] [[知道 价格]NP [上涨 _]] is not built.
-sc-vpnom := sc-notextr.
+sc-vpnom := sc-expressed.
 nk-vpnom := nk-not-nomz-a & [ SCLASS sc-vpnom, SETTING -, POSSDE na-or-- ].
 head :+ [ VPNOM luk ].
 ;;; 2026-12-16 (struct2): DEM on a determiner (+ demonstrative, - any other), DEMSPR on a

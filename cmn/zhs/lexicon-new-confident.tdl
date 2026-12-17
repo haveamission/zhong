@@ -57663,7 +57663,7 @@ T恤_n_1 := n_-_le &
 ;; (VNOUN). 导致_v_pivot (导致 + noun phrase + verb phrase) gives no constituent to the clause
 ;; and cannot coordinate two of them.
 ;; Tested on: " 导致 多部 电视剧 的 拍摄 中断 以及 相关 活动 延期 ， "
-导致_v_s := v_s_le &
+导致_v_s := v_s-res_le &
   [ STEM < "导致" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "导", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_导致_v_s_rel",
@@ -60053,4 +60053,18 @@ endash-dash-marker := appositive-dash &
 地_r_s := x_-_suf-adv-s_le &
   [ STEM < "地" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH one ],
+    TRAITS native_token_list ].
+
+;; 引发, 引起 with a subject-predicate phrase as object, the caused event or state (引发 [舆论
+;; 强烈 谴责]); see v_s-res_le.
+引发_v_s := v_s-res_le &
+  [ STEM < "引发" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_引发_v_1_rel",
+    TRAITS native_token_list ].
+
+引起_v_s := v_s-res_le &
+  [ STEM < "引起" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "引", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_引起_v_1_rel",
     TRAITS native_token_list ].

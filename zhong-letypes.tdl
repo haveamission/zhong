@@ -1494,6 +1494,37 @@ E.g.: 知道, 发现, 了解,  原定,
 
 """.
 
+v_s-res_le := v_s_le &
+"""
+2026-12-17 (struct4; designed in struct3). Verbs of causing whose object is the result, an
+event or a state named by a subject-predicate phrase: 导致 [磁盘 爆满], 导致 [体温 过低]
+(en.wiktionary 導致, usage examples, read 2026-12-17: 导致磁盘爆满, 长期泡在冰水里会导致体温过低),
+引发 [舆论 强烈 谴责], 造成 [两 名 与会者 重伤]. A subject-predicate phrase "can be the subject
+or object" (zh.wikipedia 主谓短语, 主谓短语的功能, 充当主语、宾语, read 2026-12-17).
+The object is a clause whose own subject is there ([SUBJK sc-expressed]: a noun phrase, a
+pronoun, a clause, or a verb phrase made a noun phrase: 导致 [[超过 400 人] 死亡] with the verb
+phrase as subject is the gold reading) and which is a predicate, not a modifier ([MOD < >]). A
+predicate whose subject is dropped or extracted is no such object: the caused event without
+a participant is the verb's noun phrase object (引起 [强烈 不满] in en.wiktionary 引起), or the
+verb phrase complement of the -vp entries (导致_v_1), and with v_s_le every 导致 + predicate
+had a second reading with an empty subject ([导致 [(pro) 易]]). A topic inside the clause is
+allowed (导致 [边境 地区 [76,000 人 撤离]] had that reading on the base and keeps it).
+Nothing is extracted from the clause ([SLASH 0-dlist]): [这] … 引发 了 [两 党 关注 _] with
+这 as the fronted object of 关注 was a reading of the first version. A verb with its object
+left out stays possible in the clause (导致 [数万 人 撤离], 导致 [机场 跑道 暂时 关闭]: 撤离,
+关闭 used intransitively through opt-comp), so 引发 了 [两 党 [关注 _]] 'both parties pay
+attention (to it)' is a reading beside the noun phrase. The clause is not headed by the
+copula ([COP -]): a classification is no caused event or state, and 引发 [[这 起 事件 的 风暴] 是
+… 的 一部分] became the first-ranked reading of a chunk whose subject is a relative clause.
+<ex>这 导致 了 体温 过低
+<ex>引发 舆论 强烈 谴责
+<nex>引发 讨论   (by this type: no subject)
+"""
+  [ SYNSEM.LOCAL.CAT.VAL.COMPS < [ LOCAL.CAT.HEAD [ SUBJK sc-expressed,
+						    COP -,
+						    MOD < > ],
+				   NON-LOCAL.SLASH 0-dlist ] > ].
+
 
 ;========================================================
 ; VERBS THAT CAN BE DEGREE SPECIFIED

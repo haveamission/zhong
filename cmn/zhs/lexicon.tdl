@@ -90933,7 +90933,7 @@ Most likely 次 needs to be a time-noun/measure word, so it doesn't need a numer
     SYNSEM.LKEYS.KEYREL.PRED "_造形_n_1_rel",
     TRAITS native_token_list ].
 
-造成_v_1 := v_s_le &
+造成_v_1 := v_s-res_le &
   [ STEM < "造成" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "造", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_造成_v_1_rel",
