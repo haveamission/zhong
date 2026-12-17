@@ -2,7 +2,9 @@ name: Grammar CI/CD
 
 on:
   push:
-    branches: [main, master]
+    # experimental: a build to try in Directus (its grammar processor's Experimental choice)
+    # before the change goes to master.
+    branches: [main, master, experimental]
   pull_request:
     branches: [main, master]
 
@@ -13,29 +15,46 @@ env:
 jobs:
   compile-and-test:
     runs-on: ubuntu-latest
+    # Same base as the engine worker image (GrammarEngine Dockerfile.worker): ACE is built with
+    # bookworm's toolchain and links bookworm's Boost and ICU, so the grammar is compiled and
+    # tested by the same ACE build that loads it in production.
+    container: python:3.12-slim-bookworm
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
       - name: Build ACE from fork
         run: |
-          sudo apt-get update && sudo apt-get install -y libboost-regex-dev
+          apt-get update && apt-get install -y gcc g++ make git autoconf automake libtool libboost-regex-dev libicu-dev
           git clone --depth 1 https://github.com/haveamission/REPP.git /tmp/repp-src
           cd /tmp/repp-src
           ./configure
           make
-          sudo make install
-          sudo ldconfig
+          make install
+          ldconfig
           git clone --depth 1 https://github.com/haveamission/ACE.git /tmp/ace-src
           cd /tmp/ace-src
           make DELPHIN_CFLAGS= DELPHIN_LIBS= ace
-          sudo mkdir -p /opt/ace
-          sudo cp ace /opt/ace/
-          echo "/opt/ace" >> $GITHUB_PATH
+          cp ace /usr/local/bin/
+
+      - name: Check out the Rust ACE port
+        uses: actions/checkout@v4
+        with:
+          repository: haveamission/ACE-RS
+          path: ace-rs
+          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+
+      # Nightly Rust, the date pinned by ACE-RS's rust-toolchain.toml. --target as ACE-RS's own
+      # Linux builds: its .cargo/config.toml gives Linux targets -Z tls-model=local-exec, which
+      # without --target also reaches the procedural macros, and those cannot link with it.
+      - name: Build the Rust ACE port
+        run: |
+          apt-get install -y curl ca-certificates
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          . "$HOME/.cargo/env"
+          cd ace-rs
+          rustup toolchain install
+          cargo build --release --target x86_64-unknown-linux-gnu --bin ace
+          cp target/x86_64-unknown-linux-gnu/release/ace /usr/local/bin/ace-rs
 
       - name: Install pyDelphin
         run: pip install pydelphin
@@ -43,20 +62,35 @@ jobs:
       - name: Verify tools
         run: |
           ace -V
+          ace-rs -V
           delphin --version
 
       - name: Compile grammar
         working-directory: ${{ env.GRAMMAR_DIR }}
         run: |
-          echo "Compiling ${GRAMMAR_NAME}.dat..."
-          ace -g ace/config.tdl -G ${GRAMMAR_NAME}.dat 2>&1 | tee compile.log
-          if [ ! -f "${GRAMMAR_NAME}.dat" ]; then
-            echo "::error::Compilation failed - no .dat file produced"
-            cat compile.log
+          # The experimental grammar is built for the Rust port only: C ACE (haveamission/ACE
+          # 9e894d2) stops at its negated position constraints (lfr.tdl, "!C2<I1") and leaves an
+          # empty .dat.
+          if [ "$GITHUB_REF_NAME" != experimental ]; then
+            echo "Compiling ${GRAMMAR_NAME}.dat..."
+            ace -g ace/config.tdl -G ${GRAMMAR_NAME}.dat 2>&1 | tee compile.log
+            if [ ! -f "${GRAMMAR_NAME}.dat" ]; then
+              echo "::error::Compilation failed - no .dat file produced"
+              cat compile.log
+              exit 1
+            fi
+            echo "Compiled successfully:"
+            ls -lh ${GRAMMAR_NAME}.dat
+          fi
+
+          echo "Compiling ${GRAMMAR_NAME}.image (Rust port)..."
+          ace-rs -g ace/config.tdl -G ${GRAMMAR_NAME}.image 2>&1 | tee compile-image.log
+          if [ ! -s "${GRAMMAR_NAME}.image" ]; then
+            echo "::error::Compilation failed - no .image file produced"
+            cat compile-image.log
             exit 1
           fi
-          echo "Compiled successfully:"
-          ls -lh ${GRAMMAR_NAME}.dat
+          ls -lh ${GRAMMAR_NAME}.image
 
       - name: Run regression tests
         working-directory: ${{ env.GRAMMAR_DIR }}
@@ -64,6 +98,19 @@ jobs:
           mkdir -p tsdb/current
           FAILURES=0
           TOTAL=0
+
+          # On experimental the suites are parsed with the Rust port and its .image (pyDelphin
+          # runs the ace it finds first on PATH), and the result is reported without stopping
+          # the build: fools_gold holds production's readings, so any reading the experimental
+          # grammar changes is flagged.
+          GRAMMAR_FILE=${GRAMMAR_NAME}.dat
+          if [ "$GITHUB_REF_NAME" = experimental ]; then
+            GRAMMAR_FILE=${GRAMMAR_NAME}.image
+            mkdir -p /opt/ace-rs-bin
+            ln -sf /usr/local/bin/ace-rs /opt/ace-rs-bin/ace
+            PATH=/opt/ace-rs-bin:$PATH
+            export PATH
+          fi
 
           while IFS= read -r SUITE; do
             [ -z "$SUITE" ] && continue
@@ -81,7 +128,7 @@ jobs:
             fi
 
             echo "Parsing with ACE..."
-            delphin process -g ${GRAMMAR_NAME}.dat tsdb/current/$SUITE 2>&1
+            delphin process -g $GRAMMAR_FILE tsdb/current/$SUITE 2>&1
 
             echo "Comparing against gold..."
             DIFF=$(delphin compare tsdb/fools_gold/$SUITE tsdb/current/$SUITE 2>&1)
@@ -89,7 +136,7 @@ jobs:
 
             REGRESSIONS=$(echo "$DIFF" | grep -E '<[0-9]+,[0-9]+,[1-9]' || true)
             if [ -n "$REGRESSIONS" ]; then
-              echo "::error::Regression in $SUITE — lost parses:"
+              echo "::error::Regression in $SUITE - lost parses:"
               echo "$REGRESSIONS"
               FAILURES=$((FAILURES + 1))
             else
@@ -103,18 +150,34 @@ jobs:
           echo "Passed: $PASSED/$TOTAL"
 
           if [ $FAILURES -gt 0 ]; then
+            if [ "$GITHUB_REF_NAME" = experimental ]; then
+              echo "::warning::$FAILURES regression test(s) differ from fools_gold (experimental: reported, not blocking)"
+              exit 0
+            fi
             echo "::error::$FAILURES regression test(s) failed"
             exit 1
           fi
 
           echo "All regression tests passed"
 
+      # The engine ranks with zhong.mem beside the grammar (--maxent). The experimental grammar's
+      # model is zhong.gold.mem, trained on it; zhong.mem in the repository is production's.
+      - name: Experimental build's ranking model
+        if: success() && github.ref_name == 'experimental'
+        working-directory: ${{ env.GRAMMAR_DIR }}
+        run: |
+          test -s zhong.gold.mem
+          cp zhong.gold.mem zhong.mem
+          ls -l zhong.mem
+
       - name: Upload compiled grammar
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.GRAMMAR_NAME }}-dat
-          path: ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.dat
+          name: ${{ env.GRAMMAR_NAME }}-compiled
+          path: |
+            ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.dat
+            ${{ env.GRAMMAR_DIR }}/${{ env.GRAMMAR_NAME }}.image
           retention-days: 7
 
       - name: Upload MaxEnt model
@@ -123,7 +186,7 @@ jobs:
         with:
           name: maxent-model
           path: ${{ env.GRAMMAR_DIR }}/zhong.mem
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload test results
@@ -137,80 +200,47 @@ jobs:
   deploy:
     needs: compile-and-test
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    if: github.event_name == 'push'
     steps:
       - name: Download compiled grammar
         uses: actions/download-artifact@v4
         with:
-          name: ${{ env.GRAMMAR_NAME }}-dat
+          name: ${{ env.GRAMMAR_NAME }}-compiled
 
       - name: Download MaxEnt model
         uses: actions/download-artifact@v4
         with:
           name: maxent-model
-        continue-on-error: true
 
-      - name: Backup current grammar
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.DROPLET_HOST }}
-          username: root
-          key: ${{ secrets.DROPLET_SSH_KEY }}
-          script: |
-            cp /mnt/volume_nyc3_01/grammars/${{ env.GRAMMAR_NAME }}.dat /mnt/volume_nyc3_01/grammars/${{ env.GRAMMAR_NAME }}.dat.bak 2>/dev/null || true
-
-      - name: Copy grammar to droplet
+      - name: Upload to Spaces
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.SPACES_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.SPACES_SECRET_ACCESS_KEY }}
+          ENDPOINT: https://nyc3.digitaloceanspaces.com
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.DROPLET_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H ${{ secrets.DROPLET_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
-          scp -i ~/.ssh/deploy_key ${{ env.GRAMMAR_NAME }}.dat root@${{ secrets.DROPLET_HOST }}:/mnt/volume_nyc3_01/grammars/
-          rm ~/.ssh/deploy_key
-
-      - name: Copy MaxEnt model to droplet
-        run: |
-          if [ -f zhong.mem ]; then
-            mkdir -p ~/.ssh
-            echo "${{ secrets.DROPLET_SSH_KEY }}" > ~/.ssh/deploy_key
-            chmod 600 ~/.ssh/deploy_key
-            ssh-keyscan -H ${{ secrets.DROPLET_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
-            scp -i ~/.ssh/deploy_key zhong.mem root@${{ secrets.DROPLET_HOST }}:/mnt/volume_nyc3_01/grammars/
-            rm ~/.ssh/deploy_key
-            echo "MaxEnt model deployed"
+          set -euo pipefail
+          # The experimental branch's build goes beside production's, in experimental/.
+          # It has no .dat (see Compile grammar).
+          if [ "$GITHUB_REF_NAME" = experimental ]; then
+            DEST=s3://pandaist/grammar-engine/grammars/experimental
+            FILES="${{ env.GRAMMAR_NAME }}.image zhong.mem"
           else
-            echo "No MaxEnt model found, skipping"
+            DEST=s3://pandaist/grammar-engine/grammars
+            FILES="${{ env.GRAMMAR_NAME }}.dat ${{ env.GRAMMAR_NAME }}.image zhong.mem"
           fi
-
-      - name: Restart grammar engine
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.DROPLET_HOST }}
-          username: root
-          key: ${{ secrets.DROPLET_SSH_KEY }}
-          script: |
-            docker restart grammarengine
-            echo "Waiting for grammar engine to start..."
-            sleep 10
-
-      - name: Verify deployment
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.DROPLET_HOST }}
-          username: root
-          key: ${{ secrets.DROPLET_SSH_KEY }}
-          script: |
-            echo "Deployed grammar:"
-            ls -lh /mnt/volume_nyc3_01/grammars/${{ env.GRAMMAR_NAME }}.dat
-            echo ""
-            echo "MaxEnt model:"
-            ls -lh /mnt/volume_nyc3_01/grammars/zhong.mem 2>/dev/null || echo "No MaxEnt model deployed"
-            echo ""
-            echo "Parse verification:"
-            docker exec grammarengine bash -c "echo '他 说 了' | ace -g /runpod-volume/grammars/${{ env.GRAMMAR_NAME }}.dat -n 1 2>/dev/null | head -1"
-            if [ $? -eq 0 ]; then
-              echo "Deployment verified"
-            else
-              echo "::warning::Parse verification failed - consider rolling back"
-              echo "Rollback: cp /mnt/volume_nyc3_01/grammars/${{ env.GRAMMAR_NAME }}.dat.bak /mnt/volume_nyc3_01/grammars/${{ env.GRAMMAR_NAME }}.dat"
+          for f in $FILES; do
+            test -f "$f" || { echo "::error::$f was not produced"; exit 1; }
+            # Keep the previous file as <name>.bak, as the droplet deploy did.
+            if aws s3 ls "$DEST/$f" --endpoint-url "$ENDPOINT" >/dev/null; then
+              aws s3 cp "$DEST/$f" "$DEST/$f.bak" --acl private --endpoint-url "$ENDPOINT"
             fi
+            aws s3 cp "$f" "$DEST/$f" --acl private --endpoint-url "$ENDPOINT"
+          done
+
+      - name: Rebuild the engine workers with the new grammar
+        run: |
+          curl -sS --fail-with-body -X POST \
+            "https://api.github.com/repos/haveamission/GrammarEngine/dispatches" \
+            -H "Authorization: Bearer ${{ secrets.REPO_ACCESS_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            -d '{"event_type": "grammar-updated"}'
