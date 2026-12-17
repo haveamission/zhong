@@ -1004,6 +1004,20 @@ sep_noun+joined_verb_lfr := lexical_filtering_rule &
     +POSITION "C1<I1, C2@C1, C2@I1" ].
 
 
+;;; 2026-12-17: a token joined across a segmenter boundary (tmr/reseg.tdl, +CLASS reseg_join)
+;;; stands for a listed word only: it gets none of the analyses built in a token (verb +
+;;; second member, noun + place word, verb + 于), which would then remove the separate pieces
+;;; of the original tokens (the filters below). The original tokens keep every analysis.
+reseg_join_fv_lfr := lexical_filtering_rule &
+  [ +INPUT < [ --FV2 sign, TRAITS < [ +CLASS reseg_join ] > ] >,
+    +OUTPUT < > ].
+reseg_join_fl_lfr := lexical_filtering_rule &
+  [ +INPUT < [ --FL2 sign, TRAITS < [ +CLASS reseg_join ] > ] >,
+    +OUTPUT < > ].
+reseg_join_fy_lfr := lexical_filtering_rule &
+  [ +INPUT < [ --FY2 sign, TRAITS < [ +CLASS reseg_join ] > ] >,
+    +OUTPUT < > ].
+
 ;;; 2026-12-16: fused verb compounds (抱起, 卷住: see "FUSED VERB COMPOUNDS" in zhong.tdl).
 ;;; (1) The orthographic rules of cmn/zhs/irules-fused.tdl strip a second member from any
 ;;; token that ends in one, also from a word the lexicon lists (引起 'cause' -> 引 + 起,

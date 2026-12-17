@@ -1047,3 +1047,9 @@ join_古埃+及_tmr := two_one_join_tmt &
 join_标准+普尔_tmr := two_one_join_tmt &
 [ +CONTEXT < [ +FORM ^标准$ ], [ +FORM ^普尔$ ] >,
   +OUTPUT < [ +FORM "标准普尔" ] > ].   ; 标准普尔_n_1
+
+;;; 2026-12-17 (noparse5): verb of saying + 道 written apart by the segmenter (地重 复道 is
+;;; re-divided by tmr/reseg.tdl: 重 + 复道).
+join_回+答道_tmr := two_one_join_tmt &
+[ +CONTEXT < [ +FORM ^回$ ], [ +FORM ^答道$ ] >,
+  +OUTPUT < [ +FORM "回答道" ] > ].   ; 回答道_v_1

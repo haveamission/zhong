@@ -14,13 +14,20 @@
 ;;; joined token is +CLASS reseg_join (tmt.tdl), so that the name rules of ne1.tdl, which read
 ;;; the pieces of a token, do not take it for one: with non_ne, 苏然 来 了 。 lost its name
 ;;; (然 + 来 -> 然来 passed for a word after the surname, surname_name_pieces_not_1_2_tmr).
+;;; 2026-12-17: the divided token and its second piece (C3, C4) are [+CLASS non_ne], so a
+;;; token these rules have joined is never taken for a divided token. It was: 里 + 放 (放在
+;;; divided) gave 里放, which then counted as a token divided into 里 and 放, so 口袋 + 里 gave
+;;; 口袋里, a noun + place word in one token; leaf2's fused-loc analysis of that token and
+;;; fused_loc+place_piece_lfr then removed the separate 里 of 口袋 里 放在 桌上 (and 起来, 进来,
+;;; 后, 地 the same way). The joined token also gets no fused analysis (reseg_join_*_lfr in
+;;; lfr.tdl): a re-division offers a listed word, nothing built in the token.
 
 reseg_first_piece_tmr := token_mapping_rule &
 [ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from,
                +TRAIT #trait, +PRED #pred, +POS #pos ],
              [ +FORM ^([一-鿿]+)$, +FROM #pfrom, +TO #to ],
-             [ +FROM #pfrom ],
-             [ ] >,
+             [ +FROM #pfrom, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
   +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}",
               +FROM #from, +TO #to,
               +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos ] >,
@@ -30,8 +37,8 @@ reseg_last_piece_tmr := token_mapping_rule &
 [ +CONTEXT < [ +FORM ^([一-鿿]+)$, +FROM #from, +TO #pto,
                +TRAIT #trait, +PRED #pred, +POS #pos ],
              [ +FORM ^([一-鿿]+)$, +TO #to ],
-             [ +TO #pto ],
-             [ ] >,
+             [ +TO #pto, +CLASS non_ne ],
+             [ +CLASS non_ne ] >,
   +OUTPUT < [ +FORM "${C1:+FORM:1}${C2:+FORM:1}",
               +FROM #from, +TO #to,
               +TRAIT #trait, +CLASS reseg_join, +PRED #pred, +POS #pos ] >,

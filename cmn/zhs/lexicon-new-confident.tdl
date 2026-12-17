@@ -59818,16 +59818,6 @@ endash-dash-marker := appositive-dash &
 ;; 名动词 table, whose annotation also counts the N 的 V frame that Zhu Dexi does not accept as a
 ;; test (发生: nothing else; 使用: one noun-modifier frame, 社交 媒体 使用); on held-out text 使用_n_1
 ;; cost two correct readings and 发生_n_1 gave a parse that is only wrong (trial.sh, counts only).
-;; 2026-12-16 (noparse4). 可 "but", the short form of 可是 (Wiktionary 可, sense "but; however",
-;; synonym 可是; laoshi.io grammar 170: 可是, short form 可, introduces the second clause; read
-;; 2026-12-16). Before a main clause with its subject, as 可是_sc ([SUBJLESS na-or--]: before a
-;; predicate 可 is the adverb 可_r_1). Needed by 父亲 又 问 ： “ 可 你 弟弟 更 小 啊 ？ ” (500).
-可_sc := conj_-_main-pre_le &
-  [ STEM < "可" >,
-    SYNSEM.LOCAL.CAT.HEAD.MOD < [ LOCAL.CAT.SUBJLESS na-or-- ] >,
-    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "可", LENGTH one ],
-    SYNSEM.LKEYS.KEYREL.PRED "_可_coord_rel",
-    TRAITS native_token_list ].
 
 ;; 2026-12-16 (noparse4). 做成 "to make; to produce" with its product as the object (Wiktionary 做成,
 ;; verb: "to successfully complete; to finish; to make", "to do; to make; to produce"; read
@@ -59875,4 +59865,40 @@ endash-dash-marker := appositive-dash &
   [ STEM < "连连" >,
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "连", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_连连_a_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-17 (noparse5). A verb of saying + 道 "say" before or after a quotation is one word in
+;; this lexicon (说道_v_1, 问道_v_1, 叫道_v_1): Wiktionary 道, sense 16 (literary) "to say; to
+;; speak; to tell", used before a quotation (他笑着道：「你终于来了！」); Wiktionary 說道, formal sense
+;; "to say", "used chiefly when quoting direct speech" (read 2026-12-17). 回答道 "answered", 重复道
+;; "repeated", written 回 答道 and 地重 复道 by the segmenter (join_回+答道_tmr; 重 + 复道 by tmr/reseg.tdl). Without them the
+;; re-division (tmr/reseg.tdl) gave only 回答 / 重复 + 道 "road" as the object. 守护者 "guardian"
+;; (守护 + agent suffix 者; MDBG/CC-CEDICT 守护者 "guardian, protector", from the web search): the
+;; gold of 守护者 回 答道 。 asks for the leaf.
+回答道_v_1 := v_-_le &
+  [ STEM < "回答道" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "回", LENGTH more-than-two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_回答道_v_1_rel" ],
+    TRAITS native_token_list ].
+
+重复道_v_1 := v_-_le &
+  [ STEM < "重复道" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "重", LENGTH more-than-two ],
+    SYNSEM [ LKEYS.KEYREL.PRED "_重复道_v_1_rel" ],
+    TRAITS native_token_list ].
+
+守护者_n_1 := n_-_le &
+  [ STEM < "守护者" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "守", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_守护者_n_1_rel",
+    TRAITS native_token_list ].
+
+;; 2026-12-17 (noparse5). 挺进 with what it advances into as the object (挺进 决赛 "make it into
+;; the final"): Wiktionary 挺進, "advance; enter; to come in", verb "to boldly drive on; to press
+;; onward" (read 2026-12-17). 挺进_v_1 is the intransitive "press on". With only that entry the
+;; re-division 挺 + 进 (挺 进决赛 。) made [挺进 决赛] a noun compound.
+挺进_v_2 := v_np_le &
+  [ STEM < "挺进" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挺", LENGTH two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_挺进_v_2_rel",
     TRAITS native_token_list ].
