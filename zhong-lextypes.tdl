@@ -5739,6 +5739,43 @@ adv_suffix_verb_lex := raise-sem-lex-item & basic-icons-lex-item &
 		       CONT.HOOK.XARG #xarg ],
 	       NON-LOCAL.SLASH 0-dlist ] > ].
 
+;;; 地 after a subject-predicate phrase (2026-12-17, struct4): 情绪 激动 地 对峙, 精神 饱满 地
+;;; 工作. A subject-predicate phrase can be an adverbial, "通常要用「地」" (zh.wikipedia 主谓短语,
+;;; 主谓短语的功能, 充当状语; read 2026-12-17). The phrase is a clause whose subject is a noun for a
+;;; part or attribute of a whole ([SUBJK sc-rel]: 情绪, 精神, 声音, 态度), and the whole is the
+;;; subject of the verb it modifies: the relation zh.wikipedia 主谓谓语句 calls 广义的领属 (他
+;;; 态度 和蔼). With any clause, 地 would take [他 高兴] 地 唱歌 and the subject of the modified
+;;; verb would be missing from the clause; the relational subject is what makes the clause
+;;; a description of the main subject's state (Yip & Rimmington 2004, 9.2, recalled: descriptive
+;;; adverbials with 地 describe the subject's manner or state).
+;;; The clause has its own subject, so its XARG is not the modified event; it is attached
+;;; intersectively (same label), as an adjective's manner phrase is. The clause has no gap and
+;;; is not a main clause ([MC na-or--]).
+adv_suffix_clause_lex := raise-sem-lex-item & basic-icons-lex-item &
+  [ SYNSEM [ BOUND +,
+	     POSTCOMP +,
+	     PAREN -,
+	     LOCAL.CAT [ HEAD adv &
+			      [ MOD < [ LOCAL intersective-mod &
+					      [ CAT [ HEAD verb,
+						      VAL [ SUBJ < [ ] >,
+							    COMPS < > ] ] ] ] > ],
+			 POSTHEAD -,
+			 VAL [ SUBJ < >,
+			       SPR < >,
+			       COMPS < #comp > ] ] ],
+    ARG-ST < #comp &
+	     [ L-PERIPH na-or--,
+	       LOCAL.CAT [ HEAD +vj & [ SUBJK sc-rel,
+					MOD < > ],
+			   MC na-or--,
+			   VAL [ SUBJ < >,
+				 COMPS < >,
+				 SPR olist ] ],
+	       NON-LOCAL [ SLASH 0-dlist,
+			   QUE 0-dlist,
+			   REL 0-dlist ] ] > ].
+
 adv_suffix_adv_lex := raise-sem-lex-item & basic-icons-lex-item &
   [ SYNSEM [ BOUND +,
 	     POSTCOMP +,

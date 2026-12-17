@@ -60047,3 +60047,10 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "挑", LENGTH more-than-two ],
     SYNSEM.LKEYS.KEYREL.PRED "_挑战性_n_1_rel",
     TRAITS native_token_list ].
+
+;; 地 after a subject-predicate phrase with a relational subject (情绪 激动 地 对峙); see
+;; adv_suffix_clause_lex.
+地_r_s := x_-_suf-adv-s_le &
+  [ STEM < "地" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "地", LENGTH one ],
+    TRAITS native_token_list ].

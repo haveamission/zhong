@@ -2511,6 +2511,13 @@ x_-_le-deg_le := le-degree-lex & nonque-item
 x_-_suf-adv_le := adv_suffix_form_lex & nonque-item.
 x_-_suf-adv-r_le := adv_suffix_adv_lex & nonque-item.
 x_-_suf-adv-v_le := adv_suffix_verb_lex & nonque-item.
+x_-_suf-adv-s_le := adv_suffix_clause_lex & nonque-item
+"""
+2026-12-17. 地 after a subject-predicate phrase whose subject is relational (see
+adv_suffix_clause_lex).
+<ex>她 情绪 激动 地 说
+<nex>他 高兴 地 唱歌   (by this type: 高兴 has no subject of its own)
+""".
 x_-_pre-adv_le := adv_prefix_form_lex & nonque-item.
 
 
