@@ -60137,3 +60137,11 @@ endash-dash-marker := appositive-dash &
     SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "购", LENGTH two ],
     SYNSEM.LKEYS.KEYREL.PRED "_购票_v_1_rel",
     TRAITS native_token_list ].
+
+;; 观众席 'audience seating area' (CC-CEDICT via mdbg.net, read 2026-12-17): a word the token
+;; spells; the lattice had divided it 观众 + 席.
+观众席_n_1 := n_-_le &
+  [ STEM < "观众席" >,
+    SYNSEM.LOCAL.CAT.HEAD.CHAR [ FCHAR "观", LENGTH more-than-two ],
+    SYNSEM.LKEYS.KEYREL.PRED "_观众席_n_1_rel",
+    TRAITS native_token_list ].
